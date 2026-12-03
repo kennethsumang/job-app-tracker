@@ -1,0 +1,29 @@
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsEnum, IsISO8601, IsOptional, IsString } from 'class-validator';
+import type { InterviewType } from '../types';
+
+const INTERVIEW_TYPES: InterviewType[] = ['SCREENING', 'PHONE', 'TECHNICAL', 'FINAL', 'HR', 'OTHER'];
+
+export class CreateInterviewDto {
+  @ApiProperty({ enum: INTERVIEW_TYPES, example: 'TECHNICAL' })
+  @IsEnum(INTERVIEW_TYPES)
+  type!: InterviewType;
+
+  @ApiProperty({ example: '2026-07-20T14:00:00.000Z' })
+  @IsISO8601()
+  scheduledAt!: string;
+
+  @ApiProperty({ example: 'America/New_York' })
+  @IsString()
+  timezone!: string;
+
+  @ApiPropertyOptional({ example: '123 Main St, New York, NY' })
+  @IsOptional()
+  @IsString()
+  location?: string;
+
+  @ApiPropertyOptional({ example: 'Bring portfolio and laptop' })
+  @IsOptional()
+  @IsString()
+  notes?: string;
+}

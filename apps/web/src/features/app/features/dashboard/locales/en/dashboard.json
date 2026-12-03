@@ -1,0 +1,38 @@
+{
+  "greeting": {
+    "title": "Welcome back!",
+    "subtitle": "Track and manage your job applications."
+  },
+  "summary": {
+    "ariaLabel": "Application summary",
+    "applications": "Applications",
+    "inProgress": "In Progress",
+    "loading": "loading"
+  },
+  "quickActions": {
+    "title": "Quick Actions",
+    "addApplication": {
+      "title": "Add Application",
+      "subtitle": "Track a new job application"
+    }
+  },
+  "messages": {
+    "created": "Application added successfully.",
+    "createFailed": "Failed to add application."
+  },
+  "upcomingInterview": {
+    "sectionLabel": "Upcoming interview",
+    "heading": "Next Interview",
+    "positionAtCompany": "{{position}} @ {{company}}",
+    "typeAndTime": "{{type}} · {{time}}",
+    "ariaLabel": "Next interview: {{type}} at {{company}}",
+    "types": {
+      "screening": "Screening",
+      "phone": "Phone",
+      "technical": "Technical",
+      "final": "Final Round",
+      "hr": "HR",
+      "other": "Other"
+    }
+  }
+}

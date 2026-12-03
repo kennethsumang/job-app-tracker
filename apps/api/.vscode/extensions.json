@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "biomejs.biome",
+    "mikestead.dotenv",
+    "humao.rest-client",
+    "orta.vscode-jest",
+    "yoavbls.pretty-ts-errors"
+  ]
+}

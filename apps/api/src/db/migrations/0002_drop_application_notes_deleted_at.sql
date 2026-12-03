@@ -1,0 +1,1 @@
+ALTER TABLE "application_notes" DROP COLUMN "deleted_at";

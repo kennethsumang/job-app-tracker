@@ -1,0 +1,167 @@
+import path from 'node:path';
+import { config } from 'dotenv';
+import { Pool } from 'pg';
+
+config({ path: path.resolve(__dirname, '../.env.test') });
+
+const setup = async (): Promise<void> => {
+  const connectionString = process.env.DATABASE_URL;
+  if (!connectionString) {
+    throw new Error('DATABASE_URL environment variable is not set');
+  }
+  console.log(`Setting up test database using connection string: ${connectionString}`);
+  const pool = new Pool({ connectionString });
+
+  // Drop tables in reverse dependency order
+  await pool.query(`
+    DROP TABLE IF EXISTS application_notes CASCADE;
+    DROP TABLE IF EXISTS job_application_interviews CASCADE;
+    DROP TABLE IF EXISTS status_changelogs CASCADE;
+    DROP TABLE IF EXISTS job_applications CASCADE;
+    DROP TABLE IF EXISTS settings CASCADE;
+    DROP TABLE IF EXISTS verification CASCADE;
+    DROP TABLE IF EXISTS session CASCADE;
+    DROP TABLE IF EXISTS account CASCADE;
+    DROP TABLE IF EXISTS users CASCADE;
+
+    DROP TYPE IF EXISTS application_status CASCADE;
+    DROP TYPE IF EXISTS employment_type CASCADE;
+    DROP TYPE IF EXISTS workplace_type CASCADE;
+    DROP TYPE IF EXISTS interview_type CASCADE;
+
+    CREATE TYPE application_status AS ENUM (
+      'DRAFT', 'APPLIED', 'SCREENING', 'INTERVIEW', 'TECHNICAL_INTERVIEW',
+      'FINAL_INTERVIEW', 'OFFER', 'ACCEPTED', 'REJECTED', 'WITHDRAWN'
+    );
+
+    CREATE TYPE employment_type AS ENUM (
+      'FULL_TIME', 'PART_TIME', 'CONTRACT', 'INTERNSHIP', 'TEMPORARY', 'FREELANCE'
+    );
+
+    CREATE TYPE workplace_type AS ENUM (
+      'REMOTE', 'HYBRID', 'ONSITE'
+    );
+
+    CREATE TYPE interview_type AS ENUM (
+      'SCREENING', 'PHONE', 'TECHNICAL', 'FINAL', 'HR', 'OTHER'
+    );
+
+    CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      email TEXT UNIQUE NOT NULL,
+      name TEXT,
+      email_verified BOOLEAN NOT NULL DEFAULT false,
+      image TEXT,
+      default_currency TEXT NOT NULL DEFAULT 'PHP',
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS account (
+      id TEXT PRIMARY KEY,
+      account_id TEXT NOT NULL,
+      provider_id TEXT NOT NULL,
+      issuer TEXT,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      access_token TEXT,
+      refresh_token TEXT,
+      id_token TEXT,
+      access_token_expires_at TIMESTAMP,
+      refresh_token_expires_at TIMESTAMP,
+      scope TEXT,
+      password TEXT,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS session (
+      id TEXT PRIMARY KEY,
+      expires_at TIMESTAMP NOT NULL,
+      token TEXT UNIQUE NOT NULL,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL,
+      ip_address TEXT,
+      user_agent TEXT,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+    );
+
+    CREATE TABLE IF NOT EXISTS verification (
+      id TEXT PRIMARY KEY,
+      identifier TEXT NOT NULL,
+      value TEXT NOT NULL,
+      expires_at TIMESTAMP NOT NULL,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS settings (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+      language TEXT NOT NULL DEFAULT 'en',
+      default_currency TEXT NOT NULL DEFAULT 'PHP',
+      email_notifications BOOLEAN NOT NULL DEFAULT true
+    );
+
+    CREATE TABLE IF NOT EXISTS job_applications (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      company_name TEXT NOT NULL,
+      company_website TEXT,
+      position_title TEXT NOT NULL,
+      status application_status NOT NULL DEFAULT 'DRAFT',
+      job_location TEXT,
+      employment_type employment_type,
+      workplace_type workplace_type,
+      salary_min INTEGER,
+      salary_max INTEGER,
+      salary_currency TEXT,
+      last_contacted_at TIMESTAMP,
+      offer_deadline TIMESTAMP,
+      rejected_at TIMESTAMP,
+      recruiter_name TEXT,
+      recruiter_email TEXT,
+      recruiter_phone TEXT,
+      job_posting_url TEXT,
+      cover_letter TEXT,
+      source TEXT,
+      notes TEXT,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL,
+      deleted_at TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS status_changelogs (
+      id TEXT PRIMARY KEY,
+      application_id TEXT NOT NULL REFERENCES job_applications(id) ON DELETE CASCADE,
+      old_status application_status NOT NULL,
+      new_status application_status NOT NULL,
+      changed_at TIMESTAMP NOT NULL,
+      created_at TIMESTAMP NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS application_notes (
+      id TEXT PRIMARY KEY,
+      application_id TEXT NOT NULL REFERENCES job_applications(id) ON DELETE CASCADE,
+      content TEXT NOT NULL,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS job_application_interviews (
+      id TEXT PRIMARY KEY,
+      application_id TEXT NOT NULL REFERENCES job_applications(id) ON DELETE CASCADE,
+      type interview_type NOT NULL,
+      scheduled_at TIMESTAMP NOT NULL,
+      timezone TEXT NOT NULL,
+      location TEXT,
+      notes TEXT,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL,
+      deleted_at TIMESTAMP
+    );
+  `);
+
+  await pool.end();
+};
+
+export default setup;

@@ -1,0 +1,21 @@
+{
+  "title": "Calendar",
+  "loading": "Loading…",
+  "unknown": "Unknown",
+  "eventTypes": {
+    "applied": "Applied",
+    "interview": "Interview"
+  },
+  "types": {
+    "SCREENING": "Screening",
+    "PHONE": "Phone",
+    "TECHNICAL": "Technical",
+    "FINAL": "Final round",
+    "HR": "HR",
+    "OTHER": "Other"
+  },
+  "dialog": {
+    "empty": "No events on this day.",
+    "interviewPrimary": "{{type}} Interview"
+  }
+}

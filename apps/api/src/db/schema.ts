@@ -1,0 +1,221 @@
+import { createId } from '@paralleldrive/cuid2';
+import { boolean, integer, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+
+// ---------------------------------------------------------------------------
+// Users (better-auth core `user` model, mapped to the existing `users` table)
+// ---------------------------------------------------------------------------
+
+export const users = pgTable('users', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  name: text('name'),
+  email: text('email').notNull().unique(),
+  emailVerified: boolean('email_verified').notNull().default(false),
+  image: text('image'),
+  defaultCurrency: text('default_currency').notNull().default('PHP'),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// ---------------------------------------------------------------------------
+// Better Auth core tables
+// ---------------------------------------------------------------------------
+
+export const session = pgTable('session', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  expiresAt: timestamp('expires_at').notNull(),
+  token: text('token').notNull().unique(),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  ipAddress: text('ip_address'),
+  userAgent: text('user_agent'),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+});
+
+export const account = pgTable('account', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  accountId: text('account_id').notNull(),
+  providerId: text('provider_id').notNull(),
+  // Better Auth 1.7.0-1.7.2 required this column. From 1.7.3 it is no longer
+  // written, so it must stay nullable (see the Better Auth 1.7 upgrade guide).
+  issuer: text('issuer'),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  accessToken: text('access_token'),
+  refreshToken: text('refresh_token'),
+  idToken: text('id_token'),
+  accessTokenExpiresAt: timestamp('access_token_expires_at'),
+  refreshTokenExpiresAt: timestamp('refresh_token_expires_at'),
+  scope: text('scope'),
+  password: text('password'),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+export const verification = pgTable('verification', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  identifier: text('identifier').notNull(),
+  value: text('value').notNull(),
+  expiresAt: timestamp('expires_at').notNull(),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// ---------------------------------------------------------------------------
+// Job applications
+// ---------------------------------------------------------------------------
+
+export const applicationStatusEnum = pgEnum('application_status', [
+  'DRAFT',
+  'APPLIED',
+  'SCREENING',
+  'INTERVIEW',
+  'TECHNICAL_INTERVIEW',
+  'FINAL_INTERVIEW',
+  'OFFER',
+  'ACCEPTED',
+  'REJECTED',
+  'WITHDRAWN',
+]);
+
+export const employmentTypeEnum = pgEnum('employment_type', [
+  'FULL_TIME',
+  'PART_TIME',
+  'CONTRACT',
+  'INTERNSHIP',
+  'TEMPORARY',
+  'FREELANCE',
+]);
+
+export const workplaceTypeEnum = pgEnum('workplace_type', ['REMOTE', 'HYBRID', 'ONSITE']);
+
+export const jobApplications = pgTable('job_applications', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  companyName: text('company_name').notNull(),
+  companyWebsite: text('company_website'),
+  positionTitle: text('position_title').notNull(),
+  status: applicationStatusEnum('status').notNull().default('DRAFT'),
+  jobLocation: text('job_location'),
+  employmentType: employmentTypeEnum('employment_type'),
+  workplaceType: workplaceTypeEnum('workplace_type'),
+  salaryMin: integer('salary_min'),
+  salaryMax: integer('salary_max'),
+  salaryCurrency: text('salary_currency'),
+  lastContactedAt: timestamp('last_contacted_at'),
+  offerDeadline: timestamp('offer_deadline'),
+  recruiterName: text('recruiter_name'),
+  recruiterEmail: text('recruiter_email'),
+  recruiterPhone: text('recruiter_phone'),
+  jobPostingUrl: text('job_posting_url'),
+  coverLetterUrl: text('cover_letter'),
+  source: text('source'),
+  notes: text('notes'),
+  rejectedAt: timestamp('rejected_at'),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  deletedAt: timestamp('deleted_at'),
+});
+
+export const statusChangelogs = pgTable('status_changelogs', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  applicationId: text('application_id')
+    .notNull()
+    .references(() => jobApplications.id, { onDelete: 'cascade' }),
+  oldStatus: applicationStatusEnum('old_status').notNull(),
+  newStatus: applicationStatusEnum('new_status').notNull(),
+  changedAt: timestamp('changed_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+export const interviewTypeEnum = pgEnum('interview_type', ['SCREENING', 'PHONE', 'TECHNICAL', 'FINAL', 'HR', 'OTHER']);
+
+export const jobApplicationInterviews = pgTable('job_application_interviews', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  applicationId: text('application_id')
+    .notNull()
+    .references(() => jobApplications.id, { onDelete: 'cascade' }),
+  type: interviewTypeEnum('type').notNull(),
+  scheduledAt: timestamp('scheduled_at').notNull(),
+  timezone: text('timezone').notNull(),
+  location: text('location'),
+  notes: text('notes'),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  deletedAt: timestamp('deleted_at'),
+});
+
+export const settings = pgTable('settings', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  userId: text('user_id')
+    .notNull()
+    .unique()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  language: text('language').notNull().default('en'),
+  defaultCurrency: text('default_currency').notNull().default('PHP'),
+  emailNotifications: boolean('email_notifications').notNull().default(true),
+});
+
+export const applicationNotes = pgTable('application_notes', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  applicationId: text('application_id')
+    .notNull()
+    .references(() => jobApplications.id, { onDelete: 'cascade' }),
+  content: text('content').notNull(),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});

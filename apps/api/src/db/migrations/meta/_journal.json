@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1788670680239,
+      "tag": "0000_clear_baron_zemo",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793411315625,
+      "tag": "0001_famous_talon",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793418888743,
+      "tag": "0002_drop_application_notes_deleted_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794492825647,
+      "tag": "0003_relax_account_issuer",
+      "breakpoints": true
+    }
+  ]
+}

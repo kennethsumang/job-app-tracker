@@ -1,0 +1,26 @@
+{
+  "name": "job-app-tracker",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "biome lint --write .",
+    "lint:check": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
+    "check:ci": "biome ci .",
+    "check-types": "turbo run check-types",
+    "deps": "node scripts/deps.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@inquirer/prompts": "^8.8.1",
+    "@repo/biome-config": "workspace:*",
+    "turbo": "^2.11.13",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  }
+}

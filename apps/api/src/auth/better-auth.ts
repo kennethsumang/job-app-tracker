@@ -1,0 +1,121 @@
+import { ConfigService } from '@nestjs/config';
+import { MailerService } from '@nestjs-modules/mailer';
+import { createId } from '@paralleldrive/cuid2';
+import { betterAuth } from 'better-auth';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { captcha, openAPI } from 'better-auth/plugins';
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import * as schema from '../db/schema';
+
+export interface CreateAuthDeps {
+  config: ConfigService;
+  db: NodePgDatabase<typeof schema>;
+  mailer: MailerService;
+}
+
+const RESET_PASSWORD_EXPIRES_IN_SECONDS = 60 * 60; // 1 hour
+
+/**
+ * Builds the better-auth instance with the application's database, mailer and
+ * environment configuration.
+ *
+ * better-auth's default handling is prioritized:
+ * - Email/password auth with scrypt hashing (stored in the `account` table).
+ * - DB-backed cookie sessions (7-day expiry / 1-day updateAge defaults).
+ * - Native `/api/auth/*` endpoints (sign-up, sign-in, sign-out, password
+ *   reset, change-password, ...).
+ * - Cloudflare Turnstile via the built-in captcha plugin (only when a secret
+ *   is configured).
+ */
+export function createAuth({ config, db, mailer }: CreateAuthDeps) {
+  const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '*';
+  const frontendUrl = config.get<string>('FRONTEND_URL') ?? 'http://localhost:5173';
+  const turnstileSecretKey = config.get<string>('TURNSTILE_SECRET_KEY') ?? '';
+
+  const trustedOrigins =
+    corsOrigin === '*'
+      ? [frontendUrl]
+      : corsOrigin
+          .split(',')
+          .map((origin) => origin.trim())
+          .filter(Boolean);
+
+  return betterAuth({
+    appName: 'Job App Tracker',
+    baseURL: config.getOrThrow<string>('BETTER_AUTH_URL'),
+    basePath: '/api/auth',
+    secret: config.getOrThrow<string>('BETTER_AUTH_SECRET'),
+    database: drizzleAdapter(db, {
+      provider: 'pg',
+      schema: { ...schema, user: schema.users },
+    }),
+    user: {
+      modelName: 'users',
+      additionalFields: {
+        defaultCurrency: {
+          type: 'string',
+          required: false,
+          defaultValue: 'PHP',
+          input: false, // server-owned field; users cannot set it via the API
+        },
+      },
+      deleteUser: {
+        enabled: true,
+      },
+    },
+    emailAndPassword: {
+      enabled: true,
+      resetPasswordTokenExpiresIn: RESET_PASSWORD_EXPIRES_IN_SECONDS,
+      revokeSessionsOnPasswordReset: true,
+      sendResetPassword: async ({ user, url }) => {
+        await mailer.sendMail({
+          to: user.email,
+          subject: 'Reset your password',
+          template: 'reset-password',
+          context: {
+            resetUrl: url,
+            expiresIn: '1 hour',
+          },
+        });
+      },
+    },
+    trustedOrigins,
+    advanced: {
+      database: {
+        // Keep cuid2 IDs (same generator as the rest of the application)
+        generateId: () => createId(),
+      },
+    },
+    rateLimit: {
+      enabled: true,
+      customRules: {
+        '/sign-in/email': { window: 60, max: 5 },
+        '/sign-up/email': { window: 3600, max: 3 },
+        '/request-password-reset': { window: 3600, max: 3 },
+      },
+    },
+    plugins: [
+      openAPI(),
+      ...(turnstileSecretKey ? [captcha({ provider: 'cloudflare-turnstile', secretKey: turnstileSecretKey })] : []),
+    ],
+    databaseHooks: {
+      user: {
+        create: {
+          // Seed default user settings on sign-up (replaces the old
+          // EventEmitter UserCreatedListener).
+          after: async (user) => {
+            await db
+              .insert(schema.settings)
+              .values({
+                userId: user.id,
+                language: 'en',
+                defaultCurrency: (user as { defaultCurrency?: string }).defaultCurrency ?? 'PHP',
+                emailNotifications: true,
+              })
+              .onConflictDoNothing();
+          },
+        },
+      },
+    },
+  });
+}

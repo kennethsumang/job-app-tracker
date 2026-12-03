@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: job-app-tracker-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DATABASE_USER:-job_app_tracker}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-admin}
+      POSTGRES_DB: ${DATABASE_NAME:-job_app_tracker}
+      # Used by the init script to create the test database.
+      TEST_DATABASE_NAME: ${DATABASE_NAME_TEST:-job_app_tracker_test}
+    ports:
+      - "${DATABASE_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: job-app-tracker-mailpit
+    restart: unless-stopped
+    ports:
+      # SMTP server for the app to send mail to
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      # Web UI to view captured mail: http://localhost:8025
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+
+volumes:
+  postgres_data:

@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  "@parcel/watcher": false
+  "@scarf/scarf": false
+  esbuild: true
+# Minimum versions with security fixes (moved from apps/api "resolutions", which pnpm ignores).
+overrides:
+  handlebars: ^4.7.10
+  nodemailer: ^10.5.0
