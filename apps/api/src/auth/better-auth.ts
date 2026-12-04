@@ -7,6 +7,7 @@ import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { captcha, openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema';
+import { SignInAccountLimiter } from './sign-in-account-limiter';
 
 export interface CreateAuthDeps {
   config: ConfigService;
@@ -33,6 +34,8 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
   const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '';
   const frontendUrl = config.get<string>('FRONTEND_URL') ?? 'http://localhost:5173';
   const turnstileSecretKey = config.get<string>('TURNSTILE_SECRET_KEY') ?? '';
+
+  const signInLimiter = new SignInAccountLimiter();
 
   const parsedCorsOrigins = corsOrigin
     .split(',')
@@ -102,9 +105,23 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
       ...(turnstileSecretKey ? [captcha({ provider: 'cloudflare-turnstile', secretKey: turnstileSecretKey })] : []),
     ],
     hooks: {
-      // Requires password re-entry on account deletion, so the direct
-      // POST /api/auth/delete-user route cannot bypass DELETE /users/me.
+      // 1. Enforce per-account lockout on /sign-in/email after consecutive failed attempts.
+      // 2. Require password re-entry on account deletion, so the direct
+      //    POST /api/auth/delete-user route cannot bypass DELETE /users/me.
       before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path === '/sign-in/email') {
+          const body = ctx.body as { email?: unknown } | undefined;
+          if (typeof body?.email === 'string') {
+            const { locked } = signInLimiter.checkLocked(body.email);
+            if (locked) {
+              throw new APIError('TOO_MANY_REQUESTS', {
+                code: 'TOO_MANY_FAILED_LOGIN_ATTEMPTS',
+                message: 'Too many failed sign-in attempts. Please try again later.',
+              });
+            }
+          }
+        }
+
         if (ctx.path === '/delete-user') {
           const body = ctx.body as { password?: unknown } | undefined;
           if (typeof body?.password !== 'string' || body.password.length === 0) {
@@ -113,6 +130,25 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
               message: 'Password is required to delete your account',
             });
           }
+        }
+      }),
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== '/sign-in/email') {
+          return;
+        }
+        const body = ctx.body as { email?: unknown } | undefined;
+        if (typeof body?.email !== 'string') {
+          return;
+        }
+        const returned = ctx.context.returned;
+        if (returned instanceof APIError) {
+          if (returned.statusCode === 401) {
+            signInLimiter.recordFailure(body.email);
+          }
+          return;
+        }
+        if (returned !== undefined) {
+          signInLimiter.recordSuccess(body.email);
         }
       }),
     },
