@@ -6,9 +6,12 @@
  * the application will refuse to start with a clear error message.
  */
 
+export const VALID_NODE_ENVS = ['development', 'production', 'test'] as const;
+export type NodeEnv = (typeof VALID_NODE_ENVS)[number];
+
 export interface EnvConfig {
   /** Application */
-  NODE_ENV: string;
+  NODE_ENV: NodeEnv;
   PORT: number;
   CORS_ORIGIN: string;
   /** Trust X-Forwarded-For for rate limiting (set true behind a reverse proxy). */
@@ -43,23 +46,30 @@ export interface EnvConfig {
  * Throws if any required variable is missing or has an invalid type.
  */
 export function validateEnv(env: Record<string, unknown>): EnvConfig {
+  const nodeEnv = nodeEnvVar(env);
+  const isProduction = nodeEnv === 'production';
   const port = intVar(env, 'PORT', { fallback: 3000 });
+  const frontendUrl = urlVar(env, 'FRONTEND_URL', {
+    isProduction,
+    fallback: 'http://localhost:5173',
+  });
 
   const config: EnvConfig = {
-    NODE_ENV: stringVar(env, 'NODE_ENV', { fallback: 'development' }),
+    NODE_ENV: nodeEnv,
     PORT: port,
-    CORS_ORIGIN: corsOriginVar(env),
+    CORS_ORIGIN: corsOriginVar(env, { isProduction, fallback: frontendUrl }),
     TRUST_PROXY: boolVar(env, 'TRUST_PROXY', { fallback: false }),
     MAX_BODY_SIZE: stringVar(env, 'MAX_BODY_SIZE', { fallback: '100kb' }),
 
     DATABASE_URL: stringVar(env, 'DATABASE_URL'),
 
     BETTER_AUTH_SECRET: betterAuthSecretVar(env),
-    BETTER_AUTH_URL: stringVar(env, 'BETTER_AUTH_URL', {
+    BETTER_AUTH_URL: urlVar(env, 'BETTER_AUTH_URL', {
+      isProduction,
       fallback: `http://localhost:${port}`,
     }),
 
-    FRONTEND_URL: stringVar(env, 'FRONTEND_URL', { fallback: 'http://localhost:3000' }),
+    FRONTEND_URL: frontendUrl,
 
     TURNSTILE_SECRET_KEY: stringVar(env, 'TURNSTILE_SECRET_KEY', { fallback: '' }),
 
@@ -141,24 +151,111 @@ function boolVar(env: Record<string, unknown>, name: string, opts?: Opts): boole
 }
 
 /**
- * Extract CORS_ORIGIN.
- *
- * Fail-closed: in production this variable is required and the app refuses to
- * start rather than silently falling back to `*`. In development it defaults
- * to `*` for convenience.
+ * Extract and validate NODE_ENV against the allowed environment names.
+ * Defaults to "development" when unset so local runs work, while rejecting
+ * typos (e.g. "prod") that would otherwise silently bypass production checks.
  */
-function corsOriginVar(env: Record<string, unknown>): string {
+function nodeEnvVar(env: Record<string, unknown>): NodeEnv {
+  const raw = env.NODE_ENV;
+
+  if (raw === undefined || raw === null || raw === '') {
+    return 'development';
+  }
+
+  if (typeof raw !== 'string' || !VALID_NODE_ENVS.includes(raw as NodeEnv)) {
+    throw new Error(
+      `Environment variable "NODE_ENV" must be one of ${VALID_NODE_ENVS.join(', ')}, got: ${JSON.stringify(raw)}`,
+    );
+  }
+
+  return raw as NodeEnv;
+}
+
+/**
+ * Extract and validate a URL environment variable.
+ *
+ * In production, the variable is required (no localhost fallback) and must use
+ * the `https://` protocol so cookies and auth redirects remain secure.
+ */
+function urlVar(
+  env: Record<string, unknown>,
+  name: string,
+  opts: { isProduction: boolean; fallback?: string },
+): string {
+  const raw = env[name];
+
+  if (typeof raw !== 'string' || raw === '') {
+    if (!opts.isProduction && opts.fallback !== undefined) {
+      return opts.fallback;
+    }
+    throw new MissingVarError(name, opts.isProduction ? 'https:// URL (required in production)' : 'URL');
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    throw new Error(`Environment variable "${name}" must be a valid URL, got: ${JSON.stringify(raw)}`);
+  }
+
+  if (opts.isProduction && parsed.protocol !== 'https:') {
+    throw new Error(`Environment variable "${name}" must use https:// in production, got: ${JSON.stringify(raw)}`);
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error(`Environment variable "${name}" must use http:// or https://, got: ${JSON.stringify(raw)}`);
+  }
+
+  return raw;
+}
+
+/**
+ * Extract and validate CORS_ORIGIN.
+ *
+ * Because the API unconditionally enables `credentials: true` for cookie-based
+ * auth, wildcard `*` is invalid under the CORS spec and rejected in every
+ * environment. In production, CORS_ORIGIN is required and every origin must
+ * use `https://`. Outside production, it falls back to FRONTEND_URL.
+ */
+function corsOriginVar(env: Record<string, unknown>, opts: { isProduction: boolean; fallback: string }): string {
   const raw = env.CORS_ORIGIN;
 
-  if (typeof raw === 'string' && raw !== '') {
-    return raw;
+  if (typeof raw !== 'string' || raw.trim() === '') {
+    if (opts.isProduction) {
+      throw new MissingVarError('CORS_ORIGIN', 'https:// origin list (required in production)');
+    }
+    return opts.fallback;
   }
 
-  if (env.NODE_ENV === 'production') {
-    throw new MissingVarError('CORS_ORIGIN', 'string (required in production)');
+  const origins = raw
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  if (origins.length === 0) {
+    throw new MissingVarError('CORS_ORIGIN', 'origin list');
   }
 
-  return '*';
+  for (const origin of origins) {
+    if (origin === '*') {
+      throw new Error('Environment variable "CORS_ORIGIN" cannot be "*" when credentials are enabled.');
+    }
+
+    let parsed: URL;
+    try {
+      parsed = new URL(origin);
+    } catch {
+      throw new Error(`Environment variable "CORS_ORIGIN" contains an invalid URL: ${JSON.stringify(origin)}`);
+    }
+
+    if (opts.isProduction && parsed.protocol !== 'https:') {
+      throw new Error(
+        `Environment variable "CORS_ORIGIN" must use https:// origins in production, got: ${JSON.stringify(origin)}`,
+      );
+    }
+  }
+
+  return raw;
 }
 
 /**
