@@ -3,6 +3,12 @@ import { resolve } from 'node:path';
 import { validateEnv } from './env.validation';
 
 const VALID_SECRET = 'a-very-strong-secret-that-is-at-least-32-chars-long';
+const VALID_TURNSTILE_SECRET = '0x4AAAAAA_valid_production_turnstile_secret_key';
+const CLOUDFLARE_TEST_KEYS = [
+  '1x0000000000000000000000000000000AA',
+  '2x0000000000000000000000000000000AA',
+  '3x0000000000000000000000000000000AA',
+] as const;
 
 function baseEnv(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
@@ -18,6 +24,7 @@ function validProdEnv(overrides: Record<string, unknown> = {}): Record<string, u
     CORS_ORIGIN: 'https://app.example.com',
     BETTER_AUTH_URL: 'https://api.example.com',
     FRONTEND_URL: 'https://app.example.com',
+    TURNSTILE_SECRET_KEY: VALID_TURNSTILE_SECRET,
     ...overrides,
   });
 }
@@ -115,6 +122,45 @@ describe('validateEnv (JAT-26 production hardening)', () => {
       const config = validateEnv(baseEnv({ NODE_ENV: 'development', PORT: '4000' }));
       expect(config.BETTER_AUTH_URL).toBe('http://localhost:4000');
       expect(config.FRONTEND_URL).toBe('http://localhost:5173');
+    });
+  });
+
+  describe('TURNSTILE_SECRET_KEY (JAT-27)', () => {
+    it.each([undefined, '', '   '])('requires non-empty TURNSTILE_SECRET_KEY in production (got %j)', (value) => {
+      expect(() => validateEnv(validProdEnv({ TURNSTILE_SECRET_KEY: value }))).toThrow(/TURNSTILE_SECRET_KEY/);
+    });
+
+    it.each(CLOUDFLARE_TEST_KEYS)('rejects Cloudflare test secret key "%s" in production', (testKey) => {
+      expect(() => validateEnv(validProdEnv({ TURNSTILE_SECRET_KEY: testKey }))).toThrow(/TURNSTILE_SECRET_KEY/);
+      expect(() => validateEnv(validProdEnv({ TURNSTILE_SECRET_KEY: `  ${testKey}  ` }))).toThrow(
+        /TURNSTILE_SECRET_KEY/,
+      );
+    });
+
+    it('accepts a valid non-test TURNSTILE_SECRET_KEY in production and trims whitespace', () => {
+      const config = validateEnv(validProdEnv({ TURNSTILE_SECRET_KEY: `  ${VALID_TURNSTILE_SECRET}  ` }));
+      expect(config.TURNSTILE_SECRET_KEY).toBe(VALID_TURNSTILE_SECRET);
+    });
+
+    it.each(['development', 'test'])('allows empty or missing TURNSTILE_SECRET_KEY in %s', (envName) => {
+      expect(validateEnv(baseEnv({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: undefined })).TURNSTILE_SECRET_KEY).toBe(
+        '',
+      );
+      expect(validateEnv(baseEnv({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: '' })).TURNSTILE_SECRET_KEY).toBe('');
+      expect(validateEnv(baseEnv({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: '   ' })).TURNSTILE_SECRET_KEY).toBe('');
+    });
+
+    it.each(['development', 'test'])('allows Cloudflare test secret keys in %s', (envName) => {
+      const config = validateEnv(baseEnv({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: CLOUDFLARE_TEST_KEYS[0] }));
+      expect(config.TURNSTILE_SECRET_KEY).toBe(CLOUDFLARE_TEST_KEYS[0]);
+    });
+
+    it('does not ship Cloudflare test secret keys in .env.example', () => {
+      const envExamplePath = resolve(__dirname, '../../.env.example');
+      const envExample = readFileSync(envExamplePath, 'utf-8');
+      for (const testKey of CLOUDFLARE_TEST_KEYS) {
+        expect(envExample).not.toContain(testKey);
+      }
     });
   });
 

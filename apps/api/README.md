@@ -206,7 +206,7 @@ This is handled automatically by the global `ResponseInterceptor`. Errors use a 
 - Refresh tokens are stored in the database and are revocable.
 - Routes are protected with `@UseGuards(JwtAuthGuard)`.
 - The authenticated user is accessible via `@CurrentUser()` parameter decorator.
-- Registration is protected by **Cloudflare Turnstile** (can be disabled in dev by setting `TURNSTILE_SECRET_KEY` to the test key).
+- Registration is protected by **Cloudflare Turnstile** (required in production; can be left empty or set to Cloudflare's test key in dev/test).
 
 **Auth flow:**
 
@@ -217,7 +217,7 @@ Authentication is provided by **Better Auth** (via the `@thallesp/nestjs-better-
 - **Passwords** are hashed with **scrypt** and stored in the `account` table (never in the user row).
 - **Native `/api/auth/*` endpoints** handle sign-up, sign-in, sign-out, password reset, change-password, and session retrieval. These endpoints use Better Auth's native request/response shapes (no `{ data, meta }` envelope).
 - Feature routes are protected by a **global deny-by-default guard**; the authenticated user is available via the `@Session()` decorator.
-- **Cloudflare Turnstile** is enforced on sign-up/sign-in/password-reset via Better Auth's built-in captcha plugin (disabled when `TURNSTILE_SECRET_KEY` is empty; the Cloudflare test key always passes).
+- **Cloudflare Turnstile** is enforced on sign-up/sign-in/password-reset via Better Auth's built-in captcha plugin (required in production with a non-test key; can be left empty or set to Cloudflare's test key in dev/test).
 - **Rate limiting** on auth endpoints is handled by Better Auth's built-in rate limiter.
 
 **Auth flow:**
@@ -454,7 +454,7 @@ Key Biome settings:
 | `BETTER_AUTH_SECRET`   | **Yes**  | —                         | Better Auth secret (≥ 32 chars; `openssl rand -base64 32`)                                  |
 | `BETTER_AUTH_URL`      | Prod     | `http://localhost:<PORT>` | Base URL of the API (`https://` required in production)                                     |
 | `FRONTEND_URL`         | Prod     | `http://localhost:5173`   | Frontend URL for trusted origins (`https://` required in production)                        |
-| `TURNSTILE_SECRET_KEY` | No       | —                         | Cloudflare Turnstile secret (set to `1x0000...0AA` test key to always pass)                 |
+| `TURNSTILE_SECRET_KEY` | Prod     | `""` (dev)                | Cloudflare Turnstile secret (required in production; Cloudflare test keys rejected in prod) |
 | `MAIL_HOST`            | No       | —                         | SMTP server host                                                                            |
 | `MAIL_PORT`            | No       | `587`                     | SMTP server port                                                                            |
 | `MAIL_SECURE`          | No       | `false`                   | Use TLS for SMTP                                                                            |
