@@ -29,17 +29,16 @@ const RESET_PASSWORD_EXPIRES_IN_SECONDS = 60 * 60; // 1 hour
  *   is configured).
  */
 export function createAuth({ config, db, mailer }: CreateAuthDeps) {
-  const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '*';
+  const isProduction = config.get<string>('NODE_ENV') === 'production';
+  const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '';
   const frontendUrl = config.get<string>('FRONTEND_URL') ?? 'http://localhost:5173';
   const turnstileSecretKey = config.get<string>('TURNSTILE_SECRET_KEY') ?? '';
 
-  const trustedOrigins =
-    corsOrigin === '*'
-      ? [frontendUrl]
-      : corsOrigin
-          .split(',')
-          .map((origin) => origin.trim())
-          .filter(Boolean);
+  const parsedCorsOrigins = corsOrigin
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter((origin) => origin.length > 0 && origin !== '*');
+  const trustedOrigins = parsedCorsOrigins.length > 0 ? parsedCorsOrigins : [frontendUrl];
 
   return betterAuth({
     appName: 'Job App Tracker',
@@ -99,7 +98,7 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
       },
     },
     plugins: [
-      openAPI(),
+      ...(!isProduction ? [openAPI()] : []),
       ...(turnstileSecretKey ? [captcha({ provider: 'cloudflare-turnstile', secretKey: turnstileSecretKey })] : []),
     ],
     hooks: {

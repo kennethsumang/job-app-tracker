@@ -80,20 +80,22 @@ async function bootstrap() {
     }),
   );
 
-  const corsOrigin = configService.get<string>('CORS_ORIGIN') ?? '*';
-  const corsOrigins =
-    corsOrigin === '*'
-      ? '*'
-      : corsOrigin
-          .split(',')
-          .map((origin) => origin.trim())
-          .filter(Boolean);
+  const corsOrigin = configService.get<string>('CORS_ORIGIN') ?? '';
+  const corsOrigins = corsOrigin
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  const corsCredentials = true;
+
+  if (corsCredentials && (corsOrigins.length === 0 || corsOrigins.includes('*'))) {
+    throw new Error('CORS_ORIGIN must not be empty or "*" when credentials are enabled');
+  }
 
   app.enableCors({
     origin: corsOrigins,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'X-Api-Version', 'X-Captcha-Response'],
-    credentials: true,
+    credentials: corsCredentials,
   });
 
   app.setGlobalPrefix('api');

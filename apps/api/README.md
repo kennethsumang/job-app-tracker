@@ -422,45 +422,45 @@ Key Biome settings:
 
 ## Scripts Reference
 
-| Script                           | Description                                |
-| -------------------------------- | ------------------------------------------ |
-| `pnpm build`                     | Compile TypeScript to `dist/`              |
-| `pnpm start`                     | Start production server                    |
-| `pnpm start:dev`                 | Start with hot reload                      |
-| `pnpm start:debug`               | Start with Node.js debugger                |
-| `pnpm start:prod`                | Run compiled output                        |
-| `pnpm lint`                      | Lint and auto-fix with Biome               |
-| `pnpm lint:check`                | Lint check only (no fixes)                 |
-| `pnpm format`                    | Format with Biome                          |
-| `pnpm check`                     | Full Biome check (lint + format, auto-fix) |
-| `pnpm test`                      | Run unit tests                             |
-| `pnpm test:watch`                | Run tests in watch mode                    |
-| `pnpm test:cov`                  | Run tests with coverage                    |
-| `pnpm test:e2e`                  | Run end-to-end tests                       |
-| `pnpm exec drizzle-kit generate` | Generate DB migration files                |
-| `pnpm exec drizzle-kit migrate`  | Apply DB migrations                        |
-| `pnpm exec drizzle-kit check`    | Check migration status                     |
+| Script                           | Description                                    |
+| -------------------------------- | ---------------------------------------------- |
+| `pnpm build`                     | Compile TypeScript to `dist/`                  |
+| `pnpm start`                     | Start production server                        |
+| `pnpm start:dev`                 | Start with hot reload                          |
+| `pnpm start:debug`               | Start with Node.js debugger                    |
+| `pnpm start:prod`                | Run compiled output with `NODE_ENV=production` |
+| `pnpm lint`                      | Lint and auto-fix with Biome                   |
+| `pnpm lint:check`                | Lint check only (no fixes)                     |
+| `pnpm format`                    | Format with Biome                              |
+| `pnpm check`                     | Full Biome check (lint + format, auto-fix)     |
+| `pnpm test`                      | Run unit tests                                 |
+| `pnpm test:watch`                | Run tests in watch mode                        |
+| `pnpm test:cov`                  | Run tests with coverage                        |
+| `pnpm test:e2e`                  | Run end-to-end tests                           |
+| `pnpm exec drizzle-kit generate` | Generate DB migration files                    |
+| `pnpm exec drizzle-kit migrate`  | Apply DB migrations                            |
+| `pnpm exec drizzle-kit check`    | Check migration status                         |
 
 ---
 
 ## Environment Variables
 
-| Variable               | Required | Default                   | Description                                                                 |
-| ---------------------- | -------- | ------------------------- | --------------------------------------------------------------------------- |
-| `NODE_ENV`             | No       | `development`             | Environment (`development`, `production`, `test`)                           |
-| `PORT`                 | No       | `3000`                    | Server port                                                                 |
-| `CORS_ORIGIN`          | No       | `*`                       | Allowed CORS origin (comma-separated for multiple)                          |
-| `DATABASE_URL`         | **Yes**  | —                         | PostgreSQL connection string                                                |
-| `BETTER_AUTH_SECRET`   | **Yes**  | —                         | Better Auth secret (≥ 32 chars; `openssl rand -base64 32`)                  |
-| `BETTER_AUTH_URL`      | No       | `http://localhost:<PORT>` | Base URL of the API                                                         |
-| `FRONTEND_URL`         | No       | `http://localhost:8000`   | Frontend URL (used for trusted origins)                                     |
-| `TURNSTILE_SECRET_KEY` | No       | —                         | Cloudflare Turnstile secret (set to `1x0000...0AA` test key to always pass) |
-| `MAIL_HOST`            | No       | —                         | SMTP server host                                                            |
-| `MAIL_PORT`            | No       | `587`                     | SMTP server port                                                            |
-| `MAIL_SECURE`          | No       | `false`                   | Use TLS for SMTP                                                            |
-| `MAIL_USER`            | No       | —                         | SMTP username                                                               |
-| `MAIL_PASSWORD`        | No       | —                         | SMTP password                                                               |
-| `MAIL_FROM`            | No       | —                         | From address for outgoing emails                                            |
+| Variable               | Required | Default                   | Description                                                                                 |
+| ---------------------- | -------- | ------------------------- | ------------------------------------------------------------------------------------------- |
+| `NODE_ENV`             | No       | `development`             | Environment (`development`, `production`, `test`; `start:prod` sets `production`)           |
+| `PORT`                 | No       | `3000`                    | Server port                                                                                 |
+| `CORS_ORIGIN`          | Prod     | `FRONTEND_URL` (dev)      | Allowed CORS origin(s), comma-separated; `*` is rejected, `https://` required in production |
+| `DATABASE_URL`         | **Yes**  | —                         | PostgreSQL connection string                                                                |
+| `BETTER_AUTH_SECRET`   | **Yes**  | —                         | Better Auth secret (≥ 32 chars; `openssl rand -base64 32`)                                  |
+| `BETTER_AUTH_URL`      | Prod     | `http://localhost:<PORT>` | Base URL of the API (`https://` required in production)                                     |
+| `FRONTEND_URL`         | Prod     | `http://localhost:5173`   | Frontend URL for trusted origins (`https://` required in production)                        |
+| `TURNSTILE_SECRET_KEY` | No       | —                         | Cloudflare Turnstile secret (set to `1x0000...0AA` test key to always pass)                 |
+| `MAIL_HOST`            | No       | —                         | SMTP server host                                                                            |
+| `MAIL_PORT`            | No       | `587`                     | SMTP server port                                                                            |
+| `MAIL_SECURE`          | No       | `false`                   | Use TLS for SMTP                                                                            |
+| `MAIL_USER`            | No       | —                         | SMTP username                                                                               |
+| `MAIL_PASSWORD`        | No       | —                         | SMTP password                                                                               |
+| `MAIL_FROM`            | No       | —                         | From address for outgoing emails                                                            |
 
 All environment variables are validated at application startup via `src/config/env.validation.ts`. The app will refuse to start if required variables are missing or invalid.
 
