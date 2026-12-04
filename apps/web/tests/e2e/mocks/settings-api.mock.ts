@@ -48,7 +48,7 @@ export class SettingsApiMock {
   private latencyMs: number
   private settingsFailure: SettingsFailure | null = null
   private updateFailure: SettingsFailure | null = null
-
+  private deleteFailure: SettingsFailure | null = null
   /** Every `PATCH /api/settings` request the mock received, in order. */
   readonly updateRequests: RecordedSettingsUpdate[] = []
 
@@ -94,6 +94,11 @@ export class SettingsApiMock {
     this.updateFailure = failure
   }
 
+  /** Makes `DELETE /api/users/me` fail. */
+  failDeleteAccount(failure: SettingsFailure): void {
+    this.deleteFailure = failure
+  }
+
   private async handleSettings(route: Route): Promise<void> {
     const method = route.request().method()
 
@@ -134,6 +139,17 @@ export class SettingsApiMock {
     const method = route.request().method()
 
     if (method === 'DELETE') {
+      if (this.deleteFailure) {
+        await this.respondWithFailure(route, this.deleteFailure)
+        return
+      }
+      const body = route.request().postDataJSON() as {
+        password?: unknown
+      } | null
+      if (typeof body?.password !== 'string' || !body.password) {
+        await fulfillApiError(route, 400, 'Validation failed')
+        return
+      }
       this.deleteAccountCalls += 1
       // The API responds with 204 No Content for a successful deletion.
       await route.fulfill({ status: 204, body: '' })

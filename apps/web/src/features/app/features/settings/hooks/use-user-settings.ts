@@ -43,8 +43,8 @@ export function useUpdateUserSettings() {
 
 /** Permanently deletes the user's account and all associated data. */
 export function useDeleteAllUserData() {
-  return useMutation<void, Error>({
-    mutationFn: () => userSettingsService.deleteAllUserData(),
+  return useMutation<void, Error, string>({
+    mutationFn: (password) => userSettingsService.deleteAllUserData(password),
     throwOnError: false,
   })
 }

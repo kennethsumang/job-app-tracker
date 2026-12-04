@@ -1,8 +1,10 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Req } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Req, Res } from '@nestjs/common';
 import { ApiHeader, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { AuthService, Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { fromNodeHeaders } from 'better-auth/node';
-import type { Request } from 'express';
+import type { Request, Response } from 'express';
+import { DeleteUserDto } from './dto/delete-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserResponse } from './responses/user.response';
 import type { UserProfile } from './users.service';
@@ -36,15 +38,26 @@ export class UsersController {
 
   @Delete('me')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @ApiOperation({ summary: 'Delete the authenticated user and all associated data' })
   @ApiResponse({ status: 204, description: 'User deleted.' })
+  @ApiResponse({ status: 400, description: 'Invalid or missing password.' })
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
-  async deleteMe(@Req() req: Request): Promise<void> {
-    // better-auth default handling: deletes the user along with its sessions
-    // and accounts; application data is removed via FK cascade.
-    await this.authService.api.deleteUser({
-      body: {},
+  async deleteMe(
+    @Req() req: Request,
+    @Res({ passthrough: true }) res: Response,
+    @Body() dto: DeleteUserDto,
+  ): Promise<void> {
+    // better-auth verifies the user's current password, deletes the user along
+    // with its sessions and accounts, and cascades application data via FK.
+    const { headers } = await this.authService.api.deleteUser({
+      body: { password: dto.password },
       headers: fromNodeHeaders(req.headers),
+      returnHeaders: true,
     });
+
+    for (const cookie of headers.getSetCookie()) {
+      res.append('Set-Cookie', cookie);
+    }
   }
 }

@@ -61,15 +61,17 @@ describe('UserSettingsService', () => {
   })
 
   describe('deleteAllUserData', () => {
-    it('deletes the authenticated user', async () => {
+    it('deletes the authenticated user with their current password', async () => {
       // Arrange
       mockDelete.mockResolvedValue(undefined)
 
       // Act
-      await service.deleteAllUserData()
+      await service.deleteAllUserData('Password123!')
 
       // Assert
-      expect(mockDelete).toHaveBeenCalledWith('/users/me')
+      expect(mockDelete).toHaveBeenCalledWith('/users/me', {
+        password: 'Password123!',
+      })
     })
   })
 })

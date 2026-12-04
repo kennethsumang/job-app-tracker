@@ -109,4 +109,48 @@ test.describe('Settings', () => {
     await expect(settingsPage.page).toHaveURL(/\/$/)
     expect(settingsApi.deleteAccountCalls).toBe(1)
   })
+
+  test('shows an inline error and keeps the dialog open on a wrong password', async ({
+    settingsApi,
+    settingsPage,
+  }) => {
+    // Arrange
+    settingsApi.failDeleteAccount({ status: 400, message: 'Invalid password' })
+
+    // Act
+    await settingsPage.goto()
+    await settingsPage.deleteAllData('WrongPassword1!')
+
+    // Assert
+    const dialog = settingsPage.page.getByRole('dialog', {
+      name: 'Delete All Data?',
+    })
+    await expect(
+      dialog.getByText('Invalid password', { exact: true }),
+    ).toBeVisible()
+    expect(settingsApi.deleteAccountCalls).toBe(0)
+  })
+
+  test('shows a throttle message and keeps the dialog open on 429', async ({
+    settingsApi,
+    settingsPage,
+  }) => {
+    // Arrange
+    settingsApi.failDeleteAccount({ status: 429, message: 'Too Many Requests' })
+
+    // Act
+    await settingsPage.goto()
+    await settingsPage.deleteAllData()
+
+    // Assert
+    const dialog = settingsPage.page.getByRole('dialog', {
+      name: 'Delete All Data?',
+    })
+    await expect(
+      dialog.getByText(
+        'Too many attempts. Please wait a minute and try again.',
+        { exact: true },
+      ),
+    ).toBeVisible()
+  })
 })

@@ -107,7 +107,7 @@ export interface ApiClient {
   post<T>(path: string, body?: unknown, options?: BodylessOptions): Promise<T>
   put<T>(path: string, body?: unknown, options?: BodylessOptions): Promise<T>
   patch<T>(path: string, body?: unknown, options?: BodylessOptions): Promise<T>
-  delete<T>(path: string, options?: BodylessOptions): Promise<T>
+  delete<T>(path: string, body?: unknown, options?: BodylessOptions): Promise<T>
 }
 
 /**
@@ -432,7 +432,8 @@ export function createApiClient(config: ApiClientConfig = {}): ApiClient {
       request(path, { ...options, method: 'PUT', body }),
     patch: (path, body, options) =>
       request(path, { ...options, method: 'PATCH', body }),
-    delete: (path, options) => request(path, { ...options, method: 'DELETE' }),
+    delete: (path, body, options) =>
+      request(path, { ...options, method: 'DELETE', body }),
   }
 }
 

@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthService, type UserSession } from '@thallesp/nestjs-better-auth';
-import type { Request } from 'express';
+import type { Request, Response } from 'express';
 import type { UpdateUserDto } from './dto/update-user.dto';
 import { UsersController } from './users.controller';
 import type { UserProfile } from './users.service';
@@ -88,16 +88,26 @@ describe('UsersController', () => {
   });
 
   describe('deleteMe', () => {
-    it('should delegate to better-auth deleteUser with the request headers', async () => {
+    it('should delegate to better-auth deleteUser with password, headers, and returnHeaders, and forward Set-Cookie headers', async () => {
       const req = { headers: { cookie: 'session-cookie' } } as unknown as Request;
+      const res = { append: jest.fn() } as unknown as Response;
+      const clearCookie = 'better-auth.session_token=; Max-Age=0; Path=/; HttpOnly';
+      const responseHeaders = new Headers();
+      responseHeaders.append('set-cookie', clearCookie);
+      authServiceMock.api.deleteUser.mockResolvedValue({
+        headers: responseHeaders,
+        response: { success: true, message: 'User deleted' },
+      });
 
-      await controller.deleteMe(req);
+      await controller.deleteMe(req, res, { password: 'Password123!' });
 
       expect(authServiceMock.api.deleteUser).toHaveBeenCalledWith({
-        body: {},
+        body: { password: 'Password123!' },
         headers: expect.any(Headers),
+        returnHeaders: true,
       });
       expect(authServiceMock.api.deleteUser).toHaveBeenCalledTimes(1);
+      expect(res.append).toHaveBeenCalledWith('Set-Cookie', clearCookie);
     });
   });
 });
