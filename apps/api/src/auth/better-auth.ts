@@ -6,6 +6,7 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { captcha, openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { validateTurnstileSecretKey } from '../common/turnstile-utils';
 import * as schema from '../db/schema';
 import { SignInAccountLimiter } from './sign-in-account-limiter';
 
@@ -33,7 +34,7 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
   const isProduction = config.get<string>('NODE_ENV') === 'production';
   const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '';
   const frontendUrl = config.get<string>('FRONTEND_URL') ?? 'http://localhost:5173';
-  const turnstileSecretKey = config.get<string>('TURNSTILE_SECRET_KEY') ?? '';
+  const turnstileSecretKey = validateTurnstileSecretKey(config.get<string>('TURNSTILE_SECRET_KEY'), { isProduction });
 
   const signInLimiter = new SignInAccountLimiter();
 

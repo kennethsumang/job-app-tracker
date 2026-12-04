@@ -6,6 +6,8 @@
  * the application will refuse to start with a clear error message.
  */
 
+import { validateTurnstileSecretKey } from '../common/turnstile-utils';
+
 export const VALID_NODE_ENVS = ['development', 'production', 'test'] as const;
 export type NodeEnv = (typeof VALID_NODE_ENVS)[number];
 
@@ -71,7 +73,7 @@ export function validateEnv(env: Record<string, unknown>): EnvConfig {
 
     FRONTEND_URL: frontendUrl,
 
-    TURNSTILE_SECRET_KEY: stringVar(env, 'TURNSTILE_SECRET_KEY', { fallback: '' }),
+    TURNSTILE_SECRET_KEY: validateTurnstileSecretKey(env.TURNSTILE_SECRET_KEY, { isProduction }),
 
     MAIL_HOST: stringVar(env, 'MAIL_HOST', { fallback: 'smtp.example.com' }),
     MAIL_PORT: intVar(env, 'MAIL_PORT', { fallback: 587 }),
