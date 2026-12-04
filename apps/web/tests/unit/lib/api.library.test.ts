@@ -153,6 +153,25 @@ describe('api.library', () => {
     expect(result).toBeUndefined()
   })
 
+  it('sends a JSON body on DELETE when provided', async () => {
+    // Arrange
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(new Response(null, { status: 204 })),
+    )
+    const api = createApiClient({ baseUrl: BASE_URL })
+
+    // Act
+    await api.delete<void>('/users/me', { password: 'Password123!' })
+
+    // Assert
+    const { init } = firstCall(fetchMock)
+    expect(init.method).toBe('DELETE')
+    expect(init.body).toBe(JSON.stringify({ password: 'Password123!' }))
+    expect(new Headers(init.headers).get('Content-Type')).toBe(
+      'application/json',
+    )
+  })
+
   it('throws a typed ApiError for API error responses', async () => {
     // Arrange
     const errorBody = {

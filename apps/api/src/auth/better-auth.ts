@@ -3,6 +3,7 @@ import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { APIError, createAuthMiddleware } from 'better-auth/api';
 import { captcha, openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema';
@@ -92,12 +93,30 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
         '/sign-in/email': { window: 60, max: 5 },
         '/sign-up/email': { window: 3600, max: 3 },
         '/request-password-reset': { window: 3600, max: 3 },
+        // Password-guessing protection for the direct Better Auth route
+        // (DELETE /users/me is throttled separately by NestJS).
+        '/delete-user': { window: 60, max: 5 },
       },
     },
     plugins: [
       openAPI(),
       ...(turnstileSecretKey ? [captcha({ provider: 'cloudflare-turnstile', secretKey: turnstileSecretKey })] : []),
     ],
+    hooks: {
+      // Requires password re-entry on account deletion, so the direct
+      // POST /api/auth/delete-user route cannot bypass DELETE /users/me.
+      before: createAuthMiddleware(async (ctx) => {
+        if (ctx.path === '/delete-user') {
+          const body = ctx.body as { password?: unknown } | undefined;
+          if (typeof body?.password !== 'string' || body.password.length === 0) {
+            throw new APIError('BAD_REQUEST', {
+              code: 'PASSWORD_REQUIRED',
+              message: 'Password is required to delete your account',
+            });
+          }
+        }
+      }),
+    },
     databaseHooks: {
       user: {
         create: {

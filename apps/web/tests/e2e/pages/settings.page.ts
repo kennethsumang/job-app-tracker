@@ -102,10 +102,11 @@ export class SettingsPage {
     await dialog.getByRole('button', { name: 'Sign Out', exact: true }).click()
   }
 
-  /** Confirms the account-deletion flow. */
-  async deleteAllData(): Promise<void> {
+  /** Confirms the account-deletion flow with the current password. */
+  async deleteAllData(password = 'Password123!'): Promise<void> {
     await this.deleteAllDataButton.click()
     const dialog = this.page.getByRole('dialog', { name: 'Delete All Data?' })
+    await dialog.getByLabel('Current password', { exact: true }).fill(password)
     await dialog
       .getByRole('button', { name: 'Delete Everything', exact: true })
       .click()

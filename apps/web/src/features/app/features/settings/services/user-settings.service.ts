@@ -30,11 +30,12 @@ class UserSettingsService {
 
   /**
    * Permanently deletes the authenticated user's account and all associated
-   * data.
+   * data. Requires the user's current password for re-authentication.
+   * @param   {string} password - The user's current password.
    * @returns {Promise<void>}
    */
-  deleteAllUserData(): Promise<void> {
-    return api.delete<void>('/users/me')
+  deleteAllUserData(password: string): Promise<void> {
+    return api.delete<void>('/users/me', { password })
   }
 }
 
