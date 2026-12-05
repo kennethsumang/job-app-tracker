@@ -13,12 +13,6 @@
     "currencyUpdated": "Moneda actualizada.",
     "currencyUpdateFailed": "No se pudo actualizar la moneda."
   },
-  "security": {
-    "heading": "Seguridad",
-    "changePassword": "Cambiar contraseña",
-    "passwordUpdated": "Contraseña actualizada correctamente. Vuelve a iniciar sesión.",
-    "passwordUpdateFailed": "No se pudo actualizar la contraseña."
-  },
   "session": {
     "heading": "Sesión",
     "signOut": "Cerrar sesión",
@@ -32,28 +26,17 @@
     "deleteAllData": "Eliminar todos los datos",
     "deleteAllDataDescription": "Elimina permanentemente tu cuenta, solicitudes y todos los datos asociados.",
     "deleteConfirmTitle": "¿Eliminar todos los datos?",
-    "deleteConfirmBody": "Esto eliminará permanentemente tu cuenta y todos los datos asociados, incluidas solicitudes, entrevistas y ajustes.",
+    "deleteConfirmBody": "Enviaremos un enlace de confirmación a tu correo electrónico. Al hacer clic en ese enlace se eliminará permanentemente tu cuenta y todos los datos asociados, incluidas solicitudes, entrevistas y ajustes.",
     "deleteConfirmWarning": "Esta acción no se puede deshacer.",
-    "passwordLabel": "Contraseña actual",
-    "togglePassword": "Mostrar u ocultar la contraseña",
-    "passwordRequired": "Introduce tu contraseña actual para confirmar.",
-    "tooManyAttempts": "Demasiados intentos. Espera un minuto e inténtalo de nuevo.",
+    "tooManyAttempts": "Demasiados intentos. Espera antes de intentarlo de nuevo.",
     "cancel": "Cancelar",
-    "deleting": "Eliminando…",
-    "deleteEverything": "Eliminar todo",
-    "deleteFailed": "No se pudieron eliminar los datos de la cuenta."
-  },
-  "changePassword": {
-    "title": "Cambiar contraseña",
-    "currentPassword": "Contraseña actual",
-    "newPassword": "Nueva contraseña",
-    "confirmPassword": "Confirmar nueva contraseña",
-    "toggleCurrentPassword": "Mostrar u ocultar la contraseña actual",
-    "toggleNewPassword": "Mostrar u ocultar la nueva contraseña",
-    "toggleConfirmPassword": "Mostrar u ocultar la confirmación de contraseña",
-    "cancel": "Cancelar",
-    "save": "Guardar",
-    "saving": "Guardando…"
+    "sendingConfirmation": "Enviando…",
+    "sendConfirmationEmail": "Enviar correo de confirmación",
+    "verificationEmailSent": "Revisa tu correo electrónico para confirmar la eliminación de tu cuenta.",
+    "deleteFailed": "No se pudo enviar el correo de confirmación de eliminación.",
+    "reauthRequired": "Por tu seguridad, confirma que eres tú iniciando sesión con Google de nuevo. Volverás aquí para completar la solicitud.",
+    "reauthenticate": "Verificar con Google",
+    "reauthFailed": "No se pudo iniciar la verificación con Google. Inténtalo de nuevo."
   },
   "picker": {
     "searchPlaceholder": "Buscar…",

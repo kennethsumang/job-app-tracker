@@ -10,7 +10,6 @@ import { useAuthStore } from '@/features/auth/store/auth.store'
 import { SettingsAccountSection } from '../components/SettingsAccountSection'
 import { SettingsDangerZoneSection } from '../components/SettingsDangerZoneSection'
 import { SettingsPreferencesSection } from '../components/SettingsPreferencesSection'
-import { SettingsSecuritySection } from '../components/SettingsSecuritySection'
 import { SettingsSessionSection } from '../components/SettingsSessionSection'
 import { useUserSettings } from '../hooks/use-user-settings'
 
@@ -24,9 +23,9 @@ interface SnackbarState {
 /**
  * Settings page.
  *
- * Composes the account, security, preferences, session and danger-zone
- * sections. Settings loading/error state is owned by the page, while the
- * sections render their own actions and result messages.
+ * Composes the account, preferences, session and danger-zone sections.
+ * Settings loading/error state is owned by the page, while the sections render
+ * their own actions and result messages.
  */
 export function SettingsPage() {
   const { t } = useTranslation('settings')
@@ -79,7 +78,6 @@ export function SettingsPage() {
 
       <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
         <SettingsAccountSection email={user?.email ?? ''} />
-        <SettingsSecuritySection onSnackbar={showSnackbar} />
         <SettingsPreferencesSection onSnackbar={showSnackbar} />
         <SettingsSessionSection />
         <SettingsDangerZoneSection onSnackbar={showSnackbar} />

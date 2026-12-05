@@ -28,7 +28,6 @@
     "@fullcalendar/daygrid": "^6.1.22",
     "@fullcalendar/interaction": "^6.1.22",
     "@fullcalendar/react": "^6.1.22",
-    "@marsidev/react-turnstile": "^1.6.3",
     "@mui/icons-material": "^9.5.0",
     "@mui/material": "^9.5.0",
     "@paralleldrive/cuid2": "^3.3.0",

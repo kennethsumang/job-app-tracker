@@ -1,25 +1,19 @@
 import DeleteForeverOutlinedIcon from '@mui/icons-material/DeleteForeverOutlined'
-import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
+import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import Dialog from '@mui/material/Dialog'
 import DialogActions from '@mui/material/DialogActions'
 import DialogContent from '@mui/material/DialogContent'
 import DialogContentText from '@mui/material/DialogContentText'
 import DialogTitle from '@mui/material/DialogTitle'
-import IconButton from '@mui/material/IconButton'
 import List from '@mui/material/List'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
-import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
-import { authPaths } from '@/features/auth'
-import { useAuthStore } from '@/features/auth/store/auth.store'
+import { useGoogleSignIn } from '@/features/auth/hooks/use-auth'
 import { ApiError } from '@/lib/api.library'
 import { useDeleteAllUserData } from '../hooks/use-user-settings'
 
@@ -29,52 +23,65 @@ interface SettingsDangerZoneSectionProps {
   onSnackbar: (message: string, error?: boolean) => void
 }
 
-/** Account deletion with a hard-to-miss confirmation. */
+/** Account deletion request with email-link verification. */
 export function SettingsDangerZoneSection({
   onSnackbar,
 }: Readonly<SettingsDangerZoneSectionProps>) {
   const { t } = useTranslation('settings')
-  const navigate = useNavigate()
   const [confirmOpen, setConfirmOpen] = useState(false)
-  const [password, setPassword] = useState('')
-  const [showPassword, setShowPassword] = useState(false)
-  const [passwordError, setPasswordError] = useState<string | null>(null)
+  const [dialogError, setDialogError] = useState<string | null>(null)
+  const [needsReauth, setNeedsReauth] = useState(false)
   const deleteAllUserDataMutation = useDeleteAllUserData()
-  const clearSession = useAuthStore((s) => s.clearSession)
-  const queryClient = useQueryClient()
+  const googleSignIn = useGoogleSignIn()
 
-  /** Closes the confirmation dialog and discards any typed password. */
+  const isPending =
+    deleteAllUserDataMutation.isPending || googleSignIn.isPending
+
+  /** Closes the confirmation dialog and clears any inline error. */
   function resetDialog() {
     setConfirmOpen(false)
-    setPassword('')
-    setShowPassword(false)
-    setPasswordError(null)
+    setDialogError(null)
+    setNeedsReauth(false)
   }
 
-  /** Closes the dialog unless a deletion is in flight. */
+  /**
+   * Re-authenticates with Google to obtain a fresh session, then returns the
+   * user to this page so they can retry the deletion request.
+   */
+  async function handleReauthenticate() {
+    setDialogError(null)
+    const here = `${window.location.origin}${window.location.pathname}${window.location.search}`
+    try {
+      await googleSignIn.mutateAsync({
+        callbackURL: here,
+        errorCallbackURL: here,
+      })
+    } catch {
+      setDialogError(t('dangerZone.reauthFailed'))
+    }
+  }
+
+  /** Closes the dialog unless a request is in flight. */
   function handleCloseConfirm() {
     if (isPending) return
     resetDialog()
   }
 
-  /** Verifies the password server-side, deletes the account, then redirects. */
+  /** Requests an account-deletion confirmation email from the API. */
   async function handleDeleteAllUserData() {
-    if (!password) {
-      setPasswordError(t('dangerZone.passwordRequired'))
-      return
-    }
-
-    setPasswordError(null)
+    setDialogError(null)
+    setNeedsReauth(false)
     try {
-      await deleteAllUserDataMutation.mutateAsync(password)
+      await deleteAllUserDataMutation.mutateAsync()
     } catch (error) {
-      if (error instanceof ApiError && error.status === 400) {
-        setPasswordError(error.message)
+      if (error instanceof ApiError && error.status === 403) {
+        // Better Auth requires a recently created session for this action.
+        setNeedsReauth(true)
         return
       }
       if (error instanceof ApiError && error.status === 429) {
-        // Keep the dialog open so the user can retry after the throttle window.
-        setPasswordError(t('dangerZone.tooManyAttempts'))
+        // Keep the dialog open so the user sees the throttle warning.
+        setDialogError(t('dangerZone.tooManyAttempts'))
         return
       }
       onSnackbar(t('dangerZone.deleteFailed'), true)
@@ -82,14 +89,9 @@ export function SettingsDangerZoneSection({
       return
     }
 
-    // The server already deleted the account and cleared the session cookie;
-    // only the client-side session state and cache need clearing.
-    clearSession()
-    queryClient.removeQueries()
-    void navigate(authPaths.login)
+    resetDialog()
+    onSnackbar(t('dangerZone.verificationEmailSent'))
   }
-
-  const isPending = deleteAllUserDataMutation.isPending
 
   return (
     <>
@@ -131,38 +133,16 @@ export function SettingsDangerZoneSection({
             {t('dangerZone.deleteConfirmBody')}{' '}
             <strong>{t('dangerZone.deleteConfirmWarning')}</strong>
           </DialogContentText>
-          <TextField
-            label={t('dangerZone.passwordLabel')}
-            type={showPassword ? 'text' : 'password'}
-            fullWidth
-            margin="normal"
-            autoComplete="current-password"
-            value={password}
-            onChange={(event) => {
-              setPassword(event.target.value)
-              if (passwordError) setPasswordError(null)
-            }}
-            error={!!passwordError}
-            helperText={passwordError}
-            disabled={isPending}
-            slotProps={{
-              input: {
-                endAdornment: (
-                  <IconButton
-                    aria-label={t('dangerZone.togglePassword')}
-                    onClick={() => setShowPassword((value) => !value)}
-                    edge="end"
-                  >
-                    {showPassword ? (
-                      <VisibilityOffOutlinedIcon />
-                    ) : (
-                      <VisibilityOutlinedIcon />
-                    )}
-                  </IconButton>
-                ),
-              },
-            }}
-          />
+          {needsReauth ? (
+            <Alert severity="warning" sx={{ mt: 2 }}>
+              {t('dangerZone.reauthRequired')}
+            </Alert>
+          ) : null}
+          {dialogError ? (
+            <Alert severity="error" sx={{ mt: 2 }}>
+              {dialogError}
+            </Alert>
+          ) : null}
         </DialogContent>
         <DialogActions>
           <Button onClick={handleCloseConfirm} disabled={isPending}>
@@ -171,12 +151,16 @@ export function SettingsDangerZoneSection({
           <Button
             variant="contained"
             color="error"
-            onClick={handleDeleteAllUserData}
-            disabled={isPending || !password}
+            onClick={
+              needsReauth ? handleReauthenticate : handleDeleteAllUserData
+            }
+            disabled={isPending}
           >
             {isPending
-              ? t('dangerZone.deleting')
-              : t('dangerZone.deleteEverything')}
+              ? t('dangerZone.sendingConfirmation')
+              : needsReauth
+                ? t('dangerZone.reauthenticate')
+                : t('dangerZone.sendConfirmationEmail')}
           </Button>
         </DialogActions>
       </Dialog>

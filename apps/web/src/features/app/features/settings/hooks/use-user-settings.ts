@@ -41,10 +41,10 @@ export function useUpdateUserSettings() {
   })
 }
 
-/** Permanently deletes the user's account and all associated data. */
+/** Requests an email confirmation link to delete the user's account and data. */
 export function useDeleteAllUserData() {
-  return useMutation<void, Error, string>({
-    mutationFn: (password) => userSettingsService.deleteAllUserData(password),
+  return useMutation<{ message: string }, Error>({
+    mutationFn: () => userSettingsService.deleteAllUserData(),
     throwOnError: false,
   })
 }
