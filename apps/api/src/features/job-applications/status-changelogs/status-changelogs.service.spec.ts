@@ -1,5 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { PgDialect } from 'drizzle-orm/pg-core';
 import { DrizzleService } from '../../../db/drizzle.service';
 import { jobApplications, statusChangelogs } from '../../../db/schema';
 import type { JobApplicationStatusChangelog } from '../types';
@@ -122,6 +123,14 @@ describe('StatusChangelogsService', () => {
       await expect(service.getApplicationStatusChangelogs(mockUserId, 'non-existent-app')).rejects.toThrow(
         NotFoundException,
       );
+    });
+
+    it('should exclude soft-deleted applications in the ownership check', async () => {
+      await service.getApplicationStatusChangelogs(mockUserId, mockApplicationId);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockAppWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
 
     it('should return changelogs in descending order by createdAt', async () => {

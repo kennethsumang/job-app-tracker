@@ -143,7 +143,8 @@ apps/api/
 │   ├── common/                 # Shared infrastructure
 │   │   ├── filters/            # Global HTTP exception filter
 │   │   ├── interceptors/       # Response wrapping interceptor
-│   │   ├── validators/         # Custom class-validator decorators (IANA timezone)
+│   │   ├── security/           # Helmet global defaults & /docs-scoped CSP
+│   │   ├── validators/         # Custom class-validator decorators (IANA timezone, numeric bounds)
 │   │   └── timezone-utils.ts
 │   ├── config/                 # Environment validation
 │   │   └── env.validation.ts
@@ -465,8 +466,9 @@ All environment variables are validated at application startup via `src/config/e
 - **Sessions are DB-backed and revocable** — signing out invalidates the session immediately.
 - **`BETTER_AUTH_SECRET`** is validated at startup (≥ 32 chars) and used for signing/encryption.
 - **Rate limiting** on auth endpoints (Better Auth built-in) plus the global `ThrottlerGuard` for feature routes, keyed on Express's `req.ip` resolved via `app.set('trust proxy', ...)` (hop count or trusted proxy CIDRs) to prevent `X-Forwarded-For` spoofing.
-- **Helmet** sets secure HTTP headers.
-- **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks, validates `statuses` query filters against the `ApplicationStatus` enum (capped to the enum size), validates all `timezone` parameters as valid IANA timezones via `@IsIanaTimezone()`, and validates `PATCH /api/users/me` inputs (`https://` `image` URLs up to 2048 chars, ISO 4217 `defaultCurrency`, and `name` up to 100 chars).
+- **Helmet** sets strict default HTTP security headers globally (`script-src 'self'`); the relaxed CSP needed by Scalar is scoped exclusively to `/docs` outside production.
+- **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks, validates `statuses` query filters against the `ApplicationStatus` enum (capped to the enum size), caps `search` queries at 200 characters (with `\`, `%`, `_` escaped before `ILIKE`), validates salary bounds (`0` to `2,147,483,647`, `salaryMin <= salaryMax`, ISO 4217 `salaryCurrency`), validates all `timezone` parameters as valid IANA timezones via `@IsIanaTimezone()`, and validates `PATCH /api/users/me` inputs (`https://` `image` URLs up to 2048 chars, ISO 4217 `defaultCurrency`, and `name` up to 100 chars).
+- **Soft-delete isolation** — trashed job applications (`deletedAt IS NOT NULL`) are excluded from single-record reads, mutations, notes, status changelogs, and interview listings; they are only accessible via `showDeleted=true`, restore, and permanent-delete endpoints.
 - **CORS** is configured per environment with explicit origins in production; Better Auth `trustedOrigins` always includes `FRONTEND_URL` alongside `CORS_ORIGIN` to validate redirect targets.
 - **Account deletion** (`DELETE /api/users/me`) is throttled and requires clicking a single-use 1-hour emailed confirmation link (`/api/auth/delete-user/callback`) rendered with HTML-escaped Handlebars interpolation (`{{confirmUrl}}`) and an active session.
 - **Database TLS** — `src/db/database.ts` automatically enables verified TLS (`ssl: { rejectUnauthorized: true }`) on the `pg` `Pool` when connecting to non-local PostgreSQL hosts (while honoring explicit `sslmode` query parameters and leaving local hosts unencrypted for dev/test).

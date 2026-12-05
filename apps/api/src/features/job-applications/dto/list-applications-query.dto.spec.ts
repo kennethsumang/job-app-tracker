@@ -114,4 +114,18 @@ describe('ListApplicationsQueryDto', () => {
       expect(errors[0].property).toBe('timezone');
     });
   });
+
+  describe('search', () => {
+    it('should accept search terms up to 200 characters', async () => {
+      const { errors } = await validateQuery({ search: 'a'.repeat(200) });
+      expect(errors).toHaveLength(0);
+    });
+
+    it('should reject search terms longer than 200 characters', async () => {
+      const { errors } = await validateQuery({ search: 'a'.repeat(201) });
+      expect(errors).toHaveLength(1);
+      expect(errors[0].property).toBe('search');
+      expect(errors[0].constraints).toHaveProperty('maxLength');
+    });
+  });
 });

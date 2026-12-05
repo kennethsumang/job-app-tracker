@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, isNull } from 'drizzle-orm';
 import { DrizzleService } from '../../../db/drizzle.service';
 import { jobApplications, statusChangelogs } from '../../../db/schema';
 import type { JobApplicationStatusChangelog } from '../types';
@@ -12,11 +12,17 @@ export class StatusChangelogsService {
     userId: string,
     applicationId: string,
   ): Promise<JobApplicationStatusChangelog[]> {
-    // Verify the application belongs to the user
+    // Verify the application belongs to the user and is not soft-deleted
     const [application] = await this.drizzleService.db
       .select({ id: jobApplications.id })
       .from(jobApplications)
-      .where(and(eq(jobApplications.id, applicationId), eq(jobApplications.userId, userId)))
+      .where(
+        and(
+          eq(jobApplications.id, applicationId),
+          eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
+        ),
+      )
       .limit(1);
 
     if (!application) {
