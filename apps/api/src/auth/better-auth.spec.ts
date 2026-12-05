@@ -5,12 +5,8 @@ import type * as schema from '../db/schema';
 import { createAuth } from './better-auth';
 
 const VALID_SECRET = 'a-very-strong-secret-that-is-at-least-32-chars-long';
-const VALID_TURNSTILE_SECRET = '0x4AAAAAA_valid_production_turnstile_secret_key';
-const CLOUDFLARE_TEST_KEYS = [
-  '1x0000000000000000000000000000000AA',
-  '2x0000000000000000000000000000000AA',
-  '3x0000000000000000000000000000000AA',
-] as const;
+const VALID_GOOGLE_CLIENT_ID = 'test-google-client-id.apps.googleusercontent.com';
+const VALID_GOOGLE_CLIENT_SECRET = 'test-google-client-secret';
 
 function makeConfig(overrides: Record<string, unknown> = {}): ConfigService {
   const values: Record<string, unknown> = {
@@ -19,7 +15,8 @@ function makeConfig(overrides: Record<string, unknown> = {}): ConfigService {
     FRONTEND_URL: 'https://app.example.com',
     BETTER_AUTH_URL: 'https://api.example.com',
     BETTER_AUTH_SECRET: VALID_SECRET,
-    TURNSTILE_SECRET_KEY: VALID_TURNSTILE_SECRET,
+    GOOGLE_CLIENT_ID: VALID_GOOGLE_CLIENT_ID,
+    GOOGLE_CLIENT_SECRET: VALID_GOOGLE_CLIENT_SECRET,
     ...overrides,
   };
 
@@ -35,64 +32,112 @@ function makeConfig(overrides: Record<string, unknown> = {}): ConfigService {
 }
 
 const mockDb = {} as NodePgDatabase<typeof schema>;
-const mockMailer = { sendMail: jest.fn() } as unknown as MailerService;
 
-describe('createAuth sign-in account limiter hooks (JAT-20)', () => {
-  it('registers before and after hooks for per-account failed sign-in lockout tracking', () => {
+describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () => {
+  let sendMailMock: jest.Mock;
+  let mockMailer: MailerService;
+
+  beforeEach(() => {
+    sendMailMock = jest.fn().mockResolvedValue(undefined);
+    mockMailer = { sendMail: sendMailMock } as unknown as MailerService;
+  });
+
+  it('disables emailAndPassword and registers the Google social provider', () => {
     const auth = createAuth({
       config: makeConfig(),
       db: mockDb,
       mailer: mockMailer,
     });
 
-    expect(typeof auth.options.hooks?.before).toBe('function');
-    expect(typeof auth.options.hooks?.after).toBe('function');
+    expect(auth.options.emailAndPassword?.enabled).toBe(false);
+    expect(auth.options.socialProviders?.google).toEqual({
+      clientId: VALID_GOOGLE_CLIENT_ID,
+      clientSecret: VALID_GOOGLE_CLIENT_SECRET,
+    });
   });
-});
 
-describe('createAuth Turnstile CAPTCHA enforcement (JAT-27)', () => {
-  it.each([undefined, '', '   '])(
-    'throws in production when TURNSTILE_SECRET_KEY is missing or empty (%j)',
-    (value) => {
-      expect(() =>
-        createAuth({
-          config: makeConfig({ NODE_ENV: 'production', TURNSTILE_SECRET_KEY: value }),
-          db: mockDb,
-          mailer: mockMailer,
-        }),
-      ).toThrow(/TURNSTILE_SECRET_KEY/);
-    },
-  );
-
-  it.each(CLOUDFLARE_TEST_KEYS)('throws in production when TURNSTILE_SECRET_KEY is Cloudflare test key "%s"', (key) => {
+  it('throws when GOOGLE_CLIENT_ID or GOOGLE_CLIENT_SECRET is missing', () => {
     expect(() =>
       createAuth({
-        config: makeConfig({ NODE_ENV: 'production', TURNSTILE_SECRET_KEY: key }),
+        config: makeConfig({ GOOGLE_CLIENT_ID: undefined }),
         db: mockDb,
         mailer: mockMailer,
       }),
-    ).toThrow(/TURNSTILE_SECRET_KEY/);
+    ).toThrow(/GOOGLE_CLIENT_ID/);
+
+    expect(() =>
+      createAuth({
+        config: makeConfig({ GOOGLE_CLIENT_SECRET: undefined }),
+        db: mockDb,
+        mailer: mockMailer,
+      }),
+    ).toThrow(/GOOGLE_CLIENT_SECRET/);
   });
 
-  it('registers the captcha plugin in production with a valid non-test secret key', () => {
+  it('omits the captcha plugin and legacy sign-in/password hooks', () => {
     const auth = createAuth({
-      config: makeConfig({ NODE_ENV: 'production', TURNSTILE_SECRET_KEY: VALID_TURNSTILE_SECRET }),
-      db: mockDb,
-      mailer: mockMailer,
-    });
-
-    const pluginIds = (auth.options.plugins ?? []).map((p) => p.id);
-    expect(pluginIds).toContain('captcha');
-  });
-
-  it.each(['development', 'test'])('omits the captcha plugin without throwing in %s when key is empty', (envName) => {
-    const auth = createAuth({
-      config: makeConfig({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: '' }),
+      config: makeConfig(),
       db: mockDb,
       mailer: mockMailer,
     });
 
     const pluginIds = (auth.options.plugins ?? []).map((p) => p.id);
     expect(pluginIds).not.toContain('captcha');
+    expect(auth.options.hooks).toBeUndefined();
+  });
+
+  it('configures rateLimit.customRules for Google OAuth and delete-user', () => {
+    const auth = createAuth({
+      config: makeConfig(),
+      db: mockDb,
+      mailer: mockMailer,
+    });
+
+    expect(auth.options.rateLimit?.customRules).toEqual({
+      '/sign-in/social': { window: 60, max: 10 },
+      '/callback/google': { window: 60, max: 10 },
+      '/delete-user': { window: 3600, max: 3 },
+    });
+  });
+
+  it('configures user.deleteUser.sendDeleteAccountVerification to send the delete-account email template', async () => {
+    const auth = createAuth({
+      config: makeConfig({ FRONTEND_URL: 'https://app.example.com' }),
+      db: mockDb,
+      mailer: mockMailer,
+    });
+
+    expect(auth.options.user?.deleteUser?.enabled).toBe(true);
+    expect(auth.options.user?.deleteUser?.deleteTokenExpiresIn).toBe(3600);
+
+    const sendVerification = auth.options.user?.deleteUser?.sendDeleteAccountVerification;
+    expect(typeof sendVerification).toBe('function');
+
+    await sendVerification?.(
+      {
+        user: {
+          id: 'user-1',
+          email: 'user@example.com',
+          name: 'Test User',
+          emailVerified: true,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        },
+        url: 'https://api.example.com/api/auth/delete-user/callback?token=tok-123',
+        token: 'tok-123',
+      },
+      undefined,
+    );
+
+    expect(sendMailMock).toHaveBeenCalledWith({
+      to: 'user@example.com',
+      subject: 'Confirm account deletion',
+      template: 'delete-account',
+      context: {
+        confirmUrl:
+          'https://app.example.com/api/auth/delete-user/callback?token=tok-123&callbackURL=https%3A%2F%2Fapp.example.com%2F%3FaccountDeleted%3Dtrue',
+        expiresIn: '1 hour',
+      },
+    });
   });
 });

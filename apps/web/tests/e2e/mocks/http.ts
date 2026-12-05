@@ -74,7 +74,7 @@ export function readJsonBody<T>(route: Route): T {
   return (raw ? JSON.parse(raw) : {}) as T
 }
 
-/** Pathname of the intercepted request, e.g. `/api/auth/sign-in/email`. */
+/** Pathname of the intercepted request, e.g. `/api/auth/sign-in/social`. */
 export function requestPath(route: Route): string {
   return new URL(route.request().url()).pathname
 }

@@ -3,12 +3,9 @@ import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { APIError, createAuthMiddleware } from 'better-auth/api';
-import { captcha, openAPI } from 'better-auth/plugins';
+import { openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { validateTurnstileSecretKey } from '../common/turnstile-utils';
 import * as schema from '../db/schema';
-import { SignInAccountLimiter } from './sign-in-account-limiter';
 
 export interface CreateAuthDeps {
   config: ConfigService;
@@ -16,27 +13,25 @@ export interface CreateAuthDeps {
   mailer: MailerService;
 }
 
-const RESET_PASSWORD_EXPIRES_IN_SECONDS = 60 * 60; // 1 hour
+const DELETE_ACCOUNT_TOKEN_EXPIRES_IN_SECONDS = 60 * 60; // 1 hour
 
 /**
  * Builds the better-auth instance with the application's database, mailer and
  * environment configuration.
  *
  * better-auth's default handling is prioritized:
- * - Email/password auth with scrypt hashing (stored in the `account` table).
+ * - Google OAuth 2.0 social authentication only (email/password disabled).
  * - DB-backed cookie sessions (7-day expiry / 1-day updateAge defaults).
- * - Native `/api/auth/*` endpoints (sign-up, sign-in, sign-out, password
- *   reset, change-password, ...).
- * - Cloudflare Turnstile via the built-in captcha plugin (only when a secret
- *   is configured).
+ * - Native `/api/auth/*` endpoints (`sign-in/social`, `callback/google`,
+ *   `get-session`, `sign-out`, `delete-user`, `delete-user/callback`).
+ * - Email-verified self-service account deletion via `MailerService`.
  */
 export function createAuth({ config, db, mailer }: CreateAuthDeps) {
   const isProduction = config.get<string>('NODE_ENV') === 'production';
   const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '';
   const frontendUrl = config.get<string>('FRONTEND_URL') ?? 'http://localhost:5173';
-  const turnstileSecretKey = validateTurnstileSecretKey(config.get<string>('TURNSTILE_SECRET_KEY'), { isProduction });
-
-  const signInLimiter = new SignInAccountLimiter();
+  const googleClientId = config.getOrThrow<string>('GOOGLE_CLIENT_ID');
+  const googleClientSecret = config.getOrThrow<string>('GOOGLE_CLIENT_SECRET');
 
   const parsedCorsOrigins = corsOrigin
     .split(',')
@@ -65,22 +60,31 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
       },
       deleteUser: {
         enabled: true,
+        deleteTokenExpiresIn: DELETE_ACCOUNT_TOKEN_EXPIRES_IN_SECONDS,
+        sendDeleteAccountVerification: async ({ user, token }) => {
+          const confirmUrl = new URL('/api/auth/delete-user/callback', frontendUrl);
+          confirmUrl.searchParams.set('token', token);
+          confirmUrl.searchParams.set('callbackURL', `${frontendUrl.replace(/\/$/, '')}/?accountDeleted=true`);
+
+          await mailer.sendMail({
+            to: user.email,
+            subject: 'Confirm account deletion',
+            template: 'delete-account',
+            context: {
+              confirmUrl: confirmUrl.toString(),
+              expiresIn: '1 hour',
+            },
+          });
+        },
       },
     },
     emailAndPassword: {
-      enabled: true,
-      resetPasswordTokenExpiresIn: RESET_PASSWORD_EXPIRES_IN_SECONDS,
-      revokeSessionsOnPasswordReset: true,
-      sendResetPassword: async ({ user, url }) => {
-        await mailer.sendMail({
-          to: user.email,
-          subject: 'Reset your password',
-          template: 'reset-password',
-          context: {
-            resetUrl: url,
-            expiresIn: '1 hour',
-          },
-        });
+      enabled: false,
+    },
+    socialProviders: {
+      google: {
+        clientId: googleClientId,
+        clientSecret: googleClientSecret,
       },
     },
     trustedOrigins,
@@ -93,70 +97,16 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     rateLimit: {
       enabled: true,
       customRules: {
-        '/sign-in/email': { window: 60, max: 5 },
-        '/sign-up/email': { window: 3600, max: 3 },
-        '/request-password-reset': { window: 3600, max: 3 },
-        // Password-guessing protection for the direct Better Auth route
-        // (DELETE /users/me is throttled separately by NestJS).
-        '/delete-user': { window: 60, max: 5 },
+        '/sign-in/social': { window: 60, max: 10 },
+        '/callback/google': { window: 60, max: 10 },
+        '/delete-user': { window: 3600, max: 3 },
       },
     },
-    plugins: [
-      ...(!isProduction ? [openAPI()] : []),
-      ...(turnstileSecretKey ? [captcha({ provider: 'cloudflare-turnstile', secretKey: turnstileSecretKey })] : []),
-    ],
-    hooks: {
-      // 1. Enforce per-account lockout on /sign-in/email after consecutive failed attempts.
-      // 2. Require password re-entry on account deletion, so the direct
-      //    POST /api/auth/delete-user route cannot bypass DELETE /users/me.
-      before: createAuthMiddleware(async (ctx) => {
-        if (ctx.path === '/sign-in/email') {
-          const body = ctx.body as { email?: unknown } | undefined;
-          if (typeof body?.email === 'string') {
-            const { locked } = signInLimiter.checkLocked(body.email);
-            if (locked) {
-              throw new APIError('TOO_MANY_REQUESTS', {
-                code: 'TOO_MANY_FAILED_LOGIN_ATTEMPTS',
-                message: 'Too many failed sign-in attempts. Please try again later.',
-              });
-            }
-          }
-        }
-
-        if (ctx.path === '/delete-user') {
-          const body = ctx.body as { password?: unknown } | undefined;
-          if (typeof body?.password !== 'string' || body.password.length === 0) {
-            throw new APIError('BAD_REQUEST', {
-              code: 'PASSWORD_REQUIRED',
-              message: 'Password is required to delete your account',
-            });
-          }
-        }
-      }),
-      after: createAuthMiddleware(async (ctx) => {
-        if (ctx.path !== '/sign-in/email') {
-          return;
-        }
-        const body = ctx.body as { email?: unknown } | undefined;
-        if (typeof body?.email !== 'string') {
-          return;
-        }
-        const returned = ctx.context.returned;
-        if (returned instanceof APIError) {
-          if (returned.statusCode === 401) {
-            signInLimiter.recordFailure(body.email);
-          }
-          return;
-        }
-        if (returned !== undefined) {
-          signInLimiter.recordSuccess(body.email);
-        }
-      }),
-    },
+    plugins: [...(!isProduction ? [openAPI()] : [])],
     databaseHooks: {
       user: {
         create: {
-          // Seed default user settings on sign-up (replaces the old
+          // Seed default user settings on first sign-in (replaces the old
           // EventEmitter UserCreatedListener).
           after: async (user) => {
             await db

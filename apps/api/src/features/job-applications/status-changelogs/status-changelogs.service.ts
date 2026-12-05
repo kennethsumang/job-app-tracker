@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { and, desc, eq } from 'drizzle-orm';
-import { DrizzleService } from 'src/db/drizzle.service';
-import { jobApplications, statusChangelogs } from 'src/db/schema';
+import { DrizzleService } from '../../../db/drizzle.service';
+import { jobApplications, statusChangelogs } from '../../../db/schema';
 import type { JobApplicationStatusChangelog } from '../types';
 
 @Injectable()

@@ -102,54 +102,21 @@ Only the `app` layer (router/layouts) composes features together.
 ## Auth routes
 
 - `/` → `LoginPage` (`src/features/auth/pages/LoginPage.tsx`)
-- `/auth/register` → `RegisterPage` (`src/features/auth/pages/RegisterPage.tsx`)
 
-Both render outside `RootLayout`, so they are full-screen and do not show the
-app navigation. Paths live in `authPaths` (`src/features/auth/routes.tsx`).
+`LoginPage` renders outside `RootLayout`, so it is full-screen and does not show the app navigation. Paths live in `authPaths` (`src/features/auth/routes.tsx`).
 
-The forms are wired to better-auth through `useSignIn` / `useSignUp`:
+Sign-in is wired to Better Auth's Google OAuth 2.0 provider through `useGoogleSignIn`:
 
-- Client-side validation uses `SignInValidator` / `SignUpValidator`.
-- Errors are mapped with `humaniseError` and shown in an `ErrorBanner`.
-- A Turnstile token is attached when the widget is active.
-- Successful auth redirects to the originally requested app route or
-  `APP_HOME_PATH` (`/applications`).
-- Already-authenticated users are redirected away from the auth pages.
-- `AuthProvider` resolves the session before the router renders, and
-  `RootLayout` redirects unauthenticated users back to `/`.
+- Clicking **Continue with Google** calls `POST /api/auth/sign-in/social` with `provider: 'google'`, `callbackURL`, and `errorCallbackURL`.
+- Errors (including OAuth callback `?error=...` query parameters) are mapped with `humaniseError` and shown in an `ErrorBanner`.
+- Post-deletion redirects (`/?accountDeleted=true`) display a confirmation notice.
+- Successful auth redirects to the originally requested app route or `APP_HOME_PATH` (`/app`).
+- Already-authenticated users are redirected away from `/`.
+- `AuthProvider` resolves the session before the router renders, and `AppLayout` redirects unauthenticated users back to `/`.
 
 ### Auth API configuration
 
-The browser calls same-origin `/api/auth/*`; the Vite dev server proxies it to
-`API_URL` (see `.env.example`, default `http://localhost:3000`). The API's
-`CORS_ORIGIN` / trusted origins must include this app's origin (for example
-`http://localhost:5173`). Production deployments must expose the same
-`/api/auth` reverse proxy, or the client must be given an explicit `baseURL`.
-
-## Turnstile
-
-Both auth forms render `TurnstileWidget`
-(`src/features/auth/components/TurnstileWidget.tsx`), ported from the web app.
-It behaves like the web version:
-
-- Disabled (renders nothing) while running the Vite dev server or when
-  `VITE_TURNSTILE_SITE_KEY` is empty.
-- Refreshes the token automatically after 4 minutes.
-- Exposes `getResponse()` and `reset()` via a ref for when auth logic is wired:
-
-  ```tsx
-  const turnstileRef = useRef<TurnstileWidgetRef | null>(null)
-
-  <TurnstileWidget ref={turnstileRef} />
-  const turnstileToken = await turnstileRef.current?.getResponse()
-  ```
-
-Configure the public site key in `.env.local` (gitignored; see
-`.env.example`):
-
-```bash
-VITE_TURNSTILE_SITE_KEY=your-cloudflare-site-key
-```
+The browser calls same-origin `/api/auth/*`; the Vite dev server proxies it to `VITE_API_URL` (see `.env.example`, default `http://localhost:3000`). The API's `CORS_ORIGIN` / trusted origins must include this app's origin (for example `http://localhost:5173`). Production deployments must expose the same `/api/auth` reverse proxy, or the client must be given an explicit `baseURL`.
 
 ## MUI
 

@@ -3,14 +3,13 @@ import { expect, type Locator, type Page } from '@playwright/test'
 /**
  * Page object for the settings page (`/app/settings`).
  *
- * Models the account summary, the change-password dialog, the currency picker,
- * the session sign-out and the account-deletion flows. Selectors are
- * role/label based (the app ships no `data-testid` attributes).
+ * Models the account summary, the currency picker, the session sign-out and
+ * the email-verified account-deletion flows. Selectors are role/label based
+ * (the app ships no `data-testid` attributes).
  */
 export class SettingsPage {
   readonly page: Page
   readonly heading: Locator
-  readonly changePasswordButton: Locator
   readonly currencyButton: Locator
   readonly deleteAllDataButton: Locator
 
@@ -19,10 +18,6 @@ export class SettingsPage {
     this.heading = page.getByRole('heading', { name: 'Settings' })
     /* ListItemText renders primary + secondary into the button's accessible
      * name, so entries with a description are matched by prefix. */
-    this.changePasswordButton = page.getByRole('button', {
-      name: 'Change Password',
-      exact: true,
-    })
     this.currencyButton = page.getByRole('button', { name: /^Currency/ })
     this.deleteAllDataButton = page.getByRole('button', {
       name: /^Delete All Data/,
@@ -46,7 +41,6 @@ export class SettingsPage {
   async expectLoaded(): Promise<void> {
     await expect(this.page).toHaveURL(/\/app\/settings$/)
     await expect(this.heading).toBeVisible()
-    await expect(this.changePasswordButton).toBeVisible()
     await expect(this.currencyButton).toBeVisible()
     await expect(this.signOutButton).toBeVisible()
     await expect(this.deleteAllDataButton).toBeVisible()
@@ -74,27 +68,6 @@ export class SettingsPage {
     await expect(this.page.getByText(message, { exact: true })).toBeVisible()
   }
 
-  /** Opens the change-password dialog. */
-  async openChangePassword(): Promise<void> {
-    await this.changePasswordButton.click()
-  }
-
-  /** Fills the change-password dialog and submits it. */
-  async submitChangePassword(
-    currentPassword: string,
-    newPassword: string,
-  ): Promise<void> {
-    const dialog = this.page.getByRole('dialog', { name: 'Change Password' })
-    await dialog
-      .getByLabel('Current password', { exact: true })
-      .fill(currentPassword)
-    await dialog.getByLabel('New password', { exact: true }).fill(newPassword)
-    await dialog
-      .getByLabel('Confirm new password', { exact: true })
-      .fill(newPassword)
-    await dialog.getByRole('button', { name: 'Save', exact: true }).click()
-  }
-
   /** Confirms sign-out from the session section. */
   async signOut(): Promise<void> {
     await this.signOutButton.click()
@@ -102,13 +75,12 @@ export class SettingsPage {
     await dialog.getByRole('button', { name: 'Sign Out', exact: true }).click()
   }
 
-  /** Confirms the account-deletion flow with the current password. */
-  async deleteAllData(password = 'Password123!'): Promise<void> {
+  /** Opens the Delete All Data dialog and confirms sending the verification email. */
+  async requestDeleteAllData(): Promise<void> {
     await this.deleteAllDataButton.click()
     const dialog = this.page.getByRole('dialog', { name: 'Delete All Data?' })
-    await dialog.getByLabel('Current password', { exact: true }).fill(password)
     await dialog
-      .getByRole('button', { name: 'Delete Everything', exact: true })
+      .getByRole('button', { name: 'Send Confirmation Email', exact: true })
       .click()
   }
 }

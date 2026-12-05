@@ -1,12 +1,9 @@
 import { expect, test } from '../../../fixtures'
-import { TEST_ACCOUNTS, WRONG_PASSWORD } from '../../../fixtures/users'
+import { TEST_ACCOUNTS } from '../../../fixtures/users'
 import type { SignInOutcome } from '../../../mocks/auth-api.mock'
 
 /**
- * API failure paths for the sign-in screen.
- *
- * The UI maps raw API errors to human-readable copy via `humaniseError`, so
- * each scenario asserts the *mapped* message rather than the backend wording.
+ * Error paths for the Google Sign-in screen.
  */
 
 interface FailureScenario {
@@ -17,24 +14,9 @@ interface FailureScenario {
 
 const FAILURE_SCENARIOS = [
   {
-    name: 'invalid credentials',
-    response: { outcome: 'invalid-credentials' },
-    message: 'Incorrect email or password.',
-  },
-  {
     name: 'rate limiting',
     response: { outcome: 'rate-limited' },
     message: 'Too many attempts. Please try again later.',
-  },
-  {
-    name: 'a failed CAPTCHA challenge',
-    response: { outcome: 'captcha-failed' },
-    message: 'Security verification failed. Please try again.',
-  },
-  {
-    name: 'an unverified email address',
-    response: { outcome: 'email-not-verified' },
-    message: 'Please verify your email address before signing in.',
   },
   {
     name: 'a server error',
@@ -46,12 +28,24 @@ const FAILURE_SCENARIOS = [
     response: { outcome: 'network-error' },
     message: 'An unexpected error occurred. Please try again.',
   },
-] satisfies ReadonlyArray<FailureScenario>
+] satisfies readonly FailureScenario[]
 
 const account = TEST_ACCOUNTS.verified
-const credentials = { email: account.user.email, password: WRONG_PASSWORD }
 
 test.describe('Login failures', () => {
+  test('shows a friendly cancellation error when redirected with ?error=access_denied', async ({
+    loginPage,
+  }) => {
+    // Act
+    await loginPage.goto('/?error=access_denied')
+
+    // Assert
+    await loginPage.expectError(
+      'Google sign-in was cancelled. Please try again.',
+    )
+    await expect(loginPage.googleButton).toBeEnabled()
+  })
+
   for (const scenario of FAILURE_SCENARIOS) {
     test(`shows an actionable error for ${scenario.name}`, async ({
       authApi,
@@ -63,58 +57,35 @@ test.describe('Login failures', () => {
 
       // Act
       await loginPage.goto()
-      await loginPage.signIn(credentials)
+      await loginPage.signInWithGoogle()
 
       // Assert
       await loginPage.expectError(scenario.message)
       await expect(page).toHaveURL('/')
-      await expect(loginPage.form).toBeVisible()
-      /* The attempted email is preserved so the user only retypes the password. */
-      await expect(loginPage.emailInput).toHaveValue(credentials.email)
+      await expect(loginPage.googleButton).toBeEnabled()
       expect(authApi.signInRequests).toHaveLength(1)
     })
   }
 
-  test('does not leak the raw backend message to the user', async ({
-    authApi,
-    loginPage,
-  }) => {
-    // Arrange
-    authApi.respondWith({ outcome: 'invalid-credentials' })
-
-    // Act
-    await loginPage.goto()
-    await loginPage.signIn(credentials)
-
-    // Assert
-    await loginPage.expectError('Incorrect email or password.')
-    await expect(loginPage.errorBanner).not.toContainText(
-      'Invalid email or password',
-    )
-  })
-
-  test('lets the user retry successfully after a failed attempt', async ({
+  test('lets the user retry Google Sign-in after a failed attempt', async ({
     authApi,
     dashboardPage,
     loginPage,
   }) => {
     // Arrange
-    authApi.respondWith({ outcome: 'invalid-credentials' })
+    authApi.respondWith({ outcome: 'server-error' })
     await loginPage.goto()
-    await loginPage.signIn(credentials)
-    await loginPage.expectError('Incorrect email or password.')
+    await loginPage.signInWithGoogle()
+    await loginPage.expectError(
+      'An unexpected error occurred. Please try again.',
+    )
 
     // Act
     authApi.respondWith({ outcome: 'success', user: account.user })
-    await loginPage.fillPassword(account.password)
-    await loginPage.submit()
+    await loginPage.signInWithGoogle()
 
     // Assert
     await dashboardPage.expectLoaded()
     expect(authApi.signInRequests).toHaveLength(2)
-    expect(authApi.lastSignInRequest?.payload).toEqual({
-      email: account.user.email,
-      password: account.password,
-    })
   })
 })

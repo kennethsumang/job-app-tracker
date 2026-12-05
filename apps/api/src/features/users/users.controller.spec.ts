@@ -1,6 +1,7 @@
+import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthService, type UserSession } from '@thallesp/nestjs-better-auth';
-import type { Request, Response } from 'express';
+import type { Request } from 'express';
 import type { UpdateUserDto } from './dto/update-user.dto';
 import { UsersController } from './users.controller';
 import type { UserProfile } from './users.service';
@@ -15,12 +16,15 @@ describe('UsersController', () => {
   let authServiceMock: {
     api: { deleteUser: jest.Mock };
   };
+  let configServiceMock: {
+    get: jest.Mock;
+  };
 
   const mockUser: UserProfile = {
     id: 'user-cuid-1',
     email: 'test@example.com',
     name: 'John Doe',
-    emailVerified: false,
+    emailVerified: true,
     image: '',
     defaultCurrency: 'PHP',
     createdAt: new Date('2025-01-01'),
@@ -35,7 +39,10 @@ describe('UsersController', () => {
       updateMe: jest.fn(),
     };
     authServiceMock = {
-      api: { deleteUser: jest.fn().mockResolvedValue(undefined) },
+      api: { deleteUser: jest.fn().mockResolvedValue({ success: true, message: 'Verification email sent' }) },
+    };
+    configServiceMock = {
+      get: jest.fn((key: string) => (key === 'FRONTEND_URL' ? 'http://localhost:5173' : undefined)),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -48,6 +55,10 @@ describe('UsersController', () => {
         {
           provide: AuthService,
           useValue: authServiceMock,
+        },
+        {
+          provide: ConfigService,
+          useValue: configServiceMock,
         },
       ],
     }).compile();
@@ -88,26 +99,17 @@ describe('UsersController', () => {
   });
 
   describe('deleteMe', () => {
-    it('should delegate to better-auth deleteUser with password, headers, and returnHeaders, and forward Set-Cookie headers', async () => {
+    it('should trigger better-auth deleteUser verification email without a password and return confirmation message', async () => {
       const req = { headers: { cookie: 'session-cookie' } } as unknown as Request;
-      const res = { append: jest.fn() } as unknown as Response;
-      const clearCookie = 'better-auth.session_token=; Max-Age=0; Path=/; HttpOnly';
-      const responseHeaders = new Headers();
-      responseHeaders.append('set-cookie', clearCookie);
-      authServiceMock.api.deleteUser.mockResolvedValue({
-        headers: responseHeaders,
-        response: { success: true, message: 'User deleted' },
-      });
 
-      await controller.deleteMe(req, res, { password: 'Password123!' });
+      const result = await controller.deleteMe(req);
 
       expect(authServiceMock.api.deleteUser).toHaveBeenCalledWith({
-        body: { password: 'Password123!' },
+        body: { callbackURL: 'http://localhost:5173/?accountDeleted=true' },
         headers: expect.any(Headers),
-        returnHeaders: true,
       });
       expect(authServiceMock.api.deleteUser).toHaveBeenCalledTimes(1);
-      expect(res.append).toHaveBeenCalledWith('Set-Cookie', clearCookie);
+      expect(result).toEqual({ message: 'Verification email sent' });
     });
   });
 });

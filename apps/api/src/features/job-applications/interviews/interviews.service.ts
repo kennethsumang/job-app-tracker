@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { and, asc, eq, gte, lte } from 'drizzle-orm';
-import { fromTimezoneToUtc } from 'src/common/timezone-utils';
-import { DrizzleService } from 'src/db/drizzle.service';
-import { jobApplicationInterviews, jobApplications } from 'src/db/schema';
+import { fromTimezoneToUtc } from '../../../common/timezone-utils';
+import { DrizzleService } from '../../../db/drizzle.service';
+import { jobApplicationInterviews, jobApplications } from '../../../db/schema';
 import type { CreateInterviewDto } from '../dto/create-interview.dto';
 import type { GetUpcomingInterviewsDto } from '../dto/get-upcoming-interviews.dto';
 import type { GetUserInterviewsDto } from '../dto/get-user-interviews.dto';

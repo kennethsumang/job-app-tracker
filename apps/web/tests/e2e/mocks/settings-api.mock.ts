@@ -8,7 +8,7 @@ import { delay, fulfillApiError, fulfillEnvelope, readJsonBody } from './http'
  * Endpoints covered:
  * - `GET    /api/settings` → the user settings record
  * - `PATCH  /api/settings` → update settings (recorded, stateful)
- * - `DELETE /api/users/me`  → account deletion (returns 204, recorded)
+ * - `DELETE /api/users/me`  → account deletion verification email (returns 202, recorded)
  */
 
 /** Subset of the API `UserSettings` contract used by the fixtures. */
@@ -143,16 +143,8 @@ export class SettingsApiMock {
         await this.respondWithFailure(route, this.deleteFailure)
         return
       }
-      const body = route.request().postDataJSON() as {
-        password?: unknown
-      } | null
-      if (typeof body?.password !== 'string' || !body.password) {
-        await fulfillApiError(route, 400, 'Validation failed')
-        return
-      }
       this.deleteAccountCalls += 1
-      // The API responds with 204 No Content for a successful deletion.
-      await route.fulfill({ status: 204, body: '' })
+      await fulfillEnvelope(route, { message: 'Verification email sent' }, 202)
       return
     }
 

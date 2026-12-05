@@ -1,6 +1,8 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
 import { Test, TestingModule } from '@nestjs/testing';
+import { AuthService } from '@thallesp/nestjs-better-auth';
+import { makeSignature } from 'better-auth/crypto';
 import request from 'supertest';
 import { AppModule } from '../../src/app.module';
 import { HttpExceptionFilter } from '../../src/common/filters/http-exception.filter';
@@ -42,7 +44,7 @@ export async function cleanDatabase(drizzle: DrizzleService): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
-// Auth helpers (better-auth cookie-based sessions)
+// Auth helpers (better-auth cookie-based sessions for Google OAuth users)
 // ---------------------------------------------------------------------------
 
 export interface AuthUser {
@@ -50,7 +52,6 @@ export interface AuthUser {
   cookie: string;
   userId: string;
   email: string;
-  password: string;
 }
 
 const SESSION_COOKIE_NAME = 'better-auth.session_token';
@@ -66,39 +67,39 @@ export function extractSessionCookie(res: request.Response): string {
 }
 
 /**
- * Register a new user via better-auth's native sign-up endpoint and return the
- * session cookie plus user details. The Cloudflare Turnstile test secret is
- * used, so the `x-captcha-response` header always passes.
+ * Provision a Google-authenticated user and signed Better Auth session cookie
+ * via Better Auth's internal adapter (invoking `databaseHooks.user.create.after`
+ * so default user settings are seeded automatically).
  */
 export async function signUpUser(
   app: INestApplication,
-  overrides: Partial<{ name: string; email: string; password: string }> = {},
+  overrides: Partial<{ name: string; email: string }> = {},
 ): Promise<AuthUser> {
   const email = overrides.email ?? `user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
-  const password = overrides.password ?? 'Password123!';
   const name = overrides.name ?? 'Test User';
 
-  const res = await request(app.getHttpServer())
-    .post('/api/auth/sign-up/email')
-    .set('x-captcha-response', 'test-turnstile-token')
-    .send({ name, email, password })
-    .expect(200);
+  const authService = app.get(AuthService);
+  const ctx = await authService.instance.$context;
+
+  const createdUser = await ctx.internalAdapter.createUser({
+    email,
+    name,
+    emailVerified: true,
+  });
+
+  await ctx.internalAdapter.createAccount({
+    userId: createdUser.id,
+    providerId: 'google',
+    accountId: `google-${createdUser.id}`,
+  });
+
+  const createdSession = await ctx.internalAdapter.createSession(createdUser.id);
+  const signature = await makeSignature(createdSession.token, ctx.secret);
+  const signedToken = encodeURIComponent(`${createdSession.token}.${signature}`);
 
   return {
-    cookie: extractSessionCookie(res),
-    userId: res.body.user.id,
+    cookie: `${SESSION_COOKIE_NAME}=${signedToken}`,
+    userId: createdUser.id,
     email,
-    password,
   };
-}
-
-/** Sign in an existing user and return the session cookie. */
-export async function signInUser(app: INestApplication, email: string, password: string): Promise<string> {
-  const res = await request(app.getHttpServer())
-    .post('/api/auth/sign-in/email')
-    .set('x-captcha-response', 'test-turnstile-token')
-    .send({ email, password })
-    .expect(200);
-
-  return extractSessionCookie(res);
 }

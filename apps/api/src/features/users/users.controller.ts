@@ -1,10 +1,10 @@
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Req, Res } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Req } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { ApiHeader, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { AuthService, Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { fromNodeHeaders } from 'better-auth/node';
-import type { Request, Response } from 'express';
-import { DeleteUserDto } from './dto/delete-user.dto';
+import type { Request } from 'express';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserResponse } from './responses/user.response';
 import type { UserProfile } from './users.service';
@@ -17,6 +17,7 @@ export class UsersController {
   constructor(
     private readonly usersService: UsersService,
     private readonly authService: AuthService,
+    private readonly configService: ConfigService,
   ) {}
 
   @Get('me')
@@ -37,27 +38,24 @@ export class UsersController {
   }
 
   @Delete('me')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @Throttle({ default: { limit: 5, ttl: 60_000 } })
-  @ApiOperation({ summary: 'Delete the authenticated user and all associated data' })
-  @ApiResponse({ status: 204, description: 'User deleted.' })
-  @ApiResponse({ status: 400, description: 'Invalid or missing password.' })
+  @HttpCode(HttpStatus.ACCEPTED)
+  @Throttle({ default: { limit: 3, ttl: 3_600_000 } })
+  @ApiOperation({ summary: 'Request account deletion confirmation email for the authenticated user' })
+  @ApiResponse({ status: 202, description: 'Account deletion verification email sent.' })
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
-  async deleteMe(
-    @Req() req: Request,
-    @Res({ passthrough: true }) res: Response,
-    @Body() dto: DeleteUserDto,
-  ): Promise<void> {
-    // better-auth verifies the user's current password, deletes the user along
-    // with its sessions and accounts, and cascades application data via FK.
-    const { headers } = await this.authService.api.deleteUser({
-      body: { password: dto.password },
+  @ApiResponse({ status: 429, description: 'Too many account deletion requests.' })
+  async deleteMe(@Req() req: Request): Promise<{ message: string }> {
+    const frontendUrl = (this.configService.get<string>('FRONTEND_URL') ?? 'http://localhost:5173').replace(/\/$/, '');
+    const callbackURL = `${frontendUrl}/?accountDeleted=true`;
+
+    // better-auth generates a single-use verification token and dispatches the
+    // confirmation email via sendDeleteAccountVerification. The account is only
+    // deleted once the user clicks the confirmation link.
+    await this.authService.api.deleteUser({
+      body: { callbackURL },
       headers: fromNodeHeaders(req.headers),
-      returnHeaders: true,
     });
 
-    for (const cookie of headers.getSetCookie()) {
-      res.append('Set-Cookie', cookie);
-    }
+    return { message: 'Verification email sent' };
   }
 }

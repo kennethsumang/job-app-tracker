@@ -6,8 +6,6 @@
  * the application will refuse to start with a clear error message.
  */
 
-import { validateTurnstileSecretKey } from '../common/turnstile-utils';
-
 export const VALID_NODE_ENVS = ['development', 'production', 'test'] as const;
 export type NodeEnv = (typeof VALID_NODE_ENVS)[number];
 
@@ -31,8 +29,9 @@ export interface EnvConfig {
   /** Frontend */
   FRONTEND_URL: string;
 
-  /** Turnstile */
-  TURNSTILE_SECRET_KEY: string;
+  /** Google OAuth */
+  GOOGLE_CLIENT_ID: string;
+  GOOGLE_CLIENT_SECRET: string;
 
   /** Mailer / SMTP */
   MAIL_HOST: string;
@@ -73,7 +72,8 @@ export function validateEnv(env: Record<string, unknown>): EnvConfig {
 
     FRONTEND_URL: frontendUrl,
 
-    TURNSTILE_SECRET_KEY: validateTurnstileSecretKey(env.TURNSTILE_SECRET_KEY, { isProduction }),
+    GOOGLE_CLIENT_ID: stringVar(env, 'GOOGLE_CLIENT_ID'),
+    GOOGLE_CLIENT_SECRET: stringVar(env, 'GOOGLE_CLIENT_SECRET'),
 
     MAIL_HOST: stringVar(env, 'MAIL_HOST', { fallback: 'smtp.example.com' }),
     MAIL_PORT: intVar(env, 'MAIL_PORT', { fallback: 587 }),

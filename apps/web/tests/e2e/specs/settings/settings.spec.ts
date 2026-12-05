@@ -4,8 +4,9 @@ import { TEST_ACCOUNTS } from '../../fixtures/users'
 /**
  * Settings page (`/app/settings`) coverage.
  *
- * Asserts the authenticated user can see their account summary, update the
- * default currency, change their password, sign out and delete their account.
+ * Asserts the authenticated user can see their account summary (without a
+ * Change Password section), update the default currency, sign out, and request
+ * an email-verified account deletion confirmation link.
  */
 
 const account = TEST_ACCOUNTS.verified
@@ -15,16 +16,19 @@ test.describe('Settings', () => {
     authApi.authenticateAs(account.user)
   })
 
-  test('loads the settings sections for an authenticated user', async ({
+  test('loads the settings sections for an authenticated user without Change Password', async ({
     settingsApi,
     settingsPage,
   }) => {
     // Act
     await settingsPage.goto()
 
-    // Assert — every section and the account summary are visible
+    // Assert — account, preferences, session, danger zone visible; no Change Password
     await settingsPage.expectEmail(account.user.email)
     await settingsPage.expectCurrency(settingsApi.settings.defaultCurrency)
+    await expect(
+      settingsPage.page.getByRole('button', { name: 'Change Password' }),
+    ).toHaveCount(0)
   })
 
   test('updates the default currency', async ({
@@ -52,83 +56,23 @@ test.describe('Settings', () => {
     await expect(settingsPage.page).toHaveURL(/\/$/)
   })
 
-  test('changes the password and returns to sign-in', async ({
-    authApi,
+  test('sends a confirmation email for Delete All Data and keeps the user on settings', async ({
+    settingsApi,
     settingsPage,
   }) => {
     // Act
     await settingsPage.goto()
-    await settingsPage.openChangePassword()
-    await settingsPage.submitChangePassword(
-      'OldPassword123!',
-      'NewPassword456!',
+    await settingsPage.requestDeleteAllData()
+
+    // Assert — dialog closes, snackbar shown, user remains on /app/settings
+    await expect(
+      settingsPage.page.getByRole('dialog', { name: 'Delete All Data?' }),
+    ).toHaveCount(0)
+    await settingsPage.expectSnackbar(
+      'Check your email to confirm account deletion.',
     )
-
-    // Assert — signed out, and the mock received the submitted passwords
-    await expect(settingsPage.page).toHaveURL(/\/$/)
-    expect(authApi.changePasswordRequests).toHaveLength(1)
-    expect(authApi.changePasswordRequests[0].payload).toEqual({
-      currentPassword: 'OldPassword123!',
-      newPassword: 'NewPassword456!',
-    })
-  })
-
-  test('validates the change-password form before submitting', async ({
-    authApi,
-    settingsPage,
-  }) => {
-    // Arrange
-    await settingsPage.goto()
-    await settingsPage.openChangePassword()
-    const dialog = settingsPage.page.getByRole('dialog', {
-      name: 'Change Password',
-    })
-
-    // Act — submit without typing anything
-    await dialog.getByRole('button', { name: 'Save', exact: true }).click()
-
-    // Assert — field-level errors and no request sent
-    await expect(
-      dialog.getByText('Enter your current password.', { exact: true }),
-    ).toBeVisible()
-    await expect(
-      dialog.getByText('Enter a new password.', { exact: true }),
-    ).toBeVisible()
-    expect(authApi.changePasswordRequests).toHaveLength(0)
-  })
-
-  test('deletes all data and returns to sign-in', async ({
-    settingsApi,
-    settingsPage,
-  }) => {
-    // Act
-    await settingsPage.goto()
-    await settingsPage.deleteAllData()
-
-    // Assert — account deletion reached the API and the user is signed out
-    await expect(settingsPage.page).toHaveURL(/\/$/)
+    await expect(settingsPage.page).toHaveURL(/\/app\/settings$/)
     expect(settingsApi.deleteAccountCalls).toBe(1)
-  })
-
-  test('shows an inline error and keeps the dialog open on a wrong password', async ({
-    settingsApi,
-    settingsPage,
-  }) => {
-    // Arrange
-    settingsApi.failDeleteAccount({ status: 400, message: 'Invalid password' })
-
-    // Act
-    await settingsPage.goto()
-    await settingsPage.deleteAllData('WrongPassword1!')
-
-    // Assert
-    const dialog = settingsPage.page.getByRole('dialog', {
-      name: 'Delete All Data?',
-    })
-    await expect(
-      dialog.getByText('Invalid password', { exact: true }),
-    ).toBeVisible()
-    expect(settingsApi.deleteAccountCalls).toBe(0)
   })
 
   test('shows a throttle message and keeps the dialog open on 429', async ({
@@ -140,17 +84,16 @@ test.describe('Settings', () => {
 
     // Act
     await settingsPage.goto()
-    await settingsPage.deleteAllData()
+    await settingsPage.requestDeleteAllData()
 
     // Assert
     const dialog = settingsPage.page.getByRole('dialog', {
       name: 'Delete All Data?',
     })
     await expect(
-      dialog.getByText(
-        'Too many attempts. Please wait a minute and try again.',
-        { exact: true },
-      ),
+      dialog.getByText('Too many attempts. Please wait before trying again.', {
+        exact: true,
+      }),
     ).toBeVisible()
   })
 })

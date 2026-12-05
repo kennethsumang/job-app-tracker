@@ -1,12 +1,5 @@
 import { authClient } from '@/features/auth/lib/auth-client'
-import type {
-  AuthUser,
-  ChangePasswordPayload,
-  ForgotPasswordPayload,
-  ResetPasswordPayload,
-  SignInPayload,
-  SignUpPayload,
-} from '@/features/auth/types'
+import type { AuthUser, GoogleSignInPayload } from '@/features/auth/types'
 
 interface ClientResult<T> {
   data: T | null
@@ -25,55 +18,29 @@ function unwrap<T>(result: ClientResult<T>): T {
 }
 
 /**
- * Builds the captcha header for the API's Turnstile plugin. The token is sent
- * as `X-Captcha-Response` (the header the API's CORS config allows).
- */
-function captchaHeaders(
-  turnstileToken?: string,
-): Record<string, string> | undefined {
-  return turnstileToken ? { 'X-Captcha-Response': turnstileToken } : undefined
-}
-
-/**
  * AuthService
- * Service for handling user authentication, including sign-in, sign-up,
- * sign-out, and password management. All calls go through the better-auth
- * client, which talks to the web app's `/api/auth` proxy (forwarded to the
- * API's better-auth instance). The session cookie is managed by better-auth.
+ * Service for handling user authentication via Google OAuth 2.0. All calls go
+ * through the better-auth client, which talks to the web app's `/api/auth`
+ * proxy (forwarded to the API's better-auth instance). The session cookie is
+ * managed by better-auth.
  */
 class AuthService {
   /**
-   * Signs in a user with email and password.
-   * @param   {SignInPayload} payload - The email and password credentials.
-   * @returns {Promise<AuthUser>}
+   * Initiates Google OAuth 2.0 sign-in via Better Auth's social sign-in flow.
+   * Better Auth redirects the browser to Google's consent screen when
+   * `redirect` is true.
+   *
+   * @param   {GoogleSignInPayload} [payload] - Optional post-auth callback URLs.
+   * @returns {Promise<void>}
    */
-  async signIn(payload: SignInPayload): Promise<AuthUser> {
-    const data = unwrap(
-      await authClient.signIn.email(
-        { email: payload.email, password: payload.password },
-        { headers: captchaHeaders(payload.turnstileToken) },
-      ),
+  async signInWithGoogle(payload?: GoogleSignInPayload): Promise<void> {
+    unwrap(
+      await authClient.signIn.social({
+        provider: 'google',
+        callbackURL: payload?.callbackURL,
+        errorCallbackURL: payload?.errorCallbackURL,
+      }),
     )
-    return data.user
-  }
-
-  /**
-   * Registers a new user account.
-   * @param   {SignUpPayload} payload - The registration data including name, email, and password.
-   * @returns {Promise<AuthUser>}
-   */
-  async signUp(payload: SignUpPayload): Promise<AuthUser> {
-    const data = unwrap(
-      await authClient.signUp.email(
-        {
-          email: payload.email,
-          password: payload.password,
-          name: payload.name,
-        },
-        { headers: captchaHeaders(payload.turnstileToken) },
-      ),
-    )
-    return data.user
   }
 
   /**
@@ -85,54 +52,12 @@ class AuthService {
   }
 
   /**
-   * Changes the password for the currently authenticated user.
-   * @param   {ChangePasswordPayload} payload - The current and new passwords.
-   * @returns {Promise<void>}
-   */
-  async changePassword(payload: ChangePasswordPayload): Promise<void> {
-    unwrap(
-      await authClient.changePassword({
-        currentPassword: payload.currentPassword,
-        newPassword: payload.newPassword,
-      }),
-    )
-  }
-
-  /**
    * Gets the currently authenticated user's profile.
    * @returns {Promise<AuthUser | null>} The user, or `null` when not signed in.
    */
   async getCurrentUser(): Promise<AuthUser | null> {
     const data = unwrap(await authClient.getSession())
     return data?.user ?? null
-  }
-
-  /**
-   * Requests a password reset email.
-   * @param   {ForgotPasswordPayload} payload - The email address.
-   * @returns {Promise<void>}
-   */
-  async forgotPassword(payload: ForgotPasswordPayload): Promise<void> {
-    unwrap(
-      await authClient.requestPasswordReset(
-        { email: payload.email },
-        { headers: captchaHeaders(payload.turnstileToken) },
-      ),
-    )
-  }
-
-  /**
-   * Resets the password using a token from a reset email.
-   * @param   {ResetPasswordPayload} payload - The token and new password.
-   * @returns {Promise<void>}
-   */
-  async resetPassword(payload: ResetPasswordPayload): Promise<void> {
-    unwrap(
-      await authClient.resetPassword({
-        newPassword: payload.newPassword,
-        token: payload.token,
-      }),
-    )
   }
 }
 

@@ -3,17 +3,15 @@ import { resolve } from 'node:path';
 import { validateEnv } from './env.validation';
 
 const VALID_SECRET = 'a-very-strong-secret-that-is-at-least-32-chars-long';
-const VALID_TURNSTILE_SECRET = '0x4AAAAAA_valid_production_turnstile_secret_key';
-const CLOUDFLARE_TEST_KEYS = [
-  '1x0000000000000000000000000000000AA',
-  '2x0000000000000000000000000000000AA',
-  '3x0000000000000000000000000000000AA',
-] as const;
+const VALID_GOOGLE_CLIENT_ID = 'test-google-client-id.apps.googleusercontent.com';
+const VALID_GOOGLE_CLIENT_SECRET = 'test-google-client-secret';
 
 function baseEnv(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
     DATABASE_URL: 'postgres://user:pass@localhost:5432/db',
     BETTER_AUTH_SECRET: VALID_SECRET,
+    GOOGLE_CLIENT_ID: VALID_GOOGLE_CLIENT_ID,
+    GOOGLE_CLIENT_SECRET: VALID_GOOGLE_CLIENT_SECRET,
     ...overrides,
   };
 }
@@ -24,7 +22,6 @@ function validProdEnv(overrides: Record<string, unknown> = {}): Record<string, u
     CORS_ORIGIN: 'https://app.example.com',
     BETTER_AUTH_URL: 'https://api.example.com',
     FRONTEND_URL: 'https://app.example.com',
-    TURNSTILE_SECRET_KEY: VALID_TURNSTILE_SECRET,
     ...overrides,
   });
 }
@@ -125,42 +122,36 @@ describe('validateEnv (JAT-26 production hardening)', () => {
     });
   });
 
-  describe('TURNSTILE_SECRET_KEY (JAT-27)', () => {
-    it.each([undefined, '', '   '])('requires non-empty TURNSTILE_SECRET_KEY in production (got %j)', (value) => {
-      expect(() => validateEnv(validProdEnv({ TURNSTILE_SECRET_KEY: value }))).toThrow(/TURNSTILE_SECRET_KEY/);
+  describe('Google OAuth credentials (JAT-52)', () => {
+    it.each([undefined, ''])('requires non-empty GOOGLE_CLIENT_ID in development (got %j)', (value) => {
+      expect(() => validateEnv(baseEnv({ GOOGLE_CLIENT_ID: value }))).toThrow(/GOOGLE_CLIENT_ID/);
     });
 
-    it.each(CLOUDFLARE_TEST_KEYS)('rejects Cloudflare test secret key "%s" in production', (testKey) => {
-      expect(() => validateEnv(validProdEnv({ TURNSTILE_SECRET_KEY: testKey }))).toThrow(/TURNSTILE_SECRET_KEY/);
-      expect(() => validateEnv(validProdEnv({ TURNSTILE_SECRET_KEY: `  ${testKey}  ` }))).toThrow(
-        /TURNSTILE_SECRET_KEY/,
-      );
+    it.each([undefined, ''])('requires non-empty GOOGLE_CLIENT_ID in production (got %j)', (value) => {
+      expect(() => validateEnv(validProdEnv({ GOOGLE_CLIENT_ID: value }))).toThrow(/GOOGLE_CLIENT_ID/);
     });
 
-    it('accepts a valid non-test TURNSTILE_SECRET_KEY in production and trims whitespace', () => {
-      const config = validateEnv(validProdEnv({ TURNSTILE_SECRET_KEY: `  ${VALID_TURNSTILE_SECRET}  ` }));
-      expect(config.TURNSTILE_SECRET_KEY).toBe(VALID_TURNSTILE_SECRET);
+    it.each([undefined, ''])('requires non-empty GOOGLE_CLIENT_SECRET in development (got %j)', (value) => {
+      expect(() => validateEnv(baseEnv({ GOOGLE_CLIENT_SECRET: value }))).toThrow(/GOOGLE_CLIENT_SECRET/);
     });
 
-    it.each(['development', 'test'])('allows empty or missing TURNSTILE_SECRET_KEY in %s', (envName) => {
-      expect(validateEnv(baseEnv({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: undefined })).TURNSTILE_SECRET_KEY).toBe(
-        '',
-      );
-      expect(validateEnv(baseEnv({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: '' })).TURNSTILE_SECRET_KEY).toBe('');
-      expect(validateEnv(baseEnv({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: '   ' })).TURNSTILE_SECRET_KEY).toBe('');
+    it.each([undefined, ''])('requires non-empty GOOGLE_CLIENT_SECRET in production (got %j)', (value) => {
+      expect(() => validateEnv(validProdEnv({ GOOGLE_CLIENT_SECRET: value }))).toThrow(/GOOGLE_CLIENT_SECRET/);
     });
 
-    it.each(['development', 'test'])('allows Cloudflare test secret keys in %s', (envName) => {
-      const config = validateEnv(baseEnv({ NODE_ENV: envName, TURNSTILE_SECRET_KEY: CLOUDFLARE_TEST_KEYS[0] }));
-      expect(config.TURNSTILE_SECRET_KEY).toBe(CLOUDFLARE_TEST_KEYS[0]);
+    it('returns GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in validated config', () => {
+      const config = validateEnv(baseEnv());
+      expect(config.GOOGLE_CLIENT_ID).toBe(VALID_GOOGLE_CLIENT_ID);
+      expect(config.GOOGLE_CLIENT_SECRET).toBe(VALID_GOOGLE_CLIENT_SECRET);
+      expect('TURNSTILE_SECRET_KEY' in config).toBe(false);
     });
 
-    it('does not ship Cloudflare test secret keys in .env.example', () => {
+    it('does not mention TURNSTILE_SECRET_KEY in .env.example and includes Google OAuth vars', () => {
       const envExamplePath = resolve(__dirname, '../../.env.example');
       const envExample = readFileSync(envExamplePath, 'utf-8');
-      for (const testKey of CLOUDFLARE_TEST_KEYS) {
-        expect(envExample).not.toContain(testKey);
-      }
+      expect(envExample).not.toContain('TURNSTILE_SECRET_KEY');
+      expect(envExample).toContain('GOOGLE_CLIENT_ID=');
+      expect(envExample).toContain('GOOGLE_CLIENT_SECRET=');
     });
   });
 

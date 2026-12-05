@@ -1,56 +1,40 @@
 /**
- * Maps raw auth/API error messages to user-facing copy.
+ * Maps raw auth/API/OAuth error messages and codes to user-facing copy.
  *
- * Mirrors `job-app-tracker-web/lib/auth-errors.ts`. Business logic that calls
- * the auth service should run errors through this before displaying them.
+ * Business logic that calls the auth service or reads OAuth callback query
+ * parameters should run errors through this before displaying them.
  */
 export function humaniseError(message: string): string {
   const lower = message.toLowerCase()
-  if (
-    lower.includes('invalid login credentials') ||
-    lower.includes('invalid email or password') ||
-    lower.includes('invalid credentials')
-  ) {
-    return 'Incorrect email or password.'
+  if (lower.includes('access_denied')) {
+    return 'Google sign-in was cancelled. Please try again.'
   }
   if (
-    lower.includes('user already registered') ||
-    lower.includes('user already exists') ||
-    lower.includes('already exists') ||
-    lower.includes('already registered')
+    lower.includes('state_not_found') ||
+    lower.includes('state_mismatch') ||
+    lower.includes('invalid_state')
   ) {
-    return 'An account already exists with this email.'
+    return 'Your sign-in session expired. Please try again.'
   }
   if (
+    lower.includes('oauth_link_error') ||
+    lower.includes('account_not_linked')
+  ) {
+    return 'Unable to link your Google account. Please try again.'
+  }
+  if (lower.includes('unable_to_get_user_info')) {
+    return 'Could not retrieve your Google profile. Please try again.'
+  }
+  if (
+    lower.includes('session expired') ||
     lower.includes('refresh token has expired') ||
     lower.includes('invalid refresh token') ||
     lower.includes('token reuse detected')
   ) {
     return 'Your session has expired. Please sign in again.'
   }
-  if (lower.includes('current password is incorrect')) {
-    return 'Your current password is incorrect.'
-  }
-  if (lower.includes('invalid or expired reset token')) {
-    return 'This password reset link is invalid or has expired. Please request a new one.'
-  }
-  if (lower.includes('captcha verification failed')) {
-    return 'Security verification failed. Please try again.'
-  }
   if (lower.includes('validation failed')) {
     return 'Please check your input and try again.'
-  }
-  if (lower.includes('password') && lower.includes('least')) {
-    return 'Password must be at least 8 characters.'
-  }
-  if (lower.includes('invalid email')) {
-    return 'Please enter a valid email address.'
-  }
-  if (lower.includes('email is not verified')) {
-    return 'Please verify your email address before signing in.'
-  }
-  if (lower.includes('user not found')) {
-    return 'No account found with this email.'
   }
   if (
     lower.includes('too many') ||
