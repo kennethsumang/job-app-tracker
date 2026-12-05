@@ -447,7 +447,7 @@ pnpm check             # Run both lint and format with auto-fix
 | `GOOGLE_CLIENT_SECRET` | **Yes**  | —                         | Google OAuth 2.0 Web Client Secret                                                          |
 | `MAIL_HOST`            | No       | `smtp.example.com`        | SMTP server host (used for account-deletion confirmation emails)                            |
 | `MAIL_PORT`            | No       | `587`                     | SMTP server port                                                                            |
-| `MAIL_SECURE`          | No       | `false`                   | Use TLS for SMTP                                                                            |
+| `MAIL_SECURE`          | No       | `false`                   | Use implicit TLS for SMTP (e.g. port 465); when `false`, `STARTTLS` is required (TLS 1.2+)  |
 | `MAIL_USER`            | No       | `""`                      | SMTP username                                                                               |
 | `MAIL_PASSWORD`        | No       | `""`                      | SMTP password                                                                               |
 | `MAIL_FROM`            | No       | `noreply@example.com`     | From address for outgoing emails                                                            |
@@ -467,6 +467,7 @@ All environment variables are validated at application startup via `src/config/e
 - **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks.
 - **CORS** is configured per environment with explicit origins in production; Better Auth `trustedOrigins` validates redirect targets.
 - **Account deletion** (`DELETE /api/users/me`) is throttled and requires clicking a single-use 1-hour emailed confirmation link (`/api/auth/delete-user/callback`) with an active session.
+- **SMTP TLS enforcement** — outgoing SMTP connections enforce TLS 1.2+ (`tls.minVersion = 'TLSv1.2'`), using implicit TLS when `MAIL_SECURE=true` and requiring `STARTTLS` (`requireTLS: true`) when `MAIL_SECURE=false`.
 
 ---
 
