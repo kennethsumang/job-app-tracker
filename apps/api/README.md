@@ -197,7 +197,7 @@ All successful responses are wrapped in a consistent envelope:
 }
 ```
 
-This is handled automatically by the global `ResponseInterceptor`. Errors use a global `HttpExceptionFilter` that returns a standardized error format.
+This is handled automatically by the global `ResponseInterceptor`. Errors use a global `HttpExceptionFilter` that returns a standardized error format, maps Better Auth `APIError` responses to their HTTP status codes (masking `5xx` messages as `"Internal server error"`), and emits structured, redacted NestJS `Logger` output (`warn` without stack traces for `4xx`; `error` with sanitized stack traces for `5xx`, redacting SQL queries, bound parameters, and PostgreSQL `detail`/`where` fields).
 
 ### Authentication
 
