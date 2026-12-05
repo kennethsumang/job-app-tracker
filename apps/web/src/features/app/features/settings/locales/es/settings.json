@@ -33,7 +33,10 @@
     "sendingConfirmation": "Enviando…",
     "sendConfirmationEmail": "Enviar correo de confirmación",
     "verificationEmailSent": "Revisa tu correo electrónico para confirmar la eliminación de tu cuenta.",
-    "deleteFailed": "No se pudo enviar el correo de confirmación de eliminación."
+    "deleteFailed": "No se pudo enviar el correo de confirmación de eliminación.",
+    "reauthRequired": "Por tu seguridad, confirma que eres tú iniciando sesión con Google de nuevo. Volverás aquí para completar la solicitud.",
+    "reauthenticate": "Verificar con Google",
+    "reauthFailed": "No se pudo iniciar la verificación con Google. Inténtalo de nuevo."
   },
   "picker": {
     "searchPlaceholder": "Buscar…",

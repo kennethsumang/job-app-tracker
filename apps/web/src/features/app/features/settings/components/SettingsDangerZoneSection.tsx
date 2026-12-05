@@ -13,6 +13,7 @@ import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useGoogleSignIn } from '@/features/auth/hooks/use-auth'
 import { ApiError } from '@/lib/api.library'
 import { useDeleteAllUserData } from '../hooks/use-user-settings'
 
@@ -29,14 +30,34 @@ export function SettingsDangerZoneSection({
   const { t } = useTranslation('settings')
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [dialogError, setDialogError] = useState<string | null>(null)
+  const [needsReauth, setNeedsReauth] = useState(false)
   const deleteAllUserDataMutation = useDeleteAllUserData()
+  const googleSignIn = useGoogleSignIn()
 
-  const isPending = deleteAllUserDataMutation.isPending
+  const isPending = deleteAllUserDataMutation.isPending || googleSignIn.isPending
 
   /** Closes the confirmation dialog and clears any inline error. */
   function resetDialog() {
     setConfirmOpen(false)
     setDialogError(null)
+    setNeedsReauth(false)
+  }
+
+  /**
+   * Re-authenticates with Google to obtain a fresh session, then returns the
+   * user to this page so they can retry the deletion request.
+   */
+  async function handleReauthenticate() {
+    setDialogError(null)
+    const here = `${window.location.origin}${window.location.pathname}${window.location.search}`
+    try {
+      await googleSignIn.mutateAsync({
+        callbackURL: here,
+        errorCallbackURL: here,
+      })
+    } catch {
+      setDialogError(t('dangerZone.reauthFailed'))
+    }
   }
 
   /** Closes the dialog unless a request is in flight. */
@@ -48,9 +69,15 @@ export function SettingsDangerZoneSection({
   /** Requests an account-deletion confirmation email from the API. */
   async function handleDeleteAllUserData() {
     setDialogError(null)
+    setNeedsReauth(false)
     try {
       await deleteAllUserDataMutation.mutateAsync()
     } catch (error) {
+      if (error instanceof ApiError && error.status === 403) {
+        // Better Auth requires a recently created session for this action.
+        setNeedsReauth(true)
+        return
+      }
       if (error instanceof ApiError && error.status === 429) {
         // Keep the dialog open so the user sees the throttle warning.
         setDialogError(t('dangerZone.tooManyAttempts'))
@@ -105,6 +132,11 @@ export function SettingsDangerZoneSection({
             {t('dangerZone.deleteConfirmBody')}{' '}
             <strong>{t('dangerZone.deleteConfirmWarning')}</strong>
           </DialogContentText>
+          {needsReauth ? (
+            <Alert severity="warning" sx={{ mt: 2 }}>
+              {t('dangerZone.reauthRequired')}
+            </Alert>
+          ) : null}
           {dialogError ? (
             <Alert severity="error" sx={{ mt: 2 }}>
               {dialogError}
@@ -118,12 +150,14 @@ export function SettingsDangerZoneSection({
           <Button
             variant="contained"
             color="error"
-            onClick={handleDeleteAllUserData}
+            onClick={needsReauth ? handleReauthenticate : handleDeleteAllUserData}
             disabled={isPending}
           >
             {isPending
               ? t('dangerZone.sendingConfirmation')
-              : t('dangerZone.sendConfirmationEmail')}
+              : needsReauth
+                ? t('dangerZone.reauthenticate')
+                : t('dangerZone.sendConfirmationEmail')}
           </Button>
         </DialogActions>
       </Dialog>

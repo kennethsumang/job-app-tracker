@@ -33,7 +33,10 @@
     "sendingConfirmation": "Sending…",
     "sendConfirmationEmail": "Send Confirmation Email",
     "verificationEmailSent": "Check your email to confirm account deletion.",
-    "deleteFailed": "Failed to send account deletion confirmation email."
+    "deleteFailed": "Failed to send account deletion confirmation email.",
+    "reauthRequired": "For your security, please confirm it's you by signing in with Google again. You will return here to finish the request.",
+    "reauthenticate": "Verify with Google",
+    "reauthFailed": "Could not start Google verification. Please try again."
   },
   "picker": {
     "searchPlaceholder": "Search…",
