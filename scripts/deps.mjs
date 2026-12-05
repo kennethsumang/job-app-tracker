@@ -350,6 +350,124 @@ async function installFlow(ws) {
   pnpm(args);
 }
 
+async function confirmRootInstallation(ws, requested) {
+  const nonTooling = requested.filter((r) => !ROOT_TOOLING.has(r.name) && !ws.names.has(r.name));
+  console.log(
+    c.yellow('Turborepo recommends keeping only repo tooling in the root. Install app and library'),
+  );
+  console.log(
+    c.yellow('dependencies in the package that uses them: it keeps package.json honest, avoids'),
+  );
+  console.log(
+    c.yellow(
+      'cache misses for every task when the root changes, and lets `turbo prune` slim Docker images.',
+    ),
+  );
+  if (nonTooling.length) {
+    console.log(
+      c.yellow(`Not recognized as repo tooling: ${nonTooling.map((r) => r.name).join(', ')}`),
+    );
+  }
+  return confirm('Add to the root anyway?');
+}
+
+function collectExistingSpecs(ws, name) {
+  const existing = new Map();
+  for (const u of usagesOf(ws, name, VERSIONED_FIELDS)) {
+    if (NON_VERSION_PROTOCOLS.test(u.spec)) continue;
+    existing.set(u.spec, [...(existing.get(u.spec) ?? []), u.pkg.name]);
+  }
+  return existing;
+}
+
+async function resolveExternalSpec(ws, r) {
+  if (r.version) {
+    return { spec: `${r.name}@${r.version}`, newToCatalog: true };
+  }
+  if (ws.catalog.has(r.name)) {
+    console.log(
+      c.green(
+        `${r.name} is in the pnpm catalog (${ws.catalog.get(r.name)}); using "catalog:" so it stays in sync.`,
+      ),
+    );
+    return { spec: `${r.name}@catalog:`, newToCatalog: false };
+  }
+  const existing = collectExistingSpecs(ws, r.name);
+  if (!existing.size) {
+    return { spec: r.name, newToCatalog: true };
+  }
+  const pick = await select(`${r.name} is already used in this workspace. Which version?`, [
+    ...[...existing].map(([spec, users]) => ({
+      label: `Match ${spec}`,
+      value: spec,
+      hint: `used by ${users.join(', ')}`,
+    })),
+    { label: 'Latest from the registry', value: '' },
+  ]);
+  if (pick === null) return null;
+  return { spec: pick ? `${r.name}@${pick}` : r.name, newToCatalog: !pick };
+}
+
+async function resolveExternalSpecs(ws, external) {
+  const externalSpecs = [];
+  let newToCatalog = false;
+  for (const r of external) {
+    const resolved = await resolveExternalSpec(ws, r);
+    if (!resolved) return null;
+    externalSpecs.push(resolved.spec);
+    if (resolved.newToCatalog) newToCatalog = true;
+  }
+  return { externalSpecs, newToCatalog };
+}
+
+async function promptCatalogOrRangeFlags() {
+  console.log(
+    c.dim('A pnpm catalog stores one version in pnpm-workspace.yaml; packages reference it as'),
+  );
+  console.log(
+    c.dim(
+      '"catalog:", so every package stays on the same version and you upgrade it in one place.',
+    ),
+  );
+  if (await confirm('Save the new external dependencies to the catalog?', true)) {
+    return ['--save-catalog'];
+  }
+  const style = await select('Version range to save', [
+    { label: '^1.2.3', value: 'caret', hint: 'default: minor and patch updates' },
+    { label: '~1.2.3', value: 'tilde', hint: 'patch updates only' },
+    { label: '1.2.3', value: 'exact', hint: 'pinned' },
+  ]);
+  if (style === null) return null;
+  if (style === 'tilde') return ['--tilde'];
+  if (style === 'exact') return ['--save-exact'];
+  return [];
+}
+
+function buildAddCommands({
+  ws,
+  targets,
+  toRoot,
+  externalSpecs,
+  internalSpecs,
+  fieldFlag,
+  extraFlags,
+}) {
+  const members = targets.filter((t) => !t.isRoot);
+  const commands = [];
+  const scope = (pkgs, root) => (root ? ['-w'] : filterArgs(pkgs));
+  for (const [pkgs, root] of [
+    [members, false],
+    [toRoot ? [ws.root] : [], true],
+  ]) {
+    if (!pkgs.length) continue;
+    if (externalSpecs.length)
+      commands.push(['add', ...externalSpecs, fieldFlag, ...extraFlags, ...scope(pkgs, root)]);
+    if (internalSpecs.length)
+      commands.push(['add', ...internalSpecs, fieldFlag, ...scope(pkgs, root)]);
+  }
+  return commands;
+}
+
 async function addFlow(ws) {
   console.log(
     c.dim(
@@ -364,27 +482,7 @@ async function addFlow(ws) {
   if (!targets) return;
 
   const toRoot = targets.some((p) => p.isRoot);
-  if (toRoot) {
-    const nonTooling = requested.filter((r) => !ROOT_TOOLING.has(r.name) && !ws.names.has(r.name));
-    console.log(
-      c.yellow(
-        'Turborepo recommends keeping only repo tooling in the root. Install app and library',
-      ),
-    );
-    console.log(
-      c.yellow('dependencies in the package that uses them: it keeps package.json honest, avoids'),
-    );
-    console.log(
-      c.yellow(
-        'cache misses for every task when the root changes, and lets `turbo prune` slim Docker images.',
-      ),
-    );
-    if (nonTooling.length)
-      console.log(
-        c.yellow(`Not recognized as repo tooling: ${nonTooling.map((r) => r.name).join(', ')}`),
-      );
-    if (!(await confirm('Add to the root anyway?'))) return;
-  }
+  if (toRoot && !(await confirmRootInstallation(ws, requested))) return;
 
   const field = await select('Dependency type', [
     { label: 'dependencies', value: 'prod', hint: 'needed at runtime' },
@@ -406,95 +504,35 @@ async function addFlow(ws) {
 
   // Internal packages: always the workspace protocol, and never into themselves.
   const internal = requested.filter((r) => ws.names.has(r.name));
-  for (const r of internal) {
-    if (targets.some((t) => t.name === r.name)) {
-      console.log(
-        c.red(`${r.name} can't depend on itself. Remove it from the targets and try again.`),
-      );
-      return;
-    }
+  const selfDep = internal.find((r) => targets.some((t) => t.name === r.name));
+  if (selfDep) {
+    console.log(
+      c.red(`${selfDep.name} can't depend on itself. Remove it from the targets and try again.`),
+    );
+    return;
   }
   const internalSpecs = internal.map((r) => `${r.name}@workspace:*`);
 
   // External packages: reuse the catalog or an existing version where one exists.
   const external = requested.filter((r) => !ws.names.has(r.name));
-  const externalSpecs = [];
-  let newToCatalog = false;
-  for (const r of external) {
-    if (r.version) {
-      externalSpecs.push(`${r.name}@${r.version}`);
-      newToCatalog = true;
-      continue;
-    }
-    if (ws.catalog.has(r.name)) {
-      console.log(
-        c.green(
-          `${r.name} is in the pnpm catalog (${ws.catalog.get(r.name)}); using "catalog:" so it stays in sync.`,
-        ),
-      );
-      externalSpecs.push(`${r.name}@catalog:`);
-      continue;
-    }
-    const existing = new Map();
-    for (const u of usagesOf(ws, r.name, VERSIONED_FIELDS)) {
-      if (NON_VERSION_PROTOCOLS.test(u.spec)) continue;
-      existing.set(u.spec, [...(existing.get(u.spec) ?? []), u.pkg.name]);
-    }
-    if (existing.size) {
-      const pick = await select(`${r.name} is already used in this workspace. Which version?`, [
-        ...[...existing].map(([spec, users]) => ({
-          label: `Match ${spec}`,
-          value: spec,
-          hint: `used by ${users.join(', ')}`,
-        })),
-        { label: 'Latest from the registry', value: '' },
-      ]);
-      if (pick === null) return;
-      externalSpecs.push(pick ? `${r.name}@${pick}` : r.name);
-      if (!pick) newToCatalog = true;
-    } else {
-      externalSpecs.push(r.name);
-      newToCatalog = true;
-    }
+  const resolved = await resolveExternalSpecs(ws, external);
+  if (!resolved) return;
+
+  let extraFlags = [];
+  if (external.length && resolved.newToCatalog) {
+    extraFlags = await promptCatalogOrRangeFlags();
+    if (extraFlags === null) return;
   }
 
-  const extraFlags = [];
-  if (external.length && newToCatalog) {
-    console.log(
-      c.dim('A pnpm catalog stores one version in pnpm-workspace.yaml; packages reference it as'),
-    );
-    console.log(
-      c.dim(
-        '"catalog:", so every package stays on the same version and you upgrade it in one place.',
-      ),
-    );
-    if (await confirm('Save the new external dependencies to the catalog?', true)) {
-      extraFlags.push('--save-catalog');
-    } else {
-      const style = await select('Version range to save', [
-        { label: '^1.2.3', value: 'caret', hint: 'default: minor and patch updates' },
-        { label: '~1.2.3', value: 'tilde', hint: 'patch updates only' },
-        { label: '1.2.3', value: 'exact', hint: 'pinned' },
-      ]);
-      if (style === null) return;
-      if (style === 'tilde') extraFlags.push('--tilde');
-      if (style === 'exact') extraFlags.push('--save-exact');
-    }
-  }
-
-  const members = targets.filter((t) => !t.isRoot);
-  const commands = [];
-  const scope = (pkgs, root) => (root ? ['-w'] : filterArgs(pkgs));
-  for (const [pkgs, root] of [
-    [members, false],
-    [toRoot ? [ws.root] : [], true],
-  ]) {
-    if (!pkgs.length) continue;
-    if (externalSpecs.length)
-      commands.push(['add', ...externalSpecs, fieldFlag, ...extraFlags, ...scope(pkgs, root)]);
-    if (internalSpecs.length)
-      commands.push(['add', ...internalSpecs, fieldFlag, ...scope(pkgs, root)]);
-  }
+  const commands = buildAddCommands({
+    ws,
+    targets,
+    toRoot,
+    externalSpecs: resolved.externalSpecs,
+    internalSpecs,
+    fieldFlag,
+    extraFlags,
+  });
   const ok = await confirmAndRun(commands);
   if (ok && internalSpecs.length) {
     console.log(
@@ -565,20 +603,22 @@ async function updateFlow(ws) {
 // Health check
 // ---------------------------------------------------------------------------
 
-function findIssues(ws) {
-  const issues = [];
-
-  // 1. pnpm version matches packageManager.
+function checkPnpmVersion(ws) {
   const wanted = ws.root.manifest.packageManager?.match(/^pnpm@([^+]+)/)?.[1];
   const actual = spawnSync('pnpm', ['--version'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   if (wanted && actual && wanted !== actual) {
-    issues.push({
-      kind: 'pnpm',
-      text: `pnpm ${actual} is running but package.json pins pnpm@${wanted}. Run "corepack enable" so everyone uses the same version.`,
-    });
+    return [
+      {
+        kind: 'pnpm',
+        text: `pnpm ${actual} is running but package.json pins pnpm@${wanted}. Run "corepack enable" so everyone uses the same version.`,
+      },
+    ];
   }
+  return [];
+}
 
-  // 2. Root holds only repo tooling.
+function checkRootDeps(ws) {
+  const issues = [];
   for (const field of ALL_FIELDS) {
     for (const name of Object.keys(ws.root.manifest[field] ?? {})) {
       if (field !== 'devDependencies' || !ROOT_TOOLING.has(name)) {
@@ -589,8 +629,11 @@ function findIssues(ws) {
       }
     }
   }
+  return issues;
+}
 
-  // 3. Internal packages use the workspace protocol.
+function checkInternalProtocols(ws) {
+  const issues = [];
   for (const pkg of ws.packages) {
     for (const field of ALL_FIELDS) {
       for (const [name, spec] of Object.entries(pkg.manifest[field] ?? {})) {
@@ -603,18 +646,30 @@ function findIssues(ws) {
       }
     }
   }
+  return issues;
+}
 
-  // 4. Same external dependency on different versions, or bypassing the catalog.
-  const specsByDep = new Map();
-  for (const pkg of ws.packages) {
-    for (const field of VERSIONED_FIELDS) {
-      for (const [name, spec] of Object.entries(pkg.manifest[field] ?? {})) {
-        if (ws.names.has(name) || NON_VERSION_PROTOCOLS.test(spec)) continue;
-        if (!specsByDep.has(name)) specsByDep.set(name, []);
-        specsByDep.get(name).push({ pkg, field, spec });
-      }
+function addPackageExternalSpecs(pkg, ws, specsByDep) {
+  for (const field of VERSIONED_FIELDS) {
+    for (const [name, spec] of Object.entries(pkg.manifest[field] ?? {})) {
+      if (ws.names.has(name) || NON_VERSION_PROTOCOLS.test(spec)) continue;
+      if (!specsByDep.has(name)) specsByDep.set(name, []);
+      specsByDep.get(name).push({ pkg, field, spec });
     }
   }
+}
+
+function collectExternalSpecs(ws) {
+  const specsByDep = new Map();
+  for (const pkg of ws.packages) {
+    addPackageExternalSpecs(pkg, ws, specsByDep);
+  }
+  return specsByDep;
+}
+
+function checkExternalVersions(ws) {
+  const issues = [];
+  const specsByDep = collectExternalSpecs(ws);
   for (const [name, usages] of [...specsByDep].sort(([a], [b]) => a.localeCompare(b))) {
     const distinct = new Set(usages.map((u) => u.spec));
     if (ws.catalog.has(name)) {
@@ -636,8 +691,11 @@ function findIssues(ws) {
       });
     }
   }
+  return issues;
+}
 
-  // 5. Catalog entries nothing references any more.
+function checkUnusedCatalogEntries(ws) {
+  const issues = [];
   for (const name of ws.catalog.keys()) {
     if (!usagesOf(ws, name).some((u) => u.spec.startsWith('catalog:'))) {
       issues.push({
@@ -647,6 +705,16 @@ function findIssues(ws) {
     }
   }
   return issues;
+}
+
+function findIssues(ws) {
+  return [
+    ...checkPnpmVersion(ws),
+    ...checkRootDeps(ws),
+    ...checkInternalProtocols(ws),
+    ...checkExternalVersions(ws),
+    ...checkUnusedCatalogEntries(ws),
+  ];
 }
 
 function printIssues(issues) {
@@ -691,38 +759,26 @@ async function checkFlow(ws) {
   }
 }
 
-async function alignVersions(ws, issues) {
-  const catalogEntries = new Map();
-  const edits = []; // { pkg, field, name }
+async function pickAlignedVersion(issue) {
+  const specs = [...new Set(issue.usages.map((u) => u.spec))];
+  return select(`Which version should every package use for ${issue.dep}?`, [
+    ...specs.map((s) => ({
+      label: s,
+      value: s,
+      hint: issue.usages
+        .filter((u) => u.spec === s)
+        .map((u) => (u.pkg.isRoot ? 'root' : u.pkg.name))
+        .join(', '),
+    })),
+    {
+      label: 'Skip this one',
+      value: 'skip',
+      hint: 'e.g. a package needs a different major on purpose',
+    },
+  ]);
+}
 
-  for (const issue of issues) {
-    let version = ws.catalog.get(issue.dep);
-    if (!version) {
-      const specs = [...new Set(issue.usages.map((u) => u.spec))];
-      const pick = await select(`Which version should every package use for ${issue.dep}?`, [
-        ...specs.map((s) => ({
-          label: s,
-          value: s,
-          hint: issue.usages
-            .filter((u) => u.spec === s)
-            .map((u) => (u.pkg.isRoot ? 'root' : u.pkg.name))
-            .join(', '),
-        })),
-        {
-          label: 'Skip this one',
-          value: 'skip',
-          hint: 'e.g. a package needs a different major on purpose',
-        },
-      ]);
-      if (pick === null) return;
-      if (pick === 'skip') continue;
-      version = pick;
-      catalogEntries.set(issue.dep, version);
-    }
-    for (const u of issue.usages) edits.push({ pkg: u.pkg, field: u.field, name: issue.dep });
-  }
-  if (!edits.length) return;
-
+async function applyAlignmentEdits(catalogEntries, edits) {
   console.log(`\n${c.bold('Planned changes:')}`);
   for (const [name, version] of catalogEntries)
     console.log(`  pnpm-workspace.yaml  catalog: ${name}: ${version}`);
@@ -738,6 +794,24 @@ async function alignVersions(ws, issues) {
   }
   for (const pkg of touched) writeJsonPreservingIndent(pkg.manifestPath, pkg.manifest);
   pnpm(['install']);
+}
+
+async function alignVersions(ws, issues) {
+  const catalogEntries = new Map();
+  const edits = []; // { pkg, field, name }
+
+  for (const issue of issues) {
+    if (!ws.catalog.has(issue.dep)) {
+      const pick = await pickAlignedVersion(issue);
+      if (pick === null) return;
+      if (pick === 'skip') continue;
+      catalogEntries.set(issue.dep, pick);
+    }
+    for (const u of issue.usages) edits.push({ pkg: u.pkg, field: u.field, name: issue.dep });
+  }
+  if (!edits.length) return;
+
+  await applyAlignmentEdits(catalogEntries, edits);
 }
 
 // ---------------------------------------------------------------------------

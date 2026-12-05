@@ -355,6 +355,18 @@ function unwrapEnvelope<T>(body: unknown): T {
   return body as T
 }
 
+function prepareRequestBody(
+  body: unknown,
+  method: string,
+  headers: Headers,
+): BodyInit | undefined {
+  if (body === undefined || body === null || method === 'GET') return undefined
+  if (isNativeBody(body)) return body
+  if (!headers.has('Content-Type'))
+    headers.set('Content-Type', 'application/json')
+  return JSON.stringify(body)
+}
+
 /**
  * Creates an API client. Most callers should use the shared `api` instance
  * exported at the bottom of this file; create a client explicitly when a
@@ -386,17 +398,7 @@ export function createApiClient(config: ApiClientConfig = {}): ApiClient {
     if (!requestHeaders.has('Accept'))
       requestHeaders.set('Accept', 'application/json')
 
-    let payload: BodyInit | undefined
-    if (body !== undefined && body !== null && method !== 'GET') {
-      if (isNativeBody(body)) {
-        payload = body
-      } else {
-        if (!requestHeaders.has('Content-Type'))
-          requestHeaders.set('Content-Type', 'application/json')
-        payload = JSON.stringify(body)
-      }
-    }
-
+    const payload = prepareRequestBody(body, method, requestHeaders)
     const timeout = withTimeout(signal, timeoutMs)
 
     let response: Response

@@ -34,7 +34,8 @@ export function SettingsDangerZoneSection({
   const deleteAllUserDataMutation = useDeleteAllUserData()
   const googleSignIn = useGoogleSignIn()
 
-  const isPending = deleteAllUserDataMutation.isPending || googleSignIn.isPending
+  const isPending =
+    deleteAllUserDataMutation.isPending || googleSignIn.isPending
 
   /** Closes the confirmation dialog and clears any inline error. */
   function resetDialog() {
@@ -150,7 +151,9 @@ export function SettingsDangerZoneSection({
           <Button
             variant="contained"
             color="error"
-            onClick={needsReauth ? handleReauthenticate : handleDeleteAllUserData}
+            onClick={
+              needsReauth ? handleReauthenticate : handleDeleteAllUserData
+            }
             disabled={isPending}
           >
             {isPending

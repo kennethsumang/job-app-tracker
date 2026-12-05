@@ -13,8 +13,14 @@ import type {
 } from '../services/applications.service'
 import { ApplicationCard } from './ApplicationCard'
 
-/** Number of skeleton cards rendered while the first page loads. */
-const SKELETON_COUNT = 5
+/** Stable keys for skeleton cards rendered while the first page loads. */
+const SKELETON_KEYS = [
+  'skeleton-1',
+  'skeleton-2',
+  'skeleton-3',
+  'skeleton-4',
+  'skeleton-5',
+] as const
 
 /** Props for {@link ApplicationsList}. */
 interface ApplicationsListProps {
@@ -59,9 +65,8 @@ export function ApplicationsList({
         aria-busy="true"
         aria-label={t('list.loading')}
       >
-        {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-          // Skeleton placeholders are static, so the index is a stable key.
-          <Skeleton key={index} variant="rounded" height={120} />
+        {SKELETON_KEYS.map((key) => (
+          <Skeleton key={key} variant="rounded" height={120} />
         ))}
       </Box>
     )

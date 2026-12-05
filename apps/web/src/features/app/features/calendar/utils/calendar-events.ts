@@ -23,6 +23,75 @@ export interface CalendarEventLabels {
   unknown: string
 }
 
+function buildInterviewEvent(
+  interview: JobApplicationInterview,
+  appMap: ReadonlyMap<string, JobApplication>,
+  deviceTimezone: string,
+  labels: CalendarEventLabels,
+): EventInput | null {
+  if (!interview.scheduledAt) return null
+
+  const application = appMap.get(interview.applicationId)
+  // Only skip when the application is explicitly soft-deleted (not when it is
+  // simply outside the current date-range filter for applications).
+  if (application?.deletedAt) return null
+
+  const interviewTimezone = interview.timezone ?? deviceTimezone
+  const localStart = dayjs
+    .utc(interview.scheduledAt)
+    .tz(interviewTimezone)
+    .format()
+  const companyName = application?.companyName ?? labels.unknown
+
+  const props: CalendarEventExtendedProps = {
+    kind: 'interview',
+    applicationId: interview.applicationId,
+    companyName,
+    positionTitle: application?.positionTitle ?? labels.unknown,
+    interviewId: interview.id,
+    interviewType: interview.type,
+    scheduledAt: interview.scheduledAt,
+    location: interview.location,
+    interviewNotes: interview.notes,
+  }
+
+  return {
+    id: `interview-${interview.id}`,
+    title: `${labels.interviewType(interview.type)} · ${companyName}`,
+    start: localStart,
+    backgroundColor: INTERVIEW_EVENT_COLOR,
+    borderColor: INTERVIEW_EVENT_COLOR,
+    extendedProps: props,
+  }
+}
+
+function buildAppliedEvent(
+  application: JobApplication,
+  labels: CalendarEventLabels,
+): EventInput | null {
+  // appliedAt is populated by the API when appliedFrom/appliedTo/timezone
+  // query params are sent. Fall back to createdAt when it is unavailable.
+  const appliedDate = application.appliedAt ?? application.createdAt
+  if (!appliedDate || application.deletedAt) return null
+
+  const props: CalendarEventExtendedProps = {
+    kind: 'applied',
+    applicationId: application.id,
+    companyName: application.companyName,
+    positionTitle: application.positionTitle,
+  }
+
+  return {
+    id: `applied-${application.id}`,
+    title: `${labels.applied} · ${application.companyName}`,
+    start: appliedDate,
+    allDay: true,
+    backgroundColor: APPLIED_EVENT_COLOR,
+    borderColor: APPLIED_EVENT_COLOR,
+    extendedProps: props,
+  }
+}
+
 /**
  * Builds FullCalendar events from interviews and applications.
  *
@@ -48,65 +117,13 @@ export function buildCalendarEvents(
   const events: EventInput[] = []
 
   for (const interview of interviews ?? []) {
-    if (!interview.scheduledAt) continue
-
-    const application = appMap.get(interview.applicationId)
-    // Only skip when the application is explicitly soft-deleted (not when it is
-    // simply outside the current date-range filter for applications).
-    if (application?.deletedAt) continue
-
-    const interviewTimezone = interview.timezone ?? deviceTimezone
-    const localStart = dayjs
-      .utc(interview.scheduledAt)
-      .tz(interviewTimezone)
-      .format()
-
-    const props: CalendarEventExtendedProps = {
-      kind: 'interview',
-      applicationId: interview.applicationId,
-      companyName: application?.companyName ?? labels.unknown,
-      positionTitle: application?.positionTitle ?? labels.unknown,
-      interviewId: interview.id,
-      interviewType: interview.type,
-      scheduledAt: interview.scheduledAt,
-      location: interview.location,
-      interviewNotes: interview.notes,
-    }
-
-    events.push({
-      id: `interview-${interview.id}`,
-      title: `${labels.interviewType(interview.type)} · ${
-        application?.companyName ?? labels.unknown
-      }`,
-      start: localStart,
-      backgroundColor: INTERVIEW_EVENT_COLOR,
-      borderColor: INTERVIEW_EVENT_COLOR,
-      extendedProps: props,
-    })
+    const event = buildInterviewEvent(interview, appMap, deviceTimezone, labels)
+    if (event) events.push(event)
   }
 
   for (const application of applications ?? []) {
-    // appliedAt is populated by the API when appliedFrom/appliedTo/timezone
-    // query params are sent. Fall back to createdAt when it is unavailable.
-    const appliedDate = application.appliedAt ?? application.createdAt
-    if (!appliedDate || application.deletedAt) continue
-
-    const props: CalendarEventExtendedProps = {
-      kind: 'applied',
-      applicationId: application.id,
-      companyName: application.companyName,
-      positionTitle: application.positionTitle,
-    }
-
-    events.push({
-      id: `applied-${application.id}`,
-      title: `${labels.applied} · ${application.companyName}`,
-      start: appliedDate,
-      allDay: true,
-      backgroundColor: APPLIED_EVENT_COLOR,
-      borderColor: APPLIED_EVENT_COLOR,
-      extendedProps: props,
-    })
+    const event = buildAppliedEvent(application, labels)
+    if (event) events.push(event)
   }
 
   return events

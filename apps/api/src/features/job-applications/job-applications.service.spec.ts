@@ -480,6 +480,7 @@ describe('JobApplicationsService', () => {
   // -------------------------------------------------------------------------
   describe('updateApplication', () => {
     let mock: ReturnType<typeof createMockDb>;
+    let getCurrentStatusSpy: jest.SpyInstance;
 
     beforeEach(async () => {
       jest.clearAllMocks();
@@ -491,7 +492,7 @@ describe('JobApplicationsService', () => {
 
       service = module.get<JobApplicationsService>(JobApplicationsService);
 
-      jest.spyOn(service as any, 'getCurrentStatus').mockResolvedValue('APPLIED');
+      getCurrentStatusSpy = jest.spyOn(service as any, 'getCurrentStatus').mockResolvedValue('APPLIED');
 
       // Ownership lookup finds the application by default
       mock.data.where.mockResolvedValue([{ id: mockApplicationId }]);
@@ -547,7 +548,7 @@ describe('JobApplicationsService', () => {
     });
 
     it('should not record a changelog when the status is unchanged', async () => {
-      (service['getCurrentStatus'] as jest.Mock).mockResolvedValue('INTERVIEW');
+      getCurrentStatusSpy.mockResolvedValue('INTERVIEW');
 
       await service.updateApplication(mockUserId, mockApplicationId, { status: 'INTERVIEW' });
 
@@ -588,6 +589,7 @@ describe('JobApplicationsService', () => {
   // -------------------------------------------------------------------------
   describe('updateStatus', () => {
     let mock: ReturnType<typeof createMockDb>;
+    let getCurrentStatusSpy: jest.SpyInstance;
 
     beforeEach(async () => {
       jest.clearAllMocks();
@@ -599,7 +601,7 @@ describe('JobApplicationsService', () => {
 
       service = module.get<JobApplicationsService>(JobApplicationsService);
 
-      jest.spyOn(service as any, 'getCurrentStatus').mockResolvedValue('APPLIED');
+      getCurrentStatusSpy = jest.spyOn(service as any, 'getCurrentStatus').mockResolvedValue('APPLIED');
 
       mock.data.where.mockResolvedValue([{ id: mockApplicationId }]);
       mock.update.returning.mockResolvedValue([makeMockApplication()]);
@@ -626,7 +628,7 @@ describe('JobApplicationsService', () => {
     });
 
     it('should set rejectedAt when transitioning to REJECTED', async () => {
-      (service['getCurrentStatus'] as jest.Mock)
+      getCurrentStatusSpy
         .mockResolvedValueOnce('INTERVIEW') // status before the change
         .mockResolvedValueOnce('REJECTED'); // latest status read back from the changelog
 
@@ -647,7 +649,7 @@ describe('JobApplicationsService', () => {
     });
 
     it('should clear rejectedAt when transitioning away from REJECTED', async () => {
-      (service['getCurrentStatus'] as jest.Mock)
+      getCurrentStatusSpy
         .mockResolvedValueOnce('REJECTED') // status before the change
         .mockResolvedValueOnce('APPLIED'); // latest status read back from the changelog
 
@@ -664,7 +666,7 @@ describe('JobApplicationsService', () => {
       // The caller requests INTERVIEW, but the authoritative latest changelog
       // entry (read back after the insert) is SCREENING — e.g. the requests
       // arriving out of order. The row must mirror the changelog.
-      (service['getCurrentStatus'] as jest.Mock).mockResolvedValueOnce('APPLIED').mockResolvedValueOnce('SCREENING');
+      getCurrentStatusSpy.mockResolvedValueOnce('APPLIED').mockResolvedValueOnce('SCREENING');
 
       await service.updateStatus(mockUserId, mockApplicationId, 'INTERVIEW');
 
@@ -674,7 +676,7 @@ describe('JobApplicationsService', () => {
     it('should not let a backdated change override the current status column', async () => {
       // Current status is INTERVIEW; the caller backdates an APPLIED change, so
       // the latest status read back from the changelog is still INTERVIEW.
-      (service['getCurrentStatus'] as jest.Mock).mockResolvedValueOnce('INTERVIEW').mockResolvedValueOnce('INTERVIEW');
+      getCurrentStatusSpy.mockResolvedValueOnce('INTERVIEW').mockResolvedValueOnce('INTERVIEW');
 
       await service.updateStatus(mockUserId, mockApplicationId, 'APPLIED', '2025-01-01T00:00:00.000Z');
 
@@ -741,7 +743,7 @@ describe('JobApplicationsService', () => {
         mock.data.where.mockResolvedValue([{ id: mockApplicationId }]);
         mock.update.returning.mockResolvedValue([makeMockApplication({ status: status as ApplicationStatus })]);
         mock.insert.values.mockResolvedValue(undefined);
-        (service['getCurrentStatus'] as jest.Mock).mockResolvedValue('APPLIED');
+        getCurrentStatusSpy.mockResolvedValue('APPLIED');
 
         const result = await service.updateStatus(mockUserId, mockApplicationId, status as ApplicationStatus);
         expect(result.status).toBe(status);
@@ -917,49 +919,52 @@ describe('JobApplicationsService', () => {
   // toUtcDate (private helper — timezone → UTC conversion)
   // -------------------------------------------------------------------------
   describe('toUtcDate', () => {
+    const toUtcDate = (dateStr: string, timezone: string): Date =>
+      (service as unknown as { toUtcDate: (d: string, tz: string) => Date }).toUtcDate(dateStr, timezone);
+
     it('should convert EDT (UTC-4) date to UTC', () => {
       // July 1, 2026 midnight in America/New_York → 04:00 UTC
-      const result = service['toUtcDate']('2026-07-01T00:00:00', 'America/New_York');
+      const result = toUtcDate('2026-07-01T00:00:00', 'America/New_York');
       expect(result.toISOString()).toBe('2026-07-01T04:00:00.000Z');
     });
 
     it('should convert EST (UTC-5) date to UTC', () => {
       // January 15, 2026 midnight in America/New_York → 05:00 UTC
-      const result = service['toUtcDate']('2026-01-15T00:00:00', 'America/New_York');
+      const result = toUtcDate('2026-01-15T00:00:00', 'America/New_York');
       expect(result.toISOString()).toBe('2026-01-15T05:00:00.000Z');
     });
 
     it('should convert JST (UTC+9) date to UTC', () => {
       // July 1, 2026 midnight in Asia/Tokyo → 15:00 previous day UTC
-      const result = service['toUtcDate']('2026-07-01T00:00:00', 'Asia/Tokyo');
+      const result = toUtcDate('2026-07-01T00:00:00', 'Asia/Tokyo');
       expect(result.toISOString()).toBe('2026-06-30T15:00:00.000Z');
     });
 
     it('should accept date-only strings (no time component)', () => {
-      const result = service['toUtcDate']('2026-07-01', 'America/New_York');
+      const result = toUtcDate('2026-07-01', 'America/New_York');
       expect(result.toISOString()).toBe('2026-07-01T04:00:00.000Z');
     });
 
     it('should handle a positive fractional-hour offset (e.g. Asia/Kolkata UTC+5:30)', () => {
-      const result = service['toUtcDate']('2026-07-01T00:00:00', 'Asia/Kolkata');
+      const result = toUtcDate('2026-07-01T00:00:00', 'Asia/Kolkata');
       // 00:00 in India (UTC+5:30) → 18:30 previous day UTC
       expect(result.toISOString()).toBe('2026-06-30T18:30:00.000Z');
     });
 
     it('should strip an existing Z suffix before converting', () => {
       // Z-suffixed input should be treated the same as a naive datetime
-      const result = service['toUtcDate']('2026-07-01T00:00:00Z', 'America/New_York');
+      const result = toUtcDate('2026-07-01T00:00:00Z', 'America/New_York');
       expect(result.toISOString()).toBe('2026-07-01T04:00:00.000Z');
     });
 
     it('should strip an existing numeric offset (+05:30) before converting', () => {
-      const result = service['toUtcDate']('2026-07-01T00:00:00+05:30', 'America/New_York');
+      const result = toUtcDate('2026-07-01T00:00:00+05:30', 'America/New_York');
       expect(result.toISOString()).toBe('2026-07-01T04:00:00.000Z');
     });
 
     it('should throw for a completely invalid date string', () => {
       expect(() => {
-        service['toUtcDate']('not-a-date', 'America/New_York');
+        toUtcDate('not-a-date', 'America/New_York');
       }).toThrow('Invalid date string');
     });
   });
