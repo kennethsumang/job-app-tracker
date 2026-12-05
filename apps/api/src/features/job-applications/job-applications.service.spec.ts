@@ -1,4 +1,6 @@
+import { BadRequestException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { PgDialect } from 'drizzle-orm/pg-core';
 import { DrizzleService } from '../../db/drizzle.service';
 import { jobApplications, statusChangelogs } from '../../db/schema';
 import type { CreateApplicationDto } from './dto/create-application.dto';
@@ -213,6 +215,25 @@ describe('JobApplicationsService', () => {
       expect(result.count).toBe(0);
     });
 
+    it('should escape LIKE wildcards (%, _, \\) in search term', async () => {
+      mock.count.where.mockResolvedValue([{ count: 0 }]);
+      mock.data.where.mockReturnValue({ orderBy: mock.data.orderBy });
+      mock.data.orderBy.mockReturnValue({ limit: mock.data.limit });
+      mock.data.limit.mockReturnValue({ offset: mock.data.offset });
+      mock.data.offset.mockResolvedValue([]);
+
+      await service.listApplications(mockUserId, {
+        search: '100%_a\\b',
+        page: 1,
+        limit: 10,
+      });
+
+      const dialect = new PgDialect();
+      const { sql, params } = dialect.sqlToQuery(mock.count.where.mock.calls[0][0]);
+      expect(sql).toContain("escape '\\'");
+      expect(params).toContain('%100\\%\\_a\\\\b%');
+    });
+
     it('should include deleted records when showDeleted is true', async () => {
       mock.count.where.mockResolvedValue([{ count: 2 }]);
       mock.data.where.mockReturnValue({ orderBy: mock.data.orderBy });
@@ -365,6 +386,17 @@ describe('JobApplicationsService', () => {
       mock.data.where.mockResolvedValue([]);
 
       await expect(service.getApplication(mockUserId, 'nonexistent')).rejects.toThrow('Application not found');
+    });
+
+    it('should exclude soft-deleted applications when fetching by ID', async () => {
+      mock.data.where.mockResolvedValue([makeMockApplication()]);
+      mock.changelog.where.mockResolvedValue([{ changedAt: null }]);
+
+      await service.getApplication(mockUserId, mockApplicationId);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mock.data.where.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
   });
 
@@ -519,6 +551,34 @@ describe('JobApplicationsService', () => {
       expect(mock.update.update).toHaveBeenCalledWith(jobApplications);
     });
 
+    it('should exclude soft-deleted applications in ownership check and update query', async () => {
+      await service.updateApplication(mockUserId, mockApplicationId, { companyName: 'Updated Corp' });
+
+      const dialect = new PgDialect();
+      const selectWhereSql = dialect.sqlToQuery(mock.data.where.mock.calls[0][0]).sql;
+      const updateWhereSql = dialect.sqlToQuery(mock.update.where.mock.calls[0][0]).sql;
+      expect(selectWhereSql).toContain('"job_applications"."deleted_at" is null');
+      expect(updateWhereSql).toContain('"job_applications"."deleted_at" is null');
+    });
+
+    it('should throw BadRequestException when partial update makes salaryMin exceed existing salaryMax', async () => {
+      mock.data.where.mockResolvedValueOnce([{ id: mockApplicationId, salaryMin: 80_000, salaryMax: 120_000 }]);
+
+      await expect(service.updateApplication(mockUserId, mockApplicationId, { salaryMin: 150_000 })).rejects.toThrow(
+        BadRequestException,
+      );
+      expect(mock.db.transaction).not.toHaveBeenCalled();
+    });
+
+    it('should throw BadRequestException when partial update makes salaryMax less than existing salaryMin', async () => {
+      mock.data.where.mockResolvedValueOnce([{ id: mockApplicationId, salaryMin: 80_000, salaryMax: 120_000 }]);
+
+      await expect(service.updateApplication(mockUserId, mockApplicationId, { salaryMax: 50_000 })).rejects.toThrow(
+        BadRequestException,
+      );
+      expect(mock.db.transaction).not.toHaveBeenCalled();
+    });
+
     it('should propagate NotFoundException from inside the transaction so it rolls back', async () => {
       mock.update.returning.mockResolvedValueOnce([]);
 
@@ -625,6 +685,16 @@ describe('JobApplicationsService', () => {
       });
 
       expect(result).toEqual(makeMockApplication());
+    });
+
+    it('should exclude soft-deleted applications in ownership check and status update', async () => {
+      await service.updateStatus(mockUserId, mockApplicationId, 'INTERVIEW');
+
+      const dialect = new PgDialect();
+      const selectWhereSql = dialect.sqlToQuery(mock.data.where.mock.calls[0][0]).sql;
+      const updateWhereSql = dialect.sqlToQuery(mock.update.where.mock.calls[0][0]).sql;
+      expect(selectWhereSql).toContain('"job_applications"."deleted_at" is null');
+      expect(updateWhereSql).toContain('"job_applications"."deleted_at" is null');
     });
 
     it('should set rejectedAt when transitioning to REJECTED', async () => {
