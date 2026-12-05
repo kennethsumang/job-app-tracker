@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { and, desc, eq } from 'drizzle-orm';
+import { and, desc, eq, isNull } from 'drizzle-orm';
 import { DrizzleService } from '../../../db/drizzle.service';
 import { applicationNotes, jobApplications } from '../../../db/schema';
 import type { CreateNoteDto } from './dto/create-note.dto';
@@ -21,7 +21,13 @@ export class ApplicationNotesService {
       })
       .from(applicationNotes)
       .innerJoin(jobApplications, eq(applicationNotes.applicationId, jobApplications.id))
-      .where(and(eq(applicationNotes.applicationId, applicationId), eq(jobApplications.userId, userId)))
+      .where(
+        and(
+          eq(applicationNotes.applicationId, applicationId),
+          eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
+        ),
+      )
       .orderBy(desc(applicationNotes.createdAt));
   }
 
@@ -29,7 +35,13 @@ export class ApplicationNotesService {
     const [application] = await this.drizzleService.db
       .select({ id: jobApplications.id })
       .from(jobApplications)
-      .where(and(eq(jobApplications.id, applicationId), eq(jobApplications.userId, userId)))
+      .where(
+        and(
+          eq(jobApplications.id, applicationId),
+          eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
+        ),
+      )
       .limit(1);
 
     if (!application) {
@@ -81,6 +93,7 @@ export class ApplicationNotesService {
           eq(applicationNotes.id, noteId),
           eq(applicationNotes.applicationId, applicationId),
           eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
         ),
       )
       .limit(1);

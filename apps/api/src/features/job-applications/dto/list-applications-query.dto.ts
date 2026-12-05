@@ -1,6 +1,17 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { ArrayMaxSize, IsArray, IsBoolean, IsEnum, IsInt, IsISO8601, IsOptional, IsString, Min } from 'class-validator';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsBoolean,
+  IsEnum,
+  IsInt,
+  IsISO8601,
+  IsOptional,
+  IsString,
+  MaxLength,
+  Min,
+} from 'class-validator';
 import { IsIanaTimezone } from '../../../common/validators/is-iana-timezone.validator';
 import type { ApplicationStatus } from '../types';
 
@@ -18,9 +29,13 @@ const APPLICATION_STATUSES: ApplicationStatus[] = [
 ];
 
 export class ListApplicationsQueryDto {
-  @ApiPropertyOptional({ description: 'Case-insensitive partial match on companyName and positionTitle' })
+  @ApiPropertyOptional({
+    description: 'Case-insensitive partial match on companyName and positionTitle',
+    maxLength: 200,
+  })
   @IsOptional()
   @IsString()
+  @MaxLength(200)
   search?: string;
 
   @ApiPropertyOptional({

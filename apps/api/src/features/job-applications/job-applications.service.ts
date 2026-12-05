@@ -36,9 +36,10 @@ export class JobApplicationsService {
 
     // Case-insensitive search on company name and position title
     if (search) {
-      const pattern = `%${search}%`;
+      const escaped = this.escapeLikePattern(search);
+      const pattern = `%${escaped}%`;
       conditions.push(
-        sql`(${jobApplications.companyName} ilike ${pattern} or ${jobApplications.positionTitle} ilike ${pattern})`,
+        sql`(${jobApplications.companyName} ilike ${pattern} escape '\\' or ${jobApplications.positionTitle} ilike ${pattern} escape '\\')`,
       );
     }
 
@@ -114,7 +115,7 @@ export class JobApplicationsService {
     const [application] = await db
       .select()
       .from(jobApplications)
-      .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId)));
+      .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId), isNull(jobApplications.deletedAt)));
 
     if (!application) {
       throw new NotFoundException('Application not found');
@@ -170,14 +171,29 @@ export class JobApplicationsService {
     const setValues: Record<string, unknown> = { ...rest, updatedAt: new Date() };
 
     // Verify ownership before any write so another user's application (or a
-    // non-existent ID) can never receive a changelog entry.
+    // non-existent / soft-deleted ID) can never receive a changelog entry.
     const [existing] = await db
-      .select({ id: jobApplications.id })
+      .select({
+        id: jobApplications.id,
+        salaryMin: jobApplications.salaryMin,
+        salaryMax: jobApplications.salaryMax,
+      })
       .from(jobApplications)
-      .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId)));
+      .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId), isNull(jobApplications.deletedAt)));
 
     if (!existing) {
       throw new NotFoundException('Application not found');
+    }
+
+    // Cross-check salaryMin <= salaryMax against the stored bounds for partial updates
+    const effectiveSalaryMin = dto.salaryMin !== undefined ? dto.salaryMin : existing.salaryMin;
+    const effectiveSalaryMax = dto.salaryMax !== undefined ? dto.salaryMax : existing.salaryMax;
+    if (
+      typeof effectiveSalaryMin === 'number' &&
+      typeof effectiveSalaryMax === 'number' &&
+      effectiveSalaryMin > effectiveSalaryMax
+    ) {
+      throw new BadRequestException('salaryMin must not exceed salaryMax');
     }
 
     // The changelog insert and the row update succeed or fail together
@@ -198,7 +214,7 @@ export class JobApplicationsService {
       const [updated] = await tx
         .update(jobApplications)
         .set(setValues)
-        .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId)))
+        .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId), isNull(jobApplications.deletedAt)))
         .returning();
 
       // Throwing rolls back the changelog insert (e.g. concurrent delete)
@@ -230,11 +246,11 @@ export class JobApplicationsService {
       }
     }
 
-    // Verify the application exists and belongs to the user
+    // Verify the application exists, belongs to the user, and is not soft-deleted
     const [existing] = await db
       .select({ id: jobApplications.id })
       .from(jobApplications)
-      .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId)));
+      .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId), isNull(jobApplications.deletedAt)));
 
     if (!existing) {
       throw new NotFoundException('Application not found');
@@ -268,7 +284,7 @@ export class JobApplicationsService {
         rejectedAt,
         updatedAt: sql`now()`,
       })
-      .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId)))
+      .where(and(eq(jobApplications.id, id), eq(jobApplications.userId, userId), isNull(jobApplications.deletedAt)))
       .returning();
 
     return updated;
@@ -326,6 +342,14 @@ export class JobApplicationsService {
     // For timezone ahead of UTC (e.g. GMT+9, offset=540):
     //   UTC = local - 540 → correct
     return new Date(sample.getTime() - offsetMinutes * 60 * 1000);
+  }
+
+  /**
+   * Escape PostgreSQL `LIKE` / `ILIKE` special characters (`\`, `%`, `_`) so
+   * user-provided search text is matched literally.
+   */
+  private escapeLikePattern(term: string): string {
+    return term.replace(/[\\%_]/g, '\\$&');
   }
 
   /**

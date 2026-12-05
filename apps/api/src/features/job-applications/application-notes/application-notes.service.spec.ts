@@ -1,5 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { PgDialect } from 'drizzle-orm/pg-core';
 import { DrizzleService } from '../../../db/drizzle.service';
 import { applicationNotes, jobApplications } from '../../../db/schema';
 import { ApplicationNotesService } from './application-notes.service';
@@ -80,13 +81,14 @@ describe('ApplicationNotesService', () => {
       expect(result).toEqual([]);
     });
 
-    it('should exclude soft-deleted notes from the query', async () => {
+    it('should exclude soft-deleted applications from the query', async () => {
       mockOrderBy.mockResolvedValue([]);
 
       await service.getApplicationNotes(mockUserId, mockApplicationId);
 
-      expect(mockWhere).toHaveBeenCalledTimes(1);
-      expect(mockWhere.mock.calls[0][0]).toBeDefined();
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
   });
 
@@ -143,6 +145,14 @@ describe('ApplicationNotesService', () => {
 
       await expect(service.createNote(mockUserId, 'non-existent-app', validDto)).rejects.toThrow(NotFoundException);
       expect(mockInsert).not.toHaveBeenCalled();
+    });
+
+    it('should exclude soft-deleted applications in ownership check', async () => {
+      await service.createNote(mockUserId, mockApplicationId, validDto);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
   });
 
@@ -219,6 +229,14 @@ describe('ApplicationNotesService', () => {
       expect(setArg.content).toBeUndefined();
       expect(setArg.updatedAt).toEqual(expect.any(Date));
     });
+
+    it('should exclude soft-deleted applications in ownership check', async () => {
+      await service.updateNote(mockUserId, mockApplicationId, mockNoteId, { content: updatedContent });
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
+    });
   });
 
   // -------------------------------------------------------------------------
@@ -271,6 +289,14 @@ describe('ApplicationNotesService', () => {
         NotFoundException,
       );
       expect(mockDelete).not.toHaveBeenCalled();
+    });
+
+    it('should exclude soft-deleted applications in ownership check', async () => {
+      await service.deleteNote(mockUserId, mockApplicationId, mockNoteId);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
   });
 });

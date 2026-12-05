@@ -143,7 +143,8 @@ apps/api/
 │   ├── common/                 # Shared infrastructure
 │   │   ├── filters/            # Global HTTP exception filter
 │   │   ├── interceptors/       # Response wrapping interceptor
-│   │   ├── validators/         # Custom class-validator decorators (IANA timezone)
+│   │   ├── security/           # Helmet global defaults & /docs-scoped CSP
+│   │   ├── validators/         # Custom class-validator decorators (IANA timezone, numeric bounds)
 │   │   └── timezone-utils.ts
 │   ├── config/                 # Environment validation
 │   │   └── env.validation.ts
@@ -464,8 +465,9 @@ All environment variables are validated at application startup via `src/config/e
 - **Sessions are DB-backed and revocable** — signing out invalidates the session immediately.
 - **`BETTER_AUTH_SECRET`** is validated at startup (≥ 32 chars) and used for signing/encryption.
 - **Rate limiting** on auth endpoints (Better Auth built-in) plus the global `ThrottlerGuard` for feature routes.
-- **Helmet** sets secure HTTP headers.
-- **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks, validates `statuses` query filters against the `ApplicationStatus` enum (capped to the enum size), and validates all `timezone` parameters as valid IANA timezones via `@IsIanaTimezone()`.
+- **Helmet** sets strict default HTTP security headers globally (`script-src 'self'`); the relaxed CSP needed by Scalar is scoped exclusively to `/docs` outside production.
+- **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks, validates `statuses` query filters against the `ApplicationStatus` enum (capped to the enum size), caps `search` queries at 200 characters (with `\`, `%`, `_` escaped before `ILIKE`), validates salary bounds (`0` to `2,147,483,647`, `salaryMin <= salaryMax`, ISO 4217 `salaryCurrency`), and validates all `timezone` parameters as valid IANA timezones via `@IsIanaTimezone()`.
+- **Soft-delete isolation** — trashed job applications (`deletedAt IS NOT NULL`) are excluded from single-record reads, mutations, notes, status changelogs, and interview listings; they are only accessible via `showDeleted=true`, restore, and permanent-delete endpoints.
 - **CORS** is configured per environment with explicit origins in production; Better Auth `trustedOrigins` validates redirect targets.
 - **Account deletion** (`DELETE /api/users/me`) is throttled and requires clicking a single-use 1-hour emailed confirmation link (`/api/auth/delete-user/callback`) with an active session.
 - **SMTP TLS enforcement** — outgoing SMTP connections enforce TLS 1.2+ (`tls.minVersion = 'TLSv1.2'`), using implicit TLS when `MAIL_SECURE=true` and requiring `STARTTLS` (`requireTLS: true`) when `MAIL_SECURE=false`.

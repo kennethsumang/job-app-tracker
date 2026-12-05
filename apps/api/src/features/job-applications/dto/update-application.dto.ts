@@ -1,6 +1,19 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsInt, IsOptional, IsString, IsUrl, Min, MinLength } from 'class-validator';
+import {
+  IsEnum,
+  IsInt,
+  IsISO4217CurrencyCode,
+  IsOptional,
+  IsString,
+  IsUrl,
+  Max,
+  Min,
+  MinLength,
+} from 'class-validator';
+import { IsLessThanOrEqualTo } from '../../../common/validators/is-less-than-or-equal-to.validator';
 import type { ApplicationStatus, EmploymentType, WorkplaceType } from '../types';
+
+const MAX_INT32 = 2_147_483_647;
 
 const APPLICATION_STATUSES: ApplicationStatus[] = [
   'DRAFT',
@@ -65,21 +78,25 @@ export class UpdateApplicationDto {
   @IsUrl()
   companyWebsite?: string;
 
-  @ApiPropertyOptional({ example: 80000 })
+  @ApiPropertyOptional({ example: 80000, minimum: 0, maximum: MAX_INT32 })
   @IsOptional()
   @IsInt()
   @Min(0)
+  @Max(MAX_INT32)
+  @IsLessThanOrEqualTo('salaryMax')
   salaryMin?: number;
 
-  @ApiPropertyOptional({ example: 120000 })
+  @ApiPropertyOptional({ example: 120000, minimum: 0, maximum: MAX_INT32 })
   @IsOptional()
   @IsInt()
   @Min(0)
+  @Max(MAX_INT32)
   salaryMax?: number;
 
-  @ApiPropertyOptional({ example: 'USD', description: '3-char ISO currency code' })
+  @ApiPropertyOptional({ example: 'USD', description: '3-char ISO 4217 currency code' })
   @IsOptional()
   @IsString()
+  @IsISO4217CurrencyCode()
   salaryCurrency?: string;
 
   @ApiPropertyOptional({ example: 'Updated notes' })
