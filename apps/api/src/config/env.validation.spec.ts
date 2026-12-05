@@ -155,6 +155,43 @@ describe('validateEnv (JAT-26 production hardening)', () => {
     });
   });
 
+  describe('TRUST_PROXY (JAT-23)', () => {
+    it('defaults to false when unset, empty, "false", or "0"', () => {
+      expect(validateEnv(baseEnv()).TRUST_PROXY).toBe(false);
+      expect(validateEnv(baseEnv({ TRUST_PROXY: '' })).TRUST_PROXY).toBe(false);
+      expect(validateEnv(baseEnv({ TRUST_PROXY: 'false' })).TRUST_PROXY).toBe(false);
+      expect(validateEnv(baseEnv({ TRUST_PROXY: 'FALSE' })).TRUST_PROXY).toBe(false);
+      expect(validateEnv(baseEnv({ TRUST_PROXY: '0' })).TRUST_PROXY).toBe(false);
+    });
+
+    it('maps legacy "true" to 1 proxy hop instead of unsafe boolean true', () => {
+      expect(validateEnv(baseEnv({ TRUST_PROXY: 'true' })).TRUST_PROXY).toBe(1);
+      expect(validateEnv(baseEnv({ TRUST_PROXY: 'TRUE' })).TRUST_PROXY).toBe(1);
+    });
+
+    it('parses positive integer hop counts', () => {
+      expect(validateEnv(baseEnv({ TRUST_PROXY: '1' })).TRUST_PROXY).toBe(1);
+      expect(validateEnv(baseEnv({ TRUST_PROXY: '2' })).TRUST_PROXY).toBe(2);
+      expect(validateEnv(baseEnv({ TRUST_PROXY: '3' })).TRUST_PROXY).toBe(3);
+    });
+
+    it('accepts Express named subnets and comma-separated proxy IPs or CIDRs', () => {
+      expect(validateEnv(baseEnv({ TRUST_PROXY: 'loopback' })).TRUST_PROXY).toBe('loopback');
+      expect(validateEnv(baseEnv({ TRUST_PROXY: 'loopback, linklocal, uniquelocal' })).TRUST_PROXY).toBe(
+        'loopback, linklocal, uniquelocal',
+      );
+      expect(validateEnv(baseEnv({ TRUST_PROXY: '127.0.0.1, 10.0.0.0/8' })).TRUST_PROXY).toBe('127.0.0.1, 10.0.0.0/8');
+      expect(validateEnv(baseEnv({ TRUST_PROXY: '::1, fc00::/7' })).TRUST_PROXY).toBe('::1, fc00::/7');
+    });
+
+    it.each(['-1', '1.5', 'invalid-proxy', '10.0.0.0/33', '999.999.999.999', ','])(
+      'rejects invalid TRUST_PROXY=%j',
+      (invalid) => {
+        expect(() => validateEnv(baseEnv({ TRUST_PROXY: invalid }))).toThrow(/TRUST_PROXY/);
+      },
+    );
+  });
+
   describe('package.json start:prod script', () => {
     it('explicitly sets NODE_ENV=production', () => {
       const pkgPath = resolve(__dirname, '../../package.json');

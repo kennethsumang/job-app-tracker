@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { ConfigService } from '@nestjs/config';
 import { MailerService } from '@nestjs-modules/mailer';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
@@ -138,6 +140,60 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
           'https://app.example.com/api/auth/delete-user/callback?token=tok-123&callbackURL=https%3A%2F%2Fapp.example.com%2F%3FaccountDeleted%3Dtrue',
         expiresIn: '1 hour',
       },
+    });
+  });
+
+  describe('trustedOrigins and email template escaping (JAT-45)', () => {
+    it('always includes FRONTEND_URL in trustedOrigins when CORS_ORIGIN differs', () => {
+      const auth = createAuth({
+        config: makeConfig({
+          CORS_ORIGIN: 'https://admin.example.com, https://other.example.com',
+          FRONTEND_URL: 'https://app.example.com',
+        }),
+        db: mockDb,
+        mailer: mockMailer,
+      });
+
+      expect(auth.options.trustedOrigins).toEqual([
+        'https://admin.example.com',
+        'https://other.example.com',
+        'https://app.example.com',
+      ]);
+    });
+
+    it('deduplicates FRONTEND_URL when CORS_ORIGIN already contains it', () => {
+      const auth = createAuth({
+        config: makeConfig({
+          CORS_ORIGIN: 'https://app.example.com',
+          FRONTEND_URL: 'https://app.example.com',
+        }),
+        db: mockDb,
+        mailer: mockMailer,
+      });
+
+      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com']);
+    });
+
+    it('falls back to [FRONTEND_URL] when CORS_ORIGIN is empty', () => {
+      const auth = createAuth({
+        config: makeConfig({
+          CORS_ORIGIN: '',
+          FRONTEND_URL: 'https://app.example.com',
+        }),
+        db: mockDb,
+        mailer: mockMailer,
+      });
+
+      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com']);
+    });
+
+    it('HTML-escapes confirmUrl in delete-account.hbs instead of using triple-stache', () => {
+      const templatePath = resolve(__dirname, '../mail/templates/delete-account.hbs');
+      const template = readFileSync(templatePath, 'utf-8');
+
+      expect(template).not.toMatch(/\{\{\{[^}]*\}\}\}/);
+      expect(template).toContain('href="{{confirmUrl}}"');
+      expect(template).toContain('>{{confirmUrl}}<');
     });
   });
 });
