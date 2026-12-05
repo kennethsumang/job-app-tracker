@@ -143,6 +143,7 @@ apps/api/
 │   ├── common/                 # Shared infrastructure
 │   │   ├── filters/            # Global HTTP exception filter
 │   │   ├── interceptors/       # Response wrapping interceptor
+│   │   ├── validators/         # Custom class-validator decorators (IANA timezone)
 │   │   └── timezone-utils.ts
 │   ├── config/                 # Environment validation
 │   │   └── env.validation.ts
@@ -464,7 +465,7 @@ All environment variables are validated at application startup via `src/config/e
 - **`BETTER_AUTH_SECRET`** is validated at startup (≥ 32 chars) and used for signing/encryption.
 - **Rate limiting** on auth endpoints (Better Auth built-in) plus the global `ThrottlerGuard` for feature routes.
 - **Helmet** sets secure HTTP headers.
-- **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks.
+- **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks, validates `statuses` query filters against the `ApplicationStatus` enum (capped to the enum size), and validates all `timezone` parameters as valid IANA timezones via `@IsIanaTimezone()`.
 - **CORS** is configured per environment with explicit origins in production; Better Auth `trustedOrigins` validates redirect targets.
 - **Account deletion** (`DELETE /api/users/me`) is throttled and requires clicking a single-use 1-hour emailed confirmation link (`/api/auth/delete-user/callback`) with an active session.
 - **SMTP TLS enforcement** — outgoing SMTP connections enforce TLS 1.2+ (`tls.minVersion = 'TLSv1.2'`), using implicit TLS when `MAIL_SECURE=true` and requiring `STARTTLS` (`requireTLS: true`) when `MAIL_SECURE=false`.
