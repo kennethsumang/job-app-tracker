@@ -1,5 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsEnum, IsISO8601, IsOptional, IsString } from 'class-validator';
+import { IsIanaTimezone } from '../../../common/validators/is-iana-timezone.validator';
 import type { InterviewType } from '../types';
 
 const INTERVIEW_TYPES: InterviewType[] = ['SCREENING', 'PHONE', 'TECHNICAL', 'FINAL', 'HR', 'OTHER'];
@@ -17,7 +18,7 @@ export class UpdateInterviewDto {
 
   @ApiPropertyOptional({ example: 'America/New_York' })
   @IsOptional()
-  @IsString()
+  @IsIanaTimezone()
   timezone?: string;
 
   @ApiPropertyOptional({ example: '123 Main St, New York, NY' })
