@@ -8,6 +8,7 @@ import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 import { createDocsCspMiddleware, createGlobalHelmetMiddleware } from './common/security/helmet.config';
+import type { TrustProxyConfig } from './config/env.validation';
 
 /**
  * Parse a body-size limit string (e.g. "100kb", "1mb") into a byte count.
@@ -35,6 +36,8 @@ async function bootstrap() {
     bodyParser: false,
   });
   const configService = app.get(ConfigService);
+  const trustProxy = configService.get<TrustProxyConfig>('TRUST_PROXY') ?? false;
+  app.set('trust proxy', trustProxy);
   const isProduction = configService.get<string>('NODE_ENV') === 'production';
   const maxBodyBytes = parseBytesLimit(configService.get<string>('MAX_BODY_SIZE') ?? '100kb');
 

@@ -37,7 +37,10 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     .split(',')
     .map((origin) => origin.trim())
     .filter((origin) => origin.length > 0 && origin !== '*');
-  const trustedOrigins = parsedCorsOrigins.length > 0 ? parsedCorsOrigins : [frontendUrl];
+  const normalizedFrontendUrl = frontendUrl.trim();
+  const trustedOrigins = Array.from(
+    new Set([...parsedCorsOrigins, ...(normalizedFrontendUrl.length > 0 ? [normalizedFrontendUrl] : [])]),
+  );
 
   return betterAuth({
     appName: 'Job App Tracker',
@@ -55,7 +58,7 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
           type: 'string',
           required: false,
           defaultValue: 'PHP',
-          input: false, // server-owned field; users cannot set it via the API
+          input: false, // not writable via Better Auth /api/auth/*; updated via PATCH /api/users/me with ISO 4217 validation
         },
       },
       deleteUser: {

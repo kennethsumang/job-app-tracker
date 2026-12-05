@@ -149,6 +149,7 @@ apps/api/
 │   ├── config/                 # Environment validation
 │   │   └── env.validation.ts
 │   ├── db/                     # Database layer
+│   │   ├── database.ts         # Shared pg Pool + Drizzle instance (verified TLS for remote hosts)
 │   │   ├── drizzle.module.ts   # Global DrizzleModule
 │   │   ├── drizzle.service.ts  # DrizzleService (DB access)
 │   │   ├── schema.ts           # Drizzle schema definitions
@@ -434,25 +435,25 @@ pnpm check             # Run both lint and format with auto-fix
 
 ## Environment Variables
 
-| Variable               | Required | Default                   | Description                                                                                 |
-| ---------------------- | -------- | ------------------------- | ------------------------------------------------------------------------------------------- |
-| `NODE_ENV`             | No       | `development`             | Environment (`development`, `production`, `test`; `start:prod` sets `production`)           |
-| `PORT`                 | No       | `3000`                    | Server port                                                                                 |
-| `CORS_ORIGIN`          | Prod     | `FRONTEND_URL` (dev)      | Allowed CORS origin(s), comma-separated; `*` is rejected, `https://` required in production |
-| `TRUST_PROXY`          | No       | `false`                   | Trust `X-Forwarded-For` behind a reverse proxy                                              |
-| `MAX_BODY_SIZE`        | No       | `100kb`                   | Maximum accepted request body size                                                          |
-| `DATABASE_URL`         | **Yes**  | —                         | PostgreSQL connection string                                                                |
-| `BETTER_AUTH_SECRET`   | **Yes**  | —                         | Better Auth secret (≥ 32 chars; `openssl rand -base64 32`)                                  |
-| `BETTER_AUTH_URL`      | Prod     | `http://localhost:<PORT>` | Base URL of the API (`https://` required in production)                                     |
-| `FRONTEND_URL`         | Prod     | `http://localhost:5173`   | Frontend URL for trusted origins and callbacks (`https://` required in production)          |
-| `GOOGLE_CLIENT_ID`     | **Yes**  | —                         | Google OAuth 2.0 Web Client ID                                                              |
-| `GOOGLE_CLIENT_SECRET` | **Yes**  | —                         | Google OAuth 2.0 Web Client Secret                                                          |
-| `MAIL_HOST`            | No       | `smtp.example.com`        | SMTP server host (used for account-deletion confirmation emails)                            |
-| `MAIL_PORT`            | No       | `587`                     | SMTP server port                                                                            |
-| `MAIL_SECURE`          | No       | `false`                   | Use implicit TLS for SMTP (e.g. port 465); when `false`, `STARTTLS` is required (TLS 1.2+)  |
-| `MAIL_USER`            | No       | `""`                      | SMTP username                                                                               |
-| `MAIL_PASSWORD`        | No       | `""`                      | SMTP password                                                                               |
-| `MAIL_FROM`            | No       | `noreply@example.com`     | From address for outgoing emails                                                            |
+| Variable               | Required | Default                   | Description                                                                                                                                                                 |
+| ---------------------- | -------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`             | No       | `development`             | Environment (`development`, `production`, `test`; `start:prod` sets `production`)                                                                                           |
+| `PORT`                 | No       | `3000`                    | Server port                                                                                                                                                                 |
+| `CORS_ORIGIN`          | Prod     | `FRONTEND_URL` (dev)      | Allowed CORS origin(s), comma-separated; `*` is rejected, `https://` required in production                                                                                 |
+| `TRUST_PROXY`          | No       | `false`                   | Express `trust proxy` setting: `false`, positive hop count (`1`, `2`), or comma-separated proxy IPs/CIDRs/subnets (`loopback`, `10.0.0.0/8`); legacy `true` maps to `1` hop |
+| `MAX_BODY_SIZE`        | No       | `100kb`                   | Maximum accepted request body size                                                                                                                                          |
+| `DATABASE_URL`         | **Yes**  | —                         | PostgreSQL connection string                                                                                                                                                |
+| `BETTER_AUTH_SECRET`   | **Yes**  | —                         | Better Auth secret (≥ 32 chars; `openssl rand -base64 32`)                                                                                                                  |
+| `BETTER_AUTH_URL`      | Prod     | `http://localhost:<PORT>` | Base URL of the API (`https://` required in production)                                                                                                                     |
+| `FRONTEND_URL`         | Prod     | `http://localhost:5173`   | Frontend URL for trusted origins and callbacks (`https://` required in production)                                                                                          |
+| `GOOGLE_CLIENT_ID`     | **Yes**  | —                         | Google OAuth 2.0 Web Client ID                                                                                                                                              |
+| `GOOGLE_CLIENT_SECRET` | **Yes**  | —                         | Google OAuth 2.0 Web Client Secret                                                                                                                                          |
+| `MAIL_HOST`            | No       | `smtp.example.com`        | SMTP server host (used for account-deletion confirmation emails)                                                                                                            |
+| `MAIL_PORT`            | No       | `587`                     | SMTP server port                                                                                                                                                            |
+| `MAIL_SECURE`          | No       | `false`                   | Use implicit TLS for SMTP (e.g. port 465); when `false`, `STARTTLS` is required (TLS 1.2+)                                                                                  |
+| `MAIL_USER`            | No       | `""`                      | SMTP username                                                                                                                                                               |
+| `MAIL_PASSWORD`        | No       | `""`                      | SMTP password                                                                                                                                                               |
+| `MAIL_FROM`            | No       | `noreply@example.com`     | From address for outgoing emails                                                                                                                                            |
 
 All environment variables are validated at application startup via `src/config/env.validation.ts`. The app refuses to start if required variables are missing or invalid.
 
@@ -464,12 +465,13 @@ All environment variables are validated at application startup via `src/config/e
 - **Cookie-based sessions** use HTTP-only, SameSite cookies; `Secure` is enabled in production.
 - **Sessions are DB-backed and revocable** — signing out invalidates the session immediately.
 - **`BETTER_AUTH_SECRET`** is validated at startup (≥ 32 chars) and used for signing/encryption.
-- **Rate limiting** on auth endpoints (Better Auth built-in) plus the global `ThrottlerGuard` for feature routes.
+- **Rate limiting** on auth endpoints (Better Auth built-in) plus the global `ThrottlerGuard` for feature routes, keyed on Express's `req.ip` resolved via `app.set('trust proxy', ...)` (hop count or trusted proxy CIDRs) to prevent `X-Forwarded-For` spoofing.
 - **Helmet** sets strict default HTTP security headers globally (`script-src 'self'`); the relaxed CSP needed by Scalar is scoped exclusively to `/docs` outside production.
-- **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks, validates `statuses` query filters against the `ApplicationStatus` enum (capped to the enum size), caps `search` queries at 200 characters (with `\`, `%`, `_` escaped before `ILIKE`), validates salary bounds (`0` to `2,147,483,647`, `salaryMin <= salaryMax`, ISO 4217 `salaryCurrency`), and validates all `timezone` parameters as valid IANA timezones via `@IsIanaTimezone()`.
+- **Global ValidationPipe** strips unknown properties (`forbidNonWhitelisted: true`) to prevent mass-assignment attacks, validates `statuses` query filters against the `ApplicationStatus` enum (capped to the enum size), caps `search` queries at 200 characters (with `\`, `%`, `_` escaped before `ILIKE`), validates salary bounds (`0` to `2,147,483,647`, `salaryMin <= salaryMax`, ISO 4217 `salaryCurrency`), validates all `timezone` parameters as valid IANA timezones via `@IsIanaTimezone()`, and validates `PATCH /api/users/me` inputs (`https://` `image` URLs up to 2048 chars, ISO 4217 `defaultCurrency`, and `name` up to 100 chars).
 - **Soft-delete isolation** — trashed job applications (`deletedAt IS NOT NULL`) are excluded from single-record reads, mutations, notes, status changelogs, and interview listings; they are only accessible via `showDeleted=true`, restore, and permanent-delete endpoints.
-- **CORS** is configured per environment with explicit origins in production; Better Auth `trustedOrigins` validates redirect targets.
-- **Account deletion** (`DELETE /api/users/me`) is throttled and requires clicking a single-use 1-hour emailed confirmation link (`/api/auth/delete-user/callback`) with an active session.
+- **CORS** is configured per environment with explicit origins in production; Better Auth `trustedOrigins` always includes `FRONTEND_URL` alongside `CORS_ORIGIN` to validate redirect targets.
+- **Account deletion** (`DELETE /api/users/me`) is throttled and requires clicking a single-use 1-hour emailed confirmation link (`/api/auth/delete-user/callback`) rendered with HTML-escaped Handlebars interpolation (`{{confirmUrl}}`) and an active session.
+- **Database TLS** — `src/db/database.ts` automatically enables verified TLS (`ssl: { rejectUnauthorized: true }`) on the `pg` `Pool` when connecting to non-local PostgreSQL hosts (while honoring explicit `sslmode` query parameters and leaving local hosts unencrypted for dev/test).
 - **SMTP TLS enforcement** — outgoing SMTP connections enforce TLS 1.2+ (`tls.minVersion = 'TLSv1.2'`), using implicit TLS when `MAIL_SECURE=true` and requiring `STARTTLS` (`requireTLS: true`) when `MAIL_SECURE=false`.
 
 ---

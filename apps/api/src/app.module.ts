@@ -16,6 +16,14 @@ import { SettingsModule } from './features/settings/settings.module';
 import { UsersModule } from './features/users/users.module';
 import { MailerModule } from './mailer/mailer.module';
 
+export function getThrottlerTracker(req: Record<string, unknown>): string {
+  const ip = typeof req.ip === 'string' && req.ip.length > 0 ? req.ip : undefined;
+  const socket = req.socket as { remoteAddress?: unknown } | undefined;
+  const remoteAddress =
+    typeof socket?.remoteAddress === 'string' && socket.remoteAddress.length > 0 ? socket.remoteAddress : undefined;
+  return ip ?? remoteAddress ?? 'unknown';
+}
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -23,34 +31,17 @@ import { MailerModule } from './mailer/mailer.module';
       envFilePath: '.env',
       validate: validateEnv,
     }),
-    ThrottlerModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => {
-        const trustProxy = config.get<boolean>('TRUST_PROXY') ?? false;
-        return {
-          throttlers: [
-            {
-              ttl: 60_000,
-              limit: 30,
-            },
-          ],
-          // Behind a reverse proxy every request appears to come from the
-          // proxy's IP, which would either bypass rate limits entirely or lock
-          // out all users at once. When TRUST_PROXY is enabled, key on the
-          // original client IP from the X-Forwarded-For header instead.
-          getTracker: (req) => {
-            if (trustProxy) {
-              const forwarded = req.headers?.['x-forwarded-for'];
-              if (typeof forwarded === 'string' && forwarded.length > 0) {
-                // Left-most address is the original client, added by the first
-                // proxy in the chain.
-                return forwarded.split(',')[0].trim();
-              }
-            }
-            return req.ip ?? req.socket?.remoteAddress ?? 'unknown';
-          },
-        };
-      },
+    ThrottlerModule.forRoot({
+      throttlers: [
+        {
+          ttl: 60_000,
+          limit: 30,
+        },
+      ],
+      // Express computes req.ip from the configured `trust proxy` setting
+      // (hop count or trusted proxy CIDRs) in main.ts, preventing clients from
+      // spoofing the left-most X-Forwarded-For entry.
+      getTracker: getThrottlerTracker,
     }),
     DrizzleModule,
     MailerModule,
