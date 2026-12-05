@@ -10,7 +10,8 @@
     "check": "biome check --write .",
     "check:ci": "biome ci .",
     "check-types": "turbo run check-types",
-    "deps": "node scripts/deps.mjs"
+    "deps": "node scripts/deps.mjs",
+    "stop": "docker ps --format '{{.Names}}' | grep '^job-app-tracker-' | xargs docker stop"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

@@ -1,5 +1,6 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { PgDialect } from 'drizzle-orm/pg-core';
 import { DrizzleService } from '../../../db/drizzle.service';
 import { jobApplicationInterviews, jobApplications } from '../../../db/schema';
 import type { CreateInterviewDto } from '../dto/create-interview.dto';
@@ -99,6 +100,16 @@ describe('InterviewsService', () => {
       await service.getApplicationInterviews('other-user', mockApplicationId);
 
       expect(mockWhere).toHaveBeenCalled();
+    });
+
+    it('should exclude soft-deleted applications', async () => {
+      mockWhere.mockResolvedValue([]);
+
+      await service.getApplicationInterviews(mockUserId, mockApplicationId);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
   });
 
@@ -207,6 +218,14 @@ describe('InterviewsService', () => {
         }),
       );
       expect(result).toEqual(minimalInterview);
+    });
+
+    it('should exclude soft-deleted applications in ownership check', async () => {
+      await service.createInterview(mockUserId, mockApplicationId, validDto);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
   });
 
@@ -319,6 +338,14 @@ describe('InterviewsService', () => {
       expect(setArg.scheduledAt).toBeUndefined();
       expect(setArg.location).toBeUndefined();
     });
+
+    it('should exclude soft-deleted applications in ownership check', async () => {
+      await service.updateInterview(mockUserId, mockApplicationId, mockInterviewId, { notes: 'x' });
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
+    });
   });
 
   // -------------------------------------------------------------------------
@@ -401,6 +428,16 @@ describe('InterviewsService', () => {
       await service.getUserInterviews(mockUserId, utcQuery);
 
       expect(mockWhere).toHaveBeenCalled();
+    });
+
+    it('should exclude interviews belonging to soft-deleted applications', async () => {
+      mockOrderBy.mockResolvedValue([]);
+
+      await service.getUserInterviews(mockUserId, rangeQuery);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
   });
 
@@ -489,6 +526,16 @@ describe('InterviewsService', () => {
 
       expect(mockWhere).toHaveBeenCalled();
     });
+
+    it('should exclude interviews belonging to soft-deleted applications', async () => {
+      mockLimit.mockResolvedValue([]);
+
+      await service.getUpcomingInterviews(mockUserId, defaultQuery);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
+    });
   });
 
   // -------------------------------------------------------------------------
@@ -568,6 +615,14 @@ describe('InterviewsService', () => {
       await expect(service.deleteInterview('other-user', mockApplicationId, mockInterviewId)).rejects.toThrow(
         NotFoundException,
       );
+    });
+
+    it('should exclude soft-deleted applications in ownership check', async () => {
+      await service.deleteInterview(mockUserId, mockApplicationId, mockInterviewId);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mockWhere.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
     });
   });
 });

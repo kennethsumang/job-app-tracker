@@ -34,6 +34,58 @@ const formValidator = new ApplicationFormValidator()
 /** Maximum step index of the form. */
 const LAST_STEP = 1
 
+interface FormValues {
+  companyName: string
+  positionTitle: string
+  employmentType: EmploymentType | ''
+  workplaceType: WorkplaceType | ''
+  location: string
+  website: string
+  salaryMin: string
+  salaryMax: string
+  currency: string
+  notes: string
+}
+
+function getInitialFormValues(existing?: JobApplication): FormValues {
+  return {
+    companyName: existing?.companyName ?? '',
+    positionTitle: existing?.positionTitle ?? '',
+    employmentType: existing?.employmentType ?? '',
+    workplaceType: existing?.workplaceType ?? '',
+    location: existing?.jobLocation ?? '',
+    website: existing?.companyWebsite ?? '',
+    salaryMin: existing?.salaryMin != null ? String(existing.salaryMin) : '',
+    salaryMax: existing?.salaryMax != null ? String(existing.salaryMax) : '',
+    currency: existing?.salaryCurrency ?? DEFAULT_CURRENCY,
+    notes: existing?.notes ?? '',
+  }
+}
+
+function toOptionalTrimmed(value: string): string | undefined {
+  const trimmed = value.trim()
+  return trimmed || undefined
+}
+
+function buildApplicationPayload(
+  values: FormValues,
+  existing?: JobApplication,
+): CreateApplicationPayload {
+  return {
+    companyName: values.companyName.trim(),
+    positionTitle: values.positionTitle.trim(),
+    status: existing?.status ?? 'DRAFT',
+    employmentType: values.employmentType || undefined,
+    workplaceType: values.workplaceType || undefined,
+    jobLocation: toOptionalTrimmed(values.location),
+    companyWebsite: toOptionalTrimmed(values.website),
+    salaryMin: values.salaryMin ? Number(values.salaryMin) : undefined,
+    salaryMax: values.salaryMax ? Number(values.salaryMax) : undefined,
+    salaryCurrency: toOptionalTrimmed(values.currency),
+    notes: toOptionalTrimmed(values.notes),
+  }
+}
+
 /** Props for {@link ApplicationFormDialog}. */
 interface ApplicationFormDialogProps {
   /** Whether the dialog is visible. */
@@ -68,31 +120,25 @@ export function ApplicationFormDialog({
 
   const isEdit = Boolean(existing)
 
+  const initial = getInitialFormValues(existing)
+
   // Step 1 — Basics
-  const [companyName, setCompanyName] = useState(existing?.companyName ?? '')
-  const [positionTitle, setPositionTitle] = useState(
-    existing?.positionTitle ?? '',
-  )
+  const [companyName, setCompanyName] = useState(initial.companyName)
+  const [positionTitle, setPositionTitle] = useState(initial.positionTitle)
   const [employmentType, setEmploymentType] = useState<EmploymentType | ''>(
-    existing?.employmentType ?? '',
+    initial.employmentType,
   )
   const [workplaceType, setWorkplaceType] = useState<WorkplaceType | ''>(
-    existing?.workplaceType ?? '',
+    initial.workplaceType,
   )
 
   // Step 2 — Details
-  const [location, setLocation] = useState(existing?.jobLocation ?? '')
-  const [website, setWebsite] = useState(existing?.companyWebsite ?? '')
-  const [salaryMin, setSalaryMin] = useState(
-    existing?.salaryMin != null ? String(existing.salaryMin) : '',
-  )
-  const [salaryMax, setSalaryMax] = useState(
-    existing?.salaryMax != null ? String(existing.salaryMax) : '',
-  )
-  const [currency, setCurrency] = useState(
-    existing?.salaryCurrency ?? DEFAULT_CURRENCY,
-  )
-  const [notes, setNotes] = useState(existing?.notes ?? '')
+  const [location, setLocation] = useState(initial.location)
+  const [website, setWebsite] = useState(initial.website)
+  const [salaryMin, setSalaryMin] = useState(initial.salaryMin)
+  const [salaryMax, setSalaryMax] = useState(initial.salaryMax)
+  const [currency, setCurrency] = useState(initial.currency)
+  const [notes, setNotes] = useState(initial.notes)
 
   const [step, setStep] = useState(0)
   const [errors, setErrors] = useState<FormErrors>({})
@@ -138,7 +184,7 @@ export function ApplicationFormDialog({
   }
 
   async function handleSubmit() {
-    const fieldErrors = step === 0 ? validateBasics() : validateDetails()
+    const fieldErrors = validateCurrentStep()
     if (Object.keys(fieldErrors).length > 0) {
       setErrors(fieldErrors)
       return
@@ -146,19 +192,7 @@ export function ApplicationFormDialog({
 
     setIsSubmitting(true)
     try {
-      await onSubmit({
-        companyName: companyName.trim(),
-        positionTitle: positionTitle.trim(),
-        status: existing?.status ?? 'DRAFT',
-        employmentType: employmentType || undefined,
-        workplaceType: workplaceType || undefined,
-        jobLocation: location.trim() || undefined,
-        companyWebsite: website.trim() || undefined,
-        salaryMin: salaryMin ? Number(salaryMin) : undefined,
-        salaryMax: salaryMax ? Number(salaryMax) : undefined,
-        salaryCurrency: currency.trim() || undefined,
-        notes: notes.trim() || undefined,
-      })
+      await onSubmit(buildApplicationPayload(buildInput(), existing))
       onClose()
     } catch {
       // Keep the dialog open (and the input intact) so the user can retry;

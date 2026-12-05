@@ -29,12 +29,12 @@ class UserSettingsService {
   }
 
   /**
-   * Permanently deletes the authenticated user's account and all associated
-   * data.
-   * @returns {Promise<void>}
+   * Requests an email confirmation link to permanently delete the
+   * authenticated user's account and all associated data.
+   * @returns {Promise<{ message: string }>}
    */
-  deleteAllUserData(): Promise<void> {
-    return api.delete<void>('/users/me')
+  deleteAllUserData(): Promise<{ message: string }> {
+    return api.delete<{ message: string }>('/users/me')
   }
 }
 

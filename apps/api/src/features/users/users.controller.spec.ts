@@ -1,3 +1,4 @@
+import { ConfigService } from '@nestjs/config';
 import { Test, TestingModule } from '@nestjs/testing';
 import { AuthService, type UserSession } from '@thallesp/nestjs-better-auth';
 import type { Request } from 'express';
@@ -15,12 +16,15 @@ describe('UsersController', () => {
   let authServiceMock: {
     api: { deleteUser: jest.Mock };
   };
+  let configServiceMock: {
+    get: jest.Mock;
+  };
 
   const mockUser: UserProfile = {
     id: 'user-cuid-1',
     email: 'test@example.com',
     name: 'John Doe',
-    emailVerified: false,
+    emailVerified: true,
     image: '',
     defaultCurrency: 'PHP',
     createdAt: new Date('2025-01-01'),
@@ -35,7 +39,10 @@ describe('UsersController', () => {
       updateMe: jest.fn(),
     };
     authServiceMock = {
-      api: { deleteUser: jest.fn().mockResolvedValue(undefined) },
+      api: { deleteUser: jest.fn().mockResolvedValue({ success: true, message: 'Verification email sent' }) },
+    };
+    configServiceMock = {
+      get: jest.fn((key: string) => (key === 'FRONTEND_URL' ? 'http://localhost:5173' : undefined)),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -48,6 +55,10 @@ describe('UsersController', () => {
         {
           provide: AuthService,
           useValue: authServiceMock,
+        },
+        {
+          provide: ConfigService,
+          useValue: configServiceMock,
         },
       ],
     }).compile();
@@ -88,16 +99,17 @@ describe('UsersController', () => {
   });
 
   describe('deleteMe', () => {
-    it('should delegate to better-auth deleteUser with the request headers', async () => {
+    it('should trigger better-auth deleteUser verification email without a password and return confirmation message', async () => {
       const req = { headers: { cookie: 'session-cookie' } } as unknown as Request;
 
-      await controller.deleteMe(req);
+      const result = await controller.deleteMe(req);
 
       expect(authServiceMock.api.deleteUser).toHaveBeenCalledWith({
-        body: {},
+        body: { callbackURL: 'http://localhost:5173/?accountDeleted=true' },
         headers: expect.any(Headers),
       });
       expect(authServiceMock.api.deleteUser).toHaveBeenCalledTimes(1);
+      expect(result).toEqual({ message: 'Verification email sent' });
     });
   });
 });

@@ -14,17 +14,24 @@ import { HandlebarsAdapter } from '@nestjs-modules/mailer/adapters/handlebars.ad
     NestMailerModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        const port = Number.parseInt(configService.getOrThrow<string>('MAIL_PORT'), 10);
+        const port = Number.parseInt(String(configService.getOrThrow<number | string>('MAIL_PORT')), 10);
 
         if (Number.isNaN(port)) {
           throw new TypeError('MAIL_PORT must be a valid number');
         }
 
+        const rawSecure = configService.get<boolean | string>('MAIL_SECURE');
+        const secure = rawSecure === true || rawSecure === 'true';
+
         return {
           transport: {
             host: configService.getOrThrow<string>('MAIL_HOST'),
             port,
-            secure: configService.get<string>('MAIL_SECURE') === 'true',
+            secure,
+            ...(secure ? {} : { requireTLS: true }),
+            tls: {
+              minVersion: 'TLSv1.2',
+            },
             auth: {
               user: configService.getOrThrow<string>('MAIL_USER'),
               pass: configService.getOrThrow<string>('MAIL_PASSWORD'),

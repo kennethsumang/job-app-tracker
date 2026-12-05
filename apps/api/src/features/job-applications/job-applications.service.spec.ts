@@ -1,4 +1,6 @@
+import { BadRequestException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { PgDialect } from 'drizzle-orm/pg-core';
 import { DrizzleService } from '../../db/drizzle.service';
 import { jobApplications, statusChangelogs } from '../../db/schema';
 import type { CreateApplicationDto } from './dto/create-application.dto';
@@ -213,6 +215,25 @@ describe('JobApplicationsService', () => {
       expect(result.count).toBe(0);
     });
 
+    it('should escape LIKE wildcards (%, _, \\) in search term', async () => {
+      mock.count.where.mockResolvedValue([{ count: 0 }]);
+      mock.data.where.mockReturnValue({ orderBy: mock.data.orderBy });
+      mock.data.orderBy.mockReturnValue({ limit: mock.data.limit });
+      mock.data.limit.mockReturnValue({ offset: mock.data.offset });
+      mock.data.offset.mockResolvedValue([]);
+
+      await service.listApplications(mockUserId, {
+        search: '100%_a\\b',
+        page: 1,
+        limit: 10,
+      });
+
+      const dialect = new PgDialect();
+      const { sql, params } = dialect.sqlToQuery(mock.count.where.mock.calls[0][0]);
+      expect(sql).toContain("escape '\\'");
+      expect(params).toContain('%100\\%\\_a\\\\b%');
+    });
+
     it('should include deleted records when showDeleted is true', async () => {
       mock.count.where.mockResolvedValue([{ count: 2 }]);
       mock.data.where.mockReturnValue({ orderBy: mock.data.orderBy });
@@ -366,6 +387,17 @@ describe('JobApplicationsService', () => {
 
       await expect(service.getApplication(mockUserId, 'nonexistent')).rejects.toThrow('Application not found');
     });
+
+    it('should exclude soft-deleted applications when fetching by ID', async () => {
+      mock.data.where.mockResolvedValue([makeMockApplication()]);
+      mock.changelog.where.mockResolvedValue([{ changedAt: null }]);
+
+      await service.getApplication(mockUserId, mockApplicationId);
+
+      const dialect = new PgDialect();
+      const { sql } = dialect.sqlToQuery(mock.data.where.mock.calls[0][0]);
+      expect(sql).toContain('"job_applications"."deleted_at" is null');
+    });
   });
 
   // -------------------------------------------------------------------------
@@ -480,6 +512,7 @@ describe('JobApplicationsService', () => {
   // -------------------------------------------------------------------------
   describe('updateApplication', () => {
     let mock: ReturnType<typeof createMockDb>;
+    let getCurrentStatusSpy: jest.SpyInstance;
 
     beforeEach(async () => {
       jest.clearAllMocks();
@@ -491,7 +524,7 @@ describe('JobApplicationsService', () => {
 
       service = module.get<JobApplicationsService>(JobApplicationsService);
 
-      jest.spyOn(service as any, 'getCurrentStatus').mockResolvedValue('APPLIED');
+      getCurrentStatusSpy = jest.spyOn(service as any, 'getCurrentStatus').mockResolvedValue('APPLIED');
 
       // Ownership lookup finds the application by default
       mock.data.where.mockResolvedValue([{ id: mockApplicationId }]);
@@ -516,6 +549,34 @@ describe('JobApplicationsService', () => {
       expect(mock.db.transaction).toHaveBeenCalledTimes(1);
       expect(mock.insert.insert).toHaveBeenCalledWith(statusChangelogs);
       expect(mock.update.update).toHaveBeenCalledWith(jobApplications);
+    });
+
+    it('should exclude soft-deleted applications in ownership check and update query', async () => {
+      await service.updateApplication(mockUserId, mockApplicationId, { companyName: 'Updated Corp' });
+
+      const dialect = new PgDialect();
+      const selectWhereSql = dialect.sqlToQuery(mock.data.where.mock.calls[0][0]).sql;
+      const updateWhereSql = dialect.sqlToQuery(mock.update.where.mock.calls[0][0]).sql;
+      expect(selectWhereSql).toContain('"job_applications"."deleted_at" is null');
+      expect(updateWhereSql).toContain('"job_applications"."deleted_at" is null');
+    });
+
+    it('should throw BadRequestException when partial update makes salaryMin exceed existing salaryMax', async () => {
+      mock.data.where.mockResolvedValueOnce([{ id: mockApplicationId, salaryMin: 80_000, salaryMax: 120_000 }]);
+
+      await expect(service.updateApplication(mockUserId, mockApplicationId, { salaryMin: 150_000 })).rejects.toThrow(
+        BadRequestException,
+      );
+      expect(mock.db.transaction).not.toHaveBeenCalled();
+    });
+
+    it('should throw BadRequestException when partial update makes salaryMax less than existing salaryMin', async () => {
+      mock.data.where.mockResolvedValueOnce([{ id: mockApplicationId, salaryMin: 80_000, salaryMax: 120_000 }]);
+
+      await expect(service.updateApplication(mockUserId, mockApplicationId, { salaryMax: 50_000 })).rejects.toThrow(
+        BadRequestException,
+      );
+      expect(mock.db.transaction).not.toHaveBeenCalled();
     });
 
     it('should propagate NotFoundException from inside the transaction so it rolls back', async () => {
@@ -547,7 +608,7 @@ describe('JobApplicationsService', () => {
     });
 
     it('should not record a changelog when the status is unchanged', async () => {
-      (service['getCurrentStatus'] as jest.Mock).mockResolvedValue('INTERVIEW');
+      getCurrentStatusSpy.mockResolvedValue('INTERVIEW');
 
       await service.updateApplication(mockUserId, mockApplicationId, { status: 'INTERVIEW' });
 
@@ -588,6 +649,7 @@ describe('JobApplicationsService', () => {
   // -------------------------------------------------------------------------
   describe('updateStatus', () => {
     let mock: ReturnType<typeof createMockDb>;
+    let getCurrentStatusSpy: jest.SpyInstance;
 
     beforeEach(async () => {
       jest.clearAllMocks();
@@ -599,7 +661,7 @@ describe('JobApplicationsService', () => {
 
       service = module.get<JobApplicationsService>(JobApplicationsService);
 
-      jest.spyOn(service as any, 'getCurrentStatus').mockResolvedValue('APPLIED');
+      getCurrentStatusSpy = jest.spyOn(service as any, 'getCurrentStatus').mockResolvedValue('APPLIED');
 
       mock.data.where.mockResolvedValue([{ id: mockApplicationId }]);
       mock.update.returning.mockResolvedValue([makeMockApplication()]);
@@ -625,8 +687,18 @@ describe('JobApplicationsService', () => {
       expect(result).toEqual(makeMockApplication());
     });
 
+    it('should exclude soft-deleted applications in ownership check and status update', async () => {
+      await service.updateStatus(mockUserId, mockApplicationId, 'INTERVIEW');
+
+      const dialect = new PgDialect();
+      const selectWhereSql = dialect.sqlToQuery(mock.data.where.mock.calls[0][0]).sql;
+      const updateWhereSql = dialect.sqlToQuery(mock.update.where.mock.calls[0][0]).sql;
+      expect(selectWhereSql).toContain('"job_applications"."deleted_at" is null');
+      expect(updateWhereSql).toContain('"job_applications"."deleted_at" is null');
+    });
+
     it('should set rejectedAt when transitioning to REJECTED', async () => {
-      (service['getCurrentStatus'] as jest.Mock)
+      getCurrentStatusSpy
         .mockResolvedValueOnce('INTERVIEW') // status before the change
         .mockResolvedValueOnce('REJECTED'); // latest status read back from the changelog
 
@@ -647,7 +719,7 @@ describe('JobApplicationsService', () => {
     });
 
     it('should clear rejectedAt when transitioning away from REJECTED', async () => {
-      (service['getCurrentStatus'] as jest.Mock)
+      getCurrentStatusSpy
         .mockResolvedValueOnce('REJECTED') // status before the change
         .mockResolvedValueOnce('APPLIED'); // latest status read back from the changelog
 
@@ -664,7 +736,7 @@ describe('JobApplicationsService', () => {
       // The caller requests INTERVIEW, but the authoritative latest changelog
       // entry (read back after the insert) is SCREENING — e.g. the requests
       // arriving out of order. The row must mirror the changelog.
-      (service['getCurrentStatus'] as jest.Mock).mockResolvedValueOnce('APPLIED').mockResolvedValueOnce('SCREENING');
+      getCurrentStatusSpy.mockResolvedValueOnce('APPLIED').mockResolvedValueOnce('SCREENING');
 
       await service.updateStatus(mockUserId, mockApplicationId, 'INTERVIEW');
 
@@ -674,7 +746,7 @@ describe('JobApplicationsService', () => {
     it('should not let a backdated change override the current status column', async () => {
       // Current status is INTERVIEW; the caller backdates an APPLIED change, so
       // the latest status read back from the changelog is still INTERVIEW.
-      (service['getCurrentStatus'] as jest.Mock).mockResolvedValueOnce('INTERVIEW').mockResolvedValueOnce('INTERVIEW');
+      getCurrentStatusSpy.mockResolvedValueOnce('INTERVIEW').mockResolvedValueOnce('INTERVIEW');
 
       await service.updateStatus(mockUserId, mockApplicationId, 'APPLIED', '2025-01-01T00:00:00.000Z');
 
@@ -741,7 +813,7 @@ describe('JobApplicationsService', () => {
         mock.data.where.mockResolvedValue([{ id: mockApplicationId }]);
         mock.update.returning.mockResolvedValue([makeMockApplication({ status: status as ApplicationStatus })]);
         mock.insert.values.mockResolvedValue(undefined);
-        (service['getCurrentStatus'] as jest.Mock).mockResolvedValue('APPLIED');
+        getCurrentStatusSpy.mockResolvedValue('APPLIED');
 
         const result = await service.updateStatus(mockUserId, mockApplicationId, status as ApplicationStatus);
         expect(result.status).toBe(status);
@@ -917,49 +989,52 @@ describe('JobApplicationsService', () => {
   // toUtcDate (private helper — timezone → UTC conversion)
   // -------------------------------------------------------------------------
   describe('toUtcDate', () => {
+    const toUtcDate = (dateStr: string, timezone: string): Date =>
+      (service as unknown as { toUtcDate: (d: string, tz: string) => Date }).toUtcDate(dateStr, timezone);
+
     it('should convert EDT (UTC-4) date to UTC', () => {
       // July 1, 2026 midnight in America/New_York → 04:00 UTC
-      const result = service['toUtcDate']('2026-07-01T00:00:00', 'America/New_York');
+      const result = toUtcDate('2026-07-01T00:00:00', 'America/New_York');
       expect(result.toISOString()).toBe('2026-07-01T04:00:00.000Z');
     });
 
     it('should convert EST (UTC-5) date to UTC', () => {
       // January 15, 2026 midnight in America/New_York → 05:00 UTC
-      const result = service['toUtcDate']('2026-01-15T00:00:00', 'America/New_York');
+      const result = toUtcDate('2026-01-15T00:00:00', 'America/New_York');
       expect(result.toISOString()).toBe('2026-01-15T05:00:00.000Z');
     });
 
     it('should convert JST (UTC+9) date to UTC', () => {
       // July 1, 2026 midnight in Asia/Tokyo → 15:00 previous day UTC
-      const result = service['toUtcDate']('2026-07-01T00:00:00', 'Asia/Tokyo');
+      const result = toUtcDate('2026-07-01T00:00:00', 'Asia/Tokyo');
       expect(result.toISOString()).toBe('2026-06-30T15:00:00.000Z');
     });
 
     it('should accept date-only strings (no time component)', () => {
-      const result = service['toUtcDate']('2026-07-01', 'America/New_York');
+      const result = toUtcDate('2026-07-01', 'America/New_York');
       expect(result.toISOString()).toBe('2026-07-01T04:00:00.000Z');
     });
 
     it('should handle a positive fractional-hour offset (e.g. Asia/Kolkata UTC+5:30)', () => {
-      const result = service['toUtcDate']('2026-07-01T00:00:00', 'Asia/Kolkata');
+      const result = toUtcDate('2026-07-01T00:00:00', 'Asia/Kolkata');
       // 00:00 in India (UTC+5:30) → 18:30 previous day UTC
       expect(result.toISOString()).toBe('2026-06-30T18:30:00.000Z');
     });
 
     it('should strip an existing Z suffix before converting', () => {
       // Z-suffixed input should be treated the same as a naive datetime
-      const result = service['toUtcDate']('2026-07-01T00:00:00Z', 'America/New_York');
+      const result = toUtcDate('2026-07-01T00:00:00Z', 'America/New_York');
       expect(result.toISOString()).toBe('2026-07-01T04:00:00.000Z');
     });
 
     it('should strip an existing numeric offset (+05:30) before converting', () => {
-      const result = service['toUtcDate']('2026-07-01T00:00:00+05:30', 'America/New_York');
+      const result = toUtcDate('2026-07-01T00:00:00+05:30', 'America/New_York');
       expect(result.toISOString()).toBe('2026-07-01T04:00:00.000Z');
     });
 
     it('should throw for a completely invalid date string', () => {
       expect(() => {
-        service['toUtcDate']('not-a-date', 'America/New_York');
+        toUtcDate('not-a-date', 'America/New_York');
       }).toThrow('Invalid date string');
     });
   });

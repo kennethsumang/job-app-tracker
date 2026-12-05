@@ -2,134 +2,82 @@ import { expect, test } from '../../../fixtures'
 import { TEST_ACCOUNTS } from '../../../fixtures/users'
 
 /**
- * Happy-path coverage for the sign-in screen (`/`).
+ * Happy-path coverage for the Google Sign-in screen (`/`).
  *
  * Each test follows Arrange → Act → Assert.
  */
 
 const account = TEST_ACCOUNTS.verified
-const credentials = { email: account.user.email, password: account.password }
 
 test.describe('Login', () => {
-  test.describe('when valid credentials are submitted', () => {
-    test('renders an empty, accessible sign-in form', async ({
-      authApi,
-      loginPage,
-    }) => {
-      // Arrange
-      // Anonymous session is the fixture default; nothing else to prepare.
+  test('renders the Google Sign-in button with no email/password inputs or sign-up link', async ({
+    authApi,
+    loginPage,
+    page,
+  }) => {
+    // Act
+    await loginPage.goto()
 
-      // Act
-      await loginPage.goto()
-
-      // Assert
-      await expect(loginPage.subtitle).toBeVisible()
-      await expect(loginPage.emailInput).toHaveValue('')
-      await expect(loginPage.passwordInput).toHaveValue('')
-      await expect(loginPage.passwordInput).toHaveAttribute('type', 'password')
-      await expect(loginPage.submitButton).toHaveText('Sign in')
-      await expect(loginPage.signUpButton).toBeVisible()
-      await loginPage.expectNoError()
-      expect(authApi.signInRequests).toHaveLength(0)
-    })
-
-    test('signs in and lands on the dashboard with data loaded', async ({
-      appApi,
-      authApi,
-      dashboardPage,
-      loginPage,
-    }) => {
-      // Arrange
-      authApi.respondWith({ outcome: 'success', user: account.user })
-
-      // Act
-      await loginPage.goto()
-      await loginPage.signIn(credentials)
-
-      // Assert
-      await dashboardPage.expectLoaded()
-      await dashboardPage.expectSummary(appApi.dashboardCounts)
-      expect(authApi.signInRequests).toHaveLength(1)
-      expect(authApi.lastSignInRequest?.payload).toEqual(credentials)
-    })
-
-    test('disables the submit button and shows progress while the request is in flight', async ({
-      authApi,
-      dashboardPage,
-      loginPage,
-    }) => {
-      // Arrange
-      authApi.respondWith(
-        { outcome: 'success', user: account.user },
-        { latencyMs: 750 },
-      )
-
-      // Act
-      await loginPage.goto()
-      await loginPage.fillCredentials(credentials)
-      await loginPage.submit()
-
-      // Assert
-      await loginPage.expectSubmitting()
-      await dashboardPage.expectLoaded()
-      expect(authApi.signInRequests).toHaveLength(1)
-    })
-
-    test('submits when Enter is pressed in the password field', async ({
-      authApi,
-      dashboardPage,
-      loginPage,
-    }) => {
-      // Arrange
-      authApi.respondWith({ outcome: 'success', user: account.user })
-      await loginPage.goto()
-      await loginPage.fillEmail(credentials.email)
-      await loginPage.fillPassword(credentials.password)
-
-      // Act
-      await loginPage.passwordInput.press('Enter')
-
-      // Assert
-      await dashboardPage.expectLoaded()
-      expect(authApi.signInRequests).toHaveLength(1)
-    })
-
-    test('toggles password visibility without submitting the form', async ({
-      authApi,
-      loginPage,
-    }) => {
-      // Arrange
-      await loginPage.goto()
-      await loginPage.fillPassword(credentials.password)
-
-      // Act — reveal
-      await loginPage.togglePasswordVisibility()
-
-      // Assert
-      await loginPage.expectPasswordVisible(true)
-
-      // Act — hide again
-      await loginPage.togglePasswordVisibility()
-
-      // Assert
-      await loginPage.expectPasswordVisible(false)
-      expect(authApi.signInRequests).toHaveLength(0)
-    })
+    // Assert
+    await expect(loginPage.subtitle).toBeVisible()
+    await expect(loginPage.googleButton).toHaveText('Continue with Google')
+    await expect(page.getByLabel(/email/i)).toHaveCount(0)
+    await expect(page.getByLabel(/password/i)).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Sign up' })).toHaveCount(0)
+    await loginPage.expectNoError()
+    expect(authApi.signInRequests).toHaveLength(0)
   })
 
-  test.describe('when navigating from the sign-in screen', () => {
-    test('opens the registration screen from the "Sign up" link', async ({
-      loginPage,
-      registerPage,
-    }) => {
-      // Arrange
-      await loginPage.goto()
+  test('signs in with Google and lands on the dashboard with data loaded', async ({
+    appApi,
+    authApi,
+    dashboardPage,
+    loginPage,
+  }) => {
+    // Arrange
+    authApi.respondWith({ outcome: 'success', user: account.user })
 
-      // Act
-      await loginPage.goToRegister()
+    // Act
+    await loginPage.goto()
+    await loginPage.signInWithGoogle()
 
-      // Assert
-      await registerPage.expectLoaded()
-    })
+    // Assert
+    await dashboardPage.expectLoaded()
+    await dashboardPage.expectSummary(appApi.dashboardCounts)
+    expect(authApi.signInRequests).toHaveLength(1)
+    expect(authApi.lastSignInRequest?.payload.provider).toBe('google')
+    expect(authApi.lastSignInRequest?.payload.callbackURL).toMatch(/\/app$/)
+  })
+
+  test('disables the Google button and shows progress while the request is in flight', async ({
+    authApi,
+    dashboardPage,
+    loginPage,
+  }) => {
+    // Arrange
+    authApi.respondWith(
+      { outcome: 'success', user: account.user },
+      { latencyMs: 750 },
+    )
+
+    // Act
+    await loginPage.goto()
+    await loginPage.signInWithGoogle()
+
+    // Assert
+    await loginPage.expectSubmitting()
+    await dashboardPage.expectLoaded()
+    expect(authApi.signInRequests).toHaveLength(1)
+  })
+
+  test('displays the account-deleted confirmation notice when ?accountDeleted=true', async ({
+    loginPage,
+  }) => {
+    // Act
+    await loginPage.goto('/?accountDeleted=true')
+
+    // Assert
+    await loginPage.expectAccountDeletedNotice()
+    await loginPage.expectNoError()
   })
 })

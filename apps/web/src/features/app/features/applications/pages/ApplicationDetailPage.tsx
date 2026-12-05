@@ -39,6 +39,84 @@ import type {
 /** How long a result message stays visible. */
 const SNACKBAR_DURATION_MS = 3000
 
+interface ApplicationDetailTopBarActionsProps {
+  isDeleted: boolean
+  isRestoring: boolean
+  isUpdatingStatus: boolean
+  onRestore: () => void
+  onPermanentDelete: () => void
+  onStatusChange: () => void
+  onEdit: () => void
+  onDelete: () => void
+}
+
+function ApplicationDetailTopBarActions({
+  isDeleted,
+  isRestoring,
+  isUpdatingStatus,
+  onRestore,
+  onPermanentDelete,
+  onStatusChange,
+  onEdit,
+  onDelete,
+}: Readonly<ApplicationDetailTopBarActionsProps>) {
+  const { t } = useTranslation('applications')
+
+  if (isDeleted) {
+    return (
+      <>
+        <Tooltip title={t('detail.restore')}>
+          <IconButton
+            color="primary"
+            onClick={onRestore}
+            disabled={isRestoring}
+            aria-label={t('detail.restore')}
+          >
+            <RestoreIcon />
+          </IconButton>
+        </Tooltip>
+        <Tooltip title={t('detail.permanentDelete')}>
+          <IconButton
+            color="error"
+            onClick={onPermanentDelete}
+            aria-label={t('detail.permanentDelete')}
+          >
+            <DeleteForeverOutlinedIcon />
+          </IconButton>
+        </Tooltip>
+      </>
+    )
+  }
+
+  return (
+    <>
+      <Tooltip title={t('detail.changeStatus')}>
+        <IconButton
+          onClick={onStatusChange}
+          aria-label={t('detail.changeStatus')}
+          disabled={isUpdatingStatus}
+        >
+          <PublishedWithChangesIcon />
+        </IconButton>
+      </Tooltip>
+      <Tooltip title={t('detail.edit')}>
+        <IconButton onClick={onEdit} aria-label={t('detail.edit')}>
+          <EditOutlinedIcon />
+        </IconButton>
+      </Tooltip>
+      <Tooltip title={t('detail.delete')}>
+        <IconButton
+          color="error"
+          onClick={onDelete}
+          aria-label={t('detail.delete')}
+        >
+          <DeleteOutlineRoundedIcon />
+        </IconButton>
+      </Tooltip>
+    </>
+  )
+}
+
 /**
  * Detail page of a single job application.
  *
@@ -173,56 +251,17 @@ export function ApplicationDetailPage() {
           {application?.companyName ?? t('detail.title')}
         </Typography>
 
-        {application && isDeleted && (
-          <>
-            <Tooltip title={t('detail.restore')}>
-              <IconButton
-                color="primary"
-                onClick={() => void handleRestore()}
-                disabled={restoreMutation.isPending}
-                aria-label={t('detail.restore')}
-              >
-                <RestoreIcon />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title={t('detail.permanentDelete')}>
-              <IconButton
-                color="error"
-                onClick={() => setPermanentDeleteOpen(true)}
-                aria-label={t('detail.permanentDelete')}
-              >
-                <DeleteForeverOutlinedIcon />
-              </IconButton>
-            </Tooltip>
-          </>
-        )}
-
-        {application && !isDeleted && (
-          <>
-            <Tooltip title={t('detail.changeStatus')}>
-              <IconButton
-                onClick={handleStatusChange}
-                aria-label={t('detail.changeStatus')}
-                disabled={statusMutation.isPending}
-              >
-                <PublishedWithChangesIcon />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title={t('detail.edit')}>
-              <IconButton onClick={handleEdit} aria-label={t('detail.edit')}>
-                <EditOutlinedIcon />
-              </IconButton>
-            </Tooltip>
-            <Tooltip title={t('detail.delete')}>
-              <IconButton
-                color="error"
-                onClick={() => setDeleteOpen(true)}
-                aria-label={t('detail.delete')}
-              >
-                <DeleteOutlineRoundedIcon />
-              </IconButton>
-            </Tooltip>
-          </>
+        {application && (
+          <ApplicationDetailTopBarActions
+            isDeleted={isDeleted}
+            isRestoring={restoreMutation.isPending}
+            isUpdatingStatus={statusMutation.isPending}
+            onRestore={() => void handleRestore()}
+            onPermanentDelete={() => setPermanentDeleteOpen(true)}
+            onStatusChange={handleStatusChange}
+            onEdit={handleEdit}
+            onDelete={() => setDeleteOpen(true)}
+          />
         )}
       </Box>
 

@@ -11,7 +11,6 @@ import { DashboardPage } from '../pages/dashboard.page'
 import { DeleteApplicationDialogPage } from '../pages/delete-application-dialog.page'
 import { InterviewFormDialogPage } from '../pages/interview-form-dialog.page'
 import { LoginPage } from '../pages/login.page'
-import { RegisterPage } from '../pages/register.page'
 import { SettingsPage } from '../pages/settings.page'
 import { StatusChangeDialogPage } from '../pages/status-change-dialog.page'
 
@@ -34,8 +33,6 @@ export interface Fixtures {
   settingsApi: SettingsApiMock
   /** Sign-in page object. */
   loginPage: LoginPage
-  /** Registration page object. */
-  registerPage: RegisterPage
   /** Authenticated dashboard page object. */
   dashboardPage: DashboardPage
   /** Applications list page object. */
@@ -88,10 +85,6 @@ export const test = base.extend<Fixtures>({
 
   loginPage: async ({ page }, provide) => {
     await provide(new LoginPage(page))
-  },
-
-  registerPage: async ({ page }, provide) => {
-    await provide(new RegisterPage(page))
   },
 
   dashboardPage: async ({ page }, provide) => {

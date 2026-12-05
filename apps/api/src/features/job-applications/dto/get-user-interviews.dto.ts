@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsISO8601, IsNotEmpty, IsString } from 'class-validator';
+import { IsISO8601, IsNotEmpty } from 'class-validator';
+import { IsIanaTimezone } from '../../../common/validators/is-iana-timezone.validator';
 
 /**
  * Query parameters for the GET /interviews endpoint.
@@ -30,7 +31,6 @@ export class GetUserInterviewsDto {
     description: 'IANA timezone name used to interpret from/to and format the response',
     example: 'America/New_York',
   })
-  @IsString()
-  @IsNotEmpty()
+  @IsIanaTimezone()
   timezone!: string;
 }

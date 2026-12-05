@@ -1,5 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Patch, Req } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { ApiHeader, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { AuthService, Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { fromNodeHeaders } from 'better-auth/node';
 import type { Request } from 'express';
@@ -15,6 +17,7 @@ export class UsersController {
   constructor(
     private readonly usersService: UsersService,
     private readonly authService: AuthService,
+    private readonly configService: ConfigService,
   ) {}
 
   @Get('me')
@@ -35,16 +38,24 @@ export class UsersController {
   }
 
   @Delete('me')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Delete the authenticated user and all associated data' })
-  @ApiResponse({ status: 204, description: 'User deleted.' })
+  @HttpCode(HttpStatus.ACCEPTED)
+  @Throttle({ default: { limit: 3, ttl: 3_600_000 } })
+  @ApiOperation({ summary: 'Request account deletion confirmation email for the authenticated user' })
+  @ApiResponse({ status: 202, description: 'Account deletion verification email sent.' })
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
-  async deleteMe(@Req() req: Request): Promise<void> {
-    // better-auth default handling: deletes the user along with its sessions
-    // and accounts; application data is removed via FK cascade.
+  @ApiResponse({ status: 429, description: 'Too many account deletion requests.' })
+  async deleteMe(@Req() req: Request): Promise<{ message: string }> {
+    const frontendUrl = (this.configService.get<string>('FRONTEND_URL') ?? 'http://localhost:5173').replace(/\/$/, '');
+    const callbackURL = `${frontendUrl}/?accountDeleted=true`;
+
+    // better-auth generates a single-use verification token and dispatches the
+    // confirmation email via sendDeleteAccountVerification. The account is only
+    // deleted once the user clicks the confirmation link.
     await this.authService.api.deleteUser({
-      body: {},
+      body: { callbackURL },
       headers: fromNodeHeaders(req.headers),
     });
+
+    return { message: 'Verification email sent' };
   }
 }

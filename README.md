@@ -62,12 +62,13 @@ Then edit them:
 
   The user is `job_app_tracker`, not `postgres`.
 - Set `BETTER_AUTH_SECRET` to a random value, for example the output of `openssl rand -base64 32`.
+- Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from a Google Cloud Console OAuth 2.0 Web Application client (Authorized Redirect URI: `<BETTER_AUTH_URL>/api/auth/callback/google`, e.g. `http://localhost:3000/api/auth/callback/google`).
 - Set `CORS_ORIGIN` and `FRONTEND_URL` to the web app's address, `http://localhost:5173`.
-- To capture outgoing email in Mailpit, set `MAIL_HOST="localhost"`, `MAIL_PORT=1025` and `MAIL_SECURE="false"`.
+- To capture outgoing email in Mailpit (used for account-deletion confirmation links), set `MAIL_HOST="localhost"`, `MAIL_PORT=1025` and `MAIL_SECURE="false"`.
 
 **`apps/api/.env.test`:** used by the API's end-to-end tests. Create it with the same contents as `apps/api/.env`, but point `DATABASE_URL` at the test database, `job_app_tracker_test`.
 
-**`apps/web/.env`:** the defaults work locally. Leave `VITE_TURNSTILE_SITE_KEY` empty to disable the CAPTCHA.
+**`apps/web/.env`:** the defaults work locally (`VITE_API_URL=http://localhost:3000`).
 
 ### 3. Start the database and mail server
 

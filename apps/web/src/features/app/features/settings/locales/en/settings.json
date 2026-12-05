@@ -13,12 +13,6 @@
     "currencyUpdated": "Currency updated.",
     "currencyUpdateFailed": "Failed to update currency."
   },
-  "security": {
-    "heading": "Security",
-    "changePassword": "Change Password",
-    "passwordUpdated": "Password updated successfully. Please sign in again.",
-    "passwordUpdateFailed": "Failed to update password."
-  },
   "session": {
     "heading": "Session",
     "signOut": "Sign Out",
@@ -32,24 +26,17 @@
     "deleteAllData": "Delete All Data",
     "deleteAllDataDescription": "Permanently deletes your account, applications, and all associated data.",
     "deleteConfirmTitle": "Delete All Data?",
-    "deleteConfirmBody": "This will permanently delete your account and all associated data, including applications, interviews, and settings.",
+    "deleteConfirmBody": "We will send a confirmation link to your email address. Clicking that link will permanently delete your account and all associated data, including applications, interviews, and settings.",
     "deleteConfirmWarning": "This action cannot be undone.",
+    "tooManyAttempts": "Too many attempts. Please wait before trying again.",
     "cancel": "Cancel",
-    "deleting": "Deleting…",
-    "deleteEverything": "Delete Everything",
-    "deleteFailed": "Failed to delete account data."
-  },
-  "changePassword": {
-    "title": "Change Password",
-    "currentPassword": "Current password",
-    "newPassword": "New password",
-    "confirmPassword": "Confirm new password",
-    "toggleCurrentPassword": "Toggle current password visibility",
-    "toggleNewPassword": "Toggle new password visibility",
-    "toggleConfirmPassword": "Toggle confirm password visibility",
-    "cancel": "Cancel",
-    "save": "Save",
-    "saving": "Saving…"
+    "sendingConfirmation": "Sending…",
+    "sendConfirmationEmail": "Send Confirmation Email",
+    "verificationEmailSent": "Check your email to confirm account deletion.",
+    "deleteFailed": "Failed to send account deletion confirmation email.",
+    "reauthRequired": "For your security, please confirm it's you by signing in with Google again. You will return here to finish the request.",
+    "reauthenticate": "Verify with Google",
+    "reauthFailed": "Could not start Google verification. Please try again."
   },
   "picker": {
     "searchPlaceholder": "Search…",

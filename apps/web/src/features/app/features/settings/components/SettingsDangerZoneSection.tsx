@@ -1,4 +1,5 @@
 import DeleteForeverOutlinedIcon from '@mui/icons-material/DeleteForeverOutlined'
+import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import Dialog from '@mui/material/Dialog'
 import DialogActions from '@mui/material/DialogActions'
@@ -12,9 +13,8 @@ import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
-import { authPaths } from '@/features/auth'
-import { useSignOut } from '@/features/auth/hooks/use-auth'
+import { useGoogleSignIn } from '@/features/auth/hooks/use-auth'
+import { ApiError } from '@/lib/api.library'
 import { useDeleteAllUserData } from '../hooks/use-user-settings'
 
 /** Props for {@link SettingsDangerZoneSection}. */
@@ -23,37 +23,75 @@ interface SettingsDangerZoneSectionProps {
   onSnackbar: (message: string, error?: boolean) => void
 }
 
-/** Account deletion with a hard-to-miss confirmation. */
+/** Account deletion request with email-link verification. */
 export function SettingsDangerZoneSection({
   onSnackbar,
 }: Readonly<SettingsDangerZoneSectionProps>) {
   const { t } = useTranslation('settings')
-  const navigate = useNavigate()
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [dialogError, setDialogError] = useState<string | null>(null)
+  const [needsReauth, setNeedsReauth] = useState(false)
   const deleteAllUserDataMutation = useDeleteAllUserData()
-  const signOutMutation = useSignOut()
+  const googleSignIn = useGoogleSignIn()
 
+  const isPending =
+    deleteAllUserDataMutation.isPending || googleSignIn.isPending
+
+  /** Closes the confirmation dialog and clears any inline error. */
+  function resetDialog() {
+    setConfirmOpen(false)
+    setDialogError(null)
+    setNeedsReauth(false)
+  }
+
+  /**
+   * Re-authenticates with Google to obtain a fresh session, then returns the
+   * user to this page so they can retry the deletion request.
+   */
+  async function handleReauthenticate() {
+    setDialogError(null)
+    const here = `${window.location.origin}${window.location.pathname}${window.location.search}`
+    try {
+      await googleSignIn.mutateAsync({
+        callbackURL: here,
+        errorCallbackURL: here,
+      })
+    } catch {
+      setDialogError(t('dangerZone.reauthFailed'))
+    }
+  }
+
+  /** Closes the dialog unless a request is in flight. */
+  function handleCloseConfirm() {
+    if (isPending) return
+    resetDialog()
+  }
+
+  /** Requests an account-deletion confirmation email from the API. */
   async function handleDeleteAllUserData() {
+    setDialogError(null)
+    setNeedsReauth(false)
     try {
       await deleteAllUserDataMutation.mutateAsync()
-    } catch {
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 403) {
+        // Better Auth requires a recently created session for this action.
+        setNeedsReauth(true)
+        return
+      }
+      if (error instanceof ApiError && error.status === 429) {
+        // Keep the dialog open so the user sees the throttle warning.
+        setDialogError(t('dangerZone.tooManyAttempts'))
+        return
+      }
       onSnackbar(t('dangerZone.deleteFailed'), true)
-      setConfirmOpen(false)
+      resetDialog()
       return
     }
 
-    // The account (and its sessions) are gone server-side now, so the
-    // follow-up sign-out can fail. Attempt it but don't block the redirect.
-    try {
-      await signOutMutation.mutateAsync()
-    } catch {
-      // Session already deleted server-side.
-    }
-    void navigate(authPaths.login)
+    resetDialog()
+    onSnackbar(t('dangerZone.verificationEmailSent'))
   }
-
-  const isPending =
-    deleteAllUserDataMutation.isPending || signOutMutation.isPending
 
   return (
     <>
@@ -82,8 +120,10 @@ export function SettingsDangerZoneSection({
 
       <Dialog
         open={confirmOpen}
-        onClose={() => !isPending && setConfirmOpen(false)}
+        onClose={handleCloseConfirm}
         aria-labelledby="delete-data-dialog-title"
+        fullWidth
+        maxWidth="xs"
       >
         <DialogTitle id="delete-data-dialog-title">
           {t('dangerZone.deleteConfirmTitle')}
@@ -93,20 +133,34 @@ export function SettingsDangerZoneSection({
             {t('dangerZone.deleteConfirmBody')}{' '}
             <strong>{t('dangerZone.deleteConfirmWarning')}</strong>
           </DialogContentText>
+          {needsReauth ? (
+            <Alert severity="warning" sx={{ mt: 2 }}>
+              {t('dangerZone.reauthRequired')}
+            </Alert>
+          ) : null}
+          {dialogError ? (
+            <Alert severity="error" sx={{ mt: 2 }}>
+              {dialogError}
+            </Alert>
+          ) : null}
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmOpen(false)} disabled={isPending}>
+          <Button onClick={handleCloseConfirm} disabled={isPending}>
             {t('dangerZone.cancel')}
           </Button>
           <Button
             variant="contained"
             color="error"
-            onClick={handleDeleteAllUserData}
+            onClick={
+              needsReauth ? handleReauthenticate : handleDeleteAllUserData
+            }
             disabled={isPending}
           >
             {isPending
-              ? t('dangerZone.deleting')
-              : t('dangerZone.deleteEverything')}
+              ? t('dangerZone.sendingConfirmation')
+              : needsReauth
+                ? t('dangerZone.reauthenticate')
+                : t('dangerZone.sendConfirmationEmail')}
           </Button>
         </DialogActions>
       </Dialog>

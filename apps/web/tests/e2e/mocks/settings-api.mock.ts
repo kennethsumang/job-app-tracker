@@ -8,7 +8,7 @@ import { delay, fulfillApiError, fulfillEnvelope, readJsonBody } from './http'
  * Endpoints covered:
  * - `GET    /api/settings` → the user settings record
  * - `PATCH  /api/settings` → update settings (recorded, stateful)
- * - `DELETE /api/users/me`  → account deletion (returns 204, recorded)
+ * - `DELETE /api/users/me`  → account deletion verification email (returns 202, recorded)
  */
 
 /** Subset of the API `UserSettings` contract used by the fixtures. */
@@ -48,7 +48,7 @@ export class SettingsApiMock {
   private latencyMs: number
   private settingsFailure: SettingsFailure | null = null
   private updateFailure: SettingsFailure | null = null
-
+  private deleteFailure: SettingsFailure | null = null
   /** Every `PATCH /api/settings` request the mock received, in order. */
   readonly updateRequests: RecordedSettingsUpdate[] = []
 
@@ -94,6 +94,11 @@ export class SettingsApiMock {
     this.updateFailure = failure
   }
 
+  /** Makes `DELETE /api/users/me` fail. */
+  failDeleteAccount(failure: SettingsFailure): void {
+    this.deleteFailure = failure
+  }
+
   private async handleSettings(route: Route): Promise<void> {
     const method = route.request().method()
 
@@ -134,9 +139,12 @@ export class SettingsApiMock {
     const method = route.request().method()
 
     if (method === 'DELETE') {
+      if (this.deleteFailure) {
+        await this.respondWithFailure(route, this.deleteFailure)
+        return
+      }
       this.deleteAccountCalls += 1
-      // The API responds with 204 No Content for a successful deletion.
-      await route.fulfill({ status: 204, body: '' })
+      await fulfillEnvelope(route, { message: 'Verification email sent' }, 202)
       return
     }
 

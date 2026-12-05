@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { and, asc, eq, gte, lte } from 'drizzle-orm';
-import { fromTimezoneToUtc } from 'src/common/timezone-utils';
-import { DrizzleService } from 'src/db/drizzle.service';
-import { jobApplicationInterviews, jobApplications } from 'src/db/schema';
+import { and, asc, eq, gte, isNull, lte } from 'drizzle-orm';
+import { fromTimezoneToUtc } from '../../../common/timezone-utils';
+import { DrizzleService } from '../../../db/drizzle.service';
+import { jobApplicationInterviews, jobApplications } from '../../../db/schema';
 import type { CreateInterviewDto } from '../dto/create-interview.dto';
 import type { GetUpcomingInterviewsDto } from '../dto/get-upcoming-interviews.dto';
 import type { GetUserInterviewsDto } from '../dto/get-user-interviews.dto';
@@ -53,7 +53,13 @@ export class InterviewsService {
       })
       .from(jobApplicationInterviews)
       .innerJoin(jobApplications, eq(jobApplicationInterviews.applicationId, jobApplications.id))
-      .where(and(eq(jobApplicationInterviews.applicationId, applicationId), eq(jobApplications.userId, userId)));
+      .where(
+        and(
+          eq(jobApplicationInterviews.applicationId, applicationId),
+          eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
+        ),
+      );
 
     return interviews;
   }
@@ -63,11 +69,17 @@ export class InterviewsService {
     applicationId: string,
     dto: CreateInterviewDto,
   ): Promise<JobApplicationInterview> {
-    // Verify the application belongs to the user
+    // Verify the application belongs to the user and is not soft-deleted
     const [application] = await this.drizzleService.db
       .select({ id: jobApplications.id })
       .from(jobApplications)
-      .where(and(eq(jobApplications.id, applicationId), eq(jobApplications.userId, userId)))
+      .where(
+        and(
+          eq(jobApplications.id, applicationId),
+          eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
+        ),
+      )
       .limit(1);
 
     if (!application) {
@@ -117,6 +129,7 @@ export class InterviewsService {
           eq(jobApplicationInterviews.id, interviewId),
           eq(jobApplicationInterviews.applicationId, applicationId),
           eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
         ),
       )
       .limit(1);
@@ -167,6 +180,7 @@ export class InterviewsService {
       .where(
         and(
           eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
           gte(jobApplicationInterviews.scheduledAt, utcFrom),
           lte(jobApplicationInterviews.scheduledAt, utcTo),
         ),
@@ -182,7 +196,13 @@ export class InterviewsService {
     const utcFrom = fromTimezoneToUtc(dto.from, dto.timezone);
 
     return this.buildInterviewsBaseQuery()
-      .where(and(eq(jobApplications.userId, userId), gte(jobApplicationInterviews.scheduledAt, utcFrom)))
+      .where(
+        and(
+          eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
+          gte(jobApplicationInterviews.scheduledAt, utcFrom),
+        ),
+      )
       .orderBy(asc(jobApplicationInterviews.scheduledAt))
       .limit(dto.top);
   }
@@ -200,6 +220,7 @@ export class InterviewsService {
           eq(jobApplicationInterviews.id, interviewId),
           eq(jobApplicationInterviews.applicationId, applicationId),
           eq(jobApplications.userId, userId),
+          isNull(jobApplications.deletedAt),
         ),
       )
       .limit(1);

@@ -3,7 +3,7 @@ import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { captcha, openAPI } from 'better-auth/plugins';
+import { openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema';
 
@@ -13,32 +13,34 @@ export interface CreateAuthDeps {
   mailer: MailerService;
 }
 
-const RESET_PASSWORD_EXPIRES_IN_SECONDS = 60 * 60; // 1 hour
+const DELETE_ACCOUNT_TOKEN_EXPIRES_IN_SECONDS = 60 * 60; // 1 hour
 
 /**
  * Builds the better-auth instance with the application's database, mailer and
  * environment configuration.
  *
  * better-auth's default handling is prioritized:
- * - Email/password auth with scrypt hashing (stored in the `account` table).
+ * - Google OAuth 2.0 social authentication only (email/password disabled).
  * - DB-backed cookie sessions (7-day expiry / 1-day updateAge defaults).
- * - Native `/api/auth/*` endpoints (sign-up, sign-in, sign-out, password
- *   reset, change-password, ...).
- * - Cloudflare Turnstile via the built-in captcha plugin (only when a secret
- *   is configured).
+ * - Native `/api/auth/*` endpoints (`sign-in/social`, `callback/google`,
+ *   `get-session`, `sign-out`, `delete-user`, `delete-user/callback`).
+ * - Email-verified self-service account deletion via `MailerService`.
  */
 export function createAuth({ config, db, mailer }: CreateAuthDeps) {
-  const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '*';
+  const isProduction = config.get<string>('NODE_ENV') === 'production';
+  const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '';
   const frontendUrl = config.get<string>('FRONTEND_URL') ?? 'http://localhost:5173';
-  const turnstileSecretKey = config.get<string>('TURNSTILE_SECRET_KEY') ?? '';
+  const googleClientId = config.getOrThrow<string>('GOOGLE_CLIENT_ID');
+  const googleClientSecret = config.getOrThrow<string>('GOOGLE_CLIENT_SECRET');
 
-  const trustedOrigins =
-    corsOrigin === '*'
-      ? [frontendUrl]
-      : corsOrigin
-          .split(',')
-          .map((origin) => origin.trim())
-          .filter(Boolean);
+  const parsedCorsOrigins = corsOrigin
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter((origin) => origin.length > 0 && origin !== '*');
+  const normalizedFrontendUrl = frontendUrl.trim();
+  const trustedOrigins = Array.from(
+    new Set([...parsedCorsOrigins, ...(normalizedFrontendUrl.length > 0 ? [normalizedFrontendUrl] : [])]),
+  );
 
   return betterAuth({
     appName: 'Job App Tracker',
@@ -56,27 +58,36 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
           type: 'string',
           required: false,
           defaultValue: 'PHP',
-          input: false, // server-owned field; users cannot set it via the API
+          input: false, // not writable via Better Auth /api/auth/*; updated via PATCH /api/users/me with ISO 4217 validation
         },
       },
       deleteUser: {
         enabled: true,
+        deleteTokenExpiresIn: DELETE_ACCOUNT_TOKEN_EXPIRES_IN_SECONDS,
+        sendDeleteAccountVerification: async ({ user, token }) => {
+          const confirmUrl = new URL('/api/auth/delete-user/callback', frontendUrl);
+          confirmUrl.searchParams.set('token', token);
+          confirmUrl.searchParams.set('callbackURL', `${frontendUrl.replace(/\/$/, '')}/?accountDeleted=true`);
+
+          await mailer.sendMail({
+            to: user.email,
+            subject: 'Confirm account deletion',
+            template: 'delete-account',
+            context: {
+              confirmUrl: confirmUrl.toString(),
+              expiresIn: '1 hour',
+            },
+          });
+        },
       },
     },
     emailAndPassword: {
-      enabled: true,
-      resetPasswordTokenExpiresIn: RESET_PASSWORD_EXPIRES_IN_SECONDS,
-      revokeSessionsOnPasswordReset: true,
-      sendResetPassword: async ({ user, url }) => {
-        await mailer.sendMail({
-          to: user.email,
-          subject: 'Reset your password',
-          template: 'reset-password',
-          context: {
-            resetUrl: url,
-            expiresIn: '1 hour',
-          },
-        });
+      enabled: false,
+    },
+    socialProviders: {
+      google: {
+        clientId: googleClientId,
+        clientSecret: googleClientSecret,
       },
     },
     trustedOrigins,
@@ -89,19 +100,16 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     rateLimit: {
       enabled: true,
       customRules: {
-        '/sign-in/email': { window: 60, max: 5 },
-        '/sign-up/email': { window: 3600, max: 3 },
-        '/request-password-reset': { window: 3600, max: 3 },
+        '/sign-in/social': { window: 60, max: 10 },
+        '/callback/google': { window: 60, max: 10 },
+        '/delete-user': { window: 3600, max: 3 },
       },
     },
-    plugins: [
-      openAPI(),
-      ...(turnstileSecretKey ? [captcha({ provider: 'cloudflare-turnstile', secretKey: turnstileSecretKey })] : []),
-    ],
+    plugins: [...(!isProduction ? [openAPI()] : [])],
     databaseHooks: {
       user: {
         create: {
-          // Seed default user settings on sign-up (replaces the old
+          // Seed default user settings on first sign-in (replaces the old
           // EventEmitter UserCreatedListener).
           after: async (user) => {
             await db

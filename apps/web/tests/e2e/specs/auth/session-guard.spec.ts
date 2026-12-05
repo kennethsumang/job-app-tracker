@@ -10,15 +10,12 @@ import { TEST_ACCOUNTS } from '../../fixtures/users'
  */
 
 const account = TEST_ACCOUNTS.verified
-const credentials = { email: account.user.email, password: account.password }
 
 test.describe('Session guard', () => {
   test('redirects an anonymous visitor from a protected route to the login page', async ({
     loginPage,
     page,
   }) => {
-    // Arrange — anonymous session is the fixture default.
-
     // Act
     await page.goto('/app')
 
@@ -27,7 +24,17 @@ test.describe('Session guard', () => {
     await loginPage.expectLoaded()
   })
 
-  test('returns the user to the originally requested route after signing in', async ({
+  test('renders the 404 NotFoundPage for the removed /auth/register route', async ({
+    page,
+  }) => {
+    // Act
+    await page.goto('/auth/register')
+
+    // Assert
+    await expect(page.getByText('404')).toBeVisible()
+  })
+
+  test('returns the user to the originally requested route after signing in with Google', async ({
     authApi,
     loginPage,
     page,
@@ -39,10 +46,13 @@ test.describe('Session guard', () => {
     // Act
     await page.goto(requestedRoute)
     await loginPage.expectLoaded()
-    await loginPage.signIn(credentials)
+    await loginPage.signInWithGoogle()
 
     // Assert
     await expect(page).toHaveURL(requestedRoute)
+    expect(authApi.lastSignInRequest?.payload.callbackURL).toMatch(
+      /\/app\/applications$/,
+    )
   })
 
   test('shows the session loading state before rendering the router', async ({
@@ -85,7 +95,7 @@ test.describe('Session guard', () => {
     // Arrange
     authApi.respondWith({ outcome: 'success', user: account.user })
     await loginPage.goto()
-    await loginPage.signIn(credentials)
+    await loginPage.signInWithGoogle()
     await dashboardPage.expectLoaded()
     const probesBeforeReload = authApi.getSessionCalls
 

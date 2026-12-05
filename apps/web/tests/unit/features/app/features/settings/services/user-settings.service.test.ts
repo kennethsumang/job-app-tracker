@@ -33,13 +33,10 @@ describe('UserSettingsService', () => {
 
   describe('fetchSettings', () => {
     it('gets the settings from the settings endpoint', async () => {
-      // Arrange
       mockGet.mockResolvedValue(mockSettings)
 
-      // Act
       const result = await service.fetchSettings()
 
-      // Assert
       expect(mockGet).toHaveBeenCalledWith('/settings')
       expect(result).toEqual(mockSettings)
     })
@@ -47,29 +44,24 @@ describe('UserSettingsService', () => {
 
   describe('updateSettings', () => {
     it('patches the settings endpoint with the payload', async () => {
-      // Arrange
       const payload: UpdateUserSettingsPayload = { defaultCurrency: 'EUR' }
       mockPatch.mockResolvedValue({ ...mockSettings, defaultCurrency: 'EUR' })
 
-      // Act
       const result = await service.updateSettings(payload)
 
-      // Assert
       expect(mockPatch).toHaveBeenCalledWith('/settings', payload)
       expect(result).toEqual({ ...mockSettings, defaultCurrency: 'EUR' })
     })
   })
 
   describe('deleteAllUserData', () => {
-    it('deletes the authenticated user', async () => {
-      // Arrange
-      mockDelete.mockResolvedValue(undefined)
+    it('requests account deletion confirmation email without a password body', async () => {
+      mockDelete.mockResolvedValue({ message: 'Verification email sent' })
 
-      // Act
-      await service.deleteAllUserData()
+      const result = await service.deleteAllUserData()
 
-      // Assert
       expect(mockDelete).toHaveBeenCalledWith('/users/me')
+      expect(result).toEqual({ message: 'Verification email sent' })
     })
   })
 })

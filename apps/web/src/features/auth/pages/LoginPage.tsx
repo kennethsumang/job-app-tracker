@@ -1,51 +1,84 @@
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
+import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
-import InputAdornment from '@mui/material/InputAdornment'
-import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { type SubmitEvent, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { humaniseError } from '@/lib/auth-errors'
 import { APP_HOME_PATH } from '@/shared/config/routes'
 import { AuthShell } from '../components/AuthShell'
 import { ErrorBanner } from '../components/ErrorBanner'
-import { PasswordField } from '../components/PasswordField'
-import {
-  TurnstileWidget,
-  type TurnstileWidgetRef,
-} from '../components/TurnstileWidget'
-import { useSignIn } from '../hooks/use-auth'
-import { authPaths } from '../routes'
+import { useGoogleSignIn } from '../hooks/use-auth'
 import { useAuthStore } from '../store/auth.store'
-import {
-  type SignInInput,
-  SignInValidator,
-} from '../validators/sign-in.validator'
 
-const signInValidator = new SignInValidator()
+/** Inline official multi-color Google "G" brand mark. */
+function GoogleIcon() {
+  return (
+    <Box
+      component="svg"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      sx={{ width: 20, height: 20, flexShrink: 0 }}
+    >
+      <path
+        fill="#4285F4"
+        d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+      />
+      <path
+        fill="#34A853"
+        d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+      />
+    </Box>
+  )
+}
 
 /**
- * Email/password sign-in screen.
+ * Resolves a safe same-origin redirect path from router state, preventing open
+ * redirects such as `//evil.com`.
+ */
+function resolveSafeRedirectPath(state: unknown): string {
+  const from = (state as { from?: unknown } | null)?.from
+  if (
+    typeof from === 'string' &&
+    from.startsWith('/') &&
+    !from.startsWith('//')
+  ) {
+    return from
+  }
+  return APP_HOME_PATH
+}
+
+/**
+ * Google Sign-in screen.
  *
- * Validates locally, attaches a Turnstile token when available, signs in via
- * better-auth, and redirects to the originally requested app route.
+ * Initiates Better Auth's Google OAuth 2.0 flow and redirects back to the
+ * originally requested app route once authenticated.
  */
 export function LoginPage() {
   const { t } = useTranslation('auth')
   const navigate = useNavigate()
   const location = useLocation()
+  const [searchParams] = useSearchParams()
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
-  const signIn = useSignIn()
-  const isLoading = signIn.isPending
+  const googleSignIn = useGoogleSignIn()
+  const isLoading = googleSignIn.isPending
 
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [touched, setTouched] = useState({ email: false, password: false })
   const [submitError, setSubmitError] = useState<string | null>(null)
-  const turnstileRef = useRef<TurnstileWidgetRef | null>(null)
+
+  const queryError = searchParams.get('error')
+  const accountDeleted = searchParams.get('accountDeleted') === 'true'
+  const displayedError =
+    submitError ?? (queryError ? humaniseError(queryError) : null)
 
   // Authenticated users should not see the login screen.
   useEffect(() => {
@@ -54,147 +87,69 @@ export function LoginPage() {
     }
   }, [isAuthenticated, isLoading, navigate])
 
-  /**
-   * Returns the first validation error for a field, or null when valid.
-   *
-   * @param field - Field to read from the validator result.
-   */
-  function getFieldError(field: keyof SignInInput): string | null {
-    const result = signInValidator.validate({ email, password })
-    if (result.success) return null
-    return result.errors[field]?.[0] ?? null
-  }
-
-  const emailError = touched.email ? getFieldError('email') : null
-  const passwordError = touched.password ? getFieldError('password') : null
-
-  /**
-   * Validates the form, signs in, and redirects. Failures are mapped to
-   * user-facing copy via {@link humaniseError}.
-   *
-   * @param event - Form submission event.
-   */
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setTouched({ email: true, password: true })
+  async function handleGoogleSignIn() {
     setSubmitError(null)
-
-    if (!signInValidator.validate({ email, password }).success) return
+    const destination = resolveSafeRedirectPath(location.state)
+    const origin = window.location.origin
 
     try {
-      const turnstileToken = await turnstileRef.current?.getResponse()
-      await signIn.mutateAsync({
-        email: email.trim(),
-        password,
-        turnstileToken,
+      await googleSignIn.mutateAsync({
+        callbackURL: `${origin}${destination}`,
+        errorCallbackURL: `${origin}/`,
       })
-
-      // Return to the protected route that triggered the login redirect.
-      const state = location.state as { from?: string } | null
-      const destination = state?.from?.startsWith('/')
-        ? state.from
-        : APP_HOME_PATH
-      await navigate(destination, { replace: true })
     } catch (error) {
       setSubmitError(
         error instanceof Error
           ? humaniseError(error.message)
           : t('login.error'),
       )
-      turnstileRef.current?.reset()
     }
   }
 
   return (
     <AuthShell subtitle={t('login.subtitle')}>
-      <Box
-        component="form"
-        noValidate
-        aria-label={t('login.formLabel')}
-        onSubmit={handleSubmit}
-        sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}
-      >
-        {submitError ? <ErrorBanner message={submitError} /> : null}
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+        {accountDeleted ? (
+          <Alert severity="success" role="status">
+            {t('login.accountDeleted')}
+          </Alert>
+        ) : null}
 
-        <TextField
-          id="login-email"
-          name="email"
-          label={t('login.email')}
-          type="email"
-          autoComplete="email"
-          placeholder={t('login.emailPlaceholder')}
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
-          error={Boolean(emailError)}
-          helperText={emailError ?? ' '}
-          required
-          fullWidth
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <EmailOutlinedIcon fontSize="small" aria-hidden="true" />
-                </InputAdornment>
-              ),
-            },
-          }}
-        />
-
-        <PasswordField
-          id="login-password"
-          name="password"
-          label={t('login.password')}
-          autoComplete="current-password"
-          showLabel={t('login.showPassword')}
-          hideLabel={t('login.hidePassword')}
-          value={password}
-          onChange={setPassword}
-          onBlur={() => setTouched((prev) => ({ ...prev, password: true }))}
-          error={Boolean(passwordError)}
-          helperText={passwordError}
-        />
-
-        <TurnstileWidget ref={turnstileRef} />
+        {displayedError ? <ErrorBanner message={displayedError} /> : null}
 
         <Button
-          type="submit"
-          variant="contained"
+          type="button"
+          variant="outlined"
+          color="inherit"
           size="large"
           fullWidth
           disabled={isLoading}
           aria-busy={isLoading}
-        >
-          {isLoading ? (
-            <CircularProgress
-              size={22}
-              color="inherit"
-              aria-label={t('login.submitting')}
-            />
-          ) : (
-            t('login.submit')
-          )}
-        </Button>
-
-        <Box
+          onClick={handleGoogleSignIn}
+          startIcon={
+            isLoading ? (
+              <CircularProgress
+                size={20}
+                color="inherit"
+                aria-label={t('login.submitting')}
+              />
+            ) : (
+              <GoogleIcon />
+            )
+          }
           sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: 0.5,
+            py: 1.5,
+            borderColor: 'divider',
+            textTransform: 'none',
+            fontWeight: 600,
           }}
         >
-          <Typography variant="body2">{t('login.noAccount')}</Typography>
-          <Button
-            type="button"
-            variant="text"
-            size="small"
-            disabled={isLoading}
-            onClick={() => navigate(authPaths.register)}
-          >
-            {t('login.signUp')}
-          </Button>
-        </Box>
+          {isLoading ? t('login.submitting') : t('login.continueWithGoogle')}
+        </Button>
+
+        <Typography variant="caption" color="text.secondary" align="center">
+          {t('login.googleHint')}
+        </Typography>
       </Box>
     </AuthShell>
   )

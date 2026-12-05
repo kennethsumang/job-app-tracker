@@ -33,14 +33,13 @@ tests/e2e/
 ├── global-setup.ts          # reachability check + Vite module-graph warm-up
 ├── fixtures/
 │   ├── index.ts             # extended `test` with authApi/appApi + POMs
-│   └── users.ts             # deterministic user/session/password fixtures
+│   └── users.ts             # deterministic user/session fixtures
 ├── mocks/
 │   ├── http.ts              # `{ data, meta }` envelope + error helpers
 │   ├── auth-api.mock.ts     # stateful /api/auth/* mock
 │   └── app-data-api.mock.ts # applications + interviews reads
 ├── pages/
 │   ├── login.page.ts
-│   ├── register.page.ts
 │   ├── dashboard.page.ts
 │   ├── applications-list.page.ts
 │   ├── application-detail.page.ts
@@ -53,14 +52,9 @@ tests/e2e/
 ├── specs/
 │   ├── auth/
 │   │   ├── login/
-│   │   │   ├── login.spec.ts             # happy paths
-│   │   │   ├── login-validation.spec.ts  # client-side validation
-│   │   │   └── login-errors.spec.ts      # API failure mapping
-│   │   ├── register/
-│   │   │   ├── register.spec.ts             # happy paths
-│   │   │   ├── register-validation.spec.ts  # client-side validation
-│   │   │   └── register-errors.spec.ts      # API failure mapping
-│   │   └── session-guard.spec.ts         # guard, bootstrap, sign-out
+│   │   │   ├── login.spec.ts             # Google Sign-in happy paths
+│   │   │   └── login-errors.spec.ts      # OAuth & API failure mapping
+│   │   └── session-guard.spec.ts         # guard, bootstrap, sign-out, 404 register
 │   ├── dashboard/
 │   │   ├── dashboard.spec.ts             # widgets, counters, navigation, sign-out
 │   │   ├── dashboard-errors.spec.ts      # failing counters/interviews/list
@@ -83,31 +77,28 @@ tests/e2e/
 - **Page objects** own selectors and copy. Specs never call `page.locator`.
   Selectors are role/label/id based (the app ships no `data-testid`s); inputs use
   their ids because MUI appends the required asterisk to the visible label.
-- **Fixtures over helpers** — `authApi`, `appApi`, `loginPage`, `registerPage`,
-  `dashboardPage`, `applicationsListPage`, `applicationDetailPage` and
-  `calendarPage` are injected. `authApi`/`appApi` are `auto`, so a spec can
-  never reach the real backend by accident.
+- **Fixtures over helpers** — `authApi`, `appApi`, `settingsApi`, `loginPage`,
+  `dashboardPage`, `applicationsListPage`, `applicationDetailPage`,
+  `settingsPage`, and `calendarPage` are injected. `authApi`/`appApi` are
+  `auto`, so a spec can never reach the real backend by accident.
 - **No arbitrary sleeps** — assert loading states with `expect(locator)` and use
   the mock's `latencyMs` options to make them observable.
 - **Deterministic data** — accounts and applications live in
-  `fixtures/users.ts` and `mocks/app-data-api.mock.ts`; `NEW_ACCOUNT` is the
-  brand-new account registered by the sign-up specs.
+  `fixtures/users.ts` and `mocks/app-data-api.mock.ts`.
 
 ## API mocks
 
 `AuthApiMock` is stateful, mirroring the cookie session:
 
-| Request                        | Behaviour                                                        |
-| ------------------------------ | ---------------------------------------------------------------- |
-| `GET /api/auth/get-session`    | `{ session, user }` when authenticated, literal `null` otherwise |
-| `POST /api/auth/sign-in/email` | configurable success/failure outcome + optional latency          |
-| `POST /api/auth/sign-up/email` | `{ token, user }` and flips the mocked session                   |
-| `POST /api/auth/sign-out`      | `{ success: true }` and clears the mocked session                |
+| Request                         | Behaviour                                                             |
+| ------------------------------- | --------------------------------------------------------------------- |
+| `GET /api/auth/get-session`     | `{ session, user }` when authenticated, literal `null` otherwise      |
+| `POST /api/auth/sign-in/social` | configurable Google OAuth redirect, error redirect, 429/5xx, or abort |
+| `POST /api/auth/sign-out`       | `{ success: true }` and clears the mocked session                     |
 
-Failure outcomes cover invalid credentials, already-registered email, rate
-limiting, CAPTCHA failure, unverified email, a stricter server-side password
-policy, validation rejection, 5xx and network aborts. Specs assert the
-_humanised_ copy produced by `src/lib/auth-errors.ts`, not the raw API message.
+Failure outcomes cover OAuth callback query errors (`?error=access_denied`,
+etc.), rate limiting, 5xx, and network aborts. Specs assert the _humanised_
+copy produced by `src/lib/auth-errors.ts`, not the raw API message.
 
 `AppDataApiMock` serves what the dashboard and the pages it links to need:
 

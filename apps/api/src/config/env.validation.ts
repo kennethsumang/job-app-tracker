@@ -6,13 +6,24 @@
  * the application will refuse to start with a clear error message.
  */
 
+import { isIP } from 'node:net';
+
+export const VALID_NODE_ENVS = ['development', 'production', 'test'] as const;
+export type NodeEnv = (typeof VALID_NODE_ENVS)[number];
+export type TrustProxyConfig = false | number | string;
+
 export interface EnvConfig {
   /** Application */
-  NODE_ENV: string;
+  NODE_ENV: NodeEnv;
   PORT: number;
   CORS_ORIGIN: string;
-  /** Trust X-Forwarded-For for rate limiting (set true behind a reverse proxy). */
-  TRUST_PROXY: boolean;
+  /**
+   * Express `trust proxy` configuration for resolving client IP behind reverse proxies:
+   * - `false` (default): do not trust `X-Forwarded-For`
+   * - positive integer (e.g. `1`, `2`): number of trusted proxy hops from the right
+   * - comma-separated Express subnets (`loopback`, `linklocal`, `uniquelocal`) or proxy IPs/CIDRs
+   */
+  TRUST_PROXY: TrustProxyConfig;
   /** Maximum accepted request body size (e.g. "100kb", "1mb"). */
   MAX_BODY_SIZE: string;
 
@@ -26,8 +37,9 @@ export interface EnvConfig {
   /** Frontend */
   FRONTEND_URL: string;
 
-  /** Turnstile */
-  TURNSTILE_SECRET_KEY: string;
+  /** Google OAuth */
+  GOOGLE_CLIENT_ID: string;
+  GOOGLE_CLIENT_SECRET: string;
 
   /** Mailer / SMTP */
   MAIL_HOST: string;
@@ -43,25 +55,33 @@ export interface EnvConfig {
  * Throws if any required variable is missing or has an invalid type.
  */
 export function validateEnv(env: Record<string, unknown>): EnvConfig {
+  const nodeEnv = nodeEnvVar(env);
+  const isProduction = nodeEnv === 'production';
   const port = intVar(env, 'PORT', { fallback: 3000 });
+  const frontendUrl = urlVar(env, 'FRONTEND_URL', {
+    isProduction,
+    fallback: 'http://localhost:5173',
+  });
 
   const config: EnvConfig = {
-    NODE_ENV: stringVar(env, 'NODE_ENV', { fallback: 'development' }),
+    NODE_ENV: nodeEnv,
     PORT: port,
-    CORS_ORIGIN: corsOriginVar(env),
-    TRUST_PROXY: boolVar(env, 'TRUST_PROXY', { fallback: false }),
+    CORS_ORIGIN: corsOriginVar(env, { isProduction, fallback: frontendUrl }),
+    TRUST_PROXY: trustProxyVar(env),
     MAX_BODY_SIZE: stringVar(env, 'MAX_BODY_SIZE', { fallback: '100kb' }),
 
     DATABASE_URL: stringVar(env, 'DATABASE_URL'),
 
     BETTER_AUTH_SECRET: betterAuthSecretVar(env),
-    BETTER_AUTH_URL: stringVar(env, 'BETTER_AUTH_URL', {
+    BETTER_AUTH_URL: urlVar(env, 'BETTER_AUTH_URL', {
+      isProduction,
       fallback: `http://localhost:${port}`,
     }),
 
-    FRONTEND_URL: stringVar(env, 'FRONTEND_URL', { fallback: 'http://localhost:3000' }),
+    FRONTEND_URL: frontendUrl,
 
-    TURNSTILE_SECRET_KEY: stringVar(env, 'TURNSTILE_SECRET_KEY', { fallback: '' }),
+    GOOGLE_CLIENT_ID: stringVar(env, 'GOOGLE_CLIENT_ID'),
+    GOOGLE_CLIENT_SECRET: stringVar(env, 'GOOGLE_CLIENT_SECRET'),
 
     MAIL_HOST: stringVar(env, 'MAIL_HOST', { fallback: 'smtp.example.com' }),
     MAIL_PORT: intVar(env, 'MAIL_PORT', { fallback: 587 }),
@@ -140,25 +160,184 @@ function boolVar(env: Record<string, unknown>, name: string, opts?: Opts): boole
   return raw.toLowerCase() === 'true';
 }
 
+const TRUST_PROXY_NAMED_SUBNETS = new Set(['loopback', 'linklocal', 'uniquelocal']);
+
+function isValidTrustProxyToken(token: string): boolean {
+  if (TRUST_PROXY_NAMED_SUBNETS.has(token.toLowerCase())) {
+    return true;
+  }
+
+  const slashIndex = token.indexOf('/');
+  if (slashIndex === -1) {
+    return isIP(token) !== 0;
+  }
+
+  const ipPart = token.slice(0, slashIndex);
+  const prefixPart = token.slice(slashIndex + 1);
+  const ipVersion = isIP(ipPart);
+  if (ipVersion === 0 || !/^\d+$/.test(prefixPart)) {
+    return false;
+  }
+
+  const prefix = Number(prefixPart);
+  const maxPrefix = ipVersion === 4 ? 32 : 128;
+  return prefix >= 0 && prefix <= maxPrefix;
+}
+
 /**
- * Extract CORS_ORIGIN.
+ * Extract and validate Express `trust proxy` configuration.
  *
- * Fail-closed: in production this variable is required and the app refuses to
- * start rather than silently falling back to `*`. In development it defaults
- * to `*` for convenience.
+ * Never returns boolean `true` because Express treats `trust proxy: true` as
+ * trusting the entire `X-Forwarded-For` chain (left-most IP), which allows
+ * clients to spoof their IP and bypass rate limits. Legacy `"true"` maps to
+ * `1` trusted proxy hop instead.
  */
-function corsOriginVar(env: Record<string, unknown>): string {
+function trustProxyVar(env: Record<string, unknown>): TrustProxyConfig {
+  const raw = env.TRUST_PROXY;
+
+  if (raw === undefined || raw === null || raw === '') {
+    return false;
+  }
+
+  if (typeof raw !== 'string') {
+    throw new TypeError(
+      `Environment variable "TRUST_PROXY" must be "false", a hop count, or proxy CIDRs, got: ${JSON.stringify(raw)}`,
+    );
+  }
+
+  const trimmed = raw.trim();
+  const lower = trimmed.toLowerCase();
+
+  if (trimmed === '' || lower === 'false' || lower === '0') {
+    return false;
+  }
+
+  if (lower === 'true') {
+    return 1;
+  }
+
+  if (/^[1-9]\d*$/.test(trimmed)) {
+    return Number(trimmed);
+  }
+
+  const tokens = trimmed.split(',').map((part) => part.trim());
+  if (tokens.length > 0 && tokens.every((token) => token.length > 0 && isValidTrustProxyToken(token))) {
+    return tokens
+      .map((token) => (TRUST_PROXY_NAMED_SUBNETS.has(token.toLowerCase()) ? token.toLowerCase() : token))
+      .join(', ');
+  }
+
+  throw new TypeError(
+    `Environment variable "TRUST_PROXY" must be "false", a positive integer hop count, or comma-separated proxy IPs/CIDRs/subnets, got: ${JSON.stringify(raw)}`,
+  );
+}
+
+/**
+ * Extract and validate NODE_ENV against the allowed environment names.
+ * Defaults to "development" when unset so local runs work, while rejecting
+ * typos (e.g. "prod") that would otherwise silently bypass production checks.
+ */
+function nodeEnvVar(env: Record<string, unknown>): NodeEnv {
+  const raw = env.NODE_ENV;
+
+  if (raw === undefined || raw === null || raw === '') {
+    return 'development';
+  }
+
+  if (typeof raw !== 'string' || !VALID_NODE_ENVS.includes(raw as NodeEnv)) {
+    throw new Error(
+      `Environment variable "NODE_ENV" must be one of ${VALID_NODE_ENVS.join(', ')}, got: ${JSON.stringify(raw)}`,
+    );
+  }
+
+  return raw as NodeEnv;
+}
+
+/**
+ * Extract and validate a URL environment variable.
+ *
+ * In production, the variable is required (no localhost fallback) and must use
+ * the `https://` protocol so cookies and auth redirects remain secure.
+ */
+function urlVar(
+  env: Record<string, unknown>,
+  name: string,
+  opts: { isProduction: boolean; fallback?: string },
+): string {
+  const raw = env[name];
+
+  if (typeof raw !== 'string' || raw === '') {
+    if (!opts.isProduction && opts.fallback !== undefined) {
+      return opts.fallback;
+    }
+    throw new MissingVarError(name, opts.isProduction ? 'https:// URL (required in production)' : 'URL');
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    throw new Error(`Environment variable "${name}" must be a valid URL, got: ${JSON.stringify(raw)}`);
+  }
+
+  if (opts.isProduction && parsed.protocol !== 'https:') {
+    throw new Error(`Environment variable "${name}" must use https:// in production, got: ${JSON.stringify(raw)}`);
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    throw new Error(`Environment variable "${name}" must use http:// or https://, got: ${JSON.stringify(raw)}`);
+  }
+
+  return raw;
+}
+
+/**
+ * Extract and validate CORS_ORIGIN.
+ *
+ * Because the API unconditionally enables `credentials: true` for cookie-based
+ * auth, wildcard `*` is invalid under the CORS spec and rejected in every
+ * environment. In production, CORS_ORIGIN is required and every origin must
+ * use `https://`. Outside production, it falls back to FRONTEND_URL.
+ */
+function corsOriginVar(env: Record<string, unknown>, opts: { isProduction: boolean; fallback: string }): string {
   const raw = env.CORS_ORIGIN;
 
-  if (typeof raw === 'string' && raw !== '') {
-    return raw;
+  if (typeof raw !== 'string' || raw.trim() === '') {
+    if (opts.isProduction) {
+      throw new MissingVarError('CORS_ORIGIN', 'https:// origin list (required in production)');
+    }
+    return opts.fallback;
   }
 
-  if (env.NODE_ENV === 'production') {
-    throw new MissingVarError('CORS_ORIGIN', 'string (required in production)');
+  const origins = raw
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  if (origins.length === 0) {
+    throw new MissingVarError('CORS_ORIGIN', 'origin list');
   }
 
-  return '*';
+  for (const origin of origins) {
+    if (origin === '*') {
+      throw new Error('Environment variable "CORS_ORIGIN" cannot be "*" when credentials are enabled.');
+    }
+
+    let parsed: URL;
+    try {
+      parsed = new URL(origin);
+    } catch {
+      throw new Error(`Environment variable "CORS_ORIGIN" contains an invalid URL: ${JSON.stringify(origin)}`);
+    }
+
+    if (opts.isProduction && parsed.protocol !== 'https:') {
+      throw new Error(
+        `Environment variable "CORS_ORIGIN" must use https:// origins in production, got: ${JSON.stringify(origin)}`,
+      );
+    }
+  }
+
+  return raw;
 }
 
 /**

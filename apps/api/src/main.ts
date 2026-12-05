@@ -4,10 +4,11 @@ import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { apiReference } from '@scalar/nestjs-api-reference';
-import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
+import { createDocsCspMiddleware, createGlobalHelmetMiddleware } from './common/security/helmet.config';
+import type { TrustProxyConfig } from './config/env.validation';
 
 /**
  * Parse a body-size limit string (e.g. "100kb", "1mb") into a byte count.
@@ -35,6 +36,8 @@ async function bootstrap() {
     bodyParser: false,
   });
   const configService = app.get(ConfigService);
+  const trustProxy = configService.get<TrustProxyConfig>('TRUST_PROXY') ?? false;
+  app.set('trust proxy', trustProxy);
   const isProduction = configService.get<string>('NODE_ENV') === 'production';
   const maxBodyBytes = parseBytesLimit(configService.get<string>('MAX_BODY_SIZE') ?? '100kb');
 
@@ -60,40 +63,27 @@ async function bootstrap() {
     next();
   });
 
-  // Security headers (helmet) for the whole app.
-  // The Scalar API reference page (served at /docs) loads its bundle from the
-  // jsDelivr CDN and injects an inline config script + styles, so the default
-  // `script-src 'self'` policy would block it. Relax the directives Scalar
-  // needs while keeping the rest of the default policy intact.
-  app.use(
-    helmet({
-      contentSecurityPolicy: {
-        directives: {
-          ...helmet.contentSecurityPolicy.getDefaultDirectives(),
-          'script-src': ["'self'", 'https://cdn.jsdelivr.net', "'unsafe-inline'"],
-          'style-src': ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
-          'img-src': ["'self'", 'data:', 'https://cdn.jsdelivr.net'],
-          'font-src': ["'self'", 'data:', 'https://cdn.jsdelivr.net', 'https://fonts.scalar.com'],
-          'connect-src': ["'self'", 'https://cdn.jsdelivr.net', 'https://api.scalar.com'],
-        },
-      },
-    }),
-  );
+  // Security headers (helmet) with strict defaults for the whole app.
+  // The relaxed CSP required by Scalar is applied only to `/docs` below, and
+  // only outside production.
+  app.use(createGlobalHelmetMiddleware());
 
-  const corsOrigin = configService.get<string>('CORS_ORIGIN') ?? '*';
-  const corsOrigins =
-    corsOrigin === '*'
-      ? '*'
-      : corsOrigin
-          .split(',')
-          .map((origin) => origin.trim())
-          .filter(Boolean);
+  const corsOrigin = configService.get<string>('CORS_ORIGIN') ?? '';
+  const corsOrigins = corsOrigin
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  const corsCredentials = true;
+
+  if (corsCredentials && (corsOrigins.length === 0 || corsOrigins.includes('*'))) {
+    throw new Error('CORS_ORIGIN must not be empty or "*" when credentials are enabled');
+  }
 
   app.enableCors({
     origin: corsOrigins,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'X-Api-Version', 'X-Captcha-Response'],
-    credentials: true,
+    allowedHeaders: ['Content-Type', 'X-Api-Version'],
+    credentials: corsCredentials,
   });
 
   app.setGlobalPrefix('api');
@@ -132,6 +122,7 @@ async function bootstrap() {
 
     app.use(
       '/docs',
+      createDocsCspMiddleware(),
       apiReference({
         content: document,
         theme: 'purple',

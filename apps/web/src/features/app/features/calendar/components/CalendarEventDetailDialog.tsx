@@ -27,6 +27,128 @@ interface CalendarEventDetailDialogProps {
   onClose: () => void
 }
 
+function buildSecondaryLines(
+  props: CalendarEventExtendedProps,
+  isInterview: boolean,
+  deviceTimezone: string,
+): string[] {
+  const lines = [`${props.companyName} — ${props.positionTitle}`]
+  if (!isInterview) return lines
+
+  if (props.scheduledAt) {
+    lines.push(dayjs.utc(props.scheduledAt).tz(deviceTimezone).format('h:mm A'))
+  }
+  if (props.location) {
+    lines.push(props.location)
+  }
+  return lines
+}
+
+interface CalendarEventRowProps {
+  event: EventApi
+  showDivider: boolean
+  deviceTimezone: string
+  onSelect: (applicationId: string) => void
+}
+
+function CalendarEventRow({
+  event,
+  showDivider,
+  deviceTimezone,
+  onSelect,
+}: Readonly<CalendarEventRowProps>) {
+  const { t } = useTranslation('calendar')
+  const props = event.extendedProps as CalendarEventExtendedProps
+  const isInterview = props.kind === 'interview'
+
+  const primaryText = isInterview
+    ? t('dialog.interviewPrimary', {
+        type: t(`types.${props.interviewType ?? 'OTHER'}`),
+      })
+    : t('eventTypes.applied')
+
+  const secondaryLines = buildSecondaryLines(props, isInterview, deviceTimezone)
+  const eventColor = isInterview ? INTERVIEW_EVENT_COLOR : APPLIED_EVENT_COLOR
+  const chipLabel = isInterview
+    ? t('eventTypes.interview')
+    : t('eventTypes.applied')
+  const interviewNotes = isInterview ? props.interviewNotes : undefined
+
+  return (
+    <Box>
+      {showDivider && <Divider component="li" />}
+      <ListItemButton
+        alignItems="flex-start"
+        sx={{ py: 1.5 }}
+        onClick={() => onSelect(props.applicationId)}
+      >
+        <ListItemIcon sx={{ minWidth: 40, mt: 0.5 }}>
+          {isInterview ? (
+            <EventIcon sx={{ color: eventColor }} fontSize="small" />
+          ) : (
+            <WorkIcon sx={{ color: eventColor }} fontSize="small" />
+          )}
+        </ListItemIcon>
+        <ListItemText
+          primary={
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                flexWrap: 'wrap',
+              }}
+            >
+              <Typography variant="body1" sx={{ fontWeight: 500 }}>
+                {primaryText}
+              </Typography>
+              <Chip
+                label={chipLabel}
+                size="small"
+                sx={{
+                  bgcolor: eventColor,
+                  color: 'white',
+                  fontSize: '0.7rem',
+                  height: 20,
+                }}
+              />
+            </Box>
+          }
+          secondary={
+            <Box component="span" sx={{ display: 'block' }}>
+              {secondaryLines.map((line) => (
+                <Typography
+                  key={line}
+                  component="span"
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ display: 'block' }}
+                >
+                  {line}
+                </Typography>
+              ))}
+              {interviewNotes && (
+                <Typography
+                  component="span"
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{
+                    display: 'block',
+                    mt: 0.5,
+                    fontStyle: 'italic',
+                  }}
+                >
+                  {interviewNotes}
+                </Typography>
+              )}
+            </Box>
+          }
+        />
+      </ListItemButton>
+    </Box>
+  )
+}
+
 /**
  * Dialog listing every calendar event on the selected day.
  *
@@ -46,6 +168,11 @@ export function CalendarEventDetailDialog({
     ? dayjs(date).tz(deviceTimezone).format('dddd, MMMM D, YYYY')
     : ''
 
+  function handleSelectEvent(applicationId: string) {
+    onClose()
+    void navigate(applicationsPaths.detail(applicationId))
+  }
+
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle>{dateLabel}</DialogTitle>
@@ -57,123 +184,15 @@ export function CalendarEventDetailDialog({
           </Box>
         ) : (
           <List disablePadding>
-            {events.map((event, index) => {
-              const props = event.extendedProps as CalendarEventExtendedProps
-              const isInterview = props.kind === 'interview'
-
-              const primaryText = isInterview
-                ? t('dialog.interviewPrimary', {
-                    type: t(`types.${props.interviewType ?? 'OTHER'}`),
-                  })
-                : t('eventTypes.applied')
-
-              const secondaryLines: string[] = [
-                `${props.companyName} — ${props.positionTitle}`,
-              ]
-
-              if (isInterview && props.scheduledAt) {
-                secondaryLines.push(
-                  dayjs
-                    .utc(props.scheduledAt)
-                    .tz(deviceTimezone)
-                    .format('h:mm A'),
-                )
-              }
-              if (isInterview && props.location) {
-                secondaryLines.push(props.location)
-              }
-
-              return (
-                <Box key={event.id}>
-                  {index > 0 && <Divider component="li" />}
-                  <ListItemButton
-                    alignItems="flex-start"
-                    sx={{ py: 1.5 }}
-                    onClick={() => {
-                      onClose()
-                      void navigate(
-                        applicationsPaths.detail(props.applicationId),
-                      )
-                    }}
-                  >
-                    <ListItemIcon sx={{ minWidth: 40, mt: 0.5 }}>
-                      {isInterview ? (
-                        <EventIcon
-                          sx={{ color: INTERVIEW_EVENT_COLOR }}
-                          fontSize="small"
-                        />
-                      ) : (
-                        <WorkIcon
-                          sx={{ color: APPLIED_EVENT_COLOR }}
-                          fontSize="small"
-                        />
-                      )}
-                    </ListItemIcon>
-                    <ListItemText
-                      primary={
-                        <Box
-                          sx={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 1,
-                            flexWrap: 'wrap',
-                          }}
-                        >
-                          <Typography variant="body1" sx={{ fontWeight: 500 }}>
-                            {primaryText}
-                          </Typography>
-                          <Chip
-                            label={
-                              isInterview
-                                ? t('eventTypes.interview')
-                                : t('eventTypes.applied')
-                            }
-                            size="small"
-                            sx={{
-                              bgcolor: isInterview
-                                ? INTERVIEW_EVENT_COLOR
-                                : APPLIED_EVENT_COLOR,
-                              color: 'white',
-                              fontSize: '0.7rem',
-                              height: 20,
-                            }}
-                          />
-                        </Box>
-                      }
-                      secondary={
-                        <Box component="span" sx={{ display: 'block' }}>
-                          {secondaryLines.map((line) => (
-                            <Typography
-                              key={line}
-                              component="span"
-                              variant="body2"
-                              color="text.secondary"
-                              sx={{ display: 'block' }}
-                            >
-                              {line}
-                            </Typography>
-                          ))}
-                          {isInterview && props.interviewNotes && (
-                            <Typography
-                              component="span"
-                              variant="body2"
-                              color="text.secondary"
-                              sx={{
-                                display: 'block',
-                                mt: 0.5,
-                                fontStyle: 'italic',
-                              }}
-                            >
-                              {props.interviewNotes}
-                            </Typography>
-                          )}
-                        </Box>
-                      }
-                    />
-                  </ListItemButton>
-                </Box>
-              )
-            })}
+            {events.map((event, index) => (
+              <CalendarEventRow
+                key={event.id}
+                event={event}
+                showDivider={index > 0}
+                deviceTimezone={deviceTimezone}
+                onSelect={handleSelectEvent}
+              />
+            ))}
           </List>
         )}
       </DialogContent>
