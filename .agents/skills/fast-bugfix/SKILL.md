@@ -58,6 +58,7 @@ Create a folder inside `docs` folder named after the ticket ID (if available) or
 #### Phase 8.5: Lint and format the code
 1. Run linting and formatting tools to ensure that the code adheres to the project's coding standards and guidelines.
 2. Check for TypeScript errors and fix any issues that are found.
+3. Make sure to run `pnpm check:ci` to ensure that the code passes all checks.
 
 #### Phase 8.6: Review the changes
 1. Compare the code changes made in the current branch against the target branch.
