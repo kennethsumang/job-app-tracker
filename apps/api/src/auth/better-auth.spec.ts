@@ -88,7 +88,7 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
     expect(auth.options.hooks).toBeUndefined();
   });
 
-  it('configures rateLimit.customRules for Google OAuth and delete-user', () => {
+  it('configures rateLimit.customRules for Google OAuth, Expo proxy, and delete-user', () => {
     const auth = createAuth({
       config: makeConfig(),
       db: mockDb,
@@ -98,6 +98,7 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
     expect(auth.options.rateLimit?.customRules).toEqual({
       '/sign-in/social': { window: 60, max: 10 },
       '/callback/google': { window: 60, max: 10 },
+      '/expo-authorization-proxy': { window: 60, max: 10 },
       '/delete-user': { window: 3600, max: 3 },
     });
   });
@@ -158,6 +159,8 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
         'https://admin.example.com',
         'https://other.example.com',
         'https://app.example.com',
+        'jobapptracker://',
+        'jobapptracker://*',
       ]);
     });
 
@@ -171,10 +174,10 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
         mailer: mockMailer,
       });
 
-      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com']);
+      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com', 'jobapptracker://', 'jobapptracker://*']);
     });
 
-    it('falls back to [FRONTEND_URL] when CORS_ORIGIN is empty', () => {
+    it('falls back to [FRONTEND_URL] plus mobile scheme when CORS_ORIGIN is empty', () => {
       const auth = createAuth({
         config: makeConfig({
           CORS_ORIGIN: '',
@@ -184,7 +187,34 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
         mailer: mockMailer,
       });
 
-      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com']);
+      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com', 'jobapptracker://', 'jobapptracker://*']);
+    });
+
+    it('registers the expo plugin and excludes exp:// origins in production (JAT-53)', () => {
+      const auth = createAuth({
+        config: makeConfig({ NODE_ENV: 'production', MOBILE_SCHEME: 'customtracker' }),
+        db: mockDb,
+        mailer: mockMailer,
+      });
+
+      const pluginIds = (auth.options.plugins ?? []).map((p) => p.id);
+      expect(pluginIds).toContain('expo');
+      expect(auth.options.trustedOrigins).toContain('customtracker://');
+      expect(auth.options.trustedOrigins).toContain('customtracker://*');
+      expect(auth.options.trustedOrigins).not.toContain('exp://');
+      expect(auth.options.trustedOrigins).not.toContain('exp://**');
+    });
+
+    it('includes exp:// origins in non-production environments for Expo Go development (JAT-53)', () => {
+      const auth = createAuth({
+        config: makeConfig({ NODE_ENV: 'development' }),
+        db: mockDb,
+        mailer: mockMailer,
+      });
+
+      expect(auth.options.trustedOrigins).toContain('jobapptracker://');
+      expect(auth.options.trustedOrigins).toContain('exp://');
+      expect(auth.options.trustedOrigins).toContain('exp://**');
     });
 
     it('HTML-escapes confirmUrl in delete-account.hbs instead of using triple-stache', () => {
