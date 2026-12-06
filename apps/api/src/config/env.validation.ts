@@ -37,6 +37,9 @@ export interface EnvConfig {
   /** Frontend */
   FRONTEND_URL: string;
 
+  /** Mobile deep-link URI scheme (RFC 3986, e.g. "jobapptracker") */
+  MOBILE_SCHEME: string;
+
   /** Google OAuth */
   GOOGLE_CLIENT_ID: string;
   GOOGLE_CLIENT_SECRET: string;
@@ -79,6 +82,7 @@ export function validateEnv(env: Record<string, unknown>): EnvConfig {
     }),
 
     FRONTEND_URL: frontendUrl,
+    MOBILE_SCHEME: mobileSchemeVar(env),
 
     GOOGLE_CLIENT_ID: stringVar(env, 'GOOGLE_CLIENT_ID'),
     GOOGLE_CLIENT_SECRET: stringVar(env, 'GOOGLE_CLIENT_SECRET'),
@@ -338,6 +342,33 @@ function corsOriginVar(env: Record<string, unknown>, opts: { isProduction: boole
   }
 
   return raw;
+}
+
+const RESERVED_MOBILE_SCHEMES = new Set(['http', 'https', 'exp', 'ws', 'wss', 'javascript', 'data', 'file']);
+
+/**
+ * Extract and validate MOBILE_SCHEME for native deep-link OAuth callbacks.
+ * Enforces RFC 3986 scheme syntax and rejects web/ambiguous schemes.
+ */
+function mobileSchemeVar(env: Record<string, unknown>): string {
+  const raw = env.MOBILE_SCHEME;
+
+  if (raw === undefined || raw === null || raw === '') {
+    return 'jobapptracker';
+  }
+
+  if (typeof raw !== 'string') {
+    throw new TypeError(`Environment variable "MOBILE_SCHEME" must be a valid URI scheme, got: ${JSON.stringify(raw)}`);
+  }
+
+  const normalized = raw.trim().toLowerCase();
+  if (!/^[a-z][a-z0-9+.-]*$/.test(normalized) || RESERVED_MOBILE_SCHEMES.has(normalized)) {
+    throw new Error(
+      `Environment variable "MOBILE_SCHEME" must be a valid custom RFC 3986 URI scheme (e.g. "jobapptracker"), got: ${JSON.stringify(raw)}`,
+    );
+  }
+
+  return normalized;
 }
 
 /**

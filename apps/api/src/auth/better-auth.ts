@@ -1,7 +1,8 @@
+import { expo } from '@better-auth/expo';
 import { ConfigService } from '@nestjs/config';
 import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
-import { betterAuth } from 'better-auth';
+import { type BetterAuthPlugin, betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
@@ -30,6 +31,7 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
   const isProduction = config.get<string>('NODE_ENV') === 'production';
   const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '';
   const frontendUrl = config.get<string>('FRONTEND_URL') ?? 'http://localhost:5173';
+  const mobileScheme = (config.get<string>('MOBILE_SCHEME') ?? 'jobapptracker').trim().toLowerCase();
   const googleClientId = config.getOrThrow<string>('GOOGLE_CLIENT_ID');
   const googleClientSecret = config.getOrThrow<string>('GOOGLE_CLIENT_SECRET');
 
@@ -38,9 +40,20 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     .map((origin) => origin.trim())
     .filter((origin) => origin.length > 0 && origin !== '*');
   const normalizedFrontendUrl = frontendUrl.trim();
+  const mobileTrustedOrigins = [
+    `${mobileScheme}://`,
+    `${mobileScheme}://*`,
+    ...(!isProduction ? ['exp://', 'exp://**'] : []),
+  ];
   const trustedOrigins = Array.from(
-    new Set([...parsedCorsOrigins, ...(normalizedFrontendUrl.length > 0 ? [normalizedFrontendUrl] : [])]),
+    new Set([
+      ...parsedCorsOrigins,
+      ...(normalizedFrontendUrl.length > 0 ? [normalizedFrontendUrl] : []),
+      ...mobileTrustedOrigins,
+    ]),
   );
+
+  const plugins: BetterAuthPlugin[] = [expo(), ...(!isProduction ? [openAPI()] : [])];
 
   return betterAuth({
     appName: 'Job App Tracker',
@@ -102,10 +115,11 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
       customRules: {
         '/sign-in/social': { window: 60, max: 10 },
         '/callback/google': { window: 60, max: 10 },
+        '/expo-authorization-proxy': { window: 60, max: 10 },
         '/delete-user': { window: 3600, max: 3 },
       },
     },
-    plugins: [...(!isProduction ? [openAPI()] : [])],
+    plugins,
     databaseHooks: {
       user: {
         create: {
