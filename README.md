@@ -6,16 +6,17 @@ This is a pnpm + [Turborepo](https://turborepo.dev) monorepo with a NestJS API a
 
 ## What's inside
 
-| Path                                                       | Package name              | What it is                                                                                      |
-| ---------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------- |
-| [`apps/api`](apps/api)                                     | `job-app-tracker-api`     | NestJS 11 REST API: Drizzle ORM, Better Auth, Nodemailer. See [its README](apps/api/README.md). |
-| [`apps/web`](apps/web)                                     | `job-app-tracker-react`   | React + Vite front end: MUI, i18next, Playwright. See [its README](apps/web/README.md).         |
-| [`packages/ui`](packages/ui)                               | `@repo/ui`                | Shared React components                                                                         |
-| [`packages/biome-config`](packages/biome-config)           | `@repo/biome-config`      | Shared Biome lint and format config                                                             |
-| [`packages/eslint-config`](packages/eslint-config)         | `@repo/eslint-config`     | Shared ESLint config                                                                            |
-| [`packages/typescript-config`](packages/typescript-config) | `@repo/typescript-config` | Shared `tsconfig` bases                                                                         |
-| [`docker-compose.yaml`](docker-compose.yaml)               |                           | PostgreSQL 17 and Mailpit for local development                                                 |
-| [`scripts/deps.mjs`](scripts/deps.mjs)                     |                           | Interactive dependency manager (`pnpm deps`)                                                    |
+| Path                                                       | Package name              | What it is                                                                                                      |
+| ---------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [`apps/api`](apps/api)                                     | `job-app-tracker-api`     | NestJS 11 REST API: Drizzle ORM, Better Auth, Nodemailer. See [its README](apps/api/README.md).                 |
+| [`apps/web`](apps/web)                                     | `job-app-tracker-react`   | React + Vite front end: MUI, i18next, Playwright. See [its README](apps/web/README.md).                         |
+| [`apps/mobile`](apps/mobile)                               | `job_app_tracker_mobile`  | Online-first Flutter mobile app: Riverpod, Dio, GoRouter, Better Auth. See [its README](apps/mobile/README.md). |
+| [`packages/ui`](packages/ui)                               | `@repo/ui`                | Shared React components                                                                                         |
+| [`packages/biome-config`](packages/biome-config)           | `@repo/biome-config`      | Shared Biome lint and format config                                                                             |
+| [`packages/eslint-config`](packages/eslint-config)         | `@repo/eslint-config`     | Shared ESLint config                                                                                            |
+| [`packages/typescript-config`](packages/typescript-config) | `@repo/typescript-config` | Shared `tsconfig` bases                                                                                         |
+| [`docker-compose.yaml`](docker-compose.yaml)               |                           | PostgreSQL 17 and Mailpit for local development                                                                 |
+| [`scripts/deps.mjs`](scripts/deps.mjs)                     |                           | Interactive dependency manager (`pnpm deps`)                                                                    |
 
 ## Prerequisites
 
@@ -164,6 +165,10 @@ pnpm --filter job-app-tracker-api test:e2e    # end-to-end, against job_app_trac
 # Web
 pnpm --filter job-app-tracker-react test      # unit tests (Jest)
 pnpm --filter job-app-tracker-react test:e2e  # browser tests (Playwright)
+
+# Mobile (Flutter)
+cd apps/mobile && flutter test                # unit & widget tests
+cd apps/mobile && flutter analyze             # static analysis
 ```
 
 The API's end-to-end tests drop and recreate every table in the database named in `apps/api/.env.test`. Never point it at a database you want to keep.

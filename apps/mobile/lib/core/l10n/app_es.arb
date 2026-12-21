@@ -1,0 +1,42 @@
+{
+  "@@locale": "es",
+  "appName": "Job App Tracker",
+  "appShortName": "Job Tracker",
+  "appDescription": "Gestiona cada candidatura, entrevista y seguimiento en un solo lugar.",
+  "navDashboard": "Panel",
+  "navApplications": "Candidaturas",
+  "navCalendar": "Calendario",
+  "navSettings": "Configuración",
+  "languageLabel": "Idioma",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "sessionSignOut": "Cerrar sesión",
+  "sessionSigningOut": "Cerrando sesión…",
+  "statusLoading": "Cargando…",
+  "loginSubtitle": "Inicia sesión para gestionar tus solicitudes de empleo",
+  "loginContinueWithGoogle": "Continuar con Google",
+  "loginSubmitting": "Redirigiendo a Google…",
+  "loginGoogleHint": "Inicia sesión o crea una cuenta automáticamente con Google.",
+  "loginAccountDeleted": "Tu cuenta y todos los datos asociados se han eliminado permanentemente.",
+  "loginErrorUnexpected": "Se produjo un error inesperado. Inténtalo de nuevo.",
+  "authErrorCancelled": "Se canceló el inicio de sesión con Google. Inténtalo de nuevo.",
+  "authErrorSessionExpired": "Tu sesión de inicio ha caducado. Inténtalo de nuevo.",
+  "authErrorAccountLink": "No se pudo vincular tu cuenta de Google. Inténtalo de nuevo.",
+  "authErrorUserInfo": "No se pudo obtener tu perfil de Google. Inténtalo de nuevo.",
+  "authErrorSessionInvalid": "Tu sesión ha caducado. Inicia sesión de nuevo.",
+  "authErrorValidation": "Revisa los datos ingresados e inténtalo de nuevo.",
+  "authErrorRateLimit": "Demasiados intentos. Inténtalo más tarde.",
+  "authErrorNetwork": "No se pudo conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.",
+  "offlineBannerMessage": "Sin conexión. Revisa tu conexión a internet.",
+  "onlineBannerRestored": "Conexión restablecida",
+  "retryAction": "Reintentar",
+  "comingSoonPlaceholder": "Próximamente",
+  "signedInAs": "Sesión iniciada como {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
+}

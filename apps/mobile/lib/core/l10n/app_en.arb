@@ -1,0 +1,42 @@
+{
+  "@@locale": "en",
+  "appName": "Job App Tracker",
+  "appShortName": "Job Tracker",
+  "appDescription": "Track every application, interview, and follow-up in one place.",
+  "navDashboard": "Dashboard",
+  "navApplications": "Applications",
+  "navCalendar": "Calendar",
+  "navSettings": "Settings",
+  "languageLabel": "Language",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "sessionSignOut": "Sign Out",
+  "sessionSigningOut": "Signing out…",
+  "statusLoading": "Loading…",
+  "loginSubtitle": "Sign in to manage your job applications",
+  "loginContinueWithGoogle": "Continue with Google",
+  "loginSubmitting": "Redirecting to Google…",
+  "loginGoogleHint": "Sign in or create an account automatically with Google.",
+  "loginAccountDeleted": "Your account and all associated data have been permanently deleted.",
+  "loginErrorUnexpected": "An unexpected error occurred. Please try again.",
+  "authErrorCancelled": "Google sign-in was cancelled. Please try again.",
+  "authErrorSessionExpired": "Your sign-in session expired. Please try again.",
+  "authErrorAccountLink": "Unable to link your Google account. Please try again.",
+  "authErrorUserInfo": "Could not retrieve your Google profile. Please try again.",
+  "authErrorSessionInvalid": "Your session has expired. Please sign in again.",
+  "authErrorValidation": "Please check your input and try again.",
+  "authErrorRateLimit": "Too many attempts. Please try again later.",
+  "authErrorNetwork": "Unable to reach the server. Please check your internet connection and try again.",
+  "offlineBannerMessage": "You're offline. Check your internet connection.",
+  "onlineBannerRestored": "Back online",
+  "retryAction": "Retry",
+  "comingSoonPlaceholder": "Coming soon",
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  }
+}

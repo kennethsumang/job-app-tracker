@@ -98,6 +98,9 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
     expect(auth.options.rateLimit?.customRules).toEqual({
       '/sign-in/social': { window: 60, max: 10 },
       '/callback/google': { window: 60, max: 10 },
+      '/mobile/google': { window: 60, max: 10 },
+      '/mobile/callback': { window: 60, max: 10 },
+      '/one-time-token/verify': { window: 60, max: 10 },
       '/delete-user': { window: 3600, max: 3 },
     });
   });
@@ -198,6 +201,9 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
 
       const pluginIds = (auth.options.plugins ?? []).map((p) => p.id);
       expect(pluginIds).not.toContain('expo');
+      expect(pluginIds).toContain('bearer');
+      expect(pluginIds).toContain('one-time-token');
+      expect(pluginIds).toContain('mobile-oauth');
       expect(auth.options.trustedOrigins).toContain('customtracker://');
       expect(auth.options.trustedOrigins).toContain('customtracker://*');
       expect(auth.options.trustedOrigins).not.toContain('exp://');

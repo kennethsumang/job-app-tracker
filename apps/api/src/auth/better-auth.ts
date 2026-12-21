@@ -3,9 +3,10 @@ import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
 import { type BetterAuthPlugin, betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { openAPI } from 'better-auth/plugins';
+import { bearer, oneTimeToken, openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema';
+import { mobileOAuthPlugin } from './mobile-oauth.plugin';
 
 export interface CreateAuthDeps {
   config: ConfigService;
@@ -48,7 +49,16 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     ]),
   );
 
-  const plugins: BetterAuthPlugin[] = !isProduction ? [openAPI()] : [];
+  const plugins: BetterAuthPlugin[] = [
+    bearer(),
+    oneTimeToken({
+      storeToken: 'hashed',
+      expiresIn: 1,
+      disableClientRequest: true,
+    }),
+    mobileOAuthPlugin({ mobileScheme }),
+    ...(!isProduction ? [openAPI()] : []),
+  ];
 
   return betterAuth({
     appName: 'Job App Tracker',
@@ -110,6 +120,9 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
       customRules: {
         '/sign-in/social': { window: 60, max: 10 },
         '/callback/google': { window: 60, max: 10 },
+        '/mobile/google': { window: 60, max: 10 },
+        '/mobile/callback': { window: 60, max: 10 },
+        '/one-time-token/verify': { window: 60, max: 10 },
         '/delete-user': { window: 3600, max: 3 },
       },
     },
