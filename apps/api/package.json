@@ -25,7 +25,6 @@
     "audit:prod": "pnpm audit --prod --audit-level high"
   },
   "dependencies": {
-    "@better-auth/expo": "^1.7.29",
     "@nestjs-modules/mailer": "^4.0.0",
     "@nestjs/common": "^11.2.9",
     "@nestjs/config": "^4.0.4",

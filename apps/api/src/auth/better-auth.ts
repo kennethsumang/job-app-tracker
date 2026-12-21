@@ -1,4 +1,3 @@
-import { expo } from '@better-auth/expo';
 import { ConfigService } from '@nestjs/config';
 import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
@@ -40,11 +39,7 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     .map((origin) => origin.trim())
     .filter((origin) => origin.length > 0 && origin !== '*');
   const normalizedFrontendUrl = frontendUrl.trim();
-  const mobileTrustedOrigins = [
-    `${mobileScheme}://`,
-    `${mobileScheme}://*`,
-    ...(!isProduction ? ['exp://', 'exp://**'] : []),
-  ];
+  const mobileTrustedOrigins = [`${mobileScheme}://`, `${mobileScheme}://*`];
   const trustedOrigins = Array.from(
     new Set([
       ...parsedCorsOrigins,
@@ -53,7 +48,7 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     ]),
   );
 
-  const plugins: BetterAuthPlugin[] = [expo(), ...(!isProduction ? [openAPI()] : [])];
+  const plugins: BetterAuthPlugin[] = !isProduction ? [openAPI()] : [];
 
   return betterAuth({
     appName: 'Job App Tracker',
@@ -115,7 +110,6 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
       customRules: {
         '/sign-in/social': { window: 60, max: 10 },
         '/callback/google': { window: 60, max: 10 },
-        '/expo-authorization-proxy': { window: 60, max: 10 },
         '/delete-user': { window: 3600, max: 3 },
       },
     },
