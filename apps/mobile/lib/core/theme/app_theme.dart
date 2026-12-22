@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/core/theme/status_colors.dart';
 
 /// Application Material 3 themes mirroring `apps/web/src/app/providers/MuiProvider.tsx`:
 /// - Light and dark color schemes driven by OS preference
@@ -54,6 +55,11 @@ abstract final class AppTheme {
         behavior: SnackBarBehavior.floating,
         shape: shape,
       ),
+      extensions: [
+        brightness == Brightness.dark
+            ? AppStatusColors.dark
+            : AppStatusColors.light,
+      ],
     );
   }
 }

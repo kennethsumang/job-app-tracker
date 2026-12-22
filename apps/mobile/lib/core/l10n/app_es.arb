@@ -38,5 +38,202 @@
         "type": "String"
       }
     }
-  }
+  },
+  "applicationsTitle": "Aplicaciones",
+  "applicationsSearchPlaceholder": "Buscar empresa o puesto…",
+  "applicationsSearchAriaLabel": "Buscar aplicaciones",
+  "applicationsSearchClear": "Borrar búsqueda",
+  "applicationsFiltersTitle": "Filtros",
+  "applicationsFiltersOpen": "Abrir filtros",
+  "applicationsFiltersOpenWithCount": "Abrir filtros ({count} activos)",
+  "@applicationsFiltersOpenWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsFiltersStatus": "Estado",
+  "applicationsFiltersIncludeDeleted": "Incluir aplicaciones eliminadas",
+  "applicationsFiltersApply": "Aplicar filtros",
+  "applicationsFiltersClearAll": "Borrar todos los filtros",
+  "statusDraft": "Borrador",
+  "statusApplied": "Enviada",
+  "statusScreening": "Cribado",
+  "statusInterview": "Entrevista",
+  "statusTechnicalInterview": "Entrevista técnica",
+  "statusFinalInterview": "Entrevista final",
+  "statusOffer": "Oferta",
+  "statusAccepted": "Aceptada",
+  "statusRejected": "Rechazada",
+  "statusWithdrawn": "Retirada",
+  "employmentFullTime": "Jornada completa",
+  "employmentPartTime": "Media jornada",
+  "employmentContract": "Contrato",
+  "employmentInternship": "Prácticas",
+  "employmentTemporary": "Temporal",
+  "employmentFreelance": "Freelance",
+  "workplaceRemote": "Remoto",
+  "workplaceHybrid": "Híbrido",
+  "workplaceOnsite": "Presencial",
+  "applicationCardView": "Ver detalles de {company}",
+  "@applicationCardView": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardAppliedOn": "Enviada el {date}",
+  "@applicationCardAppliedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardCreatedOn": "Creada el {date}",
+  "@applicationCardCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDeletedOn": "Eliminada el {date}",
+  "@applicationCardDeletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardEdit": "Editar aplicación de {company}",
+  "@applicationCardEdit": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDelete": "Eliminar aplicación de {company}",
+  "@applicationCardDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardRestore": "Restaurar aplicación de {company}",
+  "@applicationCardRestore": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardPermanentDelete": "Eliminar definitivamente la aplicación de {company}",
+  "@applicationCardPermanentDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsLoading": "Cargando aplicaciones",
+  "applicationsLoadError": "No se pudieron cargar las aplicaciones.",
+  "applicationsLoadMoreError": "No se pudieron cargar más aplicaciones.",
+  "applicationsRefreshError": "No se pudieron actualizar las aplicaciones. Inténtalo de nuevo.",
+  "applicationsLoadMore": "Cargar más",
+  "applicationsLoadingMore": "Cargando más aplicaciones…",
+  "applicationsShowingCount": "Mostrando {shown} de {total}",
+  "@applicationsShowingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsRetry": "Reintentar",
+  "applicationsEmpty": "Todavía no hay aplicaciones.",
+  "applicationsEmptyDeleted": "No se encontraron aplicaciones eliminadas.",
+  "applicationsEmptyFiltered": "No se encontraron aplicaciones que coincidan.",
+  "applicationsEmptyFilteredHint": "Prueba a ajustar o borrar tus filtros.",
+  "applicationsEmptyHint": "Pulsa el botón + para añadir tu primera aplicación.",
+  "applicationsFabLabel": "Añadir aplicación",
+  "applicationFormCreateTitle": "Nueva aplicación",
+  "applicationFormEditTitle": "Editar aplicación",
+  "applicationFormStepBasics": "Básicos",
+  "applicationFormStepDetails": "Detalles",
+  "applicationFormStepHintBasics": "Paso 1 — Básicos",
+  "applicationFormStepHintDetails": "Paso 2 — Detalles",
+  "applicationFormCompanyName": "Nombre de la empresa",
+  "applicationFormCompanyNamePlaceholder": "p. ej. Google",
+  "applicationFormPositionTitle": "Puesto",
+  "applicationFormPositionTitlePlaceholder": "p. ej. Ingeniero de software",
+  "applicationFormEmploymentType": "Tipo de jornada",
+  "applicationFormWorkplaceType": "Modalidad",
+  "applicationFormNone": "Ninguno",
+  "applicationFormLocation": "Ubicación",
+  "applicationFormLocationPlaceholder": "Ciudad, país",
+  "applicationFormWebsite": "Web de la empresa",
+  "applicationFormWebsitePlaceholder": "https://ejemplo.com",
+  "applicationFormSalaryMin": "Salario mínimo",
+  "applicationFormSalaryMax": "Salario máximo",
+  "applicationFormCurrency": "Moneda",
+  "applicationFormNotes": "Notas",
+  "applicationFormBack": "Atrás",
+  "applicationFormCancel": "Cancelar",
+  "applicationFormNext": "Siguiente",
+  "applicationFormSave": "Guardar",
+  "applicationFormCreate": "Crear",
+  "applicationFormErrorCompanyName": "El nombre de la empresa es obligatorio.",
+  "applicationFormErrorPositionTitle": "El puesto es obligatorio.",
+  "applicationFormErrorWebsite": "Introduce una URL válida que empiece por http:// o https://.",
+  "applicationFormErrorSalaryNumber": "Debe ser un número entero.",
+  "applicationFormErrorSalaryNegative": "El salario debe ser no negativo.",
+  "applicationFormErrorSalaryMaxValue": "El importe del salario es demasiado grande.",
+  "applicationFormErrorSalaryRange": "El salario máximo debe ser mayor o igual que el mínimo.",
+  "applicationDeleteTitle": "¿Eliminar la aplicación?",
+  "applicationPermanentDeleteTitle": "¿Eliminar la aplicación definitivamente?",
+  "applicationDeleteBody": "¿Seguro que quieres eliminar la aplicación de \"{company}\"? Podrás restaurarla más adelante.",
+  "@applicationDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationPermanentDeleteBody": "Esto eliminará definitivamente la aplicación de \"{company}\". Esta acción no se puede deshacer.",
+  "@applicationPermanentDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDeleteCancel": "Cancelar",
+  "applicationDeleteConfirm": "Eliminar",
+  "applicationPermanentDeleteConfirm": "Eliminar definitivamente",
+  "applicationMessageCreated": "Aplicación creada.",
+  "applicationMessageCreateFailed": "No se pudo crear la aplicación.",
+  "applicationMessageUpdated": "Aplicación actualizada.",
+  "applicationMessageUpdateFailed": "No se pudo actualizar la aplicación.",
+  "applicationMessageDeleted": "Aplicación eliminada.",
+  "applicationMessageDeleteFailed": "No se pudo eliminar la aplicación.",
+  "applicationMessageRestored": "Aplicación restaurada.",
+  "applicationMessageRestoreFailed": "No se pudo restaurar la aplicación.",
+  "applicationMessagePermanentDeleted": "Aplicación eliminada definitivamente.",
+  "applicationMessagePermanentDeleteFailed": "No se pudo eliminar la aplicación definitivamente.",
+  "applicationErrorNetwork": "Estás sin conexión o no se puede alcanzar el servidor. Revisa tu conexión e inténtalo de nuevo.",
+  "applicationErrorRateLimit": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+  "applicationErrorUnauthorized": "Tu sesión ha caducado. Inicia sesión de nuevo.",
+  "applicationErrorValidation": "Revisa los campos resaltados e inténtalo de nuevo.",
+  "applicationErrorUnexpected": "Algo salió mal. Inténtalo de nuevo.",
+  "applicationDetailTitle": "Detalles de la aplicación",
+  "applicationDetailBack": "Volver a las aplicaciones",
+  "applicationDetailComingSoon": "Los detalles completos, el historial de estados y la programación de entrevistas estarán disponibles pronto."
 }

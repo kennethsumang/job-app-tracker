@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/l10n/l10n_extension.dart';
 import 'package:mobile/core/widgets/app_shell_screen.dart';
+import 'package:mobile/features/applications/data/models/job_application.dart';
+import 'package:mobile/features/applications/presentation/screens/application_detail_placeholder_screen.dart';
+import 'package:mobile/features/applications/presentation/screens/applications_screen.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/auth/presentation/screens/sign_in_screen.dart';
 
@@ -12,6 +15,8 @@ abstract final class AppRoutes {
   static const signIn = '/sign-in';
   static const dashboard = '/app';
   static const applications = '/app/applications';
+  static String applicationDetail(String id) =>
+      '/app/applications/${Uri.encodeComponent(id)}';
   static const calendar = '/app/calendar';
   static const settings = '/app/settings';
 }
@@ -79,10 +84,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.applications,
-                builder: (context, state) => FeaturePlaceholderTab(
-                  icon: Icons.work_outline_rounded,
-                  title: context.l10n.navApplications,
+                builder: (context, state) => ApplicationsScreen(
+                  statusesQueryParam: state.uri.queryParameters['statuses'],
                 ),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) {
+                      final extra = state.extra;
+                      return ApplicationDetailPlaceholderScreen(
+                        applicationId: state.pathParameters['id'] ?? '',
+                        application: extra is JobApplication ? extra : null,
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),

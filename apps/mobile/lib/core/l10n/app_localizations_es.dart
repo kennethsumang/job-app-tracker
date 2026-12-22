@@ -119,4 +119,384 @@ class AppLocalizationsEs extends AppLocalizations {
   String signedInAs(String email) {
     return 'Sesión iniciada como $email';
   }
+
+  @override
+  String get applicationsTitle => 'Aplicaciones';
+
+  @override
+  String get applicationsSearchPlaceholder => 'Buscar empresa o puesto…';
+
+  @override
+  String get applicationsSearchAriaLabel => 'Buscar aplicaciones';
+
+  @override
+  String get applicationsSearchClear => 'Borrar búsqueda';
+
+  @override
+  String get applicationsFiltersTitle => 'Filtros';
+
+  @override
+  String get applicationsFiltersOpen => 'Abrir filtros';
+
+  @override
+  String applicationsFiltersOpenWithCount(int count) {
+    return 'Abrir filtros ($count activos)';
+  }
+
+  @override
+  String get applicationsFiltersStatus => 'Estado';
+
+  @override
+  String get applicationsFiltersIncludeDeleted =>
+      'Incluir aplicaciones eliminadas';
+
+  @override
+  String get applicationsFiltersApply => 'Aplicar filtros';
+
+  @override
+  String get applicationsFiltersClearAll => 'Borrar todos los filtros';
+
+  @override
+  String get statusDraft => 'Borrador';
+
+  @override
+  String get statusApplied => 'Enviada';
+
+  @override
+  String get statusScreening => 'Cribado';
+
+  @override
+  String get statusInterview => 'Entrevista';
+
+  @override
+  String get statusTechnicalInterview => 'Entrevista técnica';
+
+  @override
+  String get statusFinalInterview => 'Entrevista final';
+
+  @override
+  String get statusOffer => 'Oferta';
+
+  @override
+  String get statusAccepted => 'Aceptada';
+
+  @override
+  String get statusRejected => 'Rechazada';
+
+  @override
+  String get statusWithdrawn => 'Retirada';
+
+  @override
+  String get employmentFullTime => 'Jornada completa';
+
+  @override
+  String get employmentPartTime => 'Media jornada';
+
+  @override
+  String get employmentContract => 'Contrato';
+
+  @override
+  String get employmentInternship => 'Prácticas';
+
+  @override
+  String get employmentTemporary => 'Temporal';
+
+  @override
+  String get employmentFreelance => 'Freelance';
+
+  @override
+  String get workplaceRemote => 'Remoto';
+
+  @override
+  String get workplaceHybrid => 'Híbrido';
+
+  @override
+  String get workplaceOnsite => 'Presencial';
+
+  @override
+  String applicationCardView(String company) {
+    return 'Ver detalles de $company';
+  }
+
+  @override
+  String applicationCardAppliedOn(String date) {
+    return 'Enviada el $date';
+  }
+
+  @override
+  String applicationCardCreatedOn(String date) {
+    return 'Creada el $date';
+  }
+
+  @override
+  String applicationCardDeletedOn(String date) {
+    return 'Eliminada el $date';
+  }
+
+  @override
+  String applicationCardEdit(String company) {
+    return 'Editar aplicación de $company';
+  }
+
+  @override
+  String applicationCardDelete(String company) {
+    return 'Eliminar aplicación de $company';
+  }
+
+  @override
+  String applicationCardRestore(String company) {
+    return 'Restaurar aplicación de $company';
+  }
+
+  @override
+  String applicationCardPermanentDelete(String company) {
+    return 'Eliminar definitivamente la aplicación de $company';
+  }
+
+  @override
+  String get applicationsLoading => 'Cargando aplicaciones';
+
+  @override
+  String get applicationsLoadError => 'No se pudieron cargar las aplicaciones.';
+
+  @override
+  String get applicationsLoadMoreError =>
+      'No se pudieron cargar más aplicaciones.';
+
+  @override
+  String get applicationsRefreshError =>
+      'No se pudieron actualizar las aplicaciones. Inténtalo de nuevo.';
+
+  @override
+  String get applicationsLoadMore => 'Cargar más';
+
+  @override
+  String get applicationsLoadingMore => 'Cargando más aplicaciones…';
+
+  @override
+  String applicationsShowingCount(int shown, int total) {
+    return 'Mostrando $shown de $total';
+  }
+
+  @override
+  String get applicationsRetry => 'Reintentar';
+
+  @override
+  String get applicationsEmpty => 'Todavía no hay aplicaciones.';
+
+  @override
+  String get applicationsEmptyDeleted =>
+      'No se encontraron aplicaciones eliminadas.';
+
+  @override
+  String get applicationsEmptyFiltered =>
+      'No se encontraron aplicaciones que coincidan.';
+
+  @override
+  String get applicationsEmptyFilteredHint =>
+      'Prueba a ajustar o borrar tus filtros.';
+
+  @override
+  String get applicationsEmptyHint =>
+      'Pulsa el botón + para añadir tu primera aplicación.';
+
+  @override
+  String get applicationsFabLabel => 'Añadir aplicación';
+
+  @override
+  String get applicationFormCreateTitle => 'Nueva aplicación';
+
+  @override
+  String get applicationFormEditTitle => 'Editar aplicación';
+
+  @override
+  String get applicationFormStepBasics => 'Básicos';
+
+  @override
+  String get applicationFormStepDetails => 'Detalles';
+
+  @override
+  String get applicationFormStepHintBasics => 'Paso 1 — Básicos';
+
+  @override
+  String get applicationFormStepHintDetails => 'Paso 2 — Detalles';
+
+  @override
+  String get applicationFormCompanyName => 'Nombre de la empresa';
+
+  @override
+  String get applicationFormCompanyNamePlaceholder => 'p. ej. Google';
+
+  @override
+  String get applicationFormPositionTitle => 'Puesto';
+
+  @override
+  String get applicationFormPositionTitlePlaceholder =>
+      'p. ej. Ingeniero de software';
+
+  @override
+  String get applicationFormEmploymentType => 'Tipo de jornada';
+
+  @override
+  String get applicationFormWorkplaceType => 'Modalidad';
+
+  @override
+  String get applicationFormNone => 'Ninguno';
+
+  @override
+  String get applicationFormLocation => 'Ubicación';
+
+  @override
+  String get applicationFormLocationPlaceholder => 'Ciudad, país';
+
+  @override
+  String get applicationFormWebsite => 'Web de la empresa';
+
+  @override
+  String get applicationFormWebsitePlaceholder => 'https://ejemplo.com';
+
+  @override
+  String get applicationFormSalaryMin => 'Salario mínimo';
+
+  @override
+  String get applicationFormSalaryMax => 'Salario máximo';
+
+  @override
+  String get applicationFormCurrency => 'Moneda';
+
+  @override
+  String get applicationFormNotes => 'Notas';
+
+  @override
+  String get applicationFormBack => 'Atrás';
+
+  @override
+  String get applicationFormCancel => 'Cancelar';
+
+  @override
+  String get applicationFormNext => 'Siguiente';
+
+  @override
+  String get applicationFormSave => 'Guardar';
+
+  @override
+  String get applicationFormCreate => 'Crear';
+
+  @override
+  String get applicationFormErrorCompanyName =>
+      'El nombre de la empresa es obligatorio.';
+
+  @override
+  String get applicationFormErrorPositionTitle => 'El puesto es obligatorio.';
+
+  @override
+  String get applicationFormErrorWebsite =>
+      'Introduce una URL válida que empiece por http:// o https://.';
+
+  @override
+  String get applicationFormErrorSalaryNumber => 'Debe ser un número entero.';
+
+  @override
+  String get applicationFormErrorSalaryNegative =>
+      'El salario debe ser no negativo.';
+
+  @override
+  String get applicationFormErrorSalaryMaxValue =>
+      'El importe del salario es demasiado grande.';
+
+  @override
+  String get applicationFormErrorSalaryRange =>
+      'El salario máximo debe ser mayor o igual que el mínimo.';
+
+  @override
+  String get applicationDeleteTitle => '¿Eliminar la aplicación?';
+
+  @override
+  String get applicationPermanentDeleteTitle =>
+      '¿Eliminar la aplicación definitivamente?';
+
+  @override
+  String applicationDeleteBody(String company) {
+    return '¿Seguro que quieres eliminar la aplicación de \"$company\"? Podrás restaurarla más adelante.';
+  }
+
+  @override
+  String applicationPermanentDeleteBody(String company) {
+    return 'Esto eliminará definitivamente la aplicación de \"$company\". Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get applicationDeleteCancel => 'Cancelar';
+
+  @override
+  String get applicationDeleteConfirm => 'Eliminar';
+
+  @override
+  String get applicationPermanentDeleteConfirm => 'Eliminar definitivamente';
+
+  @override
+  String get applicationMessageCreated => 'Aplicación creada.';
+
+  @override
+  String get applicationMessageCreateFailed =>
+      'No se pudo crear la aplicación.';
+
+  @override
+  String get applicationMessageUpdated => 'Aplicación actualizada.';
+
+  @override
+  String get applicationMessageUpdateFailed =>
+      'No se pudo actualizar la aplicación.';
+
+  @override
+  String get applicationMessageDeleted => 'Aplicación eliminada.';
+
+  @override
+  String get applicationMessageDeleteFailed =>
+      'No se pudo eliminar la aplicación.';
+
+  @override
+  String get applicationMessageRestored => 'Aplicación restaurada.';
+
+  @override
+  String get applicationMessageRestoreFailed =>
+      'No se pudo restaurar la aplicación.';
+
+  @override
+  String get applicationMessagePermanentDeleted =>
+      'Aplicación eliminada definitivamente.';
+
+  @override
+  String get applicationMessagePermanentDeleteFailed =>
+      'No se pudo eliminar la aplicación definitivamente.';
+
+  @override
+  String get applicationErrorNetwork =>
+      'Estás sin conexión o no se puede alcanzar el servidor. Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get applicationErrorRateLimit =>
+      'Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.';
+
+  @override
+  String get applicationErrorUnauthorized =>
+      'Tu sesión ha caducado. Inicia sesión de nuevo.';
+
+  @override
+  String get applicationErrorValidation =>
+      'Revisa los campos resaltados e inténtalo de nuevo.';
+
+  @override
+  String get applicationErrorUnexpected =>
+      'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get applicationDetailTitle => 'Detalles de la aplicación';
+
+  @override
+  String get applicationDetailBack => 'Volver a las aplicaciones';
+
+  @override
+  String get applicationDetailComingSoon =>
+      'Los detalles completos, el historial de estados y la programación de entrevistas estarán disponibles pronto.';
 }
