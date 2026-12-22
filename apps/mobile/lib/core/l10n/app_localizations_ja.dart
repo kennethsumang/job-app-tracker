@@ -470,6 +470,240 @@ class AppLocalizationsJa extends AppLocalizations {
   String get applicationDetailBack => '応募一覧に戻る';
 
   @override
-  String get applicationDetailComingSoon =>
-      '応募の詳細、ステータス履歴、面接スケジュール管理は近日公開予定です。';
+  String get applicationDetailLoading => '応募を読み込み中';
+
+  @override
+  String get applicationDetailLoadError => '応募を読み込めませんでした。';
+
+  @override
+  String get applicationDetailLoadErrorHint => '接続を確認してもう一度お試しください。';
+
+  @override
+  String get applicationDetailRetry => '再試行';
+
+  @override
+  String get applicationDetailDeletedBanner =>
+      'この応募は削除されています。管理を続けるには復元してください。';
+
+  @override
+  String get applicationDetailApplied => '応募日';
+
+  @override
+  String get applicationDetailCreated => '作成日';
+
+  @override
+  String get applicationDetailLocation => '勤務地';
+
+  @override
+  String get applicationDetailWebsite => 'ウェブサイト';
+
+  @override
+  String get applicationDetailWebsiteOpenError => 'ウェブサイトのリンクを開けませんでした。';
+
+  @override
+  String get applicationDetailSalary => '給与';
+
+  @override
+  String applicationDetailSalaryRange(String currency, String min, String max) {
+    return '$currency $min – $max';
+  }
+
+  @override
+  String applicationDetailSalaryFrom(String currency, String min) {
+    return '$currency $min+';
+  }
+
+  @override
+  String applicationDetailSalaryUpTo(String currency, String max) {
+    return '$currency 最大 $max';
+  }
+
+  @override
+  String get applicationDetailNotes => 'メモ';
+
+  @override
+  String get applicationDetailEdit => '応募を編集';
+
+  @override
+  String get applicationDetailDelete => '応募を削除';
+
+  @override
+  String get applicationDetailRestore => '応募を復元';
+
+  @override
+  String get applicationDetailPermanentDelete => '完全に削除';
+
+  @override
+  String get applicationDetailChangeStatus => 'ステータスを変更';
+
+  @override
+  String get applicationMessageStatusUpdated => 'ステータスを更新しました。';
+
+  @override
+  String get applicationMessageStatusUpdateFailed => 'ステータスの更新に失敗しました。';
+
+  @override
+  String get applicationMessageInterviewCreated => '面接を追加しました。';
+
+  @override
+  String get applicationMessageInterviewCreateFailed => '面接の追加に失敗しました。';
+
+  @override
+  String get applicationMessageInterviewUpdated => '面接を更新しました。';
+
+  @override
+  String get applicationMessageInterviewUpdateFailed => '面接の更新に失敗しました。';
+
+  @override
+  String get applicationMessageInterviewDeleted => '面接を削除しました。';
+
+  @override
+  String get applicationMessageInterviewDeleteFailed => '面接の削除に失敗しました。';
+
+  @override
+  String get interviewsTitle => '面接';
+
+  @override
+  String get interviewsAdd => '追加';
+
+  @override
+  String get interviewsAddInterview => '面接を追加';
+
+  @override
+  String get interviewsCardCaption => '面接';
+
+  @override
+  String get interviewsLoading => '面接を読み込み中';
+
+  @override
+  String get interviewsLoadError => '面接を読み込めませんでした。';
+
+  @override
+  String get interviewsEmpty => '面接はまだありません';
+
+  @override
+  String get interviewsEdit => '面接を編集';
+
+  @override
+  String interviewsEditLabel(String type) {
+    return '$type面接を編集';
+  }
+
+  @override
+  String get interviewsDelete => '面接を削除';
+
+  @override
+  String interviewsDeleteLabel(String type) {
+    return '$type面接を削除';
+  }
+
+  @override
+  String interviewsScheduledAt(String date, String timezone) {
+    return '$date ($timezone)';
+  }
+
+  @override
+  String get interviewTypeScreening => '書類・一次選考';
+
+  @override
+  String get interviewTypePhone => '電話';
+
+  @override
+  String get interviewTypeTechnical => '技術';
+
+  @override
+  String get interviewTypeFinal => '最終';
+
+  @override
+  String get interviewTypeHr => '人事';
+
+  @override
+  String get interviewTypeOther => 'その他';
+
+  @override
+  String get interviewFormCreateTitle => '面接を追加';
+
+  @override
+  String get interviewFormEditTitle => '面接を編集';
+
+  @override
+  String get interviewFormType => '面接タイプ';
+
+  @override
+  String get interviewFormScheduledDate => '日付';
+
+  @override
+  String get interviewFormScheduledTime => '時刻';
+
+  @override
+  String get interviewFormSelectDate => '日付を選択';
+
+  @override
+  String get interviewFormSelectTime => '時刻を選択';
+
+  @override
+  String get interviewFormTimezone => 'タイムゾーン';
+
+  @override
+  String get interviewFormLocation => '場所';
+
+  @override
+  String get interviewFormLocationPlaceholder => '例: Google Meet, Teams, 対面';
+
+  @override
+  String get interviewFormNotes => 'メモ';
+
+  @override
+  String get interviewFormNotesPlaceholder => '準備メモ…';
+
+  @override
+  String get interviewFormScheduledAtRequired => '予定日時は必須です。';
+
+  @override
+  String get interviewFormCancel => 'キャンセル';
+
+  @override
+  String get interviewFormCreate => '面接を追加';
+
+  @override
+  String get interviewFormSave => '変更を保存';
+
+  @override
+  String get statusDialogTitle => 'ステータスを変更';
+
+  @override
+  String get statusDialogNewStatus => '新しいステータス';
+
+  @override
+  String get statusDialogChangedOn => '変更日';
+
+  @override
+  String get statusDialogChangedOnRequired => '変更日は必須です。';
+
+  @override
+  String get statusDialogCancel => 'キャンセル';
+
+  @override
+  String get statusDialogSave => '保存';
+
+  @override
+  String get statusHistoryTitle => 'ステータス履歴';
+
+  @override
+  String get statusHistoryLoading => 'ステータス履歴を読み込み中';
+
+  @override
+  String get statusHistoryLoadError => 'ステータス履歴を読み込めませんでした。';
+
+  @override
+  String get statusHistoryEmpty => 'ステータス変更の履歴はまだありません。';
+
+  @override
+  String statusHistoryTransitionSemantics(
+    String oldStatus,
+    String newStatus,
+    String date,
+  ) {
+    return '$dateに$oldStatusから$newStatusへ変更';
+  }
 }

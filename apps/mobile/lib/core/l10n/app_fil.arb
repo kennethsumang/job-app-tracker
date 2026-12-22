@@ -238,5 +238,147 @@
   "applicationErrorUnexpected": "May nangyaring mali. Pakisubukan muli.",
   "applicationDetailTitle": "Mga detalye ng aplikasyon",
   "applicationDetailBack": "Bumalik sa mga aplikasyon",
-  "applicationDetailComingSoon": "Malapit nang dumating ang kumpletong detalye ng aplikasyon, kasaysayan ng katayuan, at iskedyul ng panayam."
+  "applicationDetailLoading": "Nilo-load ang aplikasyon",
+  "applicationDetailLoadError": "Hindi ma-load ang aplikasyon.",
+  "applicationDetailLoadErrorHint": "Suriin ang iyong koneksyon at subukan muli.",
+  "applicationDetailRetry": "Subukan muli",
+  "applicationDetailDeletedBanner": "Nabura ang aplikasyong ito. Ibalik ito upang patuloy na masubaybayan.",
+  "applicationDetailApplied": "Nag-apply",
+  "applicationDetailCreated": "Nagawa",
+  "applicationDetailLocation": "Lokasyon",
+  "applicationDetailWebsite": "Website",
+  "applicationDetailWebsiteOpenError": "Hindi mabuksan ang link ng website.",
+  "applicationDetailSalary": "Sahod",
+  "applicationDetailSalaryRange": "{currency} {min} – {max}",
+  "@applicationDetailSalaryRange": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryFrom": "{currency} {min}+",
+  "@applicationDetailSalaryFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryUpTo": "{currency} hanggang {max}",
+  "@applicationDetailSalaryUpTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailNotes": "Mga Tala",
+  "applicationDetailEdit": "I-edit ang aplikasyon",
+  "applicationDetailDelete": "Burahin ang aplikasyon",
+  "applicationDetailRestore": "Ibalik ang aplikasyon",
+  "applicationDetailPermanentDelete": "Burahin nang tuluyan",
+  "applicationDetailChangeStatus": "Palitan ang katayuan",
+  "applicationMessageStatusUpdated": "Na-update na ang katayuan.",
+  "applicationMessageStatusUpdateFailed": "Hindi na-update ang katayuan.",
+  "applicationMessageInterviewCreated": "Naidagdag na ang panayam.",
+  "applicationMessageInterviewCreateFailed": "Hindi naidagdag ang panayam.",
+  "applicationMessageInterviewUpdated": "Na-update na ang panayam.",
+  "applicationMessageInterviewUpdateFailed": "Hindi na-update ang panayam.",
+  "applicationMessageInterviewDeleted": "Naalis na ang panayam.",
+  "applicationMessageInterviewDeleteFailed": "Hindi nabura ang panayam.",
+  "interviewsTitle": "Mga Panayam",
+  "interviewsAdd": "Magdagdag",
+  "interviewsAddInterview": "Magdagdag ng panayam",
+  "interviewsCardCaption": "Panayam",
+  "interviewsLoading": "Nilo-load ang mga panayam",
+  "interviewsLoadError": "Hindi ma-load ang mga panayam.",
+  "interviewsEmpty": "Wala pang mga panayam",
+  "interviewsEdit": "I-edit ang panayam",
+  "interviewsEditLabel": "I-edit ang {type} na panayam",
+  "@interviewsEditLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsDelete": "Burahin ang panayam",
+  "interviewsDeleteLabel": "Burahin ang {type} na panayam",
+  "@interviewsDeleteLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsScheduledAt": "{date} ({timezone})",
+  "@interviewsScheduledAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewTypeScreening": "Screening",
+  "interviewTypePhone": "Telepono",
+  "interviewTypeTechnical": "Teknikal",
+  "interviewTypeFinal": "Huling round",
+  "interviewTypeHr": "HR",
+  "interviewTypeOther": "Iba pa",
+  "interviewFormCreateTitle": "Magdagdag ng Panayam",
+  "interviewFormEditTitle": "I-edit ang Panayam",
+  "interviewFormType": "Uri ng panayam",
+  "interviewFormScheduledDate": "Petsa",
+  "interviewFormScheduledTime": "Oras",
+  "interviewFormSelectDate": "Pumili ng petsa",
+  "interviewFormSelectTime": "Pumili ng oras",
+  "interviewFormTimezone": "Timezone",
+  "interviewFormLocation": "Lokasyon",
+  "interviewFormLocationPlaceholder": "hal. Google Meet, Teams, On-site",
+  "interviewFormNotes": "Mga Tala",
+  "interviewFormNotesPlaceholder": "Mga tala sa paghahanda…",
+  "interviewFormScheduledAtRequired": "Kinakailangan ang petsa at oras ng panayam.",
+  "interviewFormCancel": "Kanselahin",
+  "interviewFormCreate": "Magdagdag ng panayam",
+  "interviewFormSave": "I-save ang mga pagbabago",
+  "statusDialogTitle": "Palitan ang katayuan",
+  "statusDialogNewStatus": "Bagong katayuan",
+  "statusDialogChangedOn": "Pinalitan noong",
+  "statusDialogChangedOnRequired": "Kinakailangan ang petsa ng pagpapalit.",
+  "statusDialogCancel": "Kanselahin",
+  "statusDialogSave": "I-save",
+  "statusHistoryTitle": "Kasaysayan ng katayuan",
+  "statusHistoryLoading": "Nilo-load ang kasaysayan ng katayuan",
+  "statusHistoryLoadError": "Hindi ma-load ang kasaysayan ng katayuan.",
+  "statusHistoryEmpty": "Wala pang naitalang pagbabago ng katayuan.",
+  "statusHistoryTransitionSemantics": "Mula {oldStatus} patungong {newStatus} noong {date}",
+  "@statusHistoryTransitionSemantics": {
+    "placeholders": {
+      "oldStatus": {
+        "type": "String"
+      },
+      "newStatus": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

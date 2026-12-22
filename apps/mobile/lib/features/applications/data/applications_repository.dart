@@ -4,6 +4,7 @@ import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/network/dio_provider.dart';
 import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/applications/data/models/job_application.dart';
+import 'package:mobile/features/applications/data/models/status_changelog.dart';
 
 /// HTTP repository for the `/api/applications` endpoints.
 class ApplicationsRepository {
@@ -59,6 +60,45 @@ class ApplicationsRepository {
     }
   }
 
+  /// Fetches a single job application by [id], including `appliedAt`.
+  Future<JobApplication> getApplication(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final encodedId = _encodeNonEmptyId(id);
+    final path = '$_basePath/$encodedId';
+    try {
+      final response = await _dio.get<dynamic>(path, cancelToken: cancelToken);
+      return _parseApplication(response.data, 'GET $path');
+    } on DioException catch (error) {
+      throw mapDioException(error);
+    }
+  }
+
+  /// Fetches the chronological status history for [id].
+  Future<List<StatusChangelog>> listStatusChangelogs(
+    String id, {
+    CancelToken? cancelToken,
+  }) async {
+    final encodedId = _encodeNonEmptyId(id);
+    final path = '$_basePath/$encodedId/status-changelogs';
+    try {
+      final response = await _dio.get<dynamic>(path, cancelToken: cancelToken);
+      final data = response.data;
+      if (data is! List) {
+        throw UnexpectedApiException(
+          'Unexpected response payload from GET $path.',
+        );
+      }
+
+      return data
+          .map((item) => _parseChangelog(item, 'GET $path'))
+          .toList(growable: false);
+    } on DioException catch (error) {
+      throw mapDioException(error);
+    }
+  }
+
   /// Creates a new job application.
   Future<JobApplication> createApplication(
     CreateApplicationRequest payload,
@@ -79,7 +119,23 @@ class ApplicationsRepository {
     String id,
     UpdateApplicationRequest payload,
   ) async {
-    final path = '$_basePath/${Uri.encodeComponent(id)}';
+    final encodedId = _encodeNonEmptyId(id);
+    final path = '$_basePath/$encodedId';
+    try {
+      final response = await _dio.patch<dynamic>(path, data: payload.toJson());
+      return _parseApplication(response.data, 'PATCH $path');
+    } on DioException catch (error) {
+      throw mapDioException(error);
+    }
+  }
+
+  /// Updates only the status of a job application and records a changelog entry.
+  Future<JobApplication> updateApplicationStatus(
+    String id,
+    UpdateApplicationStatusRequest payload,
+  ) async {
+    final encodedId = _encodeNonEmptyId(id);
+    final path = '$_basePath/$encodedId/status';
     try {
       final response = await _dio.patch<dynamic>(path, data: payload.toJson());
       return _parseApplication(response.data, 'PATCH $path');
@@ -90,7 +146,8 @@ class ApplicationsRepository {
 
   /// Soft-deletes a job application (`deletedAt` is set on the server).
   Future<JobApplication> softDeleteApplication(String id) async {
-    final path = '$_basePath/${Uri.encodeComponent(id)}';
+    final encodedId = _encodeNonEmptyId(id);
+    final path = '$_basePath/$encodedId';
     try {
       final response = await _dio.delete<dynamic>(path);
       return _parseApplication(response.data, 'DELETE $path');
@@ -101,7 +158,8 @@ class ApplicationsRepository {
 
   /// Restores a previously soft-deleted job application.
   Future<JobApplication> restoreApplication(String id) async {
-    final path = '$_basePath/${Uri.encodeComponent(id)}/restore';
+    final encodedId = _encodeNonEmptyId(id);
+    final path = '$_basePath/$encodedId/restore';
     try {
       final response = await _dio.post<dynamic>(path);
       return _parseApplication(response.data, 'POST $path');
@@ -112,12 +170,21 @@ class ApplicationsRepository {
 
   /// Permanently deletes a job application and all associated records.
   Future<void> permanentDeleteApplication(String id) async {
-    final path = '$_basePath/${Uri.encodeComponent(id)}/permanent';
+    final encodedId = _encodeNonEmptyId(id);
+    final path = '$_basePath/$encodedId/permanent';
     try {
       await _dio.delete<void>(path);
     } on DioException catch (error) {
       throw mapDioException(error);
     }
+  }
+
+  String _encodeNonEmptyId(String id) {
+    final trimmed = id.trim();
+    if (trimmed.isEmpty) {
+      throw const UnexpectedApiException('Missing application ID.');
+    }
+    return Uri.encodeComponent(trimmed);
   }
 
   JobApplication _parseApplication(Object? data, String context) {
@@ -127,6 +194,15 @@ class ApplicationsRepository {
       );
     }
     return JobApplication.fromJson(data);
+  }
+
+  StatusChangelog _parseChangelog(Object? data, String context) {
+    if (data is! Map<String, dynamic>) {
+      throw UnexpectedApiException(
+        'Unexpected response payload from $context.',
+      );
+    }
+    return StatusChangelog.fromJson(data);
   }
 }
 

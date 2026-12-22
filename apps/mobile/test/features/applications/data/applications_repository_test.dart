@@ -188,5 +188,95 @@ void main() {
         ).called(1);
       },
     );
+
+    test(
+      'getApplication fetches single application and parses appliedAt',
+      () async {
+        when(
+          () => dio.get<dynamic>(
+            '/api/applications/app-1',
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => Response<dynamic>(
+            requestOptions: RequestOptions(path: '/api/applications/app-1'),
+            statusCode: 200,
+            data: sampleAppJson,
+          ),
+        );
+
+        final app = await repository.getApplication('app-1');
+
+        expect(app.id, 'app-1');
+        expect(app.appliedAt, DateTime.utc(2026, 12, 1, 10, 0));
+      },
+    );
+
+    test('updateApplicationStatus patches /status endpoint', () async {
+      when(
+        () => dio.patch<dynamic>(
+          '/api/applications/app-1/status',
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(
+            path: '/api/applications/app-1/status',
+          ),
+          statusCode: 200,
+          data: {...sampleAppJson, 'status': 'INTERVIEW'},
+        ),
+      );
+
+      final updated = await repository.updateApplicationStatus(
+        'app-1',
+        const UpdateApplicationStatusRequest(
+          status: ApplicationStatus.interview,
+          changedAt: '2026-12-21T16:00:00.000Z',
+        ),
+      );
+
+      expect(updated.status, ApplicationStatus.interview);
+      verify(
+        () => dio.patch<dynamic>(
+          '/api/applications/app-1/status',
+          data: {
+            'status': 'INTERVIEW',
+            'changedAt': '2026-12-21T16:00:00.000Z',
+          },
+        ),
+      ).called(1);
+    });
+
+    test('listStatusChangelogs parses changelog entries', () async {
+      when(
+        () => dio.get<dynamic>(
+          '/api/applications/app-1/status-changelogs',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(
+            path: '/api/applications/app-1/status-changelogs',
+          ),
+          statusCode: 200,
+          data: [
+            {
+              'id': 'cl-1',
+              'jobApplicationId': 'app-1',
+              'oldStatus': 'DRAFT',
+              'newStatus': 'APPLIED',
+              'createdAt': '2026-12-01T10:00:00.000Z',
+            },
+          ],
+        ),
+      );
+
+      final changelogs = await repository.listStatusChangelogs('app-1');
+
+      expect(changelogs, hasLength(1));
+      expect(changelogs.first.oldStatus, ApplicationStatus.draft);
+      expect(changelogs.first.newStatus, ApplicationStatus.applied);
+    });
   });
 }

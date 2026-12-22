@@ -238,5 +238,147 @@
   "applicationErrorUnexpected": "問題が発生しました。もう一度お試しください。",
   "applicationDetailTitle": "応募詳細",
   "applicationDetailBack": "応募一覧に戻る",
-  "applicationDetailComingSoon": "応募の詳細、ステータス履歴、面接スケジュール管理は近日公開予定です。"
+  "applicationDetailLoading": "応募を読み込み中",
+  "applicationDetailLoadError": "応募を読み込めませんでした。",
+  "applicationDetailLoadErrorHint": "接続を確認してもう一度お試しください。",
+  "applicationDetailRetry": "再試行",
+  "applicationDetailDeletedBanner": "この応募は削除されています。管理を続けるには復元してください。",
+  "applicationDetailApplied": "応募日",
+  "applicationDetailCreated": "作成日",
+  "applicationDetailLocation": "勤務地",
+  "applicationDetailWebsite": "ウェブサイト",
+  "applicationDetailWebsiteOpenError": "ウェブサイトのリンクを開けませんでした。",
+  "applicationDetailSalary": "給与",
+  "applicationDetailSalaryRange": "{currency} {min} – {max}",
+  "@applicationDetailSalaryRange": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryFrom": "{currency} {min}+",
+  "@applicationDetailSalaryFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryUpTo": "{currency} 最大 {max}",
+  "@applicationDetailSalaryUpTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailNotes": "メモ",
+  "applicationDetailEdit": "応募を編集",
+  "applicationDetailDelete": "応募を削除",
+  "applicationDetailRestore": "応募を復元",
+  "applicationDetailPermanentDelete": "完全に削除",
+  "applicationDetailChangeStatus": "ステータスを変更",
+  "applicationMessageStatusUpdated": "ステータスを更新しました。",
+  "applicationMessageStatusUpdateFailed": "ステータスの更新に失敗しました。",
+  "applicationMessageInterviewCreated": "面接を追加しました。",
+  "applicationMessageInterviewCreateFailed": "面接の追加に失敗しました。",
+  "applicationMessageInterviewUpdated": "面接を更新しました。",
+  "applicationMessageInterviewUpdateFailed": "面接の更新に失敗しました。",
+  "applicationMessageInterviewDeleted": "面接を削除しました。",
+  "applicationMessageInterviewDeleteFailed": "面接の削除に失敗しました。",
+  "interviewsTitle": "面接",
+  "interviewsAdd": "追加",
+  "interviewsAddInterview": "面接を追加",
+  "interviewsCardCaption": "面接",
+  "interviewsLoading": "面接を読み込み中",
+  "interviewsLoadError": "面接を読み込めませんでした。",
+  "interviewsEmpty": "面接はまだありません",
+  "interviewsEdit": "面接を編集",
+  "interviewsEditLabel": "{type}面接を編集",
+  "@interviewsEditLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsDelete": "面接を削除",
+  "interviewsDeleteLabel": "{type}面接を削除",
+  "@interviewsDeleteLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsScheduledAt": "{date} ({timezone})",
+  "@interviewsScheduledAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewTypeScreening": "書類・一次選考",
+  "interviewTypePhone": "電話",
+  "interviewTypeTechnical": "技術",
+  "interviewTypeFinal": "最終",
+  "interviewTypeHr": "人事",
+  "interviewTypeOther": "その他",
+  "interviewFormCreateTitle": "面接を追加",
+  "interviewFormEditTitle": "面接を編集",
+  "interviewFormType": "面接タイプ",
+  "interviewFormScheduledDate": "日付",
+  "interviewFormScheduledTime": "時刻",
+  "interviewFormSelectDate": "日付を選択",
+  "interviewFormSelectTime": "時刻を選択",
+  "interviewFormTimezone": "タイムゾーン",
+  "interviewFormLocation": "場所",
+  "interviewFormLocationPlaceholder": "例: Google Meet, Teams, 対面",
+  "interviewFormNotes": "メモ",
+  "interviewFormNotesPlaceholder": "準備メモ…",
+  "interviewFormScheduledAtRequired": "予定日時は必須です。",
+  "interviewFormCancel": "キャンセル",
+  "interviewFormCreate": "面接を追加",
+  "interviewFormSave": "変更を保存",
+  "statusDialogTitle": "ステータスを変更",
+  "statusDialogNewStatus": "新しいステータス",
+  "statusDialogChangedOn": "変更日",
+  "statusDialogChangedOnRequired": "変更日は必須です。",
+  "statusDialogCancel": "キャンセル",
+  "statusDialogSave": "保存",
+  "statusHistoryTitle": "ステータス履歴",
+  "statusHistoryLoading": "ステータス履歴を読み込み中",
+  "statusHistoryLoadError": "ステータス履歴を読み込めませんでした。",
+  "statusHistoryEmpty": "ステータス変更の履歴はまだありません。",
+  "statusHistoryTransitionSemantics": "{date}に{oldStatus}から{newStatus}へ変更",
+  "@statusHistoryTransitionSemantics": {
+    "placeholders": {
+      "oldStatus": {
+        "type": "String"
+      },
+      "newStatus": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

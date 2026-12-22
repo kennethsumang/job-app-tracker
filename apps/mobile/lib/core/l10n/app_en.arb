@@ -238,5 +238,147 @@
   "applicationErrorUnexpected": "Something went wrong. Please try again.",
   "applicationDetailTitle": "Application details",
   "applicationDetailBack": "Back to applications",
-  "applicationDetailComingSoon": "Full application details, status history, and interview scheduling are coming soon."
+  "applicationDetailLoading": "Loading application",
+  "applicationDetailLoadError": "Failed to load application.",
+  "applicationDetailLoadErrorHint": "Check your connection and try again.",
+  "applicationDetailRetry": "Try again",
+  "applicationDetailDeletedBanner": "This application is deleted. Restore it to keep tracking it.",
+  "applicationDetailApplied": "Applied",
+  "applicationDetailCreated": "Created",
+  "applicationDetailLocation": "Location",
+  "applicationDetailWebsite": "Website",
+  "applicationDetailWebsiteOpenError": "Could not open website link.",
+  "applicationDetailSalary": "Salary",
+  "applicationDetailSalaryRange": "{currency} {min} – {max}",
+  "@applicationDetailSalaryRange": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryFrom": "{currency} {min}+",
+  "@applicationDetailSalaryFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryUpTo": "{currency} up to {max}",
+  "@applicationDetailSalaryUpTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailNotes": "Notes",
+  "applicationDetailEdit": "Edit application",
+  "applicationDetailDelete": "Delete application",
+  "applicationDetailRestore": "Restore application",
+  "applicationDetailPermanentDelete": "Delete forever",
+  "applicationDetailChangeStatus": "Change status",
+  "applicationMessageStatusUpdated": "Status updated.",
+  "applicationMessageStatusUpdateFailed": "Failed to update the status.",
+  "applicationMessageInterviewCreated": "Interview added.",
+  "applicationMessageInterviewCreateFailed": "Failed to add the interview.",
+  "applicationMessageInterviewUpdated": "Interview updated.",
+  "applicationMessageInterviewUpdateFailed": "Failed to update the interview.",
+  "applicationMessageInterviewDeleted": "Interview removed.",
+  "applicationMessageInterviewDeleteFailed": "Failed to delete the interview.",
+  "interviewsTitle": "Interviews",
+  "interviewsAdd": "Add",
+  "interviewsAddInterview": "Add interview",
+  "interviewsCardCaption": "Interview",
+  "interviewsLoading": "Loading interviews",
+  "interviewsLoadError": "Could not load interviews.",
+  "interviewsEmpty": "No interviews yet",
+  "interviewsEdit": "Edit interview",
+  "interviewsEditLabel": "Edit {type} interview",
+  "@interviewsEditLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsDelete": "Delete interview",
+  "interviewsDeleteLabel": "Delete {type} interview",
+  "@interviewsDeleteLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsScheduledAt": "{date} ({timezone})",
+  "@interviewsScheduledAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewTypeScreening": "Screening",
+  "interviewTypePhone": "Phone",
+  "interviewTypeTechnical": "Technical",
+  "interviewTypeFinal": "Final round",
+  "interviewTypeHr": "HR",
+  "interviewTypeOther": "Other",
+  "interviewFormCreateTitle": "Add Interview",
+  "interviewFormEditTitle": "Edit Interview",
+  "interviewFormType": "Interview type",
+  "interviewFormScheduledDate": "Date",
+  "interviewFormScheduledTime": "Time",
+  "interviewFormSelectDate": "Select date",
+  "interviewFormSelectTime": "Select time",
+  "interviewFormTimezone": "Timezone",
+  "interviewFormLocation": "Location",
+  "interviewFormLocationPlaceholder": "e.g. Google Meet, Teams, On-site",
+  "interviewFormNotes": "Notes",
+  "interviewFormNotesPlaceholder": "Preparation notes…",
+  "interviewFormScheduledAtRequired": "Scheduled date & time is required.",
+  "interviewFormCancel": "Cancel",
+  "interviewFormCreate": "Add interview",
+  "interviewFormSave": "Save changes",
+  "statusDialogTitle": "Change status",
+  "statusDialogNewStatus": "New status",
+  "statusDialogChangedOn": "Changed on",
+  "statusDialogChangedOnRequired": "Changed on is required.",
+  "statusDialogCancel": "Cancel",
+  "statusDialogSave": "Save",
+  "statusHistoryTitle": "Status history",
+  "statusHistoryLoading": "Loading status history",
+  "statusHistoryLoadError": "Could not load status history.",
+  "statusHistoryEmpty": "No status changes recorded yet.",
+  "statusHistoryTransitionSemantics": "{oldStatus} to {newStatus} on {date}",
+  "@statusHistoryTransitionSemantics": {
+    "placeholders": {
+      "oldStatus": {
+        "type": "String"
+      },
+      "newStatus": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

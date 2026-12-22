@@ -238,5 +238,147 @@
   "applicationErrorUnexpected": "Algo salió mal. Inténtalo de nuevo.",
   "applicationDetailTitle": "Detalles de la aplicación",
   "applicationDetailBack": "Volver a las aplicaciones",
-  "applicationDetailComingSoon": "Los detalles completos, el historial de estados y la programación de entrevistas estarán disponibles pronto."
+  "applicationDetailLoading": "Cargando aplicación",
+  "applicationDetailLoadError": "No se pudo cargar la aplicación.",
+  "applicationDetailLoadErrorHint": "Revisa tu conexión e inténtalo de nuevo.",
+  "applicationDetailRetry": "Intentar de nuevo",
+  "applicationDetailDeletedBanner": "Esta aplicación está eliminada. Restáurala para seguir haciéndole seguimiento.",
+  "applicationDetailApplied": "Postulado",
+  "applicationDetailCreated": "Creada",
+  "applicationDetailLocation": "Ubicación",
+  "applicationDetailWebsite": "Sitio web",
+  "applicationDetailWebsiteOpenError": "No se pudo abrir el enlace del sitio web.",
+  "applicationDetailSalary": "Salario",
+  "applicationDetailSalaryRange": "{currency} {min} – {max}",
+  "@applicationDetailSalaryRange": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryFrom": "{currency} {min}+",
+  "@applicationDetailSalaryFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryUpTo": "{currency} hasta {max}",
+  "@applicationDetailSalaryUpTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailNotes": "Notas",
+  "applicationDetailEdit": "Editar aplicación",
+  "applicationDetailDelete": "Eliminar aplicación",
+  "applicationDetailRestore": "Restaurar aplicación",
+  "applicationDetailPermanentDelete": "Eliminar definitivamente",
+  "applicationDetailChangeStatus": "Cambiar estado",
+  "applicationMessageStatusUpdated": "Estado actualizado.",
+  "applicationMessageStatusUpdateFailed": "No se pudo actualizar el estado.",
+  "applicationMessageInterviewCreated": "Entrevista agregada.",
+  "applicationMessageInterviewCreateFailed": "No se pudo agregar la entrevista.",
+  "applicationMessageInterviewUpdated": "Entrevista actualizada.",
+  "applicationMessageInterviewUpdateFailed": "No se pudo actualizar la entrevista.",
+  "applicationMessageInterviewDeleted": "Entrevista eliminada.",
+  "applicationMessageInterviewDeleteFailed": "No se pudo eliminar la entrevista.",
+  "interviewsTitle": "Entrevistas",
+  "interviewsAdd": "Agregar",
+  "interviewsAddInterview": "Agregar entrevista",
+  "interviewsCardCaption": "Entrevista",
+  "interviewsLoading": "Cargando entrevistas",
+  "interviewsLoadError": "No se pudieron cargar las entrevistas.",
+  "interviewsEmpty": "Aún no hay entrevistas",
+  "interviewsEdit": "Editar entrevista",
+  "interviewsEditLabel": "Editar entrevista de {type}",
+  "@interviewsEditLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsDelete": "Eliminar entrevista",
+  "interviewsDeleteLabel": "Eliminar entrevista de {type}",
+  "@interviewsDeleteLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsScheduledAt": "{date} ({timezone})",
+  "@interviewsScheduledAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewTypeScreening": "Selección",
+  "interviewTypePhone": "Telefónica",
+  "interviewTypeTechnical": "Técnica",
+  "interviewTypeFinal": "Ronda final",
+  "interviewTypeHr": "RR. HH.",
+  "interviewTypeOther": "Otra",
+  "interviewFormCreateTitle": "Agregar entrevista",
+  "interviewFormEditTitle": "Editar entrevista",
+  "interviewFormType": "Tipo de entrevista",
+  "interviewFormScheduledDate": "Fecha",
+  "interviewFormScheduledTime": "Hora",
+  "interviewFormSelectDate": "Seleccionar fecha",
+  "interviewFormSelectTime": "Seleccionar hora",
+  "interviewFormTimezone": "Zona horaria",
+  "interviewFormLocation": "Ubicación",
+  "interviewFormLocationPlaceholder": "ej. Google Meet, Teams, Presencial",
+  "interviewFormNotes": "Notas",
+  "interviewFormNotesPlaceholder": "Notas de preparación…",
+  "interviewFormScheduledAtRequired": "La fecha y hora programadas son obligatorias.",
+  "interviewFormCancel": "Cancelar",
+  "interviewFormCreate": "Agregar entrevista",
+  "interviewFormSave": "Guardar cambios",
+  "statusDialogTitle": "Cambiar estado",
+  "statusDialogNewStatus": "Nuevo estado",
+  "statusDialogChangedOn": "Cambiado el",
+  "statusDialogChangedOnRequired": "La fecha de cambio es obligatoria.",
+  "statusDialogCancel": "Cancelar",
+  "statusDialogSave": "Guardar",
+  "statusHistoryTitle": "Historial de estados",
+  "statusHistoryLoading": "Cargando historial de estados",
+  "statusHistoryLoadError": "No se pudo cargar el historial de estados.",
+  "statusHistoryEmpty": "Aún no hay cambios de estado registrados.",
+  "statusHistoryTransitionSemantics": "De {oldStatus} a {newStatus} el {date}",
+  "@statusHistoryTransitionSemantics": {
+    "placeholders": {
+      "oldStatus": {
+        "type": "String"
+      },
+      "newStatus": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

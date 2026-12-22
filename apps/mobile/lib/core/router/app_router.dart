@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/l10n/l10n_extension.dart';
 import 'package:mobile/core/widgets/app_shell_screen.dart';
 import 'package:mobile/features/applications/data/models/job_application.dart';
-import 'package:mobile/features/applications/presentation/screens/application_detail_placeholder_screen.dart';
+import 'package:mobile/features/applications/presentation/screens/application_detail_screen.dart';
 import 'package:mobile/features/applications/presentation/screens/applications_screen.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/auth/presentation/screens/sign_in_screen.dart';
@@ -92,9 +92,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     path: ':id',
                     builder: (context, state) {
                       final extra = state.extra;
-                      return ApplicationDetailPlaceholderScreen(
+                      return ApplicationDetailScreen(
                         applicationId: state.pathParameters['id'] ?? '',
-                        application: extra is JobApplication ? extra : null,
+                        initialApplication: extra is JobApplication
+                            ? extra
+                            : null,
                       );
                     },
                   ),

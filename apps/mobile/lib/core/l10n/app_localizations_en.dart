@@ -496,6 +496,248 @@ class AppLocalizationsEn extends AppLocalizations {
   String get applicationDetailBack => 'Back to applications';
 
   @override
-  String get applicationDetailComingSoon =>
-      'Full application details, status history, and interview scheduling are coming soon.';
+  String get applicationDetailLoading => 'Loading application';
+
+  @override
+  String get applicationDetailLoadError => 'Failed to load application.';
+
+  @override
+  String get applicationDetailLoadErrorHint =>
+      'Check your connection and try again.';
+
+  @override
+  String get applicationDetailRetry => 'Try again';
+
+  @override
+  String get applicationDetailDeletedBanner =>
+      'This application is deleted. Restore it to keep tracking it.';
+
+  @override
+  String get applicationDetailApplied => 'Applied';
+
+  @override
+  String get applicationDetailCreated => 'Created';
+
+  @override
+  String get applicationDetailLocation => 'Location';
+
+  @override
+  String get applicationDetailWebsite => 'Website';
+
+  @override
+  String get applicationDetailWebsiteOpenError =>
+      'Could not open website link.';
+
+  @override
+  String get applicationDetailSalary => 'Salary';
+
+  @override
+  String applicationDetailSalaryRange(String currency, String min, String max) {
+    return '$currency $min – $max';
+  }
+
+  @override
+  String applicationDetailSalaryFrom(String currency, String min) {
+    return '$currency $min+';
+  }
+
+  @override
+  String applicationDetailSalaryUpTo(String currency, String max) {
+    return '$currency up to $max';
+  }
+
+  @override
+  String get applicationDetailNotes => 'Notes';
+
+  @override
+  String get applicationDetailEdit => 'Edit application';
+
+  @override
+  String get applicationDetailDelete => 'Delete application';
+
+  @override
+  String get applicationDetailRestore => 'Restore application';
+
+  @override
+  String get applicationDetailPermanentDelete => 'Delete forever';
+
+  @override
+  String get applicationDetailChangeStatus => 'Change status';
+
+  @override
+  String get applicationMessageStatusUpdated => 'Status updated.';
+
+  @override
+  String get applicationMessageStatusUpdateFailed =>
+      'Failed to update the status.';
+
+  @override
+  String get applicationMessageInterviewCreated => 'Interview added.';
+
+  @override
+  String get applicationMessageInterviewCreateFailed =>
+      'Failed to add the interview.';
+
+  @override
+  String get applicationMessageInterviewUpdated => 'Interview updated.';
+
+  @override
+  String get applicationMessageInterviewUpdateFailed =>
+      'Failed to update the interview.';
+
+  @override
+  String get applicationMessageInterviewDeleted => 'Interview removed.';
+
+  @override
+  String get applicationMessageInterviewDeleteFailed =>
+      'Failed to delete the interview.';
+
+  @override
+  String get interviewsTitle => 'Interviews';
+
+  @override
+  String get interviewsAdd => 'Add';
+
+  @override
+  String get interviewsAddInterview => 'Add interview';
+
+  @override
+  String get interviewsCardCaption => 'Interview';
+
+  @override
+  String get interviewsLoading => 'Loading interviews';
+
+  @override
+  String get interviewsLoadError => 'Could not load interviews.';
+
+  @override
+  String get interviewsEmpty => 'No interviews yet';
+
+  @override
+  String get interviewsEdit => 'Edit interview';
+
+  @override
+  String interviewsEditLabel(String type) {
+    return 'Edit $type interview';
+  }
+
+  @override
+  String get interviewsDelete => 'Delete interview';
+
+  @override
+  String interviewsDeleteLabel(String type) {
+    return 'Delete $type interview';
+  }
+
+  @override
+  String interviewsScheduledAt(String date, String timezone) {
+    return '$date ($timezone)';
+  }
+
+  @override
+  String get interviewTypeScreening => 'Screening';
+
+  @override
+  String get interviewTypePhone => 'Phone';
+
+  @override
+  String get interviewTypeTechnical => 'Technical';
+
+  @override
+  String get interviewTypeFinal => 'Final round';
+
+  @override
+  String get interviewTypeHr => 'HR';
+
+  @override
+  String get interviewTypeOther => 'Other';
+
+  @override
+  String get interviewFormCreateTitle => 'Add Interview';
+
+  @override
+  String get interviewFormEditTitle => 'Edit Interview';
+
+  @override
+  String get interviewFormType => 'Interview type';
+
+  @override
+  String get interviewFormScheduledDate => 'Date';
+
+  @override
+  String get interviewFormScheduledTime => 'Time';
+
+  @override
+  String get interviewFormSelectDate => 'Select date';
+
+  @override
+  String get interviewFormSelectTime => 'Select time';
+
+  @override
+  String get interviewFormTimezone => 'Timezone';
+
+  @override
+  String get interviewFormLocation => 'Location';
+
+  @override
+  String get interviewFormLocationPlaceholder =>
+      'e.g. Google Meet, Teams, On-site';
+
+  @override
+  String get interviewFormNotes => 'Notes';
+
+  @override
+  String get interviewFormNotesPlaceholder => 'Preparation notes…';
+
+  @override
+  String get interviewFormScheduledAtRequired =>
+      'Scheduled date & time is required.';
+
+  @override
+  String get interviewFormCancel => 'Cancel';
+
+  @override
+  String get interviewFormCreate => 'Add interview';
+
+  @override
+  String get interviewFormSave => 'Save changes';
+
+  @override
+  String get statusDialogTitle => 'Change status';
+
+  @override
+  String get statusDialogNewStatus => 'New status';
+
+  @override
+  String get statusDialogChangedOn => 'Changed on';
+
+  @override
+  String get statusDialogChangedOnRequired => 'Changed on is required.';
+
+  @override
+  String get statusDialogCancel => 'Cancel';
+
+  @override
+  String get statusDialogSave => 'Save';
+
+  @override
+  String get statusHistoryTitle => 'Status history';
+
+  @override
+  String get statusHistoryLoading => 'Loading status history';
+
+  @override
+  String get statusHistoryLoadError => 'Could not load status history.';
+
+  @override
+  String get statusHistoryEmpty => 'No status changes recorded yet.';
+
+  @override
+  String statusHistoryTransitionSemantics(
+    String oldStatus,
+    String newStatus,
+    String date,
+  ) {
+    return '$oldStatus to $newStatus on $date';
+  }
 }

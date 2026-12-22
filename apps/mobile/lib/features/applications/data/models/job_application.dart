@@ -135,3 +135,16 @@ abstract class UpdateApplicationRequest with _$UpdateApplicationRequest {
   factory UpdateApplicationRequest.fromJson(Map<String, dynamic> json) =>
       _$UpdateApplicationRequestFromJson(json);
 }
+
+/// Payload sent to `PATCH /api/applications/:id/status`.
+@freezed
+abstract class UpdateApplicationStatusRequest
+    with _$UpdateApplicationStatusRequest {
+  const factory UpdateApplicationStatusRequest({
+    required ApplicationStatus status,
+    @JsonKey(includeIfNull: false) String? changedAt,
+  }) = _UpdateApplicationStatusRequest;
+
+  factory UpdateApplicationStatusRequest.fromJson(Map<String, dynamic> json) =>
+      _$UpdateApplicationStatusRequestFromJson(json);
+}

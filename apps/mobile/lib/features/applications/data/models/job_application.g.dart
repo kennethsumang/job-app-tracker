@@ -200,3 +200,17 @@ Map<String, dynamic> _$UpdateApplicationRequestToJson(
   'salaryCurrency': ?instance.salaryCurrency,
   'notes': ?instance.notes,
 };
+
+_UpdateApplicationStatusRequest _$UpdateApplicationStatusRequestFromJson(
+  Map<String, dynamic> json,
+) => _UpdateApplicationStatusRequest(
+  status: $enumDecode(_$ApplicationStatusEnumMap, json['status']),
+  changedAt: json['changedAt'] as String?,
+);
+
+Map<String, dynamic> _$UpdateApplicationStatusRequestToJson(
+  _UpdateApplicationStatusRequest instance,
+) => <String, dynamic>{
+  'status': _$ApplicationStatusEnumMap[instance.status]!,
+  'changedAt': ?instance.changedAt,
+};

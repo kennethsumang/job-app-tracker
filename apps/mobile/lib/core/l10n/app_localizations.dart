@@ -965,11 +965,447 @@ abstract class AppLocalizations {
   /// **'Back to applications'**
   String get applicationDetailBack;
 
-  /// No description provided for @applicationDetailComingSoon.
+  /// No description provided for @applicationDetailLoading.
   ///
   /// In en, this message translates to:
-  /// **'Full application details, status history, and interview scheduling are coming soon.'**
-  String get applicationDetailComingSoon;
+  /// **'Loading application'**
+  String get applicationDetailLoading;
+
+  /// No description provided for @applicationDetailLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load application.'**
+  String get applicationDetailLoadError;
+
+  /// No description provided for @applicationDetailLoadErrorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get applicationDetailLoadErrorHint;
+
+  /// No description provided for @applicationDetailRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get applicationDetailRetry;
+
+  /// No description provided for @applicationDetailDeletedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This application is deleted. Restore it to keep tracking it.'**
+  String get applicationDetailDeletedBanner;
+
+  /// No description provided for @applicationDetailApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get applicationDetailApplied;
+
+  /// No description provided for @applicationDetailCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get applicationDetailCreated;
+
+  /// No description provided for @applicationDetailLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get applicationDetailLocation;
+
+  /// No description provided for @applicationDetailWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get applicationDetailWebsite;
+
+  /// No description provided for @applicationDetailWebsiteOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open website link.'**
+  String get applicationDetailWebsiteOpenError;
+
+  /// No description provided for @applicationDetailSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get applicationDetailSalary;
+
+  /// No description provided for @applicationDetailSalaryRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} {min} – {max}'**
+  String applicationDetailSalaryRange(String currency, String min, String max);
+
+  /// No description provided for @applicationDetailSalaryFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} {min}+'**
+  String applicationDetailSalaryFrom(String currency, String min);
+
+  /// No description provided for @applicationDetailSalaryUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{currency} up to {max}'**
+  String applicationDetailSalaryUpTo(String currency, String max);
+
+  /// No description provided for @applicationDetailNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get applicationDetailNotes;
+
+  /// No description provided for @applicationDetailEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit application'**
+  String get applicationDetailEdit;
+
+  /// No description provided for @applicationDetailDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete application'**
+  String get applicationDetailDelete;
+
+  /// No description provided for @applicationDetailRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore application'**
+  String get applicationDetailRestore;
+
+  /// No description provided for @applicationDetailPermanentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete forever'**
+  String get applicationDetailPermanentDelete;
+
+  /// No description provided for @applicationDetailChangeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Change status'**
+  String get applicationDetailChangeStatus;
+
+  /// No description provided for @applicationMessageStatusUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Status updated.'**
+  String get applicationMessageStatusUpdated;
+
+  /// No description provided for @applicationMessageStatusUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update the status.'**
+  String get applicationMessageStatusUpdateFailed;
+
+  /// No description provided for @applicationMessageInterviewCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview added.'**
+  String get applicationMessageInterviewCreated;
+
+  /// No description provided for @applicationMessageInterviewCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add the interview.'**
+  String get applicationMessageInterviewCreateFailed;
+
+  /// No description provided for @applicationMessageInterviewUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview updated.'**
+  String get applicationMessageInterviewUpdated;
+
+  /// No description provided for @applicationMessageInterviewUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update the interview.'**
+  String get applicationMessageInterviewUpdateFailed;
+
+  /// No description provided for @applicationMessageInterviewDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview removed.'**
+  String get applicationMessageInterviewDeleted;
+
+  /// No description provided for @applicationMessageInterviewDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete the interview.'**
+  String get applicationMessageInterviewDeleteFailed;
+
+  /// No description provided for @interviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interviews'**
+  String get interviewsTitle;
+
+  /// No description provided for @interviewsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get interviewsAdd;
+
+  /// No description provided for @interviewsAddInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Add interview'**
+  String get interviewsAddInterview;
+
+  /// No description provided for @interviewsCardCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview'**
+  String get interviewsCardCaption;
+
+  /// No description provided for @interviewsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading interviews'**
+  String get interviewsLoading;
+
+  /// No description provided for @interviewsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load interviews.'**
+  String get interviewsLoadError;
+
+  /// No description provided for @interviewsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No interviews yet'**
+  String get interviewsEmpty;
+
+  /// No description provided for @interviewsEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit interview'**
+  String get interviewsEdit;
+
+  /// No description provided for @interviewsEditLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {type} interview'**
+  String interviewsEditLabel(String type);
+
+  /// No description provided for @interviewsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete interview'**
+  String get interviewsDelete;
+
+  /// No description provided for @interviewsDeleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {type} interview'**
+  String interviewsDeleteLabel(String type);
+
+  /// No description provided for @interviewsScheduledAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} ({timezone})'**
+  String interviewsScheduledAt(String date, String timezone);
+
+  /// No description provided for @interviewTypeScreening.
+  ///
+  /// In en, this message translates to:
+  /// **'Screening'**
+  String get interviewTypeScreening;
+
+  /// No description provided for @interviewTypePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get interviewTypePhone;
+
+  /// No description provided for @interviewTypeTechnical.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical'**
+  String get interviewTypeTechnical;
+
+  /// No description provided for @interviewTypeFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Final round'**
+  String get interviewTypeFinal;
+
+  /// No description provided for @interviewTypeHr.
+  ///
+  /// In en, this message translates to:
+  /// **'HR'**
+  String get interviewTypeHr;
+
+  /// No description provided for @interviewTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get interviewTypeOther;
+
+  /// No description provided for @interviewFormCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Interview'**
+  String get interviewFormCreateTitle;
+
+  /// No description provided for @interviewFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Interview'**
+  String get interviewFormEditTitle;
+
+  /// No description provided for @interviewFormType.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview type'**
+  String get interviewFormType;
+
+  /// No description provided for @interviewFormScheduledDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get interviewFormScheduledDate;
+
+  /// No description provided for @interviewFormScheduledTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get interviewFormScheduledTime;
+
+  /// No description provided for @interviewFormSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get interviewFormSelectDate;
+
+  /// No description provided for @interviewFormSelectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select time'**
+  String get interviewFormSelectTime;
+
+  /// No description provided for @interviewFormTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Timezone'**
+  String get interviewFormTimezone;
+
+  /// No description provided for @interviewFormLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get interviewFormLocation;
+
+  /// No description provided for @interviewFormLocationPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Google Meet, Teams, On-site'**
+  String get interviewFormLocationPlaceholder;
+
+  /// No description provided for @interviewFormNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get interviewFormNotes;
+
+  /// No description provided for @interviewFormNotesPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation notes…'**
+  String get interviewFormNotesPlaceholder;
+
+  /// No description provided for @interviewFormScheduledAtRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled date & time is required.'**
+  String get interviewFormScheduledAtRequired;
+
+  /// No description provided for @interviewFormCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get interviewFormCancel;
+
+  /// No description provided for @interviewFormCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add interview'**
+  String get interviewFormCreate;
+
+  /// No description provided for @interviewFormSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get interviewFormSave;
+
+  /// No description provided for @statusDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change status'**
+  String get statusDialogTitle;
+
+  /// No description provided for @statusDialogNewStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'New status'**
+  String get statusDialogNewStatus;
+
+  /// No description provided for @statusDialogChangedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on'**
+  String get statusDialogChangedOn;
+
+  /// No description provided for @statusDialogChangedOnRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on is required.'**
+  String get statusDialogChangedOnRequired;
+
+  /// No description provided for @statusDialogCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get statusDialogCancel;
+
+  /// No description provided for @statusDialogSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get statusDialogSave;
+
+  /// No description provided for @statusHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Status history'**
+  String get statusHistoryTitle;
+
+  /// No description provided for @statusHistoryLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading status history'**
+  String get statusHistoryLoading;
+
+  /// No description provided for @statusHistoryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load status history.'**
+  String get statusHistoryLoadError;
+
+  /// No description provided for @statusHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No status changes recorded yet.'**
+  String get statusHistoryEmpty;
+
+  /// No description provided for @statusHistoryTransitionSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{oldStatus} to {newStatus} on {date}'**
+  String statusHistoryTransitionSemantics(
+    String oldStatus,
+    String newStatus,
+    String date,
+  );
 }
 
 class _AppLocalizationsDelegate

@@ -508,6 +508,250 @@ class AppLocalizationsFil extends AppLocalizations {
   String get applicationDetailBack => 'Bumalik sa mga aplikasyon';
 
   @override
-  String get applicationDetailComingSoon =>
-      'Malapit nang dumating ang kumpletong detalye ng aplikasyon, kasaysayan ng katayuan, at iskedyul ng panayam.';
+  String get applicationDetailLoading => 'Nilo-load ang aplikasyon';
+
+  @override
+  String get applicationDetailLoadError => 'Hindi ma-load ang aplikasyon.';
+
+  @override
+  String get applicationDetailLoadErrorHint =>
+      'Suriin ang iyong koneksyon at subukan muli.';
+
+  @override
+  String get applicationDetailRetry => 'Subukan muli';
+
+  @override
+  String get applicationDetailDeletedBanner =>
+      'Nabura ang aplikasyong ito. Ibalik ito upang patuloy na masubaybayan.';
+
+  @override
+  String get applicationDetailApplied => 'Nag-apply';
+
+  @override
+  String get applicationDetailCreated => 'Nagawa';
+
+  @override
+  String get applicationDetailLocation => 'Lokasyon';
+
+  @override
+  String get applicationDetailWebsite => 'Website';
+
+  @override
+  String get applicationDetailWebsiteOpenError =>
+      'Hindi mabuksan ang link ng website.';
+
+  @override
+  String get applicationDetailSalary => 'Sahod';
+
+  @override
+  String applicationDetailSalaryRange(String currency, String min, String max) {
+    return '$currency $min – $max';
+  }
+
+  @override
+  String applicationDetailSalaryFrom(String currency, String min) {
+    return '$currency $min+';
+  }
+
+  @override
+  String applicationDetailSalaryUpTo(String currency, String max) {
+    return '$currency hanggang $max';
+  }
+
+  @override
+  String get applicationDetailNotes => 'Mga Tala';
+
+  @override
+  String get applicationDetailEdit => 'I-edit ang aplikasyon';
+
+  @override
+  String get applicationDetailDelete => 'Burahin ang aplikasyon';
+
+  @override
+  String get applicationDetailRestore => 'Ibalik ang aplikasyon';
+
+  @override
+  String get applicationDetailPermanentDelete => 'Burahin nang tuluyan';
+
+  @override
+  String get applicationDetailChangeStatus => 'Palitan ang katayuan';
+
+  @override
+  String get applicationMessageStatusUpdated => 'Na-update na ang katayuan.';
+
+  @override
+  String get applicationMessageStatusUpdateFailed =>
+      'Hindi na-update ang katayuan.';
+
+  @override
+  String get applicationMessageInterviewCreated => 'Naidagdag na ang panayam.';
+
+  @override
+  String get applicationMessageInterviewCreateFailed =>
+      'Hindi naidagdag ang panayam.';
+
+  @override
+  String get applicationMessageInterviewUpdated => 'Na-update na ang panayam.';
+
+  @override
+  String get applicationMessageInterviewUpdateFailed =>
+      'Hindi na-update ang panayam.';
+
+  @override
+  String get applicationMessageInterviewDeleted => 'Naalis na ang panayam.';
+
+  @override
+  String get applicationMessageInterviewDeleteFailed =>
+      'Hindi nabura ang panayam.';
+
+  @override
+  String get interviewsTitle => 'Mga Panayam';
+
+  @override
+  String get interviewsAdd => 'Magdagdag';
+
+  @override
+  String get interviewsAddInterview => 'Magdagdag ng panayam';
+
+  @override
+  String get interviewsCardCaption => 'Panayam';
+
+  @override
+  String get interviewsLoading => 'Nilo-load ang mga panayam';
+
+  @override
+  String get interviewsLoadError => 'Hindi ma-load ang mga panayam.';
+
+  @override
+  String get interviewsEmpty => 'Wala pang mga panayam';
+
+  @override
+  String get interviewsEdit => 'I-edit ang panayam';
+
+  @override
+  String interviewsEditLabel(String type) {
+    return 'I-edit ang $type na panayam';
+  }
+
+  @override
+  String get interviewsDelete => 'Burahin ang panayam';
+
+  @override
+  String interviewsDeleteLabel(String type) {
+    return 'Burahin ang $type na panayam';
+  }
+
+  @override
+  String interviewsScheduledAt(String date, String timezone) {
+    return '$date ($timezone)';
+  }
+
+  @override
+  String get interviewTypeScreening => 'Screening';
+
+  @override
+  String get interviewTypePhone => 'Telepono';
+
+  @override
+  String get interviewTypeTechnical => 'Teknikal';
+
+  @override
+  String get interviewTypeFinal => 'Huling round';
+
+  @override
+  String get interviewTypeHr => 'HR';
+
+  @override
+  String get interviewTypeOther => 'Iba pa';
+
+  @override
+  String get interviewFormCreateTitle => 'Magdagdag ng Panayam';
+
+  @override
+  String get interviewFormEditTitle => 'I-edit ang Panayam';
+
+  @override
+  String get interviewFormType => 'Uri ng panayam';
+
+  @override
+  String get interviewFormScheduledDate => 'Petsa';
+
+  @override
+  String get interviewFormScheduledTime => 'Oras';
+
+  @override
+  String get interviewFormSelectDate => 'Pumili ng petsa';
+
+  @override
+  String get interviewFormSelectTime => 'Pumili ng oras';
+
+  @override
+  String get interviewFormTimezone => 'Timezone';
+
+  @override
+  String get interviewFormLocation => 'Lokasyon';
+
+  @override
+  String get interviewFormLocationPlaceholder =>
+      'hal. Google Meet, Teams, On-site';
+
+  @override
+  String get interviewFormNotes => 'Mga Tala';
+
+  @override
+  String get interviewFormNotesPlaceholder => 'Mga tala sa paghahanda…';
+
+  @override
+  String get interviewFormScheduledAtRequired =>
+      'Kinakailangan ang petsa at oras ng panayam.';
+
+  @override
+  String get interviewFormCancel => 'Kanselahin';
+
+  @override
+  String get interviewFormCreate => 'Magdagdag ng panayam';
+
+  @override
+  String get interviewFormSave => 'I-save ang mga pagbabago';
+
+  @override
+  String get statusDialogTitle => 'Palitan ang katayuan';
+
+  @override
+  String get statusDialogNewStatus => 'Bagong katayuan';
+
+  @override
+  String get statusDialogChangedOn => 'Pinalitan noong';
+
+  @override
+  String get statusDialogChangedOnRequired =>
+      'Kinakailangan ang petsa ng pagpapalit.';
+
+  @override
+  String get statusDialogCancel => 'Kanselahin';
+
+  @override
+  String get statusDialogSave => 'I-save';
+
+  @override
+  String get statusHistoryTitle => 'Kasaysayan ng katayuan';
+
+  @override
+  String get statusHistoryLoading => 'Nilo-load ang kasaysayan ng katayuan';
+
+  @override
+  String get statusHistoryLoadError =>
+      'Hindi ma-load ang kasaysayan ng katayuan.';
+
+  @override
+  String get statusHistoryEmpty => 'Wala pang naitalang pagbabago ng katayuan.';
+
+  @override
+  String statusHistoryTransitionSemantics(
+    String oldStatus,
+    String newStatus,
+    String date,
+  ) {
+    return 'Mula $oldStatus patungong $newStatus noong $date';
+  }
 }

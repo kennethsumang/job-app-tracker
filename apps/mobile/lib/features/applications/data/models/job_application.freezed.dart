@@ -1512,4 +1512,277 @@ as String?,
 
 }
 
+
+/// @nodoc
+mixin _$UpdateApplicationStatusRequest {
+
+ ApplicationStatus get status;@JsonKey(includeIfNull: false) String? get changedAt;
+/// Create a copy of UpdateApplicationStatusRequest
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UpdateApplicationStatusRequestCopyWith<UpdateApplicationStatusRequest> get copyWith => _$UpdateApplicationStatusRequestCopyWithImpl<UpdateApplicationStatusRequest>(this as UpdateApplicationStatusRequest, _$identity);
+
+  /// Serializes this UpdateApplicationStatusRequest to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as UpdateApplicationStatusRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateApplicationStatusRequest&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.changedAt, _this.changedAt) || other.changedAt == _this.changedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as UpdateApplicationStatusRequest;
+  return Object.hash(runtimeType,_this.status,_this.changedAt);
+}
+
+@override
+String toString() {
+  final _this = this as UpdateApplicationStatusRequest;
+  return 'UpdateApplicationStatusRequest(status: ${_this.status}, changedAt: ${_this.changedAt})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UpdateApplicationStatusRequestCopyWith<$Res>  {
+  factory $UpdateApplicationStatusRequestCopyWith(UpdateApplicationStatusRequest value, $Res Function(UpdateApplicationStatusRequest) _then) = _$UpdateApplicationStatusRequestCopyWithImpl;
+@useResult
+$Res call({
+ ApplicationStatus status,@JsonKey(includeIfNull: false) String? changedAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$UpdateApplicationStatusRequestCopyWithImpl<$Res>
+    implements $UpdateApplicationStatusRequestCopyWith<$Res> {
+  _$UpdateApplicationStatusRequestCopyWithImpl(this._self, this._then);
+
+  final UpdateApplicationStatusRequest _self;
+  final $Res Function(UpdateApplicationStatusRequest) _then;
+
+/// Create a copy of UpdateApplicationStatusRequest
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? changedAt = freezed,}) {
+  return _then(UpdateApplicationStatusRequest(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ApplicationStatus,changedAt: freezed == changedAt ? _self.changedAt : changedAt // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [UpdateApplicationStatusRequest].
+extension UpdateApplicationStatusRequestPatterns on UpdateApplicationStatusRequest {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _UpdateApplicationStatusRequest value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _UpdateApplicationStatusRequest() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _UpdateApplicationStatusRequest value)  $default,){
+final _that = this;
+switch (_that) {
+case _UpdateApplicationStatusRequest():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _UpdateApplicationStatusRequest value)?  $default,){
+final _that = this;
+switch (_that) {
+case _UpdateApplicationStatusRequest() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ApplicationStatus status, @JsonKey(includeIfNull: false)  String? changedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _UpdateApplicationStatusRequest() when $default != null:
+return $default(_that.status,_that.changedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ApplicationStatus status, @JsonKey(includeIfNull: false)  String? changedAt)  $default,) {final _that = this;
+switch (_that) {
+case _UpdateApplicationStatusRequest():
+return $default(_that.status,_that.changedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ApplicationStatus status, @JsonKey(includeIfNull: false)  String? changedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _UpdateApplicationStatusRequest() when $default != null:
+return $default(_that.status,_that.changedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _UpdateApplicationStatusRequest implements UpdateApplicationStatusRequest {
+  const _UpdateApplicationStatusRequest({required this.status, @JsonKey(includeIfNull: false) this.changedAt});
+  factory _UpdateApplicationStatusRequest.fromJson(Map<String, dynamic> json) => _$UpdateApplicationStatusRequestFromJson(json);
+
+@override final  ApplicationStatus status;
+@override@JsonKey(includeIfNull: false) final  String? changedAt;
+
+/// Create a copy of UpdateApplicationStatusRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$UpdateApplicationStatusRequestCopyWith<_UpdateApplicationStatusRequest> get copyWith => __$UpdateApplicationStatusRequestCopyWithImpl<_UpdateApplicationStatusRequest>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$UpdateApplicationStatusRequestToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateApplicationStatusRequest&&(identical(other.status, status) || other.status == status)&&(identical(other.changedAt, changedAt) || other.changedAt == changedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,status,changedAt);
+}
+
+@override
+String toString() {
+    return 'UpdateApplicationStatusRequest(status: $status, changedAt: $changedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$UpdateApplicationStatusRequestCopyWith<$Res> implements $UpdateApplicationStatusRequestCopyWith<$Res> {
+  factory _$UpdateApplicationStatusRequestCopyWith(_UpdateApplicationStatusRequest value, $Res Function(_UpdateApplicationStatusRequest) _then) = __$UpdateApplicationStatusRequestCopyWithImpl;
+@override @useResult
+$Res call({
+ ApplicationStatus status,@JsonKey(includeIfNull: false) String? changedAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$UpdateApplicationStatusRequestCopyWithImpl<$Res>
+    implements _$UpdateApplicationStatusRequestCopyWith<$Res> {
+  __$UpdateApplicationStatusRequestCopyWithImpl(this._self, this._then);
+
+  final _UpdateApplicationStatusRequest _self;
+  final $Res Function(_UpdateApplicationStatusRequest) _then;
+
+/// Create a copy of UpdateApplicationStatusRequest
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? changedAt = freezed,}) {
+  return _then(_UpdateApplicationStatusRequest(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ApplicationStatus,changedAt: freezed == changedAt ? _self.changedAt : changedAt // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 // dart format on

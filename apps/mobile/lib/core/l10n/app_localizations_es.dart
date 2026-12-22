@@ -506,6 +506,250 @@ class AppLocalizationsEs extends AppLocalizations {
   String get applicationDetailBack => 'Volver a las aplicaciones';
 
   @override
-  String get applicationDetailComingSoon =>
-      'Los detalles completos, el historial de estados y la programación de entrevistas estarán disponibles pronto.';
+  String get applicationDetailLoading => 'Cargando aplicación';
+
+  @override
+  String get applicationDetailLoadError => 'No se pudo cargar la aplicación.';
+
+  @override
+  String get applicationDetailLoadErrorHint =>
+      'Revisa tu conexión e inténtalo de nuevo.';
+
+  @override
+  String get applicationDetailRetry => 'Intentar de nuevo';
+
+  @override
+  String get applicationDetailDeletedBanner =>
+      'Esta aplicación está eliminada. Restáurala para seguir haciéndole seguimiento.';
+
+  @override
+  String get applicationDetailApplied => 'Postulado';
+
+  @override
+  String get applicationDetailCreated => 'Creada';
+
+  @override
+  String get applicationDetailLocation => 'Ubicación';
+
+  @override
+  String get applicationDetailWebsite => 'Sitio web';
+
+  @override
+  String get applicationDetailWebsiteOpenError =>
+      'No se pudo abrir el enlace del sitio web.';
+
+  @override
+  String get applicationDetailSalary => 'Salario';
+
+  @override
+  String applicationDetailSalaryRange(String currency, String min, String max) {
+    return '$currency $min – $max';
+  }
+
+  @override
+  String applicationDetailSalaryFrom(String currency, String min) {
+    return '$currency $min+';
+  }
+
+  @override
+  String applicationDetailSalaryUpTo(String currency, String max) {
+    return '$currency hasta $max';
+  }
+
+  @override
+  String get applicationDetailNotes => 'Notas';
+
+  @override
+  String get applicationDetailEdit => 'Editar aplicación';
+
+  @override
+  String get applicationDetailDelete => 'Eliminar aplicación';
+
+  @override
+  String get applicationDetailRestore => 'Restaurar aplicación';
+
+  @override
+  String get applicationDetailPermanentDelete => 'Eliminar definitivamente';
+
+  @override
+  String get applicationDetailChangeStatus => 'Cambiar estado';
+
+  @override
+  String get applicationMessageStatusUpdated => 'Estado actualizado.';
+
+  @override
+  String get applicationMessageStatusUpdateFailed =>
+      'No se pudo actualizar el estado.';
+
+  @override
+  String get applicationMessageInterviewCreated => 'Entrevista agregada.';
+
+  @override
+  String get applicationMessageInterviewCreateFailed =>
+      'No se pudo agregar la entrevista.';
+
+  @override
+  String get applicationMessageInterviewUpdated => 'Entrevista actualizada.';
+
+  @override
+  String get applicationMessageInterviewUpdateFailed =>
+      'No se pudo actualizar la entrevista.';
+
+  @override
+  String get applicationMessageInterviewDeleted => 'Entrevista eliminada.';
+
+  @override
+  String get applicationMessageInterviewDeleteFailed =>
+      'No se pudo eliminar la entrevista.';
+
+  @override
+  String get interviewsTitle => 'Entrevistas';
+
+  @override
+  String get interviewsAdd => 'Agregar';
+
+  @override
+  String get interviewsAddInterview => 'Agregar entrevista';
+
+  @override
+  String get interviewsCardCaption => 'Entrevista';
+
+  @override
+  String get interviewsLoading => 'Cargando entrevistas';
+
+  @override
+  String get interviewsLoadError => 'No se pudieron cargar las entrevistas.';
+
+  @override
+  String get interviewsEmpty => 'Aún no hay entrevistas';
+
+  @override
+  String get interviewsEdit => 'Editar entrevista';
+
+  @override
+  String interviewsEditLabel(String type) {
+    return 'Editar entrevista de $type';
+  }
+
+  @override
+  String get interviewsDelete => 'Eliminar entrevista';
+
+  @override
+  String interviewsDeleteLabel(String type) {
+    return 'Eliminar entrevista de $type';
+  }
+
+  @override
+  String interviewsScheduledAt(String date, String timezone) {
+    return '$date ($timezone)';
+  }
+
+  @override
+  String get interviewTypeScreening => 'Selección';
+
+  @override
+  String get interviewTypePhone => 'Telefónica';
+
+  @override
+  String get interviewTypeTechnical => 'Técnica';
+
+  @override
+  String get interviewTypeFinal => 'Ronda final';
+
+  @override
+  String get interviewTypeHr => 'RR. HH.';
+
+  @override
+  String get interviewTypeOther => 'Otra';
+
+  @override
+  String get interviewFormCreateTitle => 'Agregar entrevista';
+
+  @override
+  String get interviewFormEditTitle => 'Editar entrevista';
+
+  @override
+  String get interviewFormType => 'Tipo de entrevista';
+
+  @override
+  String get interviewFormScheduledDate => 'Fecha';
+
+  @override
+  String get interviewFormScheduledTime => 'Hora';
+
+  @override
+  String get interviewFormSelectDate => 'Seleccionar fecha';
+
+  @override
+  String get interviewFormSelectTime => 'Seleccionar hora';
+
+  @override
+  String get interviewFormTimezone => 'Zona horaria';
+
+  @override
+  String get interviewFormLocation => 'Ubicación';
+
+  @override
+  String get interviewFormLocationPlaceholder =>
+      'ej. Google Meet, Teams, Presencial';
+
+  @override
+  String get interviewFormNotes => 'Notas';
+
+  @override
+  String get interviewFormNotesPlaceholder => 'Notas de preparación…';
+
+  @override
+  String get interviewFormScheduledAtRequired =>
+      'La fecha y hora programadas son obligatorias.';
+
+  @override
+  String get interviewFormCancel => 'Cancelar';
+
+  @override
+  String get interviewFormCreate => 'Agregar entrevista';
+
+  @override
+  String get interviewFormSave => 'Guardar cambios';
+
+  @override
+  String get statusDialogTitle => 'Cambiar estado';
+
+  @override
+  String get statusDialogNewStatus => 'Nuevo estado';
+
+  @override
+  String get statusDialogChangedOn => 'Cambiado el';
+
+  @override
+  String get statusDialogChangedOnRequired =>
+      'La fecha de cambio es obligatoria.';
+
+  @override
+  String get statusDialogCancel => 'Cancelar';
+
+  @override
+  String get statusDialogSave => 'Guardar';
+
+  @override
+  String get statusHistoryTitle => 'Historial de estados';
+
+  @override
+  String get statusHistoryLoading => 'Cargando historial de estados';
+
+  @override
+  String get statusHistoryLoadError =>
+      'No se pudo cargar el historial de estados.';
+
+  @override
+  String get statusHistoryEmpty => 'Aún no hay cambios de estado registrados.';
+
+  @override
+  String statusHistoryTransitionSemantics(
+    String oldStatus,
+    String newStatus,
+    String date,
+  ) {
+    return 'De $oldStatus a $newStatus el $date';
+  }
 }

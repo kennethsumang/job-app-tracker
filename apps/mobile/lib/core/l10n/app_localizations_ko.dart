@@ -470,6 +470,240 @@ class AppLocalizationsKo extends AppLocalizations {
   String get applicationDetailBack => '지원 내역으로 돌아가기';
 
   @override
-  String get applicationDetailComingSoon =>
-      '상세 지원 정보, 상태 이력 및 면접 일정 기능이 곧 제공될 예정입니다.';
+  String get applicationDetailLoading => '지원 정보 불러오는 중';
+
+  @override
+  String get applicationDetailLoadError => '지원 정보를 불러오지 못했습니다.';
+
+  @override
+  String get applicationDetailLoadErrorHint => '연결 상태를 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get applicationDetailRetry => '다시 시도';
+
+  @override
+  String get applicationDetailDeletedBanner =>
+      '이 지원 내역은 삭제되었습니다. 계속 추적하려면 복원해 주세요.';
+
+  @override
+  String get applicationDetailApplied => '지원일';
+
+  @override
+  String get applicationDetailCreated => '생성일';
+
+  @override
+  String get applicationDetailLocation => '위치';
+
+  @override
+  String get applicationDetailWebsite => '웹사이트';
+
+  @override
+  String get applicationDetailWebsiteOpenError => '웹사이트 링크를 열 수 없습니다.';
+
+  @override
+  String get applicationDetailSalary => '연봉';
+
+  @override
+  String applicationDetailSalaryRange(String currency, String min, String max) {
+    return '$currency $min – $max';
+  }
+
+  @override
+  String applicationDetailSalaryFrom(String currency, String min) {
+    return '$currency $min+';
+  }
+
+  @override
+  String applicationDetailSalaryUpTo(String currency, String max) {
+    return '$currency 최대 $max';
+  }
+
+  @override
+  String get applicationDetailNotes => '메모';
+
+  @override
+  String get applicationDetailEdit => '지원 수정';
+
+  @override
+  String get applicationDetailDelete => '지원 삭제';
+
+  @override
+  String get applicationDetailRestore => '지원 복원';
+
+  @override
+  String get applicationDetailPermanentDelete => '영구 삭제';
+
+  @override
+  String get applicationDetailChangeStatus => '상태 변경';
+
+  @override
+  String get applicationMessageStatusUpdated => '상태가 업데이트되었습니다.';
+
+  @override
+  String get applicationMessageStatusUpdateFailed => '상태를 업데이트하지 못했습니다.';
+
+  @override
+  String get applicationMessageInterviewCreated => '면접이 추가되었습니다.';
+
+  @override
+  String get applicationMessageInterviewCreateFailed => '면접을 추가하지 못했습니다.';
+
+  @override
+  String get applicationMessageInterviewUpdated => '면접이 수정되었습니다.';
+
+  @override
+  String get applicationMessageInterviewUpdateFailed => '면접을 수정하지 못했습니다.';
+
+  @override
+  String get applicationMessageInterviewDeleted => '면접이 삭제되었습니다.';
+
+  @override
+  String get applicationMessageInterviewDeleteFailed => '면접을 삭제하지 못했습니다.';
+
+  @override
+  String get interviewsTitle => '면접';
+
+  @override
+  String get interviewsAdd => '추가';
+
+  @override
+  String get interviewsAddInterview => '면접 추가';
+
+  @override
+  String get interviewsCardCaption => '면접';
+
+  @override
+  String get interviewsLoading => '면접 불러오는 중';
+
+  @override
+  String get interviewsLoadError => '면접을 불러오지 못했습니다.';
+
+  @override
+  String get interviewsEmpty => '아직 면접이 없습니다';
+
+  @override
+  String get interviewsEdit => '면접 수정';
+
+  @override
+  String interviewsEditLabel(String type) {
+    return '$type 면접 수정';
+  }
+
+  @override
+  String get interviewsDelete => '면접 삭제';
+
+  @override
+  String interviewsDeleteLabel(String type) {
+    return '$type 면접 삭제';
+  }
+
+  @override
+  String interviewsScheduledAt(String date, String timezone) {
+    return '$date ($timezone)';
+  }
+
+  @override
+  String get interviewTypeScreening => '서류/스크리닝';
+
+  @override
+  String get interviewTypePhone => '전화';
+
+  @override
+  String get interviewTypeTechnical => '기술';
+
+  @override
+  String get interviewTypeFinal => '최종';
+
+  @override
+  String get interviewTypeHr => 'HR';
+
+  @override
+  String get interviewTypeOther => '기타';
+
+  @override
+  String get interviewFormCreateTitle => '면접 추가';
+
+  @override
+  String get interviewFormEditTitle => '면접 수정';
+
+  @override
+  String get interviewFormType => '면접 유형';
+
+  @override
+  String get interviewFormScheduledDate => '날짜';
+
+  @override
+  String get interviewFormScheduledTime => '시간';
+
+  @override
+  String get interviewFormSelectDate => '날짜 선택';
+
+  @override
+  String get interviewFormSelectTime => '시간 선택';
+
+  @override
+  String get interviewFormTimezone => '시간대';
+
+  @override
+  String get interviewFormLocation => '장소';
+
+  @override
+  String get interviewFormLocationPlaceholder => '예: Google Meet, Teams, 대면';
+
+  @override
+  String get interviewFormNotes => '메모';
+
+  @override
+  String get interviewFormNotesPlaceholder => '준비 메모…';
+
+  @override
+  String get interviewFormScheduledAtRequired => '예정 날짜와 시간은 필수입니다.';
+
+  @override
+  String get interviewFormCancel => '취소';
+
+  @override
+  String get interviewFormCreate => '면접 추가';
+
+  @override
+  String get interviewFormSave => '변경 사항 저장';
+
+  @override
+  String get statusDialogTitle => '상태 변경';
+
+  @override
+  String get statusDialogNewStatus => '새 상태';
+
+  @override
+  String get statusDialogChangedOn => '변경일';
+
+  @override
+  String get statusDialogChangedOnRequired => '변경일은 필수입니다.';
+
+  @override
+  String get statusDialogCancel => '취소';
+
+  @override
+  String get statusDialogSave => '저장';
+
+  @override
+  String get statusHistoryTitle => '상태 이력';
+
+  @override
+  String get statusHistoryLoading => '상태 이력 불러오는 중';
+
+  @override
+  String get statusHistoryLoadError => '상태 이력을 불러오지 못했습니다.';
+
+  @override
+  String get statusHistoryEmpty => '기록된 상태 변경이 아직 없습니다.';
+
+  @override
+  String statusHistoryTransitionSemantics(
+    String oldStatus,
+    String newStatus,
+    String date,
+  ) {
+    return '$date에 $oldStatus에서 $newStatus(으)로 변경';
+  }
 }

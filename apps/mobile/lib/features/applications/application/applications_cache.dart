@@ -2,7 +2,9 @@ import 'dart:collection';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/features/applications/data/models/job_application.dart';
+import 'package:mobile/features/applications/data/models/status_changelog.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
+import 'package:mobile/features/interviews/application/interviews_providers.dart';
 
 /// Injectable clock for deterministic TTL testing.
 final applicationsClockProvider = Provider<DateTime Function()>(
@@ -30,6 +32,29 @@ class CachedApplicationsEntry {
   bool isStale(DateTime now, Duration ttl) => now.difference(fetchedAt) >= ttl;
 }
 
+/// Snapshot of a single application's detail, interviews, and status history
+/// cached strictly in memory.
+class CachedApplicationDetailEntry {
+  CachedApplicationDetailEntry({
+    required this.userId,
+    required this.application,
+    List<JobApplicationInterview>? interviews,
+    List<StatusChangelog>? statusChangelogs,
+    required this.fetchedAt,
+  }) : interviews = interviews == null ? null : List.unmodifiable(interviews),
+       statusChangelogs = statusChangelogs == null
+           ? null
+           : List.unmodifiable(statusChangelogs);
+
+  final String userId;
+  final JobApplication application;
+  final List<JobApplicationInterview>? interviews;
+  final List<StatusChangelog>? statusChangelogs;
+  final DateTime fetchedAt;
+
+  bool isStale(DateTime now, Duration ttl) => now.difference(fetchedAt) >= ttl;
+}
+
 /// User-scoped, bounded in-memory SWR cache honoring the API's
 /// `Cache-Control: private, no-store` directive (zero disk persistence of
 /// personal career data).
@@ -37,17 +62,23 @@ class ApplicationsCache {
   ApplicationsCache({
     this.staleTime = const Duration(seconds: 60),
     this.maxEntries = 20,
+    this.maxDetailEntries = 20,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
   final Duration staleTime;
   final int maxEntries;
+  final int maxDetailEntries;
   final DateTime Function() _clock;
 
   final LinkedHashMap<String, CachedApplicationsEntry> _entries =
       LinkedHashMap<String, CachedApplicationsEntry>();
 
+  final LinkedHashMap<String, CachedApplicationDetailEntry> _detailEntries =
+      LinkedHashMap<String, CachedApplicationDetailEntry>();
+
   int get length => _entries.length;
+  int get detailLength => _detailEntries.length;
 
   /// Returns the cached entry for `(userId, filters)` if present, promoting
   /// it to most-recently-used.
@@ -87,17 +118,89 @@ class ApplicationsCache {
     }
   }
 
-  /// Removes all cached entries (used after mutations or logout).
+  /// Returns the cached detail entry for `(userId, applicationId)` if present,
+  /// promoting it to most-recently-used.
+  CachedApplicationDetailEntry? readDetail(
+    String userId,
+    String applicationId,
+  ) {
+    final key = _composeDetailKey(userId, applicationId);
+    final entry = _detailEntries.remove(key);
+    if (entry == null || entry.userId != userId) {
+      return null;
+    }
+    _detailEntries[key] = entry;
+    return entry;
+  }
+
+  /// Stores a detail snapshot for `(userId, application.id)` and evicts the
+  /// least-recently used entry if capacity is exceeded.
+  void writeDetail({
+    required String userId,
+    required JobApplication application,
+    List<JobApplicationInterview>? interviews,
+    List<StatusChangelog>? statusChangelogs,
+  }) {
+    final key = _composeDetailKey(userId, application.id);
+    final existing = _detailEntries.remove(key);
+    _detailEntries[key] = CachedApplicationDetailEntry(
+      userId: userId,
+      application: application,
+      interviews: interviews ?? existing?.interviews,
+      statusChangelogs: statusChangelogs ?? existing?.statusChangelogs,
+      fetchedAt: _clock(),
+    );
+
+    while (_detailEntries.length > maxDetailEntries) {
+      _detailEntries.remove(_detailEntries.keys.first);
+    }
+  }
+
+  /// Removes a single application detail snapshot.
+  void removeDetail(String userId, String applicationId) {
+    _detailEntries.remove(_composeDetailKey(userId, applicationId));
+  }
+
+  /// Looks up [applicationId] across any cached list pages for [userId] so
+  /// navigating from the list works immediately even without connectivity.
+  JobApplication? findApplicationInLists(String userId, String applicationId) {
+    for (final entry in _entries.values) {
+      if (entry.userId != userId) continue;
+      for (final item in entry.items) {
+        if (item.id == applicationId) {
+          return item;
+        }
+      }
+    }
+    return null;
+  }
+
+  /// Removes only cached list pages (used when detail mutations invalidate
+  /// paginated lists while keeping the freshly updated detail snapshot).
+  void clearLists() {
+    _entries.clear();
+  }
+
+  /// Removes all cached list and detail entries (used after mutations or logout).
   void clear() {
     _entries.clear();
+    _detailEntries.clear();
   }
 
   bool isEntryStale(CachedApplicationsEntry entry) {
     return entry.isStale(_clock(), staleTime);
   }
 
+  bool isDetailEntryStale(CachedApplicationDetailEntry entry) {
+    return entry.isStale(_clock(), staleTime);
+  }
+
   String _composeKey(String userId, ApplicationFilters filters) {
     return '$userId::${filters.cacheKey}';
+  }
+
+  String _composeDetailKey(String userId, String applicationId) {
+    return '$userId::detail::$applicationId';
   }
 }
 

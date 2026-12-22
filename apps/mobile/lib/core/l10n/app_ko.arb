@@ -238,5 +238,147 @@
   "applicationErrorUnexpected": "문제가 발생했습니다. 다시 시도해 주세요.",
   "applicationDetailTitle": "지원 상세 정보",
   "applicationDetailBack": "지원 내역으로 돌아가기",
-  "applicationDetailComingSoon": "상세 지원 정보, 상태 이력 및 면접 일정 기능이 곧 제공될 예정입니다."
+  "applicationDetailLoading": "지원 정보 불러오는 중",
+  "applicationDetailLoadError": "지원 정보를 불러오지 못했습니다.",
+  "applicationDetailLoadErrorHint": "연결 상태를 확인하고 다시 시도해 주세요.",
+  "applicationDetailRetry": "다시 시도",
+  "applicationDetailDeletedBanner": "이 지원 내역은 삭제되었습니다. 계속 추적하려면 복원해 주세요.",
+  "applicationDetailApplied": "지원일",
+  "applicationDetailCreated": "생성일",
+  "applicationDetailLocation": "위치",
+  "applicationDetailWebsite": "웹사이트",
+  "applicationDetailWebsiteOpenError": "웹사이트 링크를 열 수 없습니다.",
+  "applicationDetailSalary": "연봉",
+  "applicationDetailSalaryRange": "{currency} {min} – {max}",
+  "@applicationDetailSalaryRange": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryFrom": "{currency} {min}+",
+  "@applicationDetailSalaryFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryUpTo": "{currency} 최대 {max}",
+  "@applicationDetailSalaryUpTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailNotes": "메모",
+  "applicationDetailEdit": "지원 수정",
+  "applicationDetailDelete": "지원 삭제",
+  "applicationDetailRestore": "지원 복원",
+  "applicationDetailPermanentDelete": "영구 삭제",
+  "applicationDetailChangeStatus": "상태 변경",
+  "applicationMessageStatusUpdated": "상태가 업데이트되었습니다.",
+  "applicationMessageStatusUpdateFailed": "상태를 업데이트하지 못했습니다.",
+  "applicationMessageInterviewCreated": "면접이 추가되었습니다.",
+  "applicationMessageInterviewCreateFailed": "면접을 추가하지 못했습니다.",
+  "applicationMessageInterviewUpdated": "면접이 수정되었습니다.",
+  "applicationMessageInterviewUpdateFailed": "면접을 수정하지 못했습니다.",
+  "applicationMessageInterviewDeleted": "면접이 삭제되었습니다.",
+  "applicationMessageInterviewDeleteFailed": "면접을 삭제하지 못했습니다.",
+  "interviewsTitle": "면접",
+  "interviewsAdd": "추가",
+  "interviewsAddInterview": "면접 추가",
+  "interviewsCardCaption": "면접",
+  "interviewsLoading": "면접 불러오는 중",
+  "interviewsLoadError": "면접을 불러오지 못했습니다.",
+  "interviewsEmpty": "아직 면접이 없습니다",
+  "interviewsEdit": "면접 수정",
+  "interviewsEditLabel": "{type} 면접 수정",
+  "@interviewsEditLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsDelete": "면접 삭제",
+  "interviewsDeleteLabel": "{type} 면접 삭제",
+  "@interviewsDeleteLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsScheduledAt": "{date} ({timezone})",
+  "@interviewsScheduledAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewTypeScreening": "서류/스크리닝",
+  "interviewTypePhone": "전화",
+  "interviewTypeTechnical": "기술",
+  "interviewTypeFinal": "최종",
+  "interviewTypeHr": "HR",
+  "interviewTypeOther": "기타",
+  "interviewFormCreateTitle": "면접 추가",
+  "interviewFormEditTitle": "면접 수정",
+  "interviewFormType": "면접 유형",
+  "interviewFormScheduledDate": "날짜",
+  "interviewFormScheduledTime": "시간",
+  "interviewFormSelectDate": "날짜 선택",
+  "interviewFormSelectTime": "시간 선택",
+  "interviewFormTimezone": "시간대",
+  "interviewFormLocation": "장소",
+  "interviewFormLocationPlaceholder": "예: Google Meet, Teams, 대면",
+  "interviewFormNotes": "메모",
+  "interviewFormNotesPlaceholder": "준비 메모…",
+  "interviewFormScheduledAtRequired": "예정 날짜와 시간은 필수입니다.",
+  "interviewFormCancel": "취소",
+  "interviewFormCreate": "면접 추가",
+  "interviewFormSave": "변경 사항 저장",
+  "statusDialogTitle": "상태 변경",
+  "statusDialogNewStatus": "새 상태",
+  "statusDialogChangedOn": "변경일",
+  "statusDialogChangedOnRequired": "변경일은 필수입니다.",
+  "statusDialogCancel": "취소",
+  "statusDialogSave": "저장",
+  "statusHistoryTitle": "상태 이력",
+  "statusHistoryLoading": "상태 이력 불러오는 중",
+  "statusHistoryLoadError": "상태 이력을 불러오지 못했습니다.",
+  "statusHistoryEmpty": "기록된 상태 변경이 아직 없습니다.",
+  "statusHistoryTransitionSemantics": "{date}에 {oldStatus}에서 {newStatus}(으)로 변경",
+  "@statusHistoryTransitionSemantics": {
+    "placeholders": {
+      "oldStatus": {
+        "type": "String"
+      },
+      "newStatus": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }
