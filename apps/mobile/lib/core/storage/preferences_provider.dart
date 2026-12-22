@@ -13,8 +13,16 @@ final sharedPreferencesProvider = Provider<SharedPreferences>(
   ),
 );
 
-/// Supported app locales mirroring `apps/web/src/i18n/resources.ts`.
-const supportedAppLocales = [Locale('en'), Locale('es')];
+/// Supported app locales.
+const supportedAppLocales = [
+  Locale('en'),
+  Locale('es'),
+  Locale('fil'),
+  Locale('ja'),
+  Locale('ko'),
+];
+
+const _supportedLocaleCodes = {'en', 'es', 'fil', 'ja', 'ko'};
 
 class LocaleNotifier extends Notifier<Locale?> {
   static const _localeKey = 'app_locale_code';
@@ -23,15 +31,15 @@ class LocaleNotifier extends Notifier<Locale?> {
   Locale? build() {
     final prefs = ref.watch(sharedPreferencesProvider);
     final code = prefs.getString(_localeKey);
-    if (code == 'en' || code == 'es') {
-      return Locale(code!);
+    if (code != null && _supportedLocaleCodes.contains(code)) {
+      return Locale(code);
     }
     return null; // Follows OS locale by default.
   }
 
   Future<void> setLocale(Locale locale) async {
     final code = locale.languageCode;
-    if (code != 'en' && code != 'es') return;
+    if (!_supportedLocaleCodes.contains(code)) return;
     final prefs = ref.read(sharedPreferencesProvider);
     await prefs.setString(_localeKey, code);
     state = Locale(code);

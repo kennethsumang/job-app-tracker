@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/l10n/l10n_extension.dart';
-import 'package:mobile/core/storage/preferences_provider.dart';
+import 'package:mobile/core/widgets/language_dropdown.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 
 /// Authenticated 4-tab application shell mirroring mobile
@@ -156,7 +156,6 @@ class _SettingsPlaceholderTabState
     final colorScheme = theme.colorScheme;
     final authState = ref.watch(authNotifierProvider);
     final user = authState is AuthAuthenticated ? authState.user : null;
-    final currentLocale = Localizations.localeOf(context).languageCode;
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -176,38 +175,10 @@ class _SettingsPlaceholderTabState
             ),
           ),
         const SizedBox(height: 16),
-        Card(
+        const Card(
           child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.languageLabel,
-                    style: theme.textTheme.titleSmall,
-                  ),
-                ),
-                SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: 'en',
-                      label: Text(l10n.languageEnglish),
-                    ),
-                    ButtonSegment(
-                      value: 'es',
-                      label: Text(l10n.languageSpanish),
-                    ),
-                  ],
-                  selected: {currentLocale == 'es' ? 'es' : 'en'},
-                  onSelectionChanged: (selection) {
-                    ref
-                        .read(localeProvider.notifier)
-                        .setLocale(Locale(selection.first));
-                  },
-                ),
-              ],
-            ),
+            padding: EdgeInsets.all(16),
+            child: LanguageDropdown(),
           ),
         ),
         const SizedBox(height: 24),

@@ -69,8 +69,10 @@ void main() {
       );
       expect(find.byIcon(Icons.work_outline_rounded), findsOneWidget);
 
-      // Switch language to Spanish via AuthShell toggle
-      await tester.tap(find.text('ES'));
+      // Switch language to Spanish via AuthShell dropdown
+      await tester.tap(find.byType(DropdownButton<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Español').last);
       await tester.pumpAndSettle();
 
       expect(find.text('Continuar con Google'), findsOneWidget);

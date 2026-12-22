@@ -10,11 +10,13 @@ import 'package:timezone/timezone.dart' as tz;
 abstract final class DateFormatter {
   static bool _initialized = false;
 
-  /// Initializes the bundled IANA timezone database and Spanish `timeago` copy.
+  /// Initializes the bundled IANA timezone database and localized `timeago` copy.
   static void initialize() {
     if (_initialized) return;
     tz_data.initializeTimeZones();
     timeago.setLocaleMessages('es', timeago.EsMessages());
+    timeago.setLocaleMessages('ja', timeago.JaMessages());
+    timeago.setLocaleMessages('ko', timeago.KoMessages());
     _initialized = true;
   }
 

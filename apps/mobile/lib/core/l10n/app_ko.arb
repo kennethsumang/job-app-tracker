@@ -1,0 +1,242 @@
+{
+  "@@locale": "ko",
+  "appName": "Job App Tracker",
+  "appShortName": "Job Tracker",
+  "appDescription": "모든 지원 내역, 면접, 후속 조치를 한곳에서 관리하세요.",
+  "navDashboard": "대시보드",
+  "navApplications": "지원 내역",
+  "navCalendar": "캘린더",
+  "navSettings": "설정",
+  "languageLabel": "언어",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "languageFilipino": "Filipino",
+  "languageJapanese": "日本語",
+  "languageKorean": "한국어",
+  "sessionSignOut": "로그아웃",
+  "sessionSigningOut": "로그아웃 중…",
+  "statusLoading": "불러오는 중…",
+  "loginSubtitle": "로그인하여 취업 지원 내역을 관리하세요",
+  "loginContinueWithGoogle": "Google로 계속하기",
+  "loginSubmitting": "Google로 이동 중…",
+  "loginGoogleHint": "Google 계정으로 로그인하거나 자동으로 계정을 생성합니다.",
+  "loginAccountDeleted": "계정과 관련된 모든 데이터가 영구적으로 삭제되었습니다.",
+  "loginErrorUnexpected": "예기치 않은 오류가 발생했습니다. 다시 시도해 주세요.",
+  "authErrorCancelled": "Google 로그인이 취소되었습니다. 다시 시도해 주세요.",
+  "authErrorSessionExpired": "로그인 세션이 만료되었습니다. 다시 시도해 주세요.",
+  "authErrorAccountLink": "Google 계정을 연결할 수 없습니다. 다시 시도해 주세요.",
+  "authErrorUserInfo": "Google 프로필 정보를 가져올 수 없습니다. 다시 시도해 주세요.",
+  "authErrorSessionInvalid": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+  "authErrorValidation": "입력 내용을 확인한 후 다시 시도해 주세요.",
+  "authErrorRateLimit": "시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+  "authErrorNetwork": "서버에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
+  "offlineBannerMessage": "오프라인 상태입니다. 인터넷 연결을 확인해 주세요.",
+  "onlineBannerRestored": "다시 온라인 상태입니다",
+  "retryAction": "다시 시도",
+  "comingSoonPlaceholder": "출시 예정",
+  "signedInAs": "{email}(으)로 로그인됨",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsTitle": "지원 내역",
+  "applicationsSearchPlaceholder": "회사명 또는 직무 검색…",
+  "applicationsSearchAriaLabel": "지원 내역 검색",
+  "applicationsSearchClear": "검색어 지우기",
+  "applicationsFiltersTitle": "필터",
+  "applicationsFiltersOpen": "필터 열기",
+  "applicationsFiltersOpenWithCount": "필터 열기 ({count}개 적용됨)",
+  "@applicationsFiltersOpenWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsFiltersStatus": "상태",
+  "applicationsFiltersIncludeDeleted": "삭제된 지원 내역 포함",
+  "applicationsFiltersApply": "필터 적용",
+  "applicationsFiltersClearAll": "모든 필터 지우기",
+  "statusDraft": "초안",
+  "statusApplied": "지원 완료",
+  "statusScreening": "서류 검토",
+  "statusInterview": "면접",
+  "statusTechnicalInterview": "기술 면접",
+  "statusFinalInterview": "최종 면접",
+  "statusOffer": "오퍼",
+  "statusAccepted": "수락",
+  "statusRejected": "불합격",
+  "statusWithdrawn": "지원 철회",
+  "employmentFullTime": "정규직",
+  "employmentPartTime": "파트타임",
+  "employmentContract": "계약직",
+  "employmentInternship": "인턴십",
+  "employmentTemporary": "임시직",
+  "employmentFreelance": "프리랜서",
+  "workplaceRemote": "원격",
+  "workplaceHybrid": "하이브리드",
+  "workplaceOnsite": "출근",
+  "applicationCardView": "{company} 상세 정보 보기",
+  "@applicationCardView": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardAppliedOn": "지원일: {date}",
+  "@applicationCardAppliedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardCreatedOn": "생성일: {date}",
+  "@applicationCardCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDeletedOn": "삭제일: {date}",
+  "@applicationCardDeletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardEdit": "{company} 지원 내역 수정",
+  "@applicationCardEdit": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDelete": "{company} 지원 내역 삭제",
+  "@applicationCardDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardRestore": "{company} 지원 내역 복원",
+  "@applicationCardRestore": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardPermanentDelete": "{company} 지원 내역 영구 삭제",
+  "@applicationCardPermanentDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsLoading": "지원 내역을 불러오는 중",
+  "applicationsLoadError": "지원 내역을 불러오지 못했습니다.",
+  "applicationsLoadMoreError": "지원 내역을 더 불러오지 못했습니다.",
+  "applicationsRefreshError": "지원 내역을 새로고침하지 못했습니다. 다시 시도해 주세요.",
+  "applicationsLoadMore": "더 보기",
+  "applicationsLoadingMore": "더 불러오는 중…",
+  "applicationsShowingCount": "총 {total}개 중 {shown}개 표시",
+  "@applicationsShowingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsRetry": "다시 시도",
+  "applicationsEmpty": "아직 지원 내역이 없습니다.",
+  "applicationsEmptyDeleted": "삭제된 지원 내역이 없습니다.",
+  "applicationsEmptyFiltered": "조건에 맞는 지원 내역이 없습니다.",
+  "applicationsEmptyFilteredHint": "필터를 조정하거나 초기화해 보세요.",
+  "applicationsEmptyHint": "+ 버튼을 탭하여 첫 지원 내역을 추가하세요.",
+  "applicationsFabLabel": "지원 내역 추가",
+  "applicationFormCreateTitle": "새 지원 내역",
+  "applicationFormEditTitle": "지원 내역 수정",
+  "applicationFormStepBasics": "기본 정보",
+  "applicationFormStepDetails": "상세 정보",
+  "applicationFormStepHintBasics": "1단계 — 기본 정보",
+  "applicationFormStepHintDetails": "2단계 — 상세 정보",
+  "applicationFormCompanyName": "회사명",
+  "applicationFormCompanyNamePlaceholder": "예: Google",
+  "applicationFormPositionTitle": "직무명",
+  "applicationFormPositionTitlePlaceholder": "예: 소프트웨어 엔지니어",
+  "applicationFormEmploymentType": "고용 형태",
+  "applicationFormWorkplaceType": "근무 형태",
+  "applicationFormNone": "없음",
+  "applicationFormLocation": "근무지",
+  "applicationFormLocationPlaceholder": "도시, 국가",
+  "applicationFormWebsite": "회사 웹사이트",
+  "applicationFormWebsitePlaceholder": "https://example.com",
+  "applicationFormSalaryMin": "최소 연봉",
+  "applicationFormSalaryMax": "최대 연봉",
+  "applicationFormCurrency": "통화",
+  "applicationFormNotes": "메모",
+  "applicationFormBack": "이전",
+  "applicationFormCancel": "취소",
+  "applicationFormNext": "다음",
+  "applicationFormSave": "저장",
+  "applicationFormCreate": "생성",
+  "applicationFormErrorCompanyName": "회사명을 입력해 주세요.",
+  "applicationFormErrorPositionTitle": "직무명을 입력해 주세요.",
+  "applicationFormErrorWebsite": "http:// 또는 https://로 시작하는 유효한 URL을 입력해 주세요.",
+  "applicationFormErrorSalaryNumber": "정수를 입력해 주세요.",
+  "applicationFormErrorSalaryNegative": "연봉은 0 이상이어야 합니다.",
+  "applicationFormErrorSalaryMaxValue": "연봉 값이 너무 큽니다.",
+  "applicationFormErrorSalaryRange": "최대 연봉은 최소 연봉 이상이어야 합니다.",
+  "applicationDeleteTitle": "지원 내역을 삭제할까요?",
+  "applicationPermanentDeleteTitle": "지원 내역을 영구 삭제할까요?",
+  "applicationDeleteBody": "\"{company}\" 지원 내역을 삭제하시겠습니까? 나중에 복원할 수 있습니다.",
+  "@applicationDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationPermanentDeleteBody": "\"{company}\" 지원 내역이 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+  "@applicationPermanentDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDeleteCancel": "취소",
+  "applicationDeleteConfirm": "삭제",
+  "applicationPermanentDeleteConfirm": "영구 삭제",
+  "applicationMessageCreated": "지원 내역이 생성되었습니다.",
+  "applicationMessageCreateFailed": "지원 내역을 생성하지 못했습니다.",
+  "applicationMessageUpdated": "지원 내역이 수정되었습니다.",
+  "applicationMessageUpdateFailed": "지원 내역을 수정하지 못했습니다.",
+  "applicationMessageDeleted": "지원 내역이 삭제되었습니다.",
+  "applicationMessageDeleteFailed": "지원 내역을 삭제하지 못했습니다.",
+  "applicationMessageRestored": "지원 내역이 복원되었습니다.",
+  "applicationMessageRestoreFailed": "지원 내역을 복원하지 못했습니다.",
+  "applicationMessagePermanentDeleted": "지원 내역이 영구 삭제되었습니다.",
+  "applicationMessagePermanentDeleteFailed": "지원 내역을 영구 삭제하지 못했습니다.",
+  "applicationErrorNetwork": "오프라인 상태이거나 서버에 연결할 수 없습니다. 연결을 확인하고 다시 시도해 주세요.",
+  "applicationErrorRateLimit": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+  "applicationErrorUnauthorized": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+  "applicationErrorValidation": "표시된 항목을 확인한 후 다시 시도해 주세요.",
+  "applicationErrorUnexpected": "문제가 발생했습니다. 다시 시도해 주세요.",
+  "applicationDetailTitle": "지원 상세 정보",
+  "applicationDetailBack": "지원 내역으로 돌아가기",
+  "applicationDetailComingSoon": "상세 지원 정보, 상태 이력 및 면접 일정 기능이 곧 제공될 예정입니다."
+}

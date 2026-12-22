@@ -1,0 +1,242 @@
+{
+  "@@locale": "ja",
+  "appName": "Job App Tracker",
+  "appShortName": "Job Tracker",
+  "appDescription": "応募・面接・フォローアップをすべて一か所で管理。",
+  "navDashboard": "ダッシュボード",
+  "navApplications": "応募一覧",
+  "navCalendar": "カレンダー",
+  "navSettings": "設定",
+  "languageLabel": "言語",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "languageFilipino": "Filipino",
+  "languageJapanese": "日本語",
+  "languageKorean": "한국어",
+  "sessionSignOut": "サインアウト",
+  "sessionSigningOut": "サインアウト中…",
+  "statusLoading": "読み込み中…",
+  "loginSubtitle": "サインインして応募状況を管理しましょう",
+  "loginContinueWithGoogle": "Googleで続行",
+  "loginSubmitting": "Googleへ移動中…",
+  "loginGoogleHint": "Googleアカウントでサインイン、または自動でアカウントを作成します。",
+  "loginAccountDeleted": "アカウントと関連するすべてのデータが完全に削除されました。",
+  "loginErrorUnexpected": "予期しないエラーが発生しました。もう一度お試しください。",
+  "authErrorCancelled": "Googleサインインがキャンセルされました。もう一度お試しください。",
+  "authErrorSessionExpired": "サインインセッションの有効期限が切れました。もう一度お試しください。",
+  "authErrorAccountLink": "Googleアカウントを連携できませんでした。もう一度お試しください。",
+  "authErrorUserInfo": "Googleプロフィールを取得できませんでした。もう一度お試しください。",
+  "authErrorSessionInvalid": "セッションの有効期限が切れました。再度サインインしてください。",
+  "authErrorValidation": "入力内容をご確認のうえ、もう一度お試しください。",
+  "authErrorRateLimit": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+  "authErrorNetwork": "サーバーに接続できません。インターネット接続をご確認のうえ、もう一度お試しください。",
+  "offlineBannerMessage": "オフラインです。インターネット接続を確認してください。",
+  "onlineBannerRestored": "オンラインに復帰しました",
+  "retryAction": "再試行",
+  "comingSoonPlaceholder": "近日公開",
+  "signedInAs": "{email} としてサインイン中",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsTitle": "応募一覧",
+  "applicationsSearchPlaceholder": "企業名や職種で検索…",
+  "applicationsSearchAriaLabel": "応募を検索",
+  "applicationsSearchClear": "検索をクリア",
+  "applicationsFiltersTitle": "フィルター",
+  "applicationsFiltersOpen": "フィルターを開く",
+  "applicationsFiltersOpenWithCount": "フィルターを開く（{count}件適用中）",
+  "@applicationsFiltersOpenWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsFiltersStatus": "ステータス",
+  "applicationsFiltersIncludeDeleted": "削除済みの応募を含める",
+  "applicationsFiltersApply": "フィルターを適用",
+  "applicationsFiltersClearAll": "すべてのフィルターをクリア",
+  "statusDraft": "下書き",
+  "statusApplied": "応募済み",
+  "statusScreening": "書類選考",
+  "statusInterview": "面接",
+  "statusTechnicalInterview": "技術面接",
+  "statusFinalInterview": "最終面接",
+  "statusOffer": "内定",
+  "statusAccepted": "承諾",
+  "statusRejected": "不採用",
+  "statusWithdrawn": "辞退",
+  "employmentFullTime": "正社員",
+  "employmentPartTime": "パート・アルバイト",
+  "employmentContract": "契約社員",
+  "employmentInternship": "インターンシップ",
+  "employmentTemporary": "派遣",
+  "employmentFreelance": "フリーランス",
+  "workplaceRemote": "リモート",
+  "workplaceHybrid": "ハイブリッド",
+  "workplaceOnsite": "出社",
+  "applicationCardView": "{company} の詳細を表示",
+  "@applicationCardView": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardAppliedOn": "応募日: {date}",
+  "@applicationCardAppliedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardCreatedOn": "作成日: {date}",
+  "@applicationCardCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDeletedOn": "削除日: {date}",
+  "@applicationCardDeletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardEdit": "{company} の応募を編集",
+  "@applicationCardEdit": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDelete": "{company} の応募を削除",
+  "@applicationCardDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardRestore": "{company} の応募を復元",
+  "@applicationCardRestore": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardPermanentDelete": "{company} の応募を完全に削除",
+  "@applicationCardPermanentDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsLoading": "応募を読み込み中",
+  "applicationsLoadError": "応募の読み込みに失敗しました。",
+  "applicationsLoadMoreError": "追加の応募を読み込めませんでした。",
+  "applicationsRefreshError": "応募を更新できませんでした。もう一度お試しください。",
+  "applicationsLoadMore": "もっと読み込む",
+  "applicationsLoadingMore": "さらに読み込み中…",
+  "applicationsShowingCount": "{total}件中 {shown}件を表示",
+  "@applicationsShowingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsRetry": "もう一度試す",
+  "applicationsEmpty": "まだ応募がありません。",
+  "applicationsEmptyDeleted": "削除済みの応募は見つかりませんでした。",
+  "applicationsEmptyFiltered": "条件に一致する応募が見つかりませんでした。",
+  "applicationsEmptyFilteredHint": "フィルターを変更するかクリアしてみてください。",
+  "applicationsEmptyHint": "＋ボタンをタップして最初の応募を追加しましょう。",
+  "applicationsFabLabel": "応募を追加",
+  "applicationFormCreateTitle": "新規応募",
+  "applicationFormEditTitle": "応募を編集",
+  "applicationFormStepBasics": "基本情報",
+  "applicationFormStepDetails": "詳細",
+  "applicationFormStepHintBasics": "ステップ1 — 基本情報",
+  "applicationFormStepHintDetails": "ステップ2 — 詳細",
+  "applicationFormCompanyName": "企業名",
+  "applicationFormCompanyNamePlaceholder": "例: Google",
+  "applicationFormPositionTitle": "職種",
+  "applicationFormPositionTitlePlaceholder": "例: ソフトウェアエンジニア",
+  "applicationFormEmploymentType": "雇用形態",
+  "applicationFormWorkplaceType": "勤務形態",
+  "applicationFormNone": "なし",
+  "applicationFormLocation": "勤務地",
+  "applicationFormLocationPlaceholder": "都市、国",
+  "applicationFormWebsite": "企業ウェブサイト",
+  "applicationFormWebsitePlaceholder": "https://example.com",
+  "applicationFormSalaryMin": "希望年収（下限）",
+  "applicationFormSalaryMax": "希望年収（上限）",
+  "applicationFormCurrency": "通貨",
+  "applicationFormNotes": "メモ",
+  "applicationFormBack": "戻る",
+  "applicationFormCancel": "キャンセル",
+  "applicationFormNext": "次へ",
+  "applicationFormSave": "保存",
+  "applicationFormCreate": "作成",
+  "applicationFormErrorCompanyName": "企業名は必須です。",
+  "applicationFormErrorPositionTitle": "職種は必須です。",
+  "applicationFormErrorWebsite": "http:// または https:// で始まる有効なURLを入力してください。",
+  "applicationFormErrorSalaryNumber": "整数を入力してください。",
+  "applicationFormErrorSalaryNegative": "給与は0以上で入力してください。",
+  "applicationFormErrorSalaryMaxValue": "給与の値が大きすぎます。",
+  "applicationFormErrorSalaryRange": "上限は下限以上の金額を入力してください。",
+  "applicationDeleteTitle": "応募を削除しますか？",
+  "applicationPermanentDeleteTitle": "応募を完全に削除しますか？",
+  "applicationDeleteBody": "「{company}」への応募を削除しますか？後から復元できます。",
+  "@applicationDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationPermanentDeleteBody": "「{company}」への応募が完全に削除されます。この操作は取り消せません。",
+  "@applicationPermanentDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDeleteCancel": "キャンセル",
+  "applicationDeleteConfirm": "削除",
+  "applicationPermanentDeleteConfirm": "完全に削除",
+  "applicationMessageCreated": "応募を作成しました。",
+  "applicationMessageCreateFailed": "応募の作成に失敗しました。",
+  "applicationMessageUpdated": "応募を更新しました。",
+  "applicationMessageUpdateFailed": "応募の更新に失敗しました。",
+  "applicationMessageDeleted": "応募を削除しました。",
+  "applicationMessageDeleteFailed": "応募の削除に失敗しました。",
+  "applicationMessageRestored": "応募を復元しました。",
+  "applicationMessageRestoreFailed": "応募の復元に失敗しました。",
+  "applicationMessagePermanentDeleted": "応募を完全に削除しました。",
+  "applicationMessagePermanentDeleteFailed": "応募の完全削除に失敗しました。",
+  "applicationErrorNetwork": "オフラインか、サーバーに接続できません。接続を確認してもう一度お試しください。",
+  "applicationErrorRateLimit": "リクエストが多すぎます。しばらく待ってからもう一度お試しください。",
+  "applicationErrorUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+  "applicationErrorValidation": "強調表示された項目をご確認のうえ、もう一度お試しください。",
+  "applicationErrorUnexpected": "問題が発生しました。もう一度お試しください。",
+  "applicationDetailTitle": "応募詳細",
+  "applicationDetailBack": "応募一覧に戻る",
+  "applicationDetailComingSoon": "応募の詳細、ステータス履歴、面接スケジュール管理は近日公開予定です。"
+}

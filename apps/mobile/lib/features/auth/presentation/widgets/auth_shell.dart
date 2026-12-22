@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/l10n/l10n_extension.dart';
-import 'package:mobile/core/storage/preferences_provider.dart';
+import 'package:mobile/core/widgets/language_dropdown.dart';
 
 /// Full-screen centered authentication shell mirroring
 /// `apps/web/src/features/auth/components/AuthShell.tsx`.
@@ -16,7 +16,6 @@ class AuthShell extends ConsumerWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final l10n = context.l10n;
-    final currentLocale = Localizations.localeOf(context).languageCode;
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
@@ -69,25 +68,10 @@ class AuthShell extends ConsumerWidget {
                 ),
               ),
             ),
-            Positioned(
+            const Positioned(
               top: 8,
               right: 12,
-              child: SegmentedButton<String>(
-                showSelectedIcon: false,
-                style: ButtonStyle(
-                  visualDensity: VisualDensity.compact,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                segments: const [
-                  ButtonSegment(value: 'en', label: Text('EN')),
-                  ButtonSegment(value: 'es', label: Text('ES')),
-                ],
-                selected: {currentLocale == 'es' ? 'es' : 'en'},
-                onSelectionChanged: (selection) {
-                  final nextCode = selection.first;
-                  ref.read(localeProvider.notifier).setLocale(Locale(nextCode));
-                },
-              ),
+              child: LanguageDropdown(compact: true),
             ),
           ],
         ),

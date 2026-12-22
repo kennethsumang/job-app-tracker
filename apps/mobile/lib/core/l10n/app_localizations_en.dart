@@ -41,6 +41,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageSpanish => 'Español';
 
   @override
+  String get languageFilipino => 'Filipino';
+
+  @override
+  String get languageJapanese => '日本語';
+
+  @override
+  String get languageKorean => '한국어';
+
+  @override
   String get sessionSignOut => 'Sign Out';
 
   @override

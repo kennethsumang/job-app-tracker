@@ -396,16 +396,47 @@ void main() {
       ),
     );
 
+    Future<void> selectLanguage(String label) async {
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label).last);
+      await tester.pumpAndSettle();
+    }
+
     await openApplicationsTab(tester);
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Español'));
-    await tester.pumpAndSettle();
+    await selectLanguage('Español');
     await tester.tap(find.text('Candidaturas'));
     await tester.pumpAndSettle();
 
     expect(find.text('Aplicaciones'), findsOneWidget);
     expect(find.text('Oferta'), findsOneWidget);
     expect(find.text('Mostrando 1 de 1'), findsOneWidget);
+
+    // Switch to Filipino, Japanese, and Korean as well.
+    await tester.tap(find.text('Configuración'));
+    await tester.pumpAndSettle();
+    await selectLanguage('Filipino');
+    await tester.tap(find.text('Mga Aplikasyon'));
+    await tester.pumpAndSettle();
+    expect(find.text('Alok'), findsOneWidget);
+    expect(find.text('Ipinapakita ang 1 sa 1'), findsOneWidget);
+
+    await tester.tap(find.text('Mga Setting'));
+    await tester.pumpAndSettle();
+    await selectLanguage('日本語');
+    await tester.tap(find.text('応募一覧'));
+    await tester.pumpAndSettle();
+    expect(find.text('内定'), findsOneWidget);
+    expect(find.text('1件中 1件を表示'), findsOneWidget);
+
+    await tester.tap(find.text('設定'));
+    await tester.pumpAndSettle();
+    await selectLanguage('한국어');
+    await tester.tap(find.text('지원 내역'));
+    await tester.pumpAndSettle();
+    expect(find.text('오퍼'), findsOneWidget);
+    expect(find.text('총 1개 중 1개 표시'), findsOneWidget);
   });
 }
