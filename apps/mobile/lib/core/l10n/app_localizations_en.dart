@@ -740,4 +740,65 @@ class AppLocalizationsEn extends AppLocalizations {
   ) {
     return '$oldStatus to $newStatus on $date';
   }
+
+  @override
+  String get dashboardGreetingTitle => 'Welcome back!';
+
+  @override
+  String get dashboardGreetingSubtitle =>
+      'Track and manage your job applications.';
+
+  @override
+  String get dashboardSummaryAriaLabel => 'Application summary';
+
+  @override
+  String get dashboardSummaryApplications => 'Applications';
+
+  @override
+  String get dashboardSummaryInProgress => 'In Progress';
+
+  @override
+  String get dashboardSummaryLoading => 'loading';
+
+  @override
+  String get dashboardSummaryUnavailable => 'unavailable';
+
+  @override
+  String get dashboardQuickActionsTitle => 'Quick Actions';
+
+  @override
+  String get dashboardQuickActionAddTitle => 'Add Application';
+
+  @override
+  String get dashboardQuickActionAddSubtitle => 'Track a new job application';
+
+  @override
+  String get dashboardMessageCreated => 'Application added successfully.';
+
+  @override
+  String get dashboardMessageCreateFailed => 'Failed to add application.';
+
+  @override
+  String get dashboardUpcomingInterviewSectionLabel => 'Upcoming interview';
+
+  @override
+  String get dashboardUpcomingInterviewHeading => 'Next Interview';
+
+  @override
+  String dashboardUpcomingInterviewPositionAtCompany(
+    String position,
+    String company,
+  ) {
+    return '$position @ $company';
+  }
+
+  @override
+  String dashboardUpcomingInterviewTypeAndTime(String type, String time) {
+    return '$type · $time';
+  }
+
+  @override
+  String dashboardUpcomingInterviewAriaLabel(String type, String company) {
+    return 'Next interview: $type at $company';
+  }
 }

@@ -191,24 +191,33 @@ class _StatusChangeDialogState extends State<StatusChangeDialog> {
           ),
         ),
         actions: [
-          TextButton(
-            onPressed: _isSubmitting
-                ? null
-                : () => Navigator.of(context).pop(false),
-            child: Text(l10n.statusDialogCancel),
-          ),
-          FilledButton(
-            onPressed: _isSubmitting ? null : _handleSubmit,
-            child: _isSubmitting
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
-                : Text(l10n.statusDialogSave),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: _isSubmitting
+                      ? null
+                      : () => Navigator.of(context).pop(false),
+                  child: Text(l10n.statusDialogCancel),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FilledButton(
+                  onPressed: _isSubmitting ? null : _handleSubmit,
+                  child: _isSubmitting
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Text(l10n.statusDialogSave),
+                ),
+              ),
+            ],
           ),
         ],
       ),

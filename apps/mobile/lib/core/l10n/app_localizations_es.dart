@@ -752,4 +752,66 @@ class AppLocalizationsEs extends AppLocalizations {
   ) {
     return 'De $oldStatus a $newStatus el $date';
   }
+
+  @override
+  String get dashboardGreetingTitle => '¡Te damos la bienvenida de nuevo!';
+
+  @override
+  String get dashboardGreetingSubtitle => 'Sigue y gestiona tus candidaturas.';
+
+  @override
+  String get dashboardSummaryAriaLabel => 'Resumen de candidaturas';
+
+  @override
+  String get dashboardSummaryApplications => 'Candidaturas';
+
+  @override
+  String get dashboardSummaryInProgress => 'En curso';
+
+  @override
+  String get dashboardSummaryLoading => 'cargando';
+
+  @override
+  String get dashboardSummaryUnavailable => 'no disponible';
+
+  @override
+  String get dashboardQuickActionsTitle => 'Acciones rápidas';
+
+  @override
+  String get dashboardQuickActionAddTitle => 'Añadir candidatura';
+
+  @override
+  String get dashboardQuickActionAddSubtitle =>
+      'Registra una nueva candidatura';
+
+  @override
+  String get dashboardMessageCreated => 'Candidatura añadida correctamente.';
+
+  @override
+  String get dashboardMessageCreateFailed =>
+      'No se pudo añadir la candidatura.';
+
+  @override
+  String get dashboardUpcomingInterviewSectionLabel => 'Próxima entrevista';
+
+  @override
+  String get dashboardUpcomingInterviewHeading => 'Próxima entrevista';
+
+  @override
+  String dashboardUpcomingInterviewPositionAtCompany(
+    String position,
+    String company,
+  ) {
+    return '$position @ $company';
+  }
+
+  @override
+  String dashboardUpcomingInterviewTypeAndTime(String type, String time) {
+    return '$type · $time';
+  }
+
+  @override
+  String dashboardUpcomingInterviewAriaLabel(String type, String company) {
+    return 'Próxima entrevista: $type en $company';
+  }
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/core/theme/dashboard_colors.dart';
 import 'package:mobile/core/theme/status_colors.dart';
 
 /// Application Material 3 themes mirroring `apps/web/src/app/providers/MuiProvider.tsx`:
@@ -59,6 +60,9 @@ abstract final class AppTheme {
         brightness == Brightness.dark
             ? AppStatusColors.dark
             : AppStatusColors.light,
+        brightness == Brightness.dark
+            ? AppDashboardColors.dark
+            : AppDashboardColors.light,
       ],
     );
   }

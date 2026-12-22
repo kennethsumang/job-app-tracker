@@ -175,7 +175,7 @@ export function CreateApplicationFormDialog({
         }}
       >
         <Box sx={{ display: 'flex', gap: 1 }}>
-          <Button onClick={onClose} disabled={isSubmitting}>
+          <Button variant="outlined" onClick={onClose} disabled={isSubmitting}>
             {t('form.actions.cancel')}
           </Button>
           <Button

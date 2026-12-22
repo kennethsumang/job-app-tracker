@@ -156,10 +156,41 @@ abstract final class TimezoneUtils {
   }
 }
 
+/// Initial device IANA timezone identifier resolved before `runApp`.
+///
+/// Overridden in `main.dart` with the native OS timezone so the app starts
+/// synchronously without async flicker.
+final initialDeviceTimezoneProvider = Provider<String>(
+  (ref) => TimezoneUtils.inferLocalIanaTimezone(),
+);
+
+/// Holds the active device IANA timezone and supports refreshing when the app
+/// resumes from background (e.g. after the user travels or changes OS settings).
+class DeviceTimezoneNotifier extends Notifier<String> {
+  @override
+  String build() => ref.watch(initialDeviceTimezoneProvider);
+
+  /// Re-queries the native OS timezone and updates state only if it changed
+  /// to a valid IANA identifier.
+  Future<void> refresh() async {
+    final resolved = await TimezoneUtils.resolveDeviceTimezone();
+    if (!ref.mounted) return;
+    if (resolved != state) {
+      state = resolved;
+    }
+  }
+}
+
+final deviceTimezoneNotifierProvider =
+    NotifierProvider<DeviceTimezoneNotifier, String>(
+      DeviceTimezoneNotifier.new,
+    );
+
 /// Active device IANA timezone identifier (e.g. `Asia/Manila`, `America/New_York`).
 ///
-/// Overridden in `main.dart` with the native OS timezone and in tests for
-/// deterministic cross-timezone verification.
+/// Watches [deviceTimezoneNotifierProvider] so live OS timezone changes
+/// propagate automatically on resume, while still allowing direct
+/// `deviceTimezoneProvider.overrideWithValue(...)` overrides in tests.
 final deviceTimezoneProvider = Provider<String>(
-  (ref) => TimezoneUtils.inferLocalIanaTimezone(),
+  (ref) => ref.watch(deviceTimezoneNotifierProvider),
 );

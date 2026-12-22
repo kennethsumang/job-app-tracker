@@ -706,4 +706,64 @@ class AppLocalizationsKo extends AppLocalizations {
   ) {
     return '$date에 $oldStatus에서 $newStatus(으)로 변경';
   }
+
+  @override
+  String get dashboardGreetingTitle => '다시 오신 것을 환영합니다!';
+
+  @override
+  String get dashboardGreetingSubtitle => '취업 지원 현황을 추적하고 관리하세요.';
+
+  @override
+  String get dashboardSummaryAriaLabel => '지원 현황 요약';
+
+  @override
+  String get dashboardSummaryApplications => '지원 내역';
+
+  @override
+  String get dashboardSummaryInProgress => '진행 중';
+
+  @override
+  String get dashboardSummaryLoading => '불러오는 중';
+
+  @override
+  String get dashboardSummaryUnavailable => '사용 불가';
+
+  @override
+  String get dashboardQuickActionsTitle => '빠른 작업';
+
+  @override
+  String get dashboardQuickActionAddTitle => '지원 추가';
+
+  @override
+  String get dashboardQuickActionAddSubtitle => '새 취업 지원을 기록하세요';
+
+  @override
+  String get dashboardMessageCreated => '지원이 추가되었습니다.';
+
+  @override
+  String get dashboardMessageCreateFailed => '지원을 추가하지 못했습니다.';
+
+  @override
+  String get dashboardUpcomingInterviewSectionLabel => '예정된 면접';
+
+  @override
+  String get dashboardUpcomingInterviewHeading => '다음 면접';
+
+  @override
+  String dashboardUpcomingInterviewPositionAtCompany(
+    String position,
+    String company,
+  ) {
+    return '$position @ $company';
+  }
+
+  @override
+  String dashboardUpcomingInterviewTypeAndTime(String type, String time) {
+    return '$type · $time';
+  }
+
+  @override
+  String dashboardUpcomingInterviewAriaLabel(String type, String company) {
+    return '다음 면접: $company $type';
+  }
 }

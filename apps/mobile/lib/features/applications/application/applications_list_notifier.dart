@@ -241,6 +241,7 @@ class ApplicationsListNotifier extends Notifier<ApplicationsListState> {
         .createApplication(payload);
     if (!ref.mounted) return created;
     ref.read(applicationsCacheProvider).clear();
+    ref.read(applicationsRevisionProvider.notifier).bump();
     await refresh();
     return created;
   }
@@ -255,6 +256,7 @@ class ApplicationsListNotifier extends Notifier<ApplicationsListState> {
         .updateApplication(id, payload);
     if (!ref.mounted) return updated;
     ref.read(applicationsCacheProvider).clear();
+    ref.read(applicationsRevisionProvider.notifier).bump();
     await refresh();
     return updated;
   }
@@ -267,6 +269,8 @@ class ApplicationsListNotifier extends Notifier<ApplicationsListState> {
       await ref.read(applicationsRepositoryProvider).softDeleteApplication(id);
       if (!ref.mounted) return;
       ref.read(applicationsCacheProvider).clear();
+      ref.read(applicationsRevisionProvider.notifier).bump();
+      ref.read(interviewsRevisionProvider.notifier).bump();
       await refresh();
     } finally {
       if (ref.mounted) {
@@ -283,6 +287,8 @@ class ApplicationsListNotifier extends Notifier<ApplicationsListState> {
       await ref.read(applicationsRepositoryProvider).restoreApplication(id);
       if (!ref.mounted) return;
       ref.read(applicationsCacheProvider).clear();
+      ref.read(applicationsRevisionProvider.notifier).bump();
+      ref.read(interviewsRevisionProvider.notifier).bump();
       await refresh();
     } finally {
       if (ref.mounted) {
@@ -301,6 +307,8 @@ class ApplicationsListNotifier extends Notifier<ApplicationsListState> {
           .permanentDeleteApplication(id);
       if (!ref.mounted) return;
       ref.read(applicationsCacheProvider).clear();
+      ref.read(applicationsRevisionProvider.notifier).bump();
+      ref.read(interviewsRevisionProvider.notifier).bump();
       await refresh();
     } finally {
       if (ref.mounted) {

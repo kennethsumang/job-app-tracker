@@ -380,5 +380,52 @@
         "type": "String"
       }
     }
+  },
+  "dashboardGreetingTitle": "¡Te damos la bienvenida de nuevo!",
+  "dashboardGreetingSubtitle": "Sigue y gestiona tus candidaturas.",
+  "dashboardSummaryAriaLabel": "Resumen de candidaturas",
+  "dashboardSummaryApplications": "Candidaturas",
+  "dashboardSummaryInProgress": "En curso",
+  "dashboardSummaryLoading": "cargando",
+  "dashboardSummaryUnavailable": "no disponible",
+  "dashboardQuickActionsTitle": "Acciones rápidas",
+  "dashboardQuickActionAddTitle": "Añadir candidatura",
+  "dashboardQuickActionAddSubtitle": "Registra una nueva candidatura",
+  "dashboardMessageCreated": "Candidatura añadida correctamente.",
+  "dashboardMessageCreateFailed": "No se pudo añadir la candidatura.",
+  "dashboardUpcomingInterviewSectionLabel": "Próxima entrevista",
+  "dashboardUpcomingInterviewHeading": "Próxima entrevista",
+  "dashboardUpcomingInterviewPositionAtCompany": "{position} @ {company}",
+  "@dashboardUpcomingInterviewPositionAtCompany": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewTypeAndTime": "{type} · {time}",
+  "@dashboardUpcomingInterviewTypeAndTime": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewAriaLabel": "Próxima entrevista: {type} en {company}",
+  "@dashboardUpcomingInterviewAriaLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
   }
 }

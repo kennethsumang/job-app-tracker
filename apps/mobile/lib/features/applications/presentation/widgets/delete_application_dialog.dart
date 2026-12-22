@@ -45,7 +45,8 @@ class DeleteApplicationDialog extends StatelessWidget {
             : l10n.applicationDeleteBody(companyName),
       ),
       actions: [
-        TextButton(
+        OutlinedButton(
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
           onPressed: () => Navigator.of(context).pop(false),
           child: Text(l10n.applicationDeleteCancel),
         ),

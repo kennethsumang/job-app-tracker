@@ -10,6 +10,10 @@ void main() {
   setUpAll(() async {
     DateFormatter.initialize();
     await initializeDateFormatting('en');
+    await initializeDateFormatting('es');
+    await initializeDateFormatting('fil');
+    await initializeDateFormatting('ja');
+    await initializeDateFormatting('ko');
   });
 
   group('TimezoneUtils', () {
@@ -238,6 +242,114 @@ void main() {
           nowUtc: nowUtc,
         );
         expect(DateTime.parse(futureIso), nowUtc);
+      },
+    );
+
+    test('truncateToMinuteUtc zeroes seconds and sub-seconds in UTC', () {
+      final instant = DateTime.utc(2026, 12, 22, 10, 47, 53, 987);
+      final truncated = DateFormatter.truncateToMinuteUtc(instant);
+
+      expect(truncated.isUtc, isTrue);
+      expect(truncated, DateTime.utc(2026, 12, 22, 10, 47));
+      expect(truncated.toIso8601String(), '2026-12-22T10:47:00.000Z');
+    });
+
+    test(
+      'formats short weekday date and time across DST, day rollovers, and fractional offsets',
+      () {
+        // 2026-12-21T18:30:00Z -> Mon, Dec 21 1:30 PM in America/New_York (EST, UTC-5)
+        //                      -> Tue, Dec 22 2:30 AM in Asia/Manila (UTC+8)
+        //                      -> Tue, Dec 22 12:00 AM in Asia/Kolkata (+05:30)
+        //                      -> Tue, Dec 22 12:15 AM in Asia/Kathmandu (+05:45)
+        final winterUtc = DateTime.utc(2026, 12, 21, 18, 30);
+
+        expect(
+          DateFormatter.formatShortWeekdayDateInTimezone(
+            winterUtc,
+            'America/New_York',
+            locale: 'en',
+          ),
+          'Mon, Dec 21',
+        );
+        expect(
+          DateFormatter.formatTimeInTimezone(
+            winterUtc,
+            'America/New_York',
+            locale: 'en',
+          ),
+          contains('1:30'),
+        );
+        expect(
+          DateFormatter.formatShortWeekdayDateInTimezone(
+            winterUtc,
+            'Asia/Manila',
+            locale: 'en',
+          ),
+          'Tue, Dec 22',
+        );
+        expect(
+          DateFormatter.formatTimeInTimezone(
+            winterUtc,
+            'Asia/Manila',
+            locale: 'en',
+          ),
+          contains('2:30'),
+        );
+        expect(
+          DateFormatter.formatShortWeekdayDateInTimezone(
+            winterUtc,
+            'Asia/Kolkata',
+            locale: 'en',
+          ),
+          'Tue, Dec 22',
+        );
+        expect(
+          DateFormatter.formatTimeInTimezone(
+            winterUtc,
+            'Asia/Kolkata',
+            locale: 'en',
+          ),
+          contains('12:00'),
+        );
+        expect(
+          DateFormatter.formatTimeInTimezone(
+            winterUtc,
+            'Asia/Kathmandu',
+            locale: 'en',
+          ),
+          contains('12:15'),
+        );
+
+        // DST summer shift: 2026-07-15T14:00:00Z -> 10:00 AM in America/New_York (EDT, UTC-4)
+        final summerUtc = DateTime.utc(2026, 7, 15, 14, 0);
+        expect(
+          DateFormatter.formatTimeInTimezone(
+            summerUtc,
+            'America/New_York',
+            locale: 'en',
+          ),
+          contains('10:00'),
+        );
+
+        // Safe formatting across all 5 supported locales & unknown fallback locale.
+        for (final locale in ['en', 'es', 'fil', 'ja', 'ko', 'xx-unknown']) {
+          expect(
+            DateFormatter.formatShortWeekdayDateInTimezone(
+              winterUtc,
+              'Asia/Manila',
+              locale: locale,
+            ),
+            isNotEmpty,
+          );
+          expect(
+            DateFormatter.formatTimeInTimezone(
+              winterUtc,
+              'Asia/Manila',
+              locale: locale,
+            ),
+            isNotEmpty,
+          );
+        }
       },
     );
   });

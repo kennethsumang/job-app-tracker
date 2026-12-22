@@ -60,6 +60,22 @@ class ApplicationsRepository {
     }
   }
 
+  /// Counts the authenticated user's job applications matching [filters].
+  ///
+  /// Requests a single-row page so only the aggregate total is transferred.
+  Future<int> getApplicationsCount({
+    ApplicationFilters filters = const ApplicationFilters(),
+    CancelToken? cancelToken,
+  }) async {
+    final response = await listApplications(
+      filters: filters,
+      page: 1,
+      limit: 1,
+      cancelToken: cancelToken,
+    );
+    return response.count;
+  }
+
   /// Fetches a single job application by [id], including `appliedAt`.
   Future<JobApplication> getApplication(
     String id, {

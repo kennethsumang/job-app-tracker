@@ -153,6 +153,20 @@ void main() {
     ).thenAnswer(
       (_) async => PaginatedApplications(data: [_sampleApp()], count: 1),
     );
+    when(
+      () => mockAppsRepo.getApplicationsCount(
+        filters: any(named: 'filters'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => 1);
+    when(
+      () => mockInterviewsRepo.listUpcomingInterviews(
+        from: any(named: 'from'),
+        timezone: any(named: 'timezone'),
+        top: any(named: 'top'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => const []);
   });
 
   Widget buildDetailHarness({
@@ -234,7 +248,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Applications'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Applications'),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text('Acme Corp'));
       await tester.pumpAndSettle();

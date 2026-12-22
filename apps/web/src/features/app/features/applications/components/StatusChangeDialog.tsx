@@ -150,11 +150,28 @@ export function StatusChangeDialog({
             }}
           />
 
-          <DialogActions sx={{ px: 0, pb: 0 }}>
-            <Button onClick={onClose} disabled={isSubmitting}>
+          <DialogActions
+            sx={{
+              px: 0,
+              pb: 0,
+              gap: 1.5,
+              '& > :not(style) ~ :not(style)': { ml: 0 },
+            }}
+          >
+            <Button
+              variant="outlined"
+              fullWidth
+              onClick={onClose}
+              disabled={isSubmitting}
+            >
               {t('statusDialog.cancel')}
             </Button>
-            <Button type="submit" variant="contained" disabled={isSubmitting}>
+            <Button
+              type="submit"
+              variant="contained"
+              fullWidth
+              disabled={isSubmitting}
+            >
               {isSubmitting ? (
                 <CircularProgress size={20} color="inherit" />
               ) : (

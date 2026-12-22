@@ -380,5 +380,52 @@
         "type": "String"
       }
     }
+  },
+  "dashboardGreetingTitle": "Maligayang pagbabalik!",
+  "dashboardGreetingSubtitle": "Subaybayan at pamahalaan ang iyong mga aplikasyon sa trabaho.",
+  "dashboardSummaryAriaLabel": "Buod ng aplikasyon",
+  "dashboardSummaryApplications": "Mga Aplikasyon",
+  "dashboardSummaryInProgress": "Kasalukuyang Pinoproseso",
+  "dashboardSummaryLoading": "naglo-load",
+  "dashboardSummaryUnavailable": "hindi available",
+  "dashboardQuickActionsTitle": "Mga Mabilisang Aksyon",
+  "dashboardQuickActionAddTitle": "Magdagdag ng Aplikasyon",
+  "dashboardQuickActionAddSubtitle": "Magsubaybay ng bagong aplikasyon sa trabaho",
+  "dashboardMessageCreated": "Matagumpay na naidagdag ang aplikasyon.",
+  "dashboardMessageCreateFailed": "Hindi naidagdag ang aplikasyon.",
+  "dashboardUpcomingInterviewSectionLabel": "Paparating na panayam",
+  "dashboardUpcomingInterviewHeading": "Susunod na Panayam",
+  "dashboardUpcomingInterviewPositionAtCompany": "{position} @ {company}",
+  "@dashboardUpcomingInterviewPositionAtCompany": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewTypeAndTime": "{type} · {time}",
+  "@dashboardUpcomingInterviewTypeAndTime": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewAriaLabel": "Susunod na panayam: {type} sa {company}",
+  "@dashboardUpcomingInterviewAriaLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
   }
 }

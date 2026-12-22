@@ -706,4 +706,64 @@ class AppLocalizationsJa extends AppLocalizations {
   ) {
     return '$dateに$oldStatusから$newStatusへ変更';
   }
+
+  @override
+  String get dashboardGreetingTitle => 'おかえりなさい！';
+
+  @override
+  String get dashboardGreetingSubtitle => '求人への応募状況を追跡・管理しましょう。';
+
+  @override
+  String get dashboardSummaryAriaLabel => '応募の概要';
+
+  @override
+  String get dashboardSummaryApplications => '応募数';
+
+  @override
+  String get dashboardSummaryInProgress => '選考中';
+
+  @override
+  String get dashboardSummaryLoading => '読み込み中';
+
+  @override
+  String get dashboardSummaryUnavailable => '取得不可';
+
+  @override
+  String get dashboardQuickActionsTitle => 'クイックアクション';
+
+  @override
+  String get dashboardQuickActionAddTitle => '応募を追加';
+
+  @override
+  String get dashboardQuickActionAddSubtitle => '新しい求人への応募を記録';
+
+  @override
+  String get dashboardMessageCreated => '応募を追加しました。';
+
+  @override
+  String get dashboardMessageCreateFailed => '応募を追加できませんでした。';
+
+  @override
+  String get dashboardUpcomingInterviewSectionLabel => '今後の面接';
+
+  @override
+  String get dashboardUpcomingInterviewHeading => '次の面接';
+
+  @override
+  String dashboardUpcomingInterviewPositionAtCompany(
+    String position,
+    String company,
+  ) {
+    return '$position @ $company';
+  }
+
+  @override
+  String dashboardUpcomingInterviewTypeAndTime(String type, String time) {
+    return '$type · $time';
+  }
+
+  @override
+  String dashboardUpcomingInterviewAriaLabel(String type, String company) {
+    return '次の面接: $company の$type';
+  }
 }

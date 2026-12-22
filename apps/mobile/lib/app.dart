@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/connectivity/offline_banner.dart';
@@ -5,14 +7,45 @@ import 'package:mobile/core/l10n/app_localizations.dart';
 import 'package:mobile/core/router/app_router.dart';
 import 'package:mobile/core/storage/preferences_provider.dart';
 import 'package:mobile/core/theme/app_theme.dart';
+import 'package:mobile/core/utils/timezone_utils.dart';
+import 'package:mobile/features/auth/application/auth_notifier.dart';
+import 'package:mobile/features/dashboard/application/dashboard_notifier.dart';
 
 /// Root application widget wiring `GoRouter`, Material 3 themes, localization,
-/// and the global online-first `OfflineBanner`.
-class JobAppTrackerApp extends ConsumerWidget {
+/// lifecycle timezone/SWR revalidation, and the global online-first
+/// `OfflineBanner`.
+class JobAppTrackerApp extends ConsumerStatefulWidget {
   const JobAppTrackerApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<JobAppTrackerApp> createState() => _JobAppTrackerAppState();
+}
+
+class _JobAppTrackerAppState extends ConsumerState<JobAppTrackerApp> {
+  late final AppLifecycleListener _lifecycleListener;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycleListener = AppLifecycleListener(onResume: _handleResume);
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener.dispose();
+    super.dispose();
+  }
+
+  void _handleResume() {
+    if (!mounted) return;
+    unawaited(ref.read(deviceTimezoneNotifierProvider.notifier).refresh());
+    if (ref.read(authNotifierProvider) is AuthAuthenticated) {
+      unawaited(ref.read(dashboardProvider.notifier).revalidateIfStale());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final router = ref.watch(appRouterProvider);
     final locale = ref.watch(localeProvider);
 

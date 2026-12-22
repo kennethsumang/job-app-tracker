@@ -380,5 +380,52 @@
         "type": "String"
       }
     }
+  },
+  "dashboardGreetingTitle": "다시 오신 것을 환영합니다!",
+  "dashboardGreetingSubtitle": "취업 지원 현황을 추적하고 관리하세요.",
+  "dashboardSummaryAriaLabel": "지원 현황 요약",
+  "dashboardSummaryApplications": "지원 내역",
+  "dashboardSummaryInProgress": "진행 중",
+  "dashboardSummaryLoading": "불러오는 중",
+  "dashboardSummaryUnavailable": "사용 불가",
+  "dashboardQuickActionsTitle": "빠른 작업",
+  "dashboardQuickActionAddTitle": "지원 추가",
+  "dashboardQuickActionAddSubtitle": "새 취업 지원을 기록하세요",
+  "dashboardMessageCreated": "지원이 추가되었습니다.",
+  "dashboardMessageCreateFailed": "지원을 추가하지 못했습니다.",
+  "dashboardUpcomingInterviewSectionLabel": "예정된 면접",
+  "dashboardUpcomingInterviewHeading": "다음 면접",
+  "dashboardUpcomingInterviewPositionAtCompany": "{position} @ {company}",
+  "@dashboardUpcomingInterviewPositionAtCompany": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewTypeAndTime": "{type} · {time}",
+  "@dashboardUpcomingInterviewTypeAndTime": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewAriaLabel": "다음 면접: {company} {type}",
+  "@dashboardUpcomingInterviewAriaLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
   }
 }

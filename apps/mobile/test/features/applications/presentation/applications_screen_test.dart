@@ -15,6 +15,7 @@ import 'package:mobile/features/applications/data/models/job_application.dart';
 import 'package:mobile/features/applications/presentation/widgets/application_filters_bar.dart';
 import 'package:mobile/features/auth/data/auth_repository.dart';
 import 'package:mobile/features/auth/data/models/auth_user.dart';
+import 'package:mobile/features/interviews/application/interviews_providers.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,6 +23,8 @@ class _MockAuthRepository extends Mock implements AuthRepository {}
 
 class _MockApplicationsRepository extends Mock
     implements ApplicationsRepository {}
+
+class _MockInterviewsRepository extends Mock implements InterviewsRepository {}
 
 JobApplication _sampleApp({
   String id = 'app-1',
@@ -51,6 +54,7 @@ JobApplication _sampleApp({
 void main() {
   late _MockAuthRepository mockAuthRepo;
   late _MockApplicationsRepository mockAppsRepo;
+  late _MockInterviewsRepository mockInterviewsRepo;
   late SharedPreferences prefs;
 
   const sampleUser = AuthUser(
@@ -73,12 +77,27 @@ void main() {
   setUp(() async {
     mockAuthRepo = _MockAuthRepository();
     mockAppsRepo = _MockApplicationsRepository();
+    mockInterviewsRepo = _MockInterviewsRepository();
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
 
     when(() => mockAuthRepo.getCurrentSession())
         .thenAnswer((_) async => sampleUser);
     when(() => mockAuthRepo.signOut()).thenAnswer((_) async {});
+    when(
+      () => mockAppsRepo.getApplicationsCount(
+        filters: any(named: 'filters'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => 0);
+    when(
+      () => mockInterviewsRepo.listUpcomingInterviews(
+        from: any(named: 'from'),
+        timezone: any(named: 'timezone'),
+        top: any(named: 'top'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => const []);
   });
 
   Widget buildApp() {
@@ -87,6 +106,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(prefs),
         authRepositoryProvider.overrideWithValue(mockAuthRepo),
         applicationsRepositoryProvider.overrideWithValue(mockAppsRepo),
+        interviewsRepositoryProvider.overrideWithValue(mockInterviewsRepo),
         connectivityChangesProvider.overrideWithValue(
           const Stream<List<ConnectivityResult>>.empty(),
         ),
@@ -99,7 +119,12 @@ void main() {
   Future<void> openApplicationsTab(WidgetTester tester) async {
     await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Applications'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Applications'),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 

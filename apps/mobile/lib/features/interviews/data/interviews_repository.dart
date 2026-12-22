@@ -2,15 +2,60 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/network/dio_provider.dart';
+import 'package:mobile/core/utils/timezone_utils.dart';
 import 'package:mobile/features/interviews/data/models/job_application_interview.dart';
 
-/// HTTP repository for interview endpoints under `/api/applications/:id/interviews`.
+/// HTTP repository for interview endpoints under `/api/applications/:id/interviews`
+/// and `/api/interviews`.
 class InterviewsRepository {
   InterviewsRepository(this._dio);
 
   static const _applicationsPath = '/api/applications';
+  static const _upcomingPath = '/api/interviews/upcoming';
 
   final Dio _dio;
+
+  /// Lists the nearest [top] upcoming interviews on or after [from]
+  /// (serialized in UTC ISO-8601 format with a normalized IANA [timezone]),
+  /// ordered by `scheduledAt` ascending.
+  Future<List<JobApplicationInterview>> listUpcomingInterviews({
+    required DateTime from,
+    required String timezone,
+    int top = 1,
+    CancelToken? cancelToken,
+  }) async {
+    if (top < 1) {
+      throw ArgumentError.value(top, 'top', 'must be at least 1');
+    }
+
+    final normalizedTimezone =
+        TimezoneUtils.normalizeIanaTimezone(timezone) ?? 'UTC';
+
+    try {
+      final response = await _dio.get<dynamic>(
+        _upcomingPath,
+        queryParameters: <String, dynamic>{
+          'from': from.toUtc().toIso8601String(),
+          'timezone': normalizedTimezone,
+          'top': top,
+        },
+        cancelToken: cancelToken,
+      );
+
+      final data = response.data;
+      if (data is! List) {
+        throw const UnexpectedApiException(
+          'Unexpected response payload from GET $_upcomingPath.',
+        );
+      }
+
+      return data
+          .map((item) => _parseInterview(item, 'GET $_upcomingPath'))
+          .toList(growable: false);
+    } on DioException catch (error) {
+      throw mapDioException(error);
+    }
+  }
 
   /// Lists every interview belonging to [applicationId].
   Future<List<JobApplicationInterview>> listApplicationInterviews(

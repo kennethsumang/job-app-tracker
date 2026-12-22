@@ -107,7 +107,9 @@ export function PickerDialog({
         </List>
       </DialogContent>
       <DialogActions>
-        <Button onClick={handleClose}>{t('picker.cancel')}</Button>
+        <Button variant="outlined" onClick={handleClose}>
+          {t('picker.cancel')}
+        </Button>
       </DialogActions>
     </Dialog>
   )

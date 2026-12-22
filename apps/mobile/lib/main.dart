@@ -16,7 +16,7 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
-        deviceTimezoneProvider.overrideWithValue(deviceTimezone),
+        initialDeviceTimezoneProvider.overrideWithValue(deviceTimezone),
       ],
       child: const JobAppTrackerApp(),
     ),

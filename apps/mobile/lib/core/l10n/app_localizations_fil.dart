@@ -754,4 +754,67 @@ class AppLocalizationsFil extends AppLocalizations {
   ) {
     return 'Mula $oldStatus patungong $newStatus noong $date';
   }
+
+  @override
+  String get dashboardGreetingTitle => 'Maligayang pagbabalik!';
+
+  @override
+  String get dashboardGreetingSubtitle =>
+      'Subaybayan at pamahalaan ang iyong mga aplikasyon sa trabaho.';
+
+  @override
+  String get dashboardSummaryAriaLabel => 'Buod ng aplikasyon';
+
+  @override
+  String get dashboardSummaryApplications => 'Mga Aplikasyon';
+
+  @override
+  String get dashboardSummaryInProgress => 'Kasalukuyang Pinoproseso';
+
+  @override
+  String get dashboardSummaryLoading => 'naglo-load';
+
+  @override
+  String get dashboardSummaryUnavailable => 'hindi available';
+
+  @override
+  String get dashboardQuickActionsTitle => 'Mga Mabilisang Aksyon';
+
+  @override
+  String get dashboardQuickActionAddTitle => 'Magdagdag ng Aplikasyon';
+
+  @override
+  String get dashboardQuickActionAddSubtitle =>
+      'Magsubaybay ng bagong aplikasyon sa trabaho';
+
+  @override
+  String get dashboardMessageCreated =>
+      'Matagumpay na naidagdag ang aplikasyon.';
+
+  @override
+  String get dashboardMessageCreateFailed => 'Hindi naidagdag ang aplikasyon.';
+
+  @override
+  String get dashboardUpcomingInterviewSectionLabel => 'Paparating na panayam';
+
+  @override
+  String get dashboardUpcomingInterviewHeading => 'Susunod na Panayam';
+
+  @override
+  String dashboardUpcomingInterviewPositionAtCompany(
+    String position,
+    String company,
+  ) {
+    return '$position @ $company';
+  }
+
+  @override
+  String dashboardUpcomingInterviewTypeAndTime(String type, String time) {
+    return '$type · $time';
+  }
+
+  @override
+  String dashboardUpcomingInterviewAriaLabel(String type, String company) {
+    return 'Susunod na panayam: $type sa $company';
+  }
 }

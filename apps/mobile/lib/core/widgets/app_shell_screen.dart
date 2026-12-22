@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/l10n/l10n_extension.dart';
 import 'package:mobile/core/widgets/language_dropdown.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
+import 'package:mobile/features/dashboard/application/dashboard_notifier.dart';
 
 /// Authenticated 4-tab application shell mirroring mobile
 /// `apps/web/src/app/layouts/app/AppLayout.tsx`.
@@ -34,6 +37,9 @@ class AppShellScreen extends ConsumerWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) {
+          if (index == 0) {
+            unawaited(ref.read(dashboardProvider.notifier).revalidateIfStale());
+          }
           navigationShell.goBranch(
             index,
             initialLocation: index == navigationShell.currentIndex,

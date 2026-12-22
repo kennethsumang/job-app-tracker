@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,15 +9,25 @@ import 'package:mobile/app.dart';
 import 'package:mobile/core/connectivity/connectivity_provider.dart';
 import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/storage/preferences_provider.dart';
+import 'package:mobile/features/applications/data/applications_repository.dart';
+import 'package:mobile/features/applications/data/models/job_application.dart';
 import 'package:mobile/features/auth/data/auth_repository.dart';
 import 'package:mobile/features/auth/data/models/auth_user.dart';
+import 'package:mobile/features/interviews/application/interviews_providers.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _MockAuthRepository extends Mock implements AuthRepository {}
 
+class _MockApplicationsRepository extends Mock
+    implements ApplicationsRepository {}
+
+class _MockInterviewsRepository extends Mock implements InterviewsRepository {}
+
 void main() {
   late _MockAuthRepository mockAuthRepo;
+  late _MockApplicationsRepository mockAppsRepo;
+  late _MockInterviewsRepository mockInterviewsRepo;
   late SharedPreferences prefs;
 
   const sampleUser = AuthUser(
@@ -26,13 +37,34 @@ void main() {
     emailVerified: true,
   );
 
+  setUpAll(() {
+    registerFallbackValue(const ApplicationFilters());
+    registerFallbackValue(CancelToken());
+  });
+
   setUp(() async {
     mockAuthRepo = _MockAuthRepository();
+    mockAppsRepo = _MockApplicationsRepository();
+    mockInterviewsRepo = _MockInterviewsRepository();
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
 
     when(() => mockAuthRepo.getCurrentSession()).thenAnswer((_) async => null);
     when(() => mockAuthRepo.signOut()).thenAnswer((_) async {});
+    when(
+      () => mockAppsRepo.getApplicationsCount(
+        filters: any(named: 'filters'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => 0);
+    when(
+      () => mockInterviewsRepo.listUpcomingInterviews(
+        from: any(named: 'from'),
+        timezone: any(named: 'timezone'),
+        top: any(named: 'top'),
+        cancelToken: any(named: 'cancelToken'),
+      ),
+    ).thenAnswer((_) async => const []);
   });
 
   Widget buildTestApp({bool isOnline = true}) {
@@ -40,6 +72,8 @@ void main() {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         authRepositoryProvider.overrideWithValue(mockAuthRepo),
+        applicationsRepositoryProvider.overrideWithValue(mockAppsRepo),
+        interviewsRepositoryProvider.overrideWithValue(mockInterviewsRepo),
         connectivityChangesProvider.overrideWithValue(
           const Stream<List<ConnectivityResult>>.empty(),
         ),
@@ -109,7 +143,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Job Tracker'), findsOneWidget);
-      expect(find.text('Signed in as ada@example.com'), findsOneWidget);
+      expect(find.text('Welcome back!'), findsOneWidget);
 
       // Navigate to Settings tab and Sign Out -> returns to /sign-in
       await tester.tap(find.text('Settings'));

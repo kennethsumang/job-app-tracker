@@ -8,6 +8,7 @@ import 'package:mobile/features/applications/presentation/screens/application_de
 import 'package:mobile/features/applications/presentation/screens/applications_screen.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/auth/presentation/screens/sign_in_screen.dart';
+import 'package:mobile/features/dashboard/presentation/screens/dashboard_screen.dart';
 
 /// Named route paths shared across the app.
 abstract final class AppRoutes {
@@ -73,10 +74,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.dashboard,
-                builder: (context, state) => FeaturePlaceholderTab(
-                  icon: Icons.home_outlined,
-                  title: context.l10n.navDashboard,
-                ),
+                builder: (context, state) => const DashboardScreen(),
               ),
             ],
           ),

@@ -173,5 +173,81 @@ void main() {
         throwsA(isA<NetworkUnavailableException>()),
       );
     });
+
+    test(
+      'listUpcomingInterviews sends UTC ISO from, normalized IANA timezone, and top',
+      () async {
+        when(
+          () => mockDio.get<dynamic>(
+            '/api/interviews/upcoming',
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => Response<dynamic>(
+            requestOptions: RequestOptions(path: '/api/interviews/upcoming'),
+            data: [_sampleInterviewJson(type: 'TECHNICAL')],
+            statusCode: 200,
+          ),
+        );
+
+        final from = DateTime.utc(2026, 12, 22, 10, 47);
+        final result = await repo.listUpcomingInterviews(
+          from: from,
+          timezone: 'Asia/Calcutta',
+          top: 1,
+        );
+
+        expect(result, hasLength(1));
+        expect(result.first.type, InterviewType.technical);
+
+        final captured =
+            verify(
+                  () => mockDio.get<dynamic>(
+                    '/api/interviews/upcoming',
+                    queryParameters: captureAny(named: 'queryParameters'),
+                    cancelToken: any(named: 'cancelToken'),
+                  ),
+                ).captured.single
+                as Map<String, dynamic>;
+
+        expect(captured['from'], '2026-12-22T10:47:00.000Z');
+        expect(captured['timezone'], 'Asia/Kolkata');
+        expect(captured['top'], 1);
+      },
+    );
+
+    test('listUpcomingInterviews rejects top < 1 and malformed payloads', () async {
+      await expectLater(
+        repo.listUpcomingInterviews(
+          from: DateTime.utc(2026, 12, 22),
+          timezone: 'UTC',
+          top: 0,
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
+
+      when(
+        () => mockDio.get<dynamic>(
+          '/api/interviews/upcoming',
+          queryParameters: any(named: 'queryParameters'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(path: '/api/interviews/upcoming'),
+          data: {'unexpected': true},
+          statusCode: 200,
+        ),
+      );
+
+      await expectLater(
+        repo.listUpcomingInterviews(
+          from: DateTime.utc(2026, 12, 22),
+          timezone: 'UTC',
+        ),
+        throwsA(isA<UnexpectedApiException>()),
+      );
+    });
   });
 }

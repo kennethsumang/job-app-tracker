@@ -1406,6 +1406,111 @@ abstract class AppLocalizations {
     String newStatus,
     String date,
   );
+
+  /// No description provided for @dashboardGreetingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back!'**
+  String get dashboardGreetingTitle;
+
+  /// No description provided for @dashboardGreetingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track and manage your job applications.'**
+  String get dashboardGreetingSubtitle;
+
+  /// No description provided for @dashboardSummaryAriaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Application summary'**
+  String get dashboardSummaryAriaLabel;
+
+  /// No description provided for @dashboardSummaryApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Applications'**
+  String get dashboardSummaryApplications;
+
+  /// No description provided for @dashboardSummaryInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get dashboardSummaryInProgress;
+
+  /// No description provided for @dashboardSummaryLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'loading'**
+  String get dashboardSummaryLoading;
+
+  /// No description provided for @dashboardSummaryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'unavailable'**
+  String get dashboardSummaryUnavailable;
+
+  /// No description provided for @dashboardQuickActionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Actions'**
+  String get dashboardQuickActionsTitle;
+
+  /// No description provided for @dashboardQuickActionAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Application'**
+  String get dashboardQuickActionAddTitle;
+
+  /// No description provided for @dashboardQuickActionAddSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track a new job application'**
+  String get dashboardQuickActionAddSubtitle;
+
+  /// No description provided for @dashboardMessageCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Application added successfully.'**
+  String get dashboardMessageCreated;
+
+  /// No description provided for @dashboardMessageCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to add application.'**
+  String get dashboardMessageCreateFailed;
+
+  /// No description provided for @dashboardUpcomingInterviewSectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming interview'**
+  String get dashboardUpcomingInterviewSectionLabel;
+
+  /// No description provided for @dashboardUpcomingInterviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Interview'**
+  String get dashboardUpcomingInterviewHeading;
+
+  /// No description provided for @dashboardUpcomingInterviewPositionAtCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} @ {company}'**
+  String dashboardUpcomingInterviewPositionAtCompany(
+    String position,
+    String company,
+  );
+
+  /// No description provided for @dashboardUpcomingInterviewTypeAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {time}'**
+  String dashboardUpcomingInterviewTypeAndTime(String type, String time);
+
+  /// No description provided for @dashboardUpcomingInterviewAriaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next interview: {type} at {company}'**
+  String dashboardUpcomingInterviewAriaLabel(String type, String company);
 }
 
 class _AppLocalizationsDelegate

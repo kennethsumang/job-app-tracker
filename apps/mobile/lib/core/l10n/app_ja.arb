@@ -380,5 +380,52 @@
         "type": "String"
       }
     }
+  },
+  "dashboardGreetingTitle": "おかえりなさい！",
+  "dashboardGreetingSubtitle": "求人への応募状況を追跡・管理しましょう。",
+  "dashboardSummaryAriaLabel": "応募の概要",
+  "dashboardSummaryApplications": "応募数",
+  "dashboardSummaryInProgress": "選考中",
+  "dashboardSummaryLoading": "読み込み中",
+  "dashboardSummaryUnavailable": "取得不可",
+  "dashboardQuickActionsTitle": "クイックアクション",
+  "dashboardQuickActionAddTitle": "応募を追加",
+  "dashboardQuickActionAddSubtitle": "新しい求人への応募を記録",
+  "dashboardMessageCreated": "応募を追加しました。",
+  "dashboardMessageCreateFailed": "応募を追加できませんでした。",
+  "dashboardUpcomingInterviewSectionLabel": "今後の面接",
+  "dashboardUpcomingInterviewHeading": "次の面接",
+  "dashboardUpcomingInterviewPositionAtCompany": "{position} @ {company}",
+  "@dashboardUpcomingInterviewPositionAtCompany": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewTypeAndTime": "{type} · {time}",
+  "@dashboardUpcomingInterviewTypeAndTime": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewAriaLabel": "次の面接: {company} の{type}",
+  "@dashboardUpcomingInterviewAriaLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
   }
 }

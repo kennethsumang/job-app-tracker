@@ -217,3 +217,34 @@ final applicationsCacheProvider = Provider<ApplicationsCache>((ref) {
   ref.onDispose(cache.clear);
   return cache;
 });
+
+/// Lightweight monotonic counter used for cross-feature cache invalidation
+/// without introducing circular dependencies between feature notifiers.
+class RevisionNotifier extends Notifier<int> {
+  @override
+  int build() {
+    ref.watch(
+      authNotifierProvider.select(
+        (authState) =>
+            authState is AuthAuthenticated ? authState.user.id : null,
+      ),
+    );
+    return 0;
+  }
+
+  void bump() {
+    state++;
+  }
+}
+
+/// Incremented whenever any job application is created, updated,
+/// status-changed, soft-deleted, restored, or permanently deleted.
+final applicationsRevisionProvider = NotifierProvider<RevisionNotifier, int>(
+  RevisionNotifier.new,
+);
+
+/// Incremented whenever an interview is created, updated, or deleted, or when
+/// a parent application is soft-deleted, restored, or permanently deleted.
+final interviewsRevisionProvider = NotifierProvider<RevisionNotifier, int>(
+  RevisionNotifier.new,
+);

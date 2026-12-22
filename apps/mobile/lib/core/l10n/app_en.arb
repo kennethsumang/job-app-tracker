@@ -380,5 +380,52 @@
         "type": "String"
       }
     }
+  },
+  "dashboardGreetingTitle": "Welcome back!",
+  "dashboardGreetingSubtitle": "Track and manage your job applications.",
+  "dashboardSummaryAriaLabel": "Application summary",
+  "dashboardSummaryApplications": "Applications",
+  "dashboardSummaryInProgress": "In Progress",
+  "dashboardSummaryLoading": "loading",
+  "dashboardSummaryUnavailable": "unavailable",
+  "dashboardQuickActionsTitle": "Quick Actions",
+  "dashboardQuickActionAddTitle": "Add Application",
+  "dashboardQuickActionAddSubtitle": "Track a new job application",
+  "dashboardMessageCreated": "Application added successfully.",
+  "dashboardMessageCreateFailed": "Failed to add application.",
+  "dashboardUpcomingInterviewSectionLabel": "Upcoming interview",
+  "dashboardUpcomingInterviewHeading": "Next Interview",
+  "dashboardUpcomingInterviewPositionAtCompany": "{position} @ {company}",
+  "@dashboardUpcomingInterviewPositionAtCompany": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewTypeAndTime": "{type} · {time}",
+  "@dashboardUpcomingInterviewTypeAndTime": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewAriaLabel": "Next interview: {type} at {company}",
+  "@dashboardUpcomingInterviewAriaLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
   }
 }

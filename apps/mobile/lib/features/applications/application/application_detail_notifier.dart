@@ -322,6 +322,7 @@ class ApplicationDetailNotifier extends Notifier<ApplicationDetailState> {
     state = state.copyWith(application: merged, clearApplicationError: true);
     _writeDetailCache(application: merged);
     _invalidateList();
+    ref.read(applicationsRevisionProvider.notifier).bump();
     unawaited(
       _fetchStatusChangelogs(generation: _generation, background: true),
     );
@@ -350,6 +351,7 @@ class ApplicationDetailNotifier extends Notifier<ApplicationDetailState> {
       );
       _writeDetailCache(application: updated);
       _invalidateList();
+      ref.read(applicationsRevisionProvider.notifier).bump();
 
       // Re-fetch authoritative detail (updates derived `appliedAt`) and timeline.
       final generation = _generation;
@@ -380,6 +382,8 @@ class ApplicationDetailNotifier extends Notifier<ApplicationDetailState> {
         ref.read(applicationsCacheProvider).removeDetail(userId, applicationId);
       }
       _invalidateList();
+      ref.read(applicationsRevisionProvider.notifier).bump();
+      ref.read(interviewsRevisionProvider.notifier).bump();
     } finally {
       if (ref.mounted) {
         state = state.copyWith(isDeleting: false);
@@ -410,6 +414,8 @@ class ApplicationDetailNotifier extends Notifier<ApplicationDetailState> {
       );
       _writeDetailCache(application: restored);
       _invalidateList();
+      ref.read(applicationsRevisionProvider.notifier).bump();
+      ref.read(interviewsRevisionProvider.notifier).bump();
 
       final generation = _generation;
       unawaited(_loadAll(generation: generation, background: true));
@@ -436,6 +442,8 @@ class ApplicationDetailNotifier extends Notifier<ApplicationDetailState> {
         ref.read(applicationsCacheProvider).removeDetail(userId, applicationId);
       }
       _invalidateList();
+      ref.read(applicationsRevisionProvider.notifier).bump();
+      ref.read(interviewsRevisionProvider.notifier).bump();
     } finally {
       if (ref.mounted) {
         state = state.copyWith(isDeleting: false);
@@ -462,6 +470,7 @@ class ApplicationDetailNotifier extends Notifier<ApplicationDetailState> {
       clearInterviewsError: true,
     );
     _writeDetailCache(interviews: updatedList);
+    ref.read(interviewsRevisionProvider.notifier).bump();
     return created;
   }
 
@@ -485,6 +494,7 @@ class ApplicationDetailNotifier extends Notifier<ApplicationDetailState> {
       clearInterviewsError: true,
     );
     _writeDetailCache(interviews: updatedList);
+    ref.read(interviewsRevisionProvider.notifier).bump();
     return updated;
   }
 
@@ -507,6 +517,7 @@ class ApplicationDetailNotifier extends Notifier<ApplicationDetailState> {
         clearInterviewsError: true,
       );
       _writeDetailCache(interviews: updatedList);
+      ref.read(interviewsRevisionProvider.notifier).bump();
     } finally {
       if (ref.mounted) {
         _setInterviewPending(interviewId, false);

@@ -64,6 +64,54 @@ abstract final class DateFormatter {
     return DateFormat.yMMMd(locale).add_jm().format(zoned);
   }
 
+  /// Truncates [instant] to UTC minute precision (seconds and sub-seconds zeroed).
+  ///
+  /// Used when querying `GET /api/interviews/upcoming` so `from` is an explicit
+  /// UTC instant (avoiding naive-datetime host timezone ambiguity) and stays
+  /// stable within each minute for cache/SWR keying.
+  static DateTime truncateToMinuteUtc(DateTime instant) {
+    final utc = instant.toUtc();
+    return DateTime.utc(utc.year, utc.month, utc.day, utc.hour, utc.minute);
+  }
+
+  /// Formats a UTC [DateTime] as a localized short weekday + month + day
+  /// (e.g. `Tue, Dec 22`) in [ianaTimezone], falling back to the device local
+  /// timezone only if [ianaTimezone] is unrecognized.
+  static String formatShortWeekdayDateInTimezone(
+    DateTime utcDate,
+    String ianaTimezone, {
+    String? locale,
+  }) {
+    final zoned = _toZonedOrLocal(utcDate, ianaTimezone);
+    return DateFormat.MMMEd(_resolveDateLocale(locale)).format(zoned);
+  }
+
+  /// Formats a UTC [DateTime] as a localized time (e.g. `2:30 PM` or `14:30`)
+  /// in [ianaTimezone], falling back to the device local timezone only if
+  /// [ianaTimezone] is unrecognized.
+  static String formatTimeInTimezone(
+    DateTime utcDate,
+    String ianaTimezone, {
+    String? locale,
+  }) {
+    final zoned = _toZonedOrLocal(utcDate, ianaTimezone);
+    return DateFormat.jm(_resolveDateLocale(locale)).format(zoned);
+  }
+
+  static DateTime _toZonedOrLocal(DateTime utcDate, String ianaTimezone) {
+    final location = tryGetLocation(ianaTimezone);
+    if (location == null) {
+      return utcDate.toLocal();
+    }
+    return tz.TZDateTime.from(utcDate.toUtc(), location);
+  }
+
+  static String? _resolveDateLocale(String? locale) {
+    if (locale == null || locale.isEmpty) return null;
+    if (DateFormat.localeExists(locale)) return locale;
+    return 'en';
+  }
+
   /// Safely formats a UTC [DateTime] (date + time) in [ianaTimezone], returning
   /// `null` when [ianaTimezone] is not a valid IANA zone.
   static String? tryFormatDateTimeInTimezone(

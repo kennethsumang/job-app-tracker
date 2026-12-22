@@ -47,7 +47,9 @@ export function DeleteConfirmationDialog({
         </DialogContentText>
       </DialogContent>
       <DialogActions>
-        <Button onClick={onCancel}>{t('deleteDialog.cancel')}</Button>
+        <Button variant="outlined" onClick={onCancel}>
+          {t('deleteDialog.cancel')}
+        </Button>
         <Button onClick={onConfirm} color="error" variant="contained">
           {isPermanent
             ? t('deleteDialog.permanentConfirm')
