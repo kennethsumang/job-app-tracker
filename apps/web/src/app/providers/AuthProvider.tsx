@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useAuthSession } from '@/features/auth/hooks/use-auth-session'
 import { PageLoader } from '@/shared/components/PageLoader'
+import { useApiServerReset } from './use-api-server-reset'
 
 /** Props for {@link AuthProvider}. */
 interface AuthProviderProps {
@@ -14,6 +15,7 @@ interface AuthProviderProps {
  */
 export function AuthProvider({ children }: Readonly<AuthProviderProps>) {
   const { isLoading } = useAuthSession()
+  useApiServerReset()
 
   if (isLoading) {
     return <PageLoader />

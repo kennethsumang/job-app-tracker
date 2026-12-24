@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useApplicationFiltersStore } from '@/features/app/features/applications/store/application-filters.store'
 import { AuthService } from '@/features/auth/services/auth.service'
 import { useAuthStore } from '@/features/auth/store/auth.store'
 import type { GoogleSignInPayload } from '@/features/auth/types'
@@ -15,7 +16,7 @@ export function useGoogleSignIn() {
   })
 }
 
-/** Signs the current user out and clears cached queries. */
+/** Signs the current user out and clears cached queries and user-scoped stores. */
 export function useSignOut() {
   const clearSession = useAuthStore((s) => s.clearSession)
   const queryClient = useQueryClient()
@@ -26,7 +27,8 @@ export function useSignOut() {
     },
     onSuccess: () => {
       clearSession()
-      queryClient.removeQueries()
+      useApplicationFiltersStore.getState().resetFilters()
+      queryClient.clear()
     },
     throwOnError: false,
   })

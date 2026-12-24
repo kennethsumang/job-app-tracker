@@ -52,9 +52,50 @@ export type AuthUser = AuthSession['user']
 export const { useSession } = authClient
 
 /**
- * Triggers Better Auth's session atom to re-fetch against the currently
- * configured API server after the server setting changes.
+ * Clears Better Auth's cached session atom immediately and triggers a fresh
+ * session fetch against the currently configured API server.
+ *
+ * Clearing `data` before notifying `$sessionSignal` guarantees that an
+ * unreachable or erroring new server can never resurrect the previous server's
+ * cached session in memory.
  */
 export function refreshAuthClientSession(): void {
+  const sessionAtom = authClient.$store.atoms.session
+  if (sessionAtom) {
+    const current = sessionAtom.get()
+    sessionAtom.set({
+      ...current,
+      data: null,
+      error: null,
+      isPending: false,
+      isRefetching: false,
+    })
+  }
   authClient.$store.notify('$sessionSignal')
+}
+
+/**
+ * Issues a best-effort sign-out request against a specific API server origin
+ * (or the default same-origin `/api` proxy when `origin` is `null`).
+ *
+ * Used when switching away from an authenticated server so its session cookie
+ * is revoked even after the stored server URL has already changed. Failures
+ * are swallowed so switching away from an unreachable server is never blocked.
+ */
+export async function signOutFromApiServer(
+  origin: string | null,
+): Promise<void> {
+  const url = origin ? `${origin}/api/auth/sign-out` : '/api/auth/sign-out'
+  try {
+    await fetch(url, {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: '{}',
+    })
+  } catch {
+    // Best-effort: never block switching away from an unreachable server.
+  }
 }
