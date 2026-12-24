@@ -23,12 +23,58 @@ services:
   mailpit:
     image: axllent/mailpit:latest
     container_name: job-app-tracker-mailpit
-    restart: unless-stopped
+    profiles:
+      - mailpit
+    restart: "no"
     ports:
       # SMTP server for the app to send mail to
       - "${MAILPIT_SMTP_PORT:-1025}:1025"
       # Web UI to view captured mail: http://localhost:8025
       - "${MAILPIT_UI_PORT:-8025}:8025"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: job-app-tracker-api
+    profiles:
+      - api
+      - app
+    restart: "no"
+    env_file:
+      - path: ./apps/api/.env
+        required: false
+    environment:
+      PORT: ${API_PORT:-3000}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_URL: postgres://${DATABASE_USER:-job_app_tracker}:${DATABASE_PASSWORD:-admin}@postgres:5432/${DATABASE_NAME:-job_app_tracker}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+    ports:
+      - "${API_PORT:-3000}:${API_PORT:-3000}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: job-app-tracker-web
+    profiles:
+      - web
+      - app
+    restart: "no"
+    env_file:
+      - path: ./apps/web/.env
+        required: false
+    environment:
+      VITE_API_URL: http://api:${API_PORT:-3000}
+    ports:
+      - "${WEB_PORT:-5173}:5173"
+    depends_on:
+      - api
 
 volumes:
   postgres_data:
