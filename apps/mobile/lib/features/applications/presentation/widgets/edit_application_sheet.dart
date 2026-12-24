@@ -290,18 +290,6 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
               const SizedBox(height: 16),
               Row(
                 children: [
-                  if (_step > 0) ...[
-                    TextButton(
-                      onPressed: _isSubmitting
-                          ? null
-                          : () => setState(() {
-                              _fieldErrors = const {};
-                              _step -= 1;
-                            }),
-                      child: Text(l10n.applicationFormBack),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
                   Expanded(
                     child: OutlinedButton(
                       onPressed: _isSubmitting
