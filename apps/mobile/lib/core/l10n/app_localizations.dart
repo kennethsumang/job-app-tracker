@@ -1859,6 +1859,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get settingsPickerCancel;
+
+  /// No description provided for @settingsDangerZoneHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get settingsDangerZoneHeading;
+
+  /// No description provided for @settingsDangerZoneDeleteAllData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All Data'**
+  String get settingsDangerZoneDeleteAllData;
+
+  /// No description provided for @settingsDangerZoneDeleteAllDataDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently deletes your account, applications, and all associated data.'**
+  String get settingsDangerZoneDeleteAllDataDescription;
+
+  /// No description provided for @settingsDangerZoneDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete All Data?'**
+  String get settingsDangerZoneDeleteConfirmTitle;
+
+  /// No description provided for @settingsDangerZoneDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a confirmation link to your email address. Clicking that link will permanently delete your account and all associated data, including applications, interviews, and settings.'**
+  String get settingsDangerZoneDeleteConfirmBody;
+
+  /// No description provided for @settingsDangerZoneDeleteConfirmWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone.'**
+  String get settingsDangerZoneDeleteConfirmWarning;
+
+  /// No description provided for @settingsDangerZoneTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait before trying again.'**
+  String get settingsDangerZoneTooManyAttempts;
+
+  /// No description provided for @settingsDangerZoneCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settingsDangerZoneCancel;
+
+  /// No description provided for @settingsDangerZoneSendingConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get settingsDangerZoneSendingConfirmation;
+
+  /// No description provided for @settingsDangerZoneSendConfirmationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Confirmation Email'**
+  String get settingsDangerZoneSendConfirmationEmail;
+
+  /// No description provided for @settingsDangerZoneVerificationEmailSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm account deletion.'**
+  String get settingsDangerZoneVerificationEmailSent;
+
+  /// No description provided for @settingsDangerZoneDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send account deletion confirmation email.'**
+  String get settingsDangerZoneDeleteFailed;
+
+  /// No description provided for @settingsDangerZoneReauthRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, please confirm it\'s you by signing in with Google again. You will return here to finish the request.'**
+  String get settingsDangerZoneReauthRequired;
+
+  /// No description provided for @settingsDangerZoneReauthenticate.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify with Google'**
+  String get settingsDangerZoneReauthenticate;
+
+  /// No description provided for @settingsDangerZoneReauthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start Google verification. Please try again.'**
+  String get settingsDangerZoneReauthFailed;
 }
 
 class _AppLocalizationsDelegate

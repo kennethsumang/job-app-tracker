@@ -574,5 +574,20 @@
   "settingsPickerSearchPlaceholder": "Search…",
   "settingsPickerSearchAriaLabel": "Search options",
   "settingsPickerNoResults": "No results",
-  "settingsPickerCancel": "Cancel"
+  "settingsPickerCancel": "Cancel",
+  "settingsDangerZoneHeading": "Danger Zone",
+  "settingsDangerZoneDeleteAllData": "Delete All Data",
+  "settingsDangerZoneDeleteAllDataDescription": "Permanently deletes your account, applications, and all associated data.",
+  "settingsDangerZoneDeleteConfirmTitle": "Delete All Data?",
+  "settingsDangerZoneDeleteConfirmBody": "We will send a confirmation link to your email address. Clicking that link will permanently delete your account and all associated data, including applications, interviews, and settings.",
+  "settingsDangerZoneDeleteConfirmWarning": "This action cannot be undone.",
+  "settingsDangerZoneTooManyAttempts": "Too many attempts. Please wait before trying again.",
+  "settingsDangerZoneCancel": "Cancel",
+  "settingsDangerZoneSendingConfirmation": "Sending…",
+  "settingsDangerZoneSendConfirmationEmail": "Send Confirmation Email",
+  "settingsDangerZoneVerificationEmailSent": "Check your email to confirm account deletion.",
+  "settingsDangerZoneDeleteFailed": "Failed to send account deletion confirmation email.",
+  "settingsDangerZoneReauthRequired": "For your security, please confirm it's you by signing in with Google again. You will return here to finish the request.",
+  "settingsDangerZoneReauthenticate": "Verify with Google",
+  "settingsDangerZoneReauthFailed": "Could not start Google verification. Please try again."
 }

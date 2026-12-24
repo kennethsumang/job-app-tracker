@@ -574,5 +574,20 @@
   "settingsPickerSearchPlaceholder": "Buscar…",
   "settingsPickerSearchAriaLabel": "Buscar opciones",
   "settingsPickerNoResults": "Sin resultados",
-  "settingsPickerCancel": "Cancelar"
+  "settingsPickerCancel": "Cancelar",
+  "settingsDangerZoneHeading": "Zona de peligro",
+  "settingsDangerZoneDeleteAllData": "Eliminar todos los datos",
+  "settingsDangerZoneDeleteAllDataDescription": "Elimina permanentemente tu cuenta, solicitudes y todos los datos asociados.",
+  "settingsDangerZoneDeleteConfirmTitle": "¿Eliminar todos los datos?",
+  "settingsDangerZoneDeleteConfirmBody": "Enviaremos un enlace de confirmación a tu correo electrónico. Al hacer clic en ese enlace se eliminará permanentemente tu cuenta y todos los datos asociados, incluidas solicitudes, entrevistas y ajustes.",
+  "settingsDangerZoneDeleteConfirmWarning": "Esta acción no se puede deshacer.",
+  "settingsDangerZoneTooManyAttempts": "Demasiados intentos. Espera antes de intentarlo de nuevo.",
+  "settingsDangerZoneCancel": "Cancelar",
+  "settingsDangerZoneSendingConfirmation": "Enviando…",
+  "settingsDangerZoneSendConfirmationEmail": "Enviar correo de confirmación",
+  "settingsDangerZoneVerificationEmailSent": "Revisa tu correo electrónico para confirmar la eliminación de tu cuenta.",
+  "settingsDangerZoneDeleteFailed": "No se pudo enviar el correo de confirmación de eliminación.",
+  "settingsDangerZoneReauthRequired": "Por tu seguridad, confirma que eres tú iniciando sesión con Google de nuevo. Volverás aquí para completar la solicitud.",
+  "settingsDangerZoneReauthenticate": "Verificar con Google",
+  "settingsDangerZoneReauthFailed": "No se pudo iniciar la verificación con Google. Inténtalo de nuevo."
 }

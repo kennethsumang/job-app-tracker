@@ -980,4 +980,55 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsPickerCancel => '취소';
+
+  @override
+  String get settingsDangerZoneHeading => '위험 구역';
+
+  @override
+  String get settingsDangerZoneDeleteAllData => '모든 데이터 삭제';
+
+  @override
+  String get settingsDangerZoneDeleteAllDataDescription =>
+      '계정, 지원 내역 및 모든 관련 데이터를 영구적으로 삭제합니다.';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmTitle => '모든 데이터를 삭제하시겠습니까?';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmBody =>
+      '이메일 주소로 확인 링크를 보내드립니다. 해당 링크를 클릭하면 계정과 지원 내역, 면접, 설정을 포함한 모든 관련 데이터가 영구적으로 삭제됩니다.';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmWarning => '이 작업은 되돌릴 수 없습니다.';
+
+  @override
+  String get settingsDangerZoneTooManyAttempts =>
+      '시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get settingsDangerZoneCancel => '취소';
+
+  @override
+  String get settingsDangerZoneSendingConfirmation => '전송 중…';
+
+  @override
+  String get settingsDangerZoneSendConfirmationEmail => '확인 이메일 보내기';
+
+  @override
+  String get settingsDangerZoneVerificationEmailSent =>
+      '계정 삭제를 확인하려면 이메일을 확인해 주세요.';
+
+  @override
+  String get settingsDangerZoneDeleteFailed => '계정 삭제 확인 이메일을 보내지 못했습니다.';
+
+  @override
+  String get settingsDangerZoneReauthRequired =>
+      '보안을 위해 Google로 다시 로그인하여 본인임을 확인해 주세요. 확인 후 이 화면으로 돌아와 요청을 완료할 수 있습니다.';
+
+  @override
+  String get settingsDangerZoneReauthenticate => 'Google로 확인';
+
+  @override
+  String get settingsDangerZoneReauthFailed =>
+      'Google 인증을 시작할 수 없습니다. 다시 시도해 주세요.';
 }

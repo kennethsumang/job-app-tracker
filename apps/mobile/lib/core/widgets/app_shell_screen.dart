@@ -11,6 +11,7 @@ import 'package:mobile/features/calendar/application/calendar_notifier.dart';
 import 'package:mobile/features/dashboard/application/dashboard_notifier.dart';
 import 'package:mobile/features/settings/application/settings_notifier.dart';
 import 'package:mobile/features/settings/presentation/widgets/currency_picker_dialog.dart';
+import 'package:mobile/features/settings/presentation/widgets/settings_danger_zone_section.dart';
 
 /// Authenticated 4-tab application shell mirroring mobile
 /// `apps/web/src/app/layouts/app/AppLayout.tsx`.
@@ -248,6 +249,8 @@ class _SettingsPlaceholderTabState
             side: BorderSide(color: colorScheme.error.withValues(alpha: 0.5)),
           ),
         ),
+        const SizedBox(height: 24),
+        SettingsDangerZoneSection(onSnackbar: _showSnackBar),
       ],
     );
   }

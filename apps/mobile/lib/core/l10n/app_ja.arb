@@ -574,5 +574,20 @@
   "settingsPickerSearchPlaceholder": "検索…",
   "settingsPickerSearchAriaLabel": "オプションを検索",
   "settingsPickerNoResults": "結果がありません",
-  "settingsPickerCancel": "キャンセル"
+  "settingsPickerCancel": "キャンセル",
+  "settingsDangerZoneHeading": "危険な操作",
+  "settingsDangerZoneDeleteAllData": "すべてのデータを削除",
+  "settingsDangerZoneDeleteAllDataDescription": "アカウント、応募履歴、および関連するすべてのデータを完全に削除します。",
+  "settingsDangerZoneDeleteConfirmTitle": "すべてのデータを削除しますか？",
+  "settingsDangerZoneDeleteConfirmBody": "確認リンクをメールアドレスに送信します。リンクをクリックすると、アカウントおよび応募履歴、面接、設定を含むすべての関連データが完全に削除されます。",
+  "settingsDangerZoneDeleteConfirmWarning": "この操作は取り消せません。",
+  "settingsDangerZoneTooManyAttempts": "試行回数が多すぎます。しばらく待ってからもう一度お試しください。",
+  "settingsDangerZoneCancel": "キャンセル",
+  "settingsDangerZoneSendingConfirmation": "送信中…",
+  "settingsDangerZoneSendConfirmationEmail": "確認メールを送信",
+  "settingsDangerZoneVerificationEmailSent": "アカウント削除を確認するため、メールをご確認ください。",
+  "settingsDangerZoneDeleteFailed": "アカウント削除の確認メールの送信に失敗しました。",
+  "settingsDangerZoneReauthRequired": "セキュリティのため、もう一度Googleでサインインして本人確認を行ってください。確認後、この画面に戻ってリクエストを完了できます。",
+  "settingsDangerZoneReauthenticate": "Googleで確認",
+  "settingsDangerZoneReauthFailed": "Google認証を開始できませんでした。もう一度お試しください。"
 }

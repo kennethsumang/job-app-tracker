@@ -574,5 +574,20 @@
   "settingsPickerSearchPlaceholder": "Maghanap…",
   "settingsPickerSearchAriaLabel": "Maghanap ng mga opsyon",
   "settingsPickerNoResults": "Walang resulta",
-  "settingsPickerCancel": "Kanselahin"
+  "settingsPickerCancel": "Kanselahin",
+  "settingsDangerZoneHeading": "Mapanganib na Bahagi",
+  "settingsDangerZoneDeleteAllData": "Burahin ang Lahat ng Data",
+  "settingsDangerZoneDeleteAllDataDescription": "Permanenteng buburahin ang iyong account, mga aplikasyon, at lahat ng kaugnay na data.",
+  "settingsDangerZoneDeleteConfirmTitle": "Burahin ang Lahat ng Data?",
+  "settingsDangerZoneDeleteConfirmBody": "Magpapadala kami ng link ng kumpirmasyon sa iyong email address. Ang pag-click sa link na iyon ay permanenteng magbubura ng iyong account at lahat ng kaugnay na data, kabilang ang mga aplikasyon, panayam, at mga setting.",
+  "settingsDangerZoneDeleteConfirmWarning": "Hindi na maaaring bawiin ang pagkilos na ito.",
+  "settingsDangerZoneTooManyAttempts": "Masyadong maraming pagsubok. Mangyaring maghintay bago subukang muli.",
+  "settingsDangerZoneCancel": "Kanselahin",
+  "settingsDangerZoneSendingConfirmation": "Ipinapadala…",
+  "settingsDangerZoneSendConfirmationEmail": "Magpadala ng Email ng Kumpirmasyon",
+  "settingsDangerZoneVerificationEmailSent": "Suriin ang iyong email upang kumpirmahin ang pagbura ng account.",
+  "settingsDangerZoneDeleteFailed": "Hindi naipadala ang email ng kumpirmasyon para sa pagbura ng account.",
+  "settingsDangerZoneReauthRequired": "Para sa iyong seguridad, pakikumpirma na ikaw ito sa pamamagitan ng pag-sign in muli gamit ang Google. Babalik ka rito upang tapusin ang kahilingan.",
+  "settingsDangerZoneReauthenticate": "I-verify gamit ang Google",
+  "settingsDangerZoneReauthFailed": "Hindi masimulan ang pag-verify gamit ang Google. Pakisubukan muli."
 }

@@ -980,4 +980,55 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPickerCancel => 'キャンセル';
+
+  @override
+  String get settingsDangerZoneHeading => '危険な操作';
+
+  @override
+  String get settingsDangerZoneDeleteAllData => 'すべてのデータを削除';
+
+  @override
+  String get settingsDangerZoneDeleteAllDataDescription =>
+      'アカウント、応募履歴、および関連するすべてのデータを完全に削除します。';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmTitle => 'すべてのデータを削除しますか？';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmBody =>
+      '確認リンクをメールアドレスに送信します。リンクをクリックすると、アカウントおよび応募履歴、面接、設定を含むすべての関連データが完全に削除されます。';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmWarning => 'この操作は取り消せません。';
+
+  @override
+  String get settingsDangerZoneTooManyAttempts =>
+      '試行回数が多すぎます。しばらく待ってからもう一度お試しください。';
+
+  @override
+  String get settingsDangerZoneCancel => 'キャンセル';
+
+  @override
+  String get settingsDangerZoneSendingConfirmation => '送信中…';
+
+  @override
+  String get settingsDangerZoneSendConfirmationEmail => '確認メールを送信';
+
+  @override
+  String get settingsDangerZoneVerificationEmailSent =>
+      'アカウント削除を確認するため、メールをご確認ください。';
+
+  @override
+  String get settingsDangerZoneDeleteFailed => 'アカウント削除の確認メールの送信に失敗しました。';
+
+  @override
+  String get settingsDangerZoneReauthRequired =>
+      'セキュリティのため、もう一度Googleでサインインして本人確認を行ってください。確認後、この画面に戻ってリクエストを完了できます。';
+
+  @override
+  String get settingsDangerZoneReauthenticate => 'Googleで確認';
+
+  @override
+  String get settingsDangerZoneReauthFailed =>
+      'Google認証を開始できませんでした。もう一度お試しください。';
 }

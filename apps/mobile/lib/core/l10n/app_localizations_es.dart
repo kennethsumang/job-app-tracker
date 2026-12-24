@@ -1033,4 +1033,59 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsPickerCancel => 'Cancelar';
+
+  @override
+  String get settingsDangerZoneHeading => 'Zona de peligro';
+
+  @override
+  String get settingsDangerZoneDeleteAllData => 'Eliminar todos los datos';
+
+  @override
+  String get settingsDangerZoneDeleteAllDataDescription =>
+      'Elimina permanentemente tu cuenta, solicitudes y todos los datos asociados.';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmTitle =>
+      '¿Eliminar todos los datos?';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmBody =>
+      'Enviaremos un enlace de confirmación a tu correo electrónico. Al hacer clic en ese enlace se eliminará permanentemente tu cuenta y todos los datos asociados, incluidas solicitudes, entrevistas y ajustes.';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmWarning =>
+      'Esta acción no se puede deshacer.';
+
+  @override
+  String get settingsDangerZoneTooManyAttempts =>
+      'Demasiados intentos. Espera antes de intentarlo de nuevo.';
+
+  @override
+  String get settingsDangerZoneCancel => 'Cancelar';
+
+  @override
+  String get settingsDangerZoneSendingConfirmation => 'Enviando…';
+
+  @override
+  String get settingsDangerZoneSendConfirmationEmail =>
+      'Enviar correo de confirmación';
+
+  @override
+  String get settingsDangerZoneVerificationEmailSent =>
+      'Revisa tu correo electrónico para confirmar la eliminación de tu cuenta.';
+
+  @override
+  String get settingsDangerZoneDeleteFailed =>
+      'No se pudo enviar el correo de confirmación de eliminación.';
+
+  @override
+  String get settingsDangerZoneReauthRequired =>
+      'Por tu seguridad, confirma que eres tú iniciando sesión con Google de nuevo. Volverás aquí para completar la solicitud.';
+
+  @override
+  String get settingsDangerZoneReauthenticate => 'Verificar con Google';
+
+  @override
+  String get settingsDangerZoneReauthFailed =>
+      'No se pudo iniciar la verificación con Google. Inténtalo de nuevo.';
 }

@@ -114,4 +114,85 @@ void main() {
       expect(updated.defaultCurrency, 'EUR');
     });
   });
+
+  group('SettingsRepository.deleteAllUserData', () {
+    test('sends DELETE /api/users/me and returns message', () async {
+      when(
+        () => dio.delete<dynamic>(
+          '/api/users/me',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(path: '/api/users/me'),
+          statusCode: 202,
+          data: <String, dynamic>{'message': 'Verification email sent'},
+        ),
+      );
+
+      final message = await repository.deleteAllUserData();
+
+      expect(message, 'Verification email sent');
+      verify(
+        () => dio.delete<dynamic>(
+          '/api/users/me',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).called(1);
+    });
+
+    test('maps HTTP 403 to UnexpectedApiException with statusCode 403', () async {
+      when(
+        () => dio.delete<dynamic>(
+          '/api/users/me',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: '/api/users/me'),
+          type: DioExceptionType.badResponse,
+          response: Response<dynamic>(
+            requestOptions: RequestOptions(path: '/api/users/me'),
+            statusCode: 403,
+            data: <String, dynamic>{'message': 'Session expired'},
+          ),
+        ),
+      );
+
+      expect(
+        repository.deleteAllUserData(),
+        throwsA(
+          isA<UnexpectedApiException>().having(
+            (e) => e.statusCode,
+            'statusCode',
+            403,
+          ),
+        ),
+      );
+    });
+
+    test('maps HTTP 429 to RateLimitedException', () async {
+      when(
+        () => dio.delete<dynamic>(
+          '/api/users/me',
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: '/api/users/me'),
+          type: DioExceptionType.badResponse,
+          response: Response<dynamic>(
+            requestOptions: RequestOptions(path: '/api/users/me'),
+            statusCode: 429,
+            data: <String, dynamic>{'message': 'Too many requests'},
+          ),
+        ),
+      );
+
+      expect(
+        repository.deleteAllUserData(),
+        throwsA(isA<RateLimitedException>()),
+      );
+    });
+  });
 }

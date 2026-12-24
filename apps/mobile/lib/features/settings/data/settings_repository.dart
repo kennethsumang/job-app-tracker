@@ -9,6 +9,7 @@ class SettingsRepository {
   SettingsRepository(this._dio);
 
   static const _basePath = '/api/settings';
+  static const _deleteAccountPath = '/api/users/me';
 
   final Dio _dio;
 
@@ -45,6 +46,25 @@ class SettingsRepository {
         cancelToken: cancelToken,
       );
       return _parseSettings(response.data, 'PATCH $_basePath');
+    } on DioException catch (error) {
+      throw mapDioException(error);
+    }
+  }
+
+  /// Requests an email confirmation link to permanently delete the
+  /// authenticated user's account and all associated data via
+  /// `DELETE /api/users/me`.
+  Future<String> deleteAllUserData({CancelToken? cancelToken}) async {
+    try {
+      final response = await _dio.delete<dynamic>(
+        _deleteAccountPath,
+        cancelToken: cancelToken,
+      );
+      final data = response.data;
+      if (data is Map<String, dynamic> && data['message'] is String) {
+        return data['message'] as String;
+      }
+      return '';
     } on DioException catch (error) {
       throw mapDioException(error);
     }

@@ -1036,4 +1036,59 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsPickerCancel => 'Kanselahin';
+
+  @override
+  String get settingsDangerZoneHeading => 'Mapanganib na Bahagi';
+
+  @override
+  String get settingsDangerZoneDeleteAllData => 'Burahin ang Lahat ng Data';
+
+  @override
+  String get settingsDangerZoneDeleteAllDataDescription =>
+      'Permanenteng buburahin ang iyong account, mga aplikasyon, at lahat ng kaugnay na data.';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmTitle =>
+      'Burahin ang Lahat ng Data?';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmBody =>
+      'Magpapadala kami ng link ng kumpirmasyon sa iyong email address. Ang pag-click sa link na iyon ay permanenteng magbubura ng iyong account at lahat ng kaugnay na data, kabilang ang mga aplikasyon, panayam, at mga setting.';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmWarning =>
+      'Hindi na maaaring bawiin ang pagkilos na ito.';
+
+  @override
+  String get settingsDangerZoneTooManyAttempts =>
+      'Masyadong maraming pagsubok. Mangyaring maghintay bago subukang muli.';
+
+  @override
+  String get settingsDangerZoneCancel => 'Kanselahin';
+
+  @override
+  String get settingsDangerZoneSendingConfirmation => 'Ipinapadala…';
+
+  @override
+  String get settingsDangerZoneSendConfirmationEmail =>
+      'Magpadala ng Email ng Kumpirmasyon';
+
+  @override
+  String get settingsDangerZoneVerificationEmailSent =>
+      'Suriin ang iyong email upang kumpirmahin ang pagbura ng account.';
+
+  @override
+  String get settingsDangerZoneDeleteFailed =>
+      'Hindi naipadala ang email ng kumpirmasyon para sa pagbura ng account.';
+
+  @override
+  String get settingsDangerZoneReauthRequired =>
+      'Para sa iyong seguridad, pakikumpirma na ikaw ito sa pamamagitan ng pag-sign in muli gamit ang Google. Babalik ka rito upang tapusin ang kahilingan.';
+
+  @override
+  String get settingsDangerZoneReauthenticate => 'I-verify gamit ang Google';
+
+  @override
+  String get settingsDangerZoneReauthFailed =>
+      'Hindi masimulan ang pag-verify gamit ang Google. Pakisubukan muli.';
 }

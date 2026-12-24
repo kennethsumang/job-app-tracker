@@ -1018,4 +1018,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPickerCancel => 'Cancel';
+
+  @override
+  String get settingsDangerZoneHeading => 'Danger Zone';
+
+  @override
+  String get settingsDangerZoneDeleteAllData => 'Delete All Data';
+
+  @override
+  String get settingsDangerZoneDeleteAllDataDescription =>
+      'Permanently deletes your account, applications, and all associated data.';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmTitle => 'Delete All Data?';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmBody =>
+      'We will send a confirmation link to your email address. Clicking that link will permanently delete your account and all associated data, including applications, interviews, and settings.';
+
+  @override
+  String get settingsDangerZoneDeleteConfirmWarning =>
+      'This action cannot be undone.';
+
+  @override
+  String get settingsDangerZoneTooManyAttempts =>
+      'Too many attempts. Please wait before trying again.';
+
+  @override
+  String get settingsDangerZoneCancel => 'Cancel';
+
+  @override
+  String get settingsDangerZoneSendingConfirmation => 'Sending…';
+
+  @override
+  String get settingsDangerZoneSendConfirmationEmail =>
+      'Send Confirmation Email';
+
+  @override
+  String get settingsDangerZoneVerificationEmailSent =>
+      'Check your email to confirm account deletion.';
+
+  @override
+  String get settingsDangerZoneDeleteFailed =>
+      'Failed to send account deletion confirmation email.';
+
+  @override
+  String get settingsDangerZoneReauthRequired =>
+      'For your security, please confirm it\'s you by signing in with Google again. You will return here to finish the request.';
+
+  @override
+  String get settingsDangerZoneReauthenticate => 'Verify with Google';
+
+  @override
+  String get settingsDangerZoneReauthFailed =>
+      'Could not start Google verification. Please try again.';
 }
