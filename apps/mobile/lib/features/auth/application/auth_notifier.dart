@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mobile/core/config/api_server_config_provider.dart';
 import 'package:mobile/core/connectivity/connectivity_provider.dart';
 import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/network/dio_provider.dart';
@@ -91,6 +92,14 @@ class AuthNotifier extends Notifier<AuthState> {
     state = AuthAuthenticated(user);
   }
 
+  /// Clears any stale session-expired banner flag while unauthenticated
+  /// (e.g. after switching API servers or starting a fresh sign-in).
+  void clearSessionExpired() {
+    if (state case AuthUnauthenticated(sessionExpired: true)) {
+      state = const AuthUnauthenticated();
+    }
+  }
+
   /// Handles global 401 responses from protected API endpoints.
   Future<void> handleSessionExpired() async {
     if (state is AuthUnauthenticated) return;
@@ -147,6 +156,7 @@ class GoogleSignInNotifier extends Notifier<GoogleSignInState> {
   Future<void> signInWithGoogle() async {
     if (_inFlightLock || state.isSubmitting) return;
     _inFlightLock = true;
+    ref.read(authNotifierProvider.notifier).clearSessionExpired();
     state = const GoogleSignInState(isSubmitting: true);
 
     try {
@@ -159,6 +169,8 @@ class GoogleSignInNotifier extends Notifier<GoogleSignInState> {
           throw const NetworkUnavailableException();
         }
       }
+
+      await _verifyConfiguredApiServer();
 
       final user = await ref.read(authRepositoryProvider).signInWithGoogle();
       if (!ref.mounted) return;
@@ -173,6 +185,37 @@ class GoogleSignInNotifier extends Notifier<GoogleSignInState> {
       state = GoogleSignInState(isSubmitting: false, error: error);
     } finally {
       _inFlightLock = false;
+    }
+  }
+
+  /// Confirms the configured API server is reachable and responds as a Job App
+  /// Tracker API before launching Google Sign-In or sending a Google ID token.
+  Future<void> _verifyConfiguredApiServer() async {
+    final baseUrl = ref.read(effectiveApiBaseUrlProvider);
+    final tester = ref.read(apiServerConnectionTesterProvider);
+    try {
+      await tester(baseUrl);
+    } on ApiServerConnectionException catch (error) {
+      switch (error.code) {
+        case ApiServerConnectionErrorCode.unreachable:
+        case ApiServerConnectionErrorCode.timeout:
+          throw NetworkUnavailableException(
+            'Unable to reach API server.',
+            error,
+          );
+        case ApiServerConnectionErrorCode.invalidResponse:
+          throw InvalidApiServerException(
+            'Configured server is not a valid Job App Tracker API.',
+            error,
+          );
+        case ApiServerConnectionErrorCode.cancelled:
+          throw const AuthCancelledException();
+      }
+    } on ApiServerUrlValidationException catch (error) {
+      throw InvalidApiServerException(
+        'Configured API server URL is invalid.',
+        error,
+      );
     }
   }
 

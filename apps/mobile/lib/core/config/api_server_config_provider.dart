@@ -167,6 +167,13 @@ Future<String> testApiServerConnection(
       );
     }
     if (error.type == DioExceptionType.badResponse) {
+      final statusCode = error.response?.statusCode;
+      if (statusCode == 502 || statusCode == 503 || statusCode == 504) {
+        throw ApiServerConnectionException(
+          ApiServerConnectionErrorCode.unreachable,
+          cause: error,
+        );
+      }
       throw ApiServerConnectionException(
         ApiServerConnectionErrorCode.invalidResponse,
         cause: error,

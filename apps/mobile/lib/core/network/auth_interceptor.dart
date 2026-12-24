@@ -10,6 +10,7 @@ class AuthInterceptor extends Interceptor {
   final Future<void> Function() onUnauthorized;
 
   static const _skipUnauthorizedPaths = [
+    '/api/auth/sign-in/social',
     '/api/auth/one-time-token/verify',
     '/api/auth/sign-out',
   ];

@@ -97,7 +97,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authErrorRateLimit => '試行回数が多すぎます。しばらくしてからもう一度お試しください。';
 
   @override
-  String get authErrorNetwork => 'サーバーに接続できません。インターネット接続をご確認のうえ、もう一度お試しください。';
+  String get authErrorNetwork =>
+      'APIサーバーに接続できませんでした。インターネット接続とAPIサーバー設定をご確認のうえ、もう一度お試しください。';
+
+  @override
+  String get authErrorInvalidApiServer =>
+      '設定されたサーバーは有効なJob App Tracker APIではありません。APIサーバー設定をご確認のうえ、もう一度お試しください。';
 
   @override
   String get offlineBannerMessage => 'オフラインです。インターネット接続を確認してください。';

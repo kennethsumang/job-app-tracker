@@ -49,11 +49,26 @@ describe('humaniseError', () => {
     )
   })
 
-  it('returns a generic message for unknown errors', () => {
-    expect(humaniseError('Something went wrong')).toBe(
-      'An unexpected error occurred. Please try again.',
+  it('humanises unreachable API server errors', () => {
+    expect(humaniseError('api_unreachable')).toBe(
+      'Unable to reach the API server. Please check your internet connection and API server settings, then try again.',
+    )
+    expect(humaniseError('Failed to fetch')).toBe(
+      'Unable to reach the API server. Please check your internet connection and API server settings, then try again.',
     )
     expect(humaniseError('Connection refused')).toBe(
+      'Unable to reach the API server. Please check your internet connection and API server settings, then try again.',
+    )
+  })
+
+  it('humanises invalid API server errors', () => {
+    expect(humaniseError('invalid_api_server')).toBe(
+      'The configured server is not a valid Job App Tracker API. Please check your API server settings and try again.',
+    )
+  })
+
+  it('returns a generic message for unknown errors', () => {
+    expect(humaniseError('Something went wrong')).toBe(
       'An unexpected error occurred. Please try again.',
     )
   })

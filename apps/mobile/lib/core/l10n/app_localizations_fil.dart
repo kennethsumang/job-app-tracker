@@ -110,7 +110,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get authErrorNetwork =>
-      'Hindi makakonekta sa server. Suriin ang iyong koneksyon sa internet at subukan muli.';
+      'Hindi maabot ang API server. Suriin ang iyong koneksyon sa internet at mga setting ng API server, pagkatapos ay subukan muli.';
+
+  @override
+  String get authErrorInvalidApiServer =>
+      'Ang naka-configure na server ay hindi wastong Job App Tracker API. Pakisuri ang iyong mga setting ng API server at subukan muli.';
 
   @override
   String get offlineBannerMessage =>

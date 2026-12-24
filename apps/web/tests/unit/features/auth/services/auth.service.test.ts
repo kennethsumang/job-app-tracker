@@ -81,6 +81,47 @@ describe('authService', () => {
         'Too many requests',
       )
     })
+
+    it('throws api_unreachable when network fetch fails or gateway is unavailable', async () => {
+      mockSignInSocial.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      await expect(authService.signInWithGoogle()).rejects.toThrow(
+        'api_unreachable',
+      )
+
+      mockSignInSocial.mockResolvedValueOnce({
+        data: null,
+        error: { status: 503, message: 'Service Unavailable' },
+      })
+      await expect(authService.signInWithGoogle()).rejects.toThrow(
+        'api_unreachable',
+      )
+    })
+
+    it('throws invalid_api_server on 401/404/405 or non-API 200 payload', async () => {
+      mockSignInSocial.mockResolvedValueOnce({
+        data: null,
+        error: { status: 401, message: 'Unauthorized' },
+      })
+      await expect(authService.signInWithGoogle()).rejects.toThrow(
+        'invalid_api_server',
+      )
+
+      mockSignInSocial.mockResolvedValueOnce({
+        data: null,
+        error: { status: 404, message: 'Not Found' },
+      })
+      await expect(authService.signInWithGoogle()).rejects.toThrow(
+        'invalid_api_server',
+      )
+
+      mockSignInSocial.mockResolvedValueOnce({
+        data: '<!doctype html><html><body>Not an API</body></html>',
+        error: null,
+      })
+      await expect(authService.signInWithGoogle()).rejects.toThrow(
+        'invalid_api_server',
+      )
+    })
   })
 
   describe('signOut', () => {

@@ -97,7 +97,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get authErrorRateLimit => '시도 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get authErrorNetwork => '서버에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.';
+  String get authErrorNetwork =>
+      'API 서버에 연결할 수 없습니다. 인터넷 연결과 API 서버 설정을 확인한 후 다시 시도해 주세요.';
+
+  @override
+  String get authErrorInvalidApiServer =>
+      '설정된 서버는 유효한 Job App Tracker API가 아닙니다. API 서버 설정을 확인한 후 다시 시도해 주세요.';
 
   @override
   String get offlineBannerMessage => '오프라인 상태입니다. 인터넷 연결을 확인해 주세요.';

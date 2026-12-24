@@ -52,7 +52,7 @@ void main() {
             .thenAnswer((_) async => 'google-id-token-123');
 
         when(
-          () => dio.post<Map<String, dynamic>>(
+          () => dio.post<dynamic>(
             '/api/auth/sign-in/social',
             data: <String, dynamic>{
               'provider': 'google',
@@ -60,7 +60,7 @@ void main() {
             },
           ),
         ).thenAnswer(
-          (_) async => Response<Map<String, dynamic>>(
+          (_) async => Response<dynamic>(
             requestOptions: RequestOptions(
               path: '/api/auth/sign-in/social',
             ),
@@ -95,12 +95,12 @@ void main() {
             .thenAnswer((_) async => 'google-id-token-456');
 
         when(
-          () => dio.post<Map<String, dynamic>>(
+          () => dio.post<dynamic>(
             '/api/auth/sign-in/social',
             data: any(named: 'data'),
           ),
         ).thenAnswer(
-          (_) async => Response<Map<String, dynamic>>(
+          (_) async => Response<dynamic>(
             requestOptions: RequestOptions(path: '/api/auth/sign-in/social'),
             statusCode: 200,
             data: {
@@ -140,7 +140,7 @@ void main() {
           .thenAnswer((_) async => 'bad-id-token');
 
       when(
-        () => dio.post<Map<String, dynamic>>(
+        () => dio.post<dynamic>(
           '/api/auth/sign-in/social',
           data: any(named: 'data'),
         ),
@@ -160,6 +160,82 @@ void main() {
         throwsA(isA<UnauthorizedException>()),
       );
     });
+
+    test(
+      'maps 404/405 and non-API HTML/JSON responses to InvalidApiServerException',
+      () async {
+        when(() => googleAuthClient.signInAndGetIdToken())
+            .thenAnswer((_) async => 'google-id-token');
+
+        when(
+          () => dio.post<dynamic>(
+            '/api/auth/sign-in/social',
+            data: any(named: 'data'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: '/api/auth/sign-in/social'),
+            type: DioExceptionType.badResponse,
+            response: Response<dynamic>(
+              requestOptions: RequestOptions(path: '/api/auth/sign-in/social'),
+              statusCode: 404,
+            ),
+          ),
+        );
+
+        await expectLater(
+          () => repository.signInWithGoogle(),
+          throwsA(isA<InvalidApiServerException>()),
+        );
+
+        when(
+          () => dio.post<dynamic>(
+            '/api/auth/sign-in/social',
+            data: any(named: 'data'),
+          ),
+        ).thenAnswer(
+          (_) async => Response<dynamic>(
+            requestOptions: RequestOptions(path: '/api/auth/sign-in/social'),
+            statusCode: 200,
+            data: '<!doctype html><html><body>Not an API</body></html>',
+          ),
+        );
+
+        await expectLater(
+          () => repository.signInWithGoogle(),
+          throwsA(isA<InvalidApiServerException>()),
+        );
+      },
+    );
+
+    test(
+      'maps 503 gateway errors to NetworkUnavailableException',
+      () async {
+        when(() => googleAuthClient.signInAndGetIdToken())
+            .thenAnswer((_) async => 'google-id-token');
+
+        when(
+          () => dio.post<dynamic>(
+            '/api/auth/sign-in/social',
+            data: any(named: 'data'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: '/api/auth/sign-in/social'),
+            type: DioExceptionType.badResponse,
+            response: Response<dynamic>(
+              requestOptions: RequestOptions(path: '/api/auth/sign-in/social'),
+              statusCode: 503,
+            ),
+          ),
+        );
+
+        await expectLater(
+          () => repository.signInWithGoogle(),
+          throwsA(isA<NetworkUnavailableException>()),
+        );
+      },
+    );
   });
 
   group('AuthRepository.getCurrentSession', () {

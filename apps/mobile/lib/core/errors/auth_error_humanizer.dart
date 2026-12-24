@@ -9,6 +9,9 @@ String humanizeAuthError(Object error, AppLocalizations l10n) {
   if (error is NetworkUnavailableException) {
     return l10n.authErrorNetwork;
   }
+  if (error is InvalidApiServerException) {
+    return l10n.authErrorInvalidApiServer;
+  }
   if (error is RateLimitedException) {
     return l10n.authErrorRateLimit;
   }
@@ -63,6 +66,9 @@ String humanizeAuthErrorMessage(String message, AppLocalizations l10n) {
       lower.contains('rate limit') ||
       lower.contains('throttled')) {
     return l10n.authErrorRateLimit;
+  }
+  if (lower.contains('invalid_api_server')) {
+    return l10n.authErrorInvalidApiServer;
   }
   if (lower.contains('socketexception') ||
       lower.contains('connection error') ||

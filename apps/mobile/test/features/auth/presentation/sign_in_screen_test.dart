@@ -84,8 +84,9 @@ void main() {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         secureStorageServiceProvider.overrideWithValue(mockSecureStorage),
-        if (connectionTester != null)
-          apiServerConnectionTesterProvider.overrideWithValue(connectionTester),
+        apiServerConnectionTesterProvider.overrideWithValue(
+          connectionTester ?? (rawUrl, {cancelToken}) async => rawUrl,
+        ),
         authRepositoryProvider.overrideWithValue(mockAuthRepo),
         applicationsRepositoryProvider.overrideWithValue(mockAppsRepo),
         interviewsRepositoryProvider.overrideWithValue(mockInterviewsRepo),
@@ -207,7 +208,61 @@ void main() {
 
       expect(
         find.text(
-          'Unable to reach the server. Please check your internet connection and try again.',
+          'Unable to reach the API server. Please check your internet connection and API server settings, then try again.',
+        ),
+        findsOneWidget,
+      );
+      verifyNever(() => mockAuthRepo.signInWithGoogle());
+    },
+  );
+
+  testWidgets(
+    'shows clear ErrorBanner when configured server is not a Job App Tracker API',
+    (tester) async {
+      await tester.pumpWidget(
+        buildTestApp(
+          connectionTester: (rawUrl, {cancelToken}) async {
+            throw const ApiServerConnectionException(
+              ApiServerConnectionErrorCode.invalidResponse,
+            );
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'The configured server is not a valid Job App Tracker API. Please check your API server settings and try again.',
+        ),
+        findsOneWidget,
+      );
+      verifyNever(() => mockAuthRepo.signInWithGoogle());
+    },
+  );
+
+  testWidgets(
+    'shows unreachable ErrorBanner when API server cannot be reached during sign-in',
+    (tester) async {
+      await tester.pumpWidget(
+        buildTestApp(
+          connectionTester: (rawUrl, {cancelToken}) async {
+            throw const ApiServerConnectionException(
+              ApiServerConnectionErrorCode.unreachable,
+            );
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'Unable to reach the API server. Please check your internet connection and API server settings, then try again.',
         ),
         findsOneWidget,
       );

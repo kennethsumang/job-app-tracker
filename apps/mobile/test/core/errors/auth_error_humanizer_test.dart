@@ -15,6 +15,10 @@ void main() {
         en.authErrorNetwork,
       );
       expect(
+        humanizeAuthError(const InvalidApiServerException(), en),
+        en.authErrorInvalidApiServer,
+      );
+      expect(
         humanizeAuthError(const RateLimitedException(), en),
         en.authErrorRateLimit,
       );
@@ -71,6 +75,10 @@ void main() {
       expect(
         humanizeAuthError(const NetworkUnavailableException(), es),
         es.authErrorNetwork,
+      );
+      expect(
+        humanizeAuthError(const InvalidApiServerException(), es),
+        es.authErrorInvalidApiServer,
       );
       expect(
         humanizeAuthError(const AuthFlowException('access_denied'), es),

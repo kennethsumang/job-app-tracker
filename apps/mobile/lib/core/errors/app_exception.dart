@@ -34,6 +34,14 @@ final class NetworkUnavailableException extends AppException {
   ]) : super(cause: cause);
 }
 
+/// The configured server responded, but is not a valid Job App Tracker API.
+final class InvalidApiServerException extends AppException {
+  const InvalidApiServerException([
+    super.message = 'Configured server is not a valid Job App Tracker API.',
+    Object? cause,
+  ]) : super(cause: cause);
+}
+
 /// Session token is missing, invalid, or expired (HTTP 401).
 final class UnauthorizedException extends AppException {
   const UnauthorizedException([

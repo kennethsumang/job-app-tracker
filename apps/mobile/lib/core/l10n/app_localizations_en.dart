@@ -107,7 +107,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorNetwork =>
-      'Unable to reach the server. Please check your internet connection and try again.';
+      'Unable to reach the API server. Please check your internet connection and API server settings, then try again.';
+
+  @override
+  String get authErrorInvalidApiServer =>
+      'The configured server is not a valid Job App Tracker API. Please check your API server settings and try again.';
 
   @override
   String get offlineBannerMessage =>

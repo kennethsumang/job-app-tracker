@@ -183,5 +183,47 @@ void main() {
         ),
       );
     });
+
+    test('maps 401 to invalidResponse and 503 to unreachable', () async {
+      final unauthorizedDio = Dio(
+        BaseOptions(baseUrl: 'https://private.example.com'),
+      )..httpClientAdapter = _FakeHttpClientAdapter((_) async {
+          return ResponseBody.fromString('Unauthorized', 401);
+        });
+
+      await expectLater(
+        () => testApiServerConnection(
+          'https://private.example.com',
+          dioOverride: unauthorizedDio,
+        ),
+        throwsA(
+          isA<ApiServerConnectionException>().having(
+            (e) => e.code,
+            'code',
+            ApiServerConnectionErrorCode.invalidResponse,
+          ),
+        ),
+      );
+
+      final unavailableDio = Dio(
+        BaseOptions(baseUrl: 'https://down.example.com'),
+      )..httpClientAdapter = _FakeHttpClientAdapter((_) async {
+          return ResponseBody.fromString('Service Unavailable', 503);
+        });
+
+      await expectLater(
+        () => testApiServerConnection(
+          'https://down.example.com',
+          dioOverride: unavailableDio,
+        ),
+        throwsA(
+          isA<ApiServerConnectionException>().having(
+            (e) => e.code,
+            'code',
+            ApiServerConnectionErrorCode.unreachable,
+          ),
+        ),
+      );
+    });
   });
 }

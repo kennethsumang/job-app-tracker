@@ -109,7 +109,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authErrorNetwork =>
-      'No se pudo conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.';
+      'No se pudo conectar con el servidor API. Revisa tu conexión a internet y la configuración del servidor API e inténtalo de nuevo.';
+
+  @override
+  String get authErrorInvalidApiServer =>
+      'El servidor configurado no es una API válida de Job App Tracker. Revisa la configuración del servidor API e inténtalo de nuevo.';
 
   @override
   String get offlineBannerMessage =>

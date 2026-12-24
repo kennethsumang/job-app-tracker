@@ -1,6 +1,7 @@
 import type { Page, Route } from '@playwright/test'
 import { buildSession, type MockUser, TEST_ACCOUNTS } from '../fixtures/users'
 import {
+  corsHeaders,
   delay,
   fulfillCorsPreflight,
   fulfillJson,
@@ -30,6 +31,8 @@ export type SignInOutcome =
   | { outcome: 'rate-limited' }
   | { outcome: 'server-error' }
   | { outcome: 'network-error' }
+  | { outcome: 'not-found' }
+  | { outcome: 'invalid-api-html' }
 
 /** Body the better-auth client sends to `sign-in/social`. */
 export interface SocialSignInPayload {
@@ -218,6 +221,17 @@ export class AuthApiMock {
         return
       case 'network-error':
         await route.abort('connectionrefused')
+        return
+      case 'not-found':
+        await fulfillJson(route, 404, { message: 'Not Found' })
+        return
+      case 'invalid-api-html':
+        await route.fulfill({
+          status: 200,
+          headers: corsHeaders(route),
+          contentType: 'text/html',
+          body: '<!doctype html><html><body>Wrong Server</body></html>',
+        })
         return
       default:
         /* c8 ignore next -- exhaustive guard, unreachable by typing */

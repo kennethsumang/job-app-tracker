@@ -29,7 +29,7 @@ class AuthRepository {
     final idToken = await _googleAuthClient.signInAndGetIdToken();
 
     try {
-      final response = await _dio.post<Map<String, dynamic>>(
+      final response = await _dio.post<dynamic>(
         '/api/auth/sign-in/social',
         data: <String, dynamic>{
           'provider': 'google',
@@ -38,21 +38,29 @@ class AuthRepository {
       );
 
       final data = response.data;
-      if (data == null) {
-        throw const UnexpectedApiException('Empty response from social sign-in.');
+      if (data is! Map<String, dynamic>) {
+        throw const InvalidApiServerException();
       }
 
+      final rawUser = data['user'];
       final bearerToken = _extractBearerToken(response, data);
       if (bearerToken == null || bearerToken.isEmpty) {
-        throw const AuthFlowException('session_not_found');
+        if (rawUser is Map<String, dynamic>) {
+          throw const AuthFlowException('session_not_found');
+        }
+        throw const InvalidApiServerException();
       }
 
-      final user = _parseUser(data['user']);
+      if (rawUser is! Map<String, dynamic>) {
+        throw const InvalidApiServerException();
+      }
+
+      final user = _parseUser(rawUser);
       await _storage.writeAuthToken(bearerToken);
       await _storage.writeCachedUserJson(jsonEncode(user.toJson()));
       return user;
     } on DioException catch (error) {
-      throw mapDioException(error);
+      throw _mapSignInDioException(error);
     }
   }
 
@@ -118,8 +126,30 @@ class AuthRepository {
     }
   }
 
+  AppException _mapSignInDioException(DioException error) {
+    if (error.type == DioExceptionType.badCertificate) {
+      return NetworkUnavailableException('TLS certificate error.', error);
+    }
+    if (error.type == DioExceptionType.badResponse) {
+      final statusCode = error.response?.statusCode;
+      if (statusCode == 404 || statusCode == 405) {
+        return InvalidApiServerException(
+          'Endpoint not found ($statusCode).',
+          error,
+        );
+      }
+      if (statusCode == 502 || statusCode == 503 || statusCode == 504) {
+        return NetworkUnavailableException(
+          'API server unavailable ($statusCode).',
+          error,
+        );
+      }
+    }
+    return mapDioException(error);
+  }
+
   String? _extractBearerToken(
-    Response<Map<String, dynamic>> response,
+    Response<dynamic> response,
     Map<String, dynamic> body,
   ) {
     final headerToken = response.headers.value('set-auth-token');

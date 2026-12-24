@@ -381,6 +381,13 @@ function createProbeAbortScope(
 }
 
 async function assertValidApiProbeResponse(response: Response): Promise<void> {
+  if (
+    response.status === 502 ||
+    response.status === 503 ||
+    response.status === 504
+  ) {
+    throw new ApiServerConnectionError('unreachable')
+  }
   if (!response.ok) {
     throw new ApiServerConnectionError('invalid_response')
   }

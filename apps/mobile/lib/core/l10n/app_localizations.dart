@@ -278,8 +278,14 @@ abstract class AppLocalizations {
   /// No description provided for @authErrorNetwork.
   ///
   /// In en, this message translates to:
-  /// **'Unable to reach the server. Please check your internet connection and try again.'**
+  /// **'Unable to reach the API server. Please check your internet connection and API server settings, then try again.'**
   String get authErrorNetwork;
+
+  /// No description provided for @authErrorInvalidApiServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The configured server is not a valid Job App Tracker API. Please check your API server settings and try again.'**
+  String get authErrorInvalidApiServer;
 
   /// No description provided for @offlineBannerMessage.
   ///

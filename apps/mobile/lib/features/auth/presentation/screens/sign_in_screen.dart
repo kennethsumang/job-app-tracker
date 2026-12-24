@@ -19,6 +19,7 @@ class SignInScreen extends ConsumerWidget {
     final changed = await ApiServerSettingsDialog.show(context);
     if (changed == true) {
       ref.read(googleSignInProvider.notifier).clearError();
+      ref.read(authNotifierProvider.notifier).clearSessionExpired();
     }
   }
 
