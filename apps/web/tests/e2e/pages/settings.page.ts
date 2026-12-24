@@ -56,6 +56,18 @@ export class SettingsPage {
     await expect(this.currencyButton).toContainText(code)
   }
 
+  /** Asserts the read-only API Server URL row shows the given URL. */
+  async expectApiServerUrl(url: string): Promise<void> {
+    const main = this.page.locator('#main-content')
+    await expect(
+      main.getByText('API Server URL', { exact: true }),
+    ).toBeVisible()
+    await expect(main.getByText(url, { exact: true })).toBeVisible()
+    await expect(
+      main.getByRole('button', { name: /API Server URL/ }),
+    ).toHaveCount(0)
+  }
+
   /** Opens the currency picker and selects a currency. */
   async selectCurrency(code: string): Promise<void> {
     await this.currencyButton.click()

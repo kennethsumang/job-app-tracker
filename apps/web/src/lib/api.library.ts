@@ -31,6 +31,8 @@
  * await api.patch<Settings>("/settings", { language: "es" });
  */
 
+import { resolveEffectiveApiBaseUrl } from './api-server'
+
 /** Version sent when the caller does not specify one. */
 export const DEFAULT_API_VERSION = '1'
 
@@ -373,7 +375,8 @@ function prepareRequestBody(
  * different origin or version is needed (e.g. tests).
  */
 export function createApiClient(config: ApiClientConfig = {}): ApiClient {
-  const baseUrl = resolveBaseUrl(config.baseUrl)
+  const explicitBaseUrl =
+    config.baseUrl !== undefined ? resolveBaseUrl(config.baseUrl) : undefined
   const defaultVersion = config.apiVersion ?? DEFAULT_API_VERSION
   const timeoutMs = config.timeoutMs ?? DEFAULT_TIMEOUT_MS
   const credentials = config.credentials ?? 'include'
@@ -382,6 +385,7 @@ export function createApiClient(config: ApiClientConfig = {}): ApiClient {
     path: string,
     options: RequestOptions = {},
   ): Promise<T> {
+    const baseUrl = explicitBaseUrl ?? resolveEffectiveApiBaseUrl()
     const {
       method = 'GET',
       body,

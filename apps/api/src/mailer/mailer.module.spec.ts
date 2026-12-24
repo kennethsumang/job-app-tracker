@@ -12,7 +12,7 @@ interface SmtpTransportOptions {
   tls?: {
     minVersion?: string;
   };
-  auth: {
+  auth?: {
     user: string;
     pass: string;
   };
@@ -138,6 +138,68 @@ describe('MailerModule', () => {
         expect(transport.secure).toBe(false);
         expect(transport.requireTLS).toBe(true);
         expect(transport.tls).toEqual({ minVersion: 'TLSv1.2' });
+      } finally {
+        await module.close();
+      }
+    });
+
+    it('allows plain unauthenticated SMTP for local Mailpit in development', async () => {
+      process.env = {
+        ...originalEnv,
+        ...baseEnv,
+        NODE_ENV: 'development',
+        MAIL_HOST: 'localhost',
+        MAIL_PORT: '1025',
+        MAIL_SECURE: 'false',
+      };
+
+      const module = await Test.createTestingModule({
+        imports: [ConfigModule.forRoot({ isGlobal: true, ignoreEnvFile: true, validate: validateEnv }), MailerModule],
+      }).compile();
+
+      try {
+        const options = module.get<MailerOptions>(MAILER_OPTIONS);
+        const transport = options.transport as SmtpTransportOptions;
+
+        expect(transport.host).toBe('localhost');
+        expect(transport.port).toBe(1025);
+        expect(transport.secure).toBe(false);
+        expect(transport.requireTLS).toBeUndefined();
+        expect(transport.tls).toBeUndefined();
+        expect(transport.auth).toBeUndefined();
+      } finally {
+        await module.close();
+      }
+    });
+
+    it('still enforces STARTTLS and auth for localhost when NODE_ENV=production', async () => {
+      process.env = {
+        ...originalEnv,
+        ...baseEnv,
+        NODE_ENV: 'production',
+        FRONTEND_URL: 'https://app.example.com',
+        BETTER_AUTH_URL: 'https://api.example.com',
+        CORS_ORIGIN: 'https://app.example.com',
+        MAIL_HOST: 'localhost',
+        MAIL_PORT: '587',
+        MAIL_SECURE: 'false',
+      };
+
+      const module = await Test.createTestingModule({
+        imports: [ConfigModule.forRoot({ isGlobal: true, ignoreEnvFile: true, validate: validateEnv }), MailerModule],
+      }).compile();
+
+      try {
+        const options = module.get<MailerOptions>(MAILER_OPTIONS);
+        const transport = options.transport as SmtpTransportOptions;
+
+        expect(transport.secure).toBe(false);
+        expect(transport.requireTLS).toBe(true);
+        expect(transport.tls).toEqual({ minVersion: 'TLSv1.2' });
+        expect(transport.auth).toEqual({
+          user: 'test@example.com',
+          pass: 'test-password',
+        });
       } finally {
         await module.close();
       }

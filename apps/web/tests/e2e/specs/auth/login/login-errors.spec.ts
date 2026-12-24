@@ -26,7 +26,20 @@ const FAILURE_SCENARIOS = [
   {
     name: 'a network failure',
     response: { outcome: 'network-error' },
-    message: 'An unexpected error occurred. Please try again.',
+    message:
+      'Unable to reach the API server. Please check your internet connection and API server settings, then try again.',
+  },
+  {
+    name: 'a non-API server returning 404',
+    response: { outcome: 'not-found' },
+    message:
+      'The configured server is not a valid Job App Tracker API. Please check your API server settings and try again.',
+  },
+  {
+    name: 'a non-API server returning HTML',
+    response: { outcome: 'invalid-api-html' },
+    message:
+      'The configured server is not a valid Job App Tracker API. Please check your API server settings and try again.',
   },
 ] satisfies readonly FailureScenario[]
 

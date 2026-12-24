@@ -43,6 +43,19 @@ export function humaniseError(message: string): string {
   ) {
     return 'Too many attempts. Please try again later.'
   }
+  if (
+    lower.includes('api_unreachable') ||
+    lower.includes('failed to fetch') ||
+    lower.includes('networkerror') ||
+    lower.includes('load failed') ||
+    lower.includes('connection refused') ||
+    lower.includes('econnrefused')
+  ) {
+    return 'Unable to reach the API server. Please check your internet connection and API server settings, then try again.'
+  }
+  if (lower.includes('invalid_api_server')) {
+    return 'The configured server is not a valid Job App Tracker API. Please check your API server settings and try again.'
+  }
   // Fallback: never expose raw backend error messages to the end user.
   return 'An unexpected error occurred. Please try again.'
 }

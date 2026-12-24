@@ -1,5 +1,11 @@
 import type { Page, Route } from '@playwright/test'
-import { delay, fulfillApiError, fulfillEnvelope, readJsonBody } from './http'
+import {
+  delay,
+  fulfillApiError,
+  fulfillCorsPreflight,
+  fulfillEnvelope,
+  readJsonBody,
+} from './http'
 
 /**
  * In-browser mock of the settings and account endpoints the settings page
@@ -69,9 +75,15 @@ export class SettingsApiMock {
   /** Registers the route handlers. Must run before the first navigation. */
   async install(): Promise<void> {
     await this.page.route('**/api/settings**', (route) =>
-      this.handleSettings(route),
+      route.request().method() === 'OPTIONS'
+        ? fulfillCorsPreflight(route)
+        : this.handleSettings(route),
     )
-    await this.page.route('**/api/users/me', (route) => this.handleUsers(route))
+    await this.page.route('**/api/users/me', (route) =>
+      route.request().method() === 'OPTIONS'
+        ? fulfillCorsPreflight(route)
+        : this.handleUsers(route),
+    )
   }
 
   /** Replaces the seeded settings. Call before navigating. */

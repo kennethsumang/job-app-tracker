@@ -1,0 +1,593 @@
+{
+  "@@locale": "es",
+  "appName": "Job App Tracker",
+  "appShortName": "Job Tracker",
+  "appDescription": "Gestiona cada candidatura, entrevista y seguimiento en un solo lugar.",
+  "navDashboard": "Panel",
+  "navApplications": "Candidaturas",
+  "navCalendar": "Calendario",
+  "navSettings": "Configuración",
+  "languageLabel": "Idioma",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "languageFilipino": "Filipino",
+  "languageJapanese": "日本語",
+  "languageKorean": "한국어",
+  "sessionSignOut": "Cerrar sesión",
+  "sessionSigningOut": "Cerrando sesión…",
+  "statusLoading": "Cargando…",
+  "loginSubtitle": "Inicia sesión para gestionar tus solicitudes de empleo",
+  "loginContinueWithGoogle": "Continuar con Google",
+  "loginSubmitting": "Redirigiendo a Google…",
+  "loginGoogleHint": "Inicia sesión o crea una cuenta automáticamente con Google.",
+  "loginAccountDeleted": "Tu cuenta y todos los datos asociados se han eliminado permanentemente.",
+  "loginErrorUnexpected": "Se produjo un error inesperado. Inténtalo de nuevo.",
+  "authErrorCancelled": "Se canceló el inicio de sesión con Google. Inténtalo de nuevo.",
+  "authErrorSessionExpired": "Tu sesión de inicio ha caducado. Inténtalo de nuevo.",
+  "authErrorAccountLink": "No se pudo vincular tu cuenta de Google. Inténtalo de nuevo.",
+  "authErrorUserInfo": "No se pudo obtener tu perfil de Google. Inténtalo de nuevo.",
+  "authErrorSessionInvalid": "Tu sesión ha caducado. Inicia sesión de nuevo.",
+  "authErrorValidation": "Revisa los datos ingresados e inténtalo de nuevo.",
+  "authErrorRateLimit": "Demasiados intentos. Inténtalo más tarde.",
+  "authErrorNetwork": "No se pudo conectar con el servidor API. Revisa tu conexión a internet y la configuración del servidor API e inténtalo de nuevo.",
+  "authErrorInvalidApiServer": "El servidor configurado no es una API válida de Job App Tracker. Revisa la configuración del servidor API e inténtalo de nuevo.",
+  "offlineBannerMessage": "Sin conexión. Revisa tu conexión a internet.",
+  "onlineBannerRestored": "Conexión restablecida",
+  "retryAction": "Reintentar",
+  "comingSoonPlaceholder": "Próximamente",
+  "signedInAs": "Sesión iniciada como {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsTitle": "Aplicaciones",
+  "applicationsSearchPlaceholder": "Buscar empresa o puesto…",
+  "applicationsSearchAriaLabel": "Buscar aplicaciones",
+  "applicationsSearchClear": "Borrar búsqueda",
+  "applicationsFiltersTitle": "Filtros",
+  "applicationsFiltersOpen": "Abrir filtros",
+  "applicationsFiltersOpenWithCount": "Abrir filtros ({count} activos)",
+  "@applicationsFiltersOpenWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsFiltersStatus": "Estado",
+  "applicationsFiltersIncludeDeleted": "Incluir aplicaciones eliminadas",
+  "applicationsFiltersApply": "Aplicar filtros",
+  "applicationsFiltersClearAll": "Borrar todos los filtros",
+  "statusDraft": "Borrador",
+  "statusApplied": "Enviada",
+  "statusScreening": "Cribado",
+  "statusInterview": "Entrevista",
+  "statusTechnicalInterview": "Entrevista técnica",
+  "statusFinalInterview": "Entrevista final",
+  "statusOffer": "Oferta",
+  "statusAccepted": "Aceptada",
+  "statusRejected": "Rechazada",
+  "statusWithdrawn": "Retirada",
+  "employmentFullTime": "Jornada completa",
+  "employmentPartTime": "Media jornada",
+  "employmentContract": "Contrato",
+  "employmentInternship": "Prácticas",
+  "employmentTemporary": "Temporal",
+  "employmentFreelance": "Freelance",
+  "workplaceRemote": "Remoto",
+  "workplaceHybrid": "Híbrido",
+  "workplaceOnsite": "Presencial",
+  "applicationCardView": "Ver detalles de {company}",
+  "@applicationCardView": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardAppliedOn": "Enviada el {date}",
+  "@applicationCardAppliedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardCreatedOn": "Creada el {date}",
+  "@applicationCardCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDeletedOn": "Eliminada el {date}",
+  "@applicationCardDeletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardEdit": "Editar aplicación de {company}",
+  "@applicationCardEdit": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDelete": "Eliminar aplicación de {company}",
+  "@applicationCardDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardRestore": "Restaurar aplicación de {company}",
+  "@applicationCardRestore": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardPermanentDelete": "Eliminar definitivamente la aplicación de {company}",
+  "@applicationCardPermanentDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsLoading": "Cargando aplicaciones",
+  "applicationsLoadError": "No se pudieron cargar las aplicaciones.",
+  "applicationsLoadMoreError": "No se pudieron cargar más aplicaciones.",
+  "applicationsRefreshError": "No se pudieron actualizar las aplicaciones. Inténtalo de nuevo.",
+  "applicationsLoadMore": "Cargar más",
+  "applicationsLoadingMore": "Cargando más aplicaciones…",
+  "applicationsShowingCount": "Mostrando {shown} de {total}",
+  "@applicationsShowingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsRetry": "Reintentar",
+  "applicationsEmpty": "Todavía no hay aplicaciones.",
+  "applicationsEmptyDeleted": "No se encontraron aplicaciones eliminadas.",
+  "applicationsEmptyFiltered": "No se encontraron aplicaciones que coincidan.",
+  "applicationsEmptyFilteredHint": "Prueba a ajustar o borrar tus filtros.",
+  "applicationsEmptyHint": "Pulsa el botón + para añadir tu primera aplicación.",
+  "applicationsFabLabel": "Añadir aplicación",
+  "applicationFormCreateTitle": "Nueva aplicación",
+  "applicationFormEditTitle": "Editar aplicación",
+  "applicationFormStepBasics": "Básicos",
+  "applicationFormStepDetails": "Detalles",
+  "applicationFormStepHintBasics": "Paso 1 — Básicos",
+  "applicationFormStepHintDetails": "Paso 2 — Detalles",
+  "applicationFormCompanyName": "Nombre de la empresa",
+  "applicationFormCompanyNamePlaceholder": "p. ej. Google",
+  "applicationFormPositionTitle": "Puesto",
+  "applicationFormPositionTitlePlaceholder": "p. ej. Ingeniero de software",
+  "applicationFormEmploymentType": "Tipo de jornada",
+  "applicationFormWorkplaceType": "Modalidad",
+  "applicationFormNone": "Ninguno",
+  "applicationFormLocation": "Ubicación",
+  "applicationFormLocationPlaceholder": "Ciudad, país",
+  "applicationFormWebsite": "Web de la empresa",
+  "applicationFormWebsitePlaceholder": "https://ejemplo.com",
+  "applicationFormSalaryMin": "Salario mínimo",
+  "applicationFormSalaryMax": "Salario máximo",
+  "applicationFormCurrency": "Moneda",
+  "applicationFormNotes": "Notas",
+  "applicationFormBack": "Atrás",
+  "applicationFormCancel": "Cancelar",
+  "applicationFormNext": "Siguiente",
+  "applicationFormSave": "Guardar",
+  "applicationFormCreate": "Crear",
+  "applicationFormErrorCompanyName": "El nombre de la empresa es obligatorio.",
+  "applicationFormErrorPositionTitle": "El puesto es obligatorio.",
+  "applicationFormErrorWebsite": "Introduce una URL válida que empiece por http:// o https://.",
+  "applicationFormErrorSalaryNumber": "Debe ser un número entero.",
+  "applicationFormErrorSalaryNegative": "El salario debe ser no negativo.",
+  "applicationFormErrorSalaryMaxValue": "El importe del salario es demasiado grande.",
+  "applicationFormErrorSalaryRange": "El salario máximo debe ser mayor o igual que el mínimo.",
+  "applicationDeleteTitle": "¿Eliminar la aplicación?",
+  "applicationPermanentDeleteTitle": "¿Eliminar la aplicación definitivamente?",
+  "applicationDeleteBody": "¿Seguro que quieres eliminar la aplicación de \"{company}\"? Podrás restaurarla más adelante.",
+  "@applicationDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationPermanentDeleteBody": "Esto eliminará definitivamente la aplicación de \"{company}\". Esta acción no se puede deshacer.",
+  "@applicationPermanentDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDeleteCancel": "Cancelar",
+  "applicationDeleteConfirm": "Eliminar",
+  "applicationPermanentDeleteConfirm": "Eliminar definitivamente",
+  "applicationMessageCreated": "Aplicación creada.",
+  "applicationMessageCreateFailed": "No se pudo crear la aplicación.",
+  "applicationMessageUpdated": "Aplicación actualizada.",
+  "applicationMessageUpdateFailed": "No se pudo actualizar la aplicación.",
+  "applicationMessageDeleted": "Aplicación eliminada.",
+  "applicationMessageDeleteFailed": "No se pudo eliminar la aplicación.",
+  "applicationMessageRestored": "Aplicación restaurada.",
+  "applicationMessageRestoreFailed": "No se pudo restaurar la aplicación.",
+  "applicationMessagePermanentDeleted": "Aplicación eliminada definitivamente.",
+  "applicationMessagePermanentDeleteFailed": "No se pudo eliminar la aplicación definitivamente.",
+  "applicationErrorNetwork": "Estás sin conexión o no se puede alcanzar el servidor. Revisa tu conexión e inténtalo de nuevo.",
+  "applicationErrorRateLimit": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+  "applicationErrorUnauthorized": "Tu sesión ha caducado. Inicia sesión de nuevo.",
+  "applicationErrorValidation": "Revisa los campos resaltados e inténtalo de nuevo.",
+  "applicationErrorUnexpected": "Algo salió mal. Inténtalo de nuevo.",
+  "applicationDetailTitle": "Detalles de la aplicación",
+  "applicationDetailBack": "Volver a las aplicaciones",
+  "applicationDetailLoading": "Cargando aplicación",
+  "applicationDetailLoadError": "No se pudo cargar la aplicación.",
+  "applicationDetailLoadErrorHint": "Revisa tu conexión e inténtalo de nuevo.",
+  "applicationDetailRetry": "Intentar de nuevo",
+  "applicationDetailDeletedBanner": "Esta aplicación está eliminada. Restáurala para seguir haciéndole seguimiento.",
+  "applicationDetailApplied": "Postulado",
+  "applicationDetailCreated": "Creada",
+  "applicationDetailLocation": "Ubicación",
+  "applicationDetailWebsite": "Sitio web",
+  "applicationDetailWebsiteOpenError": "No se pudo abrir el enlace del sitio web.",
+  "applicationDetailSalary": "Salario",
+  "applicationDetailSalaryRange": "{currency} {min} – {max}",
+  "@applicationDetailSalaryRange": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryFrom": "{currency} {min}+",
+  "@applicationDetailSalaryFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryUpTo": "{currency} hasta {max}",
+  "@applicationDetailSalaryUpTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailNotes": "Notas",
+  "applicationDetailEdit": "Editar aplicación",
+  "applicationDetailDelete": "Eliminar aplicación",
+  "applicationDetailRestore": "Restaurar aplicación",
+  "applicationDetailPermanentDelete": "Eliminar definitivamente",
+  "applicationDetailChangeStatus": "Cambiar estado",
+  "applicationMessageStatusUpdated": "Estado actualizado.",
+  "applicationMessageStatusUpdateFailed": "No se pudo actualizar el estado.",
+  "applicationMessageInterviewCreated": "Entrevista agregada.",
+  "applicationMessageInterviewCreateFailed": "No se pudo agregar la entrevista.",
+  "applicationMessageInterviewUpdated": "Entrevista actualizada.",
+  "applicationMessageInterviewUpdateFailed": "No se pudo actualizar la entrevista.",
+  "applicationMessageInterviewDeleted": "Entrevista eliminada.",
+  "applicationMessageInterviewDeleteFailed": "No se pudo eliminar la entrevista.",
+  "interviewsTitle": "Entrevistas",
+  "interviewsAdd": "Agregar",
+  "interviewsAddInterview": "Agregar entrevista",
+  "interviewsCardCaption": "Entrevista",
+  "interviewsLoading": "Cargando entrevistas",
+  "interviewsLoadError": "No se pudieron cargar las entrevistas.",
+  "interviewsEmpty": "Aún no hay entrevistas",
+  "interviewsEdit": "Editar entrevista",
+  "interviewsEditLabel": "Editar entrevista de {type}",
+  "@interviewsEditLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsDelete": "Eliminar entrevista",
+  "interviewsDeleteLabel": "Eliminar entrevista de {type}",
+  "@interviewsDeleteLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsScheduledAt": "{date} ({timezone})",
+  "@interviewsScheduledAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewTypeScreening": "Selección",
+  "interviewTypePhone": "Telefónica",
+  "interviewTypeTechnical": "Técnica",
+  "interviewTypeFinal": "Ronda final",
+  "interviewTypeHr": "RR. HH.",
+  "interviewTypeOther": "Otra",
+  "interviewFormCreateTitle": "Agregar entrevista",
+  "interviewFormEditTitle": "Editar entrevista",
+  "interviewFormType": "Tipo de entrevista",
+  "interviewFormScheduledDate": "Fecha",
+  "interviewFormScheduledTime": "Hora",
+  "interviewFormSelectDate": "Seleccionar fecha",
+  "interviewFormSelectTime": "Seleccionar hora",
+  "interviewFormTimezone": "Zona horaria",
+  "interviewFormLocation": "Ubicación",
+  "interviewFormLocationPlaceholder": "ej. Google Meet, Teams, Presencial",
+  "interviewFormNotes": "Notas",
+  "interviewFormNotesPlaceholder": "Notas de preparación…",
+  "interviewFormScheduledAtRequired": "La fecha y hora programadas son obligatorias.",
+  "interviewFormCancel": "Cancelar",
+  "interviewFormCreate": "Agregar entrevista",
+  "interviewFormSave": "Guardar cambios",
+  "statusDialogTitle": "Cambiar estado",
+  "statusDialogNewStatus": "Nuevo estado",
+  "statusDialogChangedOn": "Cambiado el",
+  "statusDialogChangedOnRequired": "La fecha de cambio es obligatoria.",
+  "statusDialogCancel": "Cancelar",
+  "statusDialogSave": "Guardar",
+  "statusHistoryTitle": "Historial de estados",
+  "statusHistoryLoading": "Cargando historial de estados",
+  "statusHistoryLoadError": "No se pudo cargar el historial de estados.",
+  "statusHistoryEmpty": "Aún no hay cambios de estado registrados.",
+  "statusHistoryTransitionSemantics": "De {oldStatus} a {newStatus} el {date}",
+  "@statusHistoryTransitionSemantics": {
+    "placeholders": {
+      "oldStatus": {
+        "type": "String"
+      },
+      "newStatus": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardGreetingTitle": "¡Te damos la bienvenida de nuevo!",
+  "dashboardGreetingSubtitle": "Sigue y gestiona tus candidaturas.",
+  "dashboardSummaryAriaLabel": "Resumen de candidaturas",
+  "dashboardSummaryApplications": "Candidaturas",
+  "dashboardSummaryInProgress": "En curso",
+  "dashboardSummaryLoading": "cargando",
+  "dashboardSummaryUnavailable": "no disponible",
+  "dashboardQuickActionsTitle": "Acciones rápidas",
+  "dashboardQuickActionAddTitle": "Añadir candidatura",
+  "dashboardQuickActionAddSubtitle": "Registra una nueva candidatura",
+  "dashboardMessageCreated": "Candidatura añadida correctamente.",
+  "dashboardMessageCreateFailed": "No se pudo añadir la candidatura.",
+  "dashboardUpcomingInterviewSectionLabel": "Próxima entrevista",
+  "dashboardUpcomingInterviewHeading": "Próxima entrevista",
+  "dashboardUpcomingInterviewPositionAtCompany": "{position} @ {company}",
+  "@dashboardUpcomingInterviewPositionAtCompany": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewTypeAndTime": "{type} · {time}",
+  "@dashboardUpcomingInterviewTypeAndTime": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewAriaLabel": "Próxima entrevista: {type} en {company}",
+  "@dashboardUpcomingInterviewAriaLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarTitle": "Calendario",
+  "calendarLoading": "Cargando…",
+  "calendarUnknown": "Desconocido",
+  "calendarToday": "Hoy",
+  "calendarPreviousMonth": "Mes anterior",
+  "calendarNextMonth": "Mes siguiente",
+  "calendarEventApplied": "Enviada",
+  "calendarEventInterview": "Entrevista",
+  "calendarEventTitle": "{kind} · {company}",
+  "@calendarEventTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreEvents": "+{count} más",
+  "@calendarMoreEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDialogEmpty": "No hay eventos este día.",
+  "calendarDialogInterviewPrimary": "Entrevista de {type}",
+  "@calendarDialogInterviewPrimary": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogCompanyPosition": "{company} — {position}",
+  "@calendarDialogCompanyPosition": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogClose": "Cerrar",
+  "calendarLoadError": "No se pudieron cargar los eventos del calendario.",
+  "calendarDayNoEvents": "sin eventos",
+  "calendarDayEventCount": "{count, plural, =1{1 evento} other{{count} eventos}}",
+  "@calendarDayEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDaySemantics": "{date}, {eventSummary}",
+  "@calendarDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayTodaySemantics": "{date}, Hoy, {eventSummary}",
+  "@calendarDayTodaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerOpenTooltip": "Configuración del servidor API",
+  "apiServerActiveChip": "Servidor: {url}",
+  "@apiServerActiveChip": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerActiveSemantics": "Servidor API personalizado activo: {url}. Toca dos veces para cambiar.",
+  "@apiServerActiveSemantics": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerDialogTitle": "Servidor API",
+  "apiServerDialogDescription": "Elige el servidor API al que se conecta esta aplicación. Tu configuración se guardará hasta que la cambies o restablezcas.",
+  "apiServerCurrentDefault": "Usando actualmente: Servidor predeterminado",
+  "apiServerCurrentCustom": "Usando actualmente: {url}",
+  "@apiServerCurrentCustom": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerUrlLabel": "URL del servidor API",
+  "apiServerUrlPlaceholder": "https://api.example.com",
+  "apiServerUrlHelper": "Usa HTTPS para servidores remotos. HTTP solo se permite para direcciones locales (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerClearUrlTooltip": "Borrar URL",
+  "apiServerTestConnection": "Probar conexión",
+  "apiServerTestingConnection": "Probando…",
+  "apiServerResetToDefault": "Restablecer valor predeterminado",
+  "apiServerCancel": "Cancelar",
+  "apiServerSave": "Guardar",
+  "apiServerErrorEmpty": "Ingresa la URL del servidor API o selecciona Restablecer valor predeterminado.",
+  "apiServerErrorTooLong": "La URL del servidor API debe tener 512 caracteres o menos.",
+  "apiServerErrorInvalidUrl": "Ingresa una URL válida (por ejemplo, https://api.example.com).",
+  "apiServerErrorInvalidProtocol": "Solo se admiten URLs con https:// o http:// local.",
+  "apiServerErrorInsecureHttp": "Los servidores API remotos deben usar HTTPS. HTTP solo se permite para direcciones locales (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerErrorCredentialsNotAllowed": "No incluyas usuario ni contraseña en la URL del servidor.",
+  "apiServerErrorQueryOrFragmentNotAllowed": "Elimina los parámetros de consulta y fragmentos de la URL del servidor.",
+  "apiServerErrorPathNotAllowed": "Ingresa solo el origen del servidor (por ejemplo, https://api.example.com), sin rutas de endpoints.",
+  "apiServerConnectionSuccess": "Conectado a {url}.",
+  "@apiServerConnectionSuccess": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerConnectionUnreachable": "No se pudo conectar con este servidor. Revisa la URL y tu conexión de red.",
+  "apiServerConnectionTimeout": "Se agotó el tiempo de conexión. Verifica que el servidor esté activo y accesible.",
+  "apiServerConnectionInvalidResponse": "El servidor respondió, pero no parece ser una API válida de Job App Tracker.",
+  "settingsApiServerUrl": "URL del servidor API",
+  "settingsCurrency": "Moneda",
+  "settingsSelectCurrency": "Seleccionar moneda",
+  "settingsCurrencyUpdated": "Moneda actualizada.",
+  "settingsCurrencyUpdateFailed": "No se pudo actualizar la moneda.",
+  "settingsCurrencyLoadFailed": "No se pudo cargar la moneda. Toca para reintentar.",
+  "settingsPickerSearchPlaceholder": "Buscar…",
+  "settingsPickerSearchAriaLabel": "Buscar opciones",
+  "settingsPickerNoResults": "Sin resultados",
+  "settingsPickerCancel": "Cancelar",
+  "settingsDangerZoneHeading": "Zona de peligro",
+  "settingsDangerZoneDeleteAllData": "Eliminar todos los datos",
+  "settingsDangerZoneDeleteAllDataDescription": "Elimina permanentemente tu cuenta, solicitudes y todos los datos asociados.",
+  "settingsDangerZoneDeleteConfirmTitle": "¿Eliminar todos los datos?",
+  "settingsDangerZoneDeleteConfirmBody": "Enviaremos un enlace de confirmación a tu correo electrónico. Al hacer clic en ese enlace se eliminará permanentemente tu cuenta y todos los datos asociados, incluidas solicitudes, entrevistas y ajustes.",
+  "settingsDangerZoneDeleteConfirmWarning": "Esta acción no se puede deshacer.",
+  "settingsDangerZoneTooManyAttempts": "Demasiados intentos. Espera antes de intentarlo de nuevo.",
+  "settingsDangerZoneCancel": "Cancelar",
+  "settingsDangerZoneSendingConfirmation": "Enviando…",
+  "settingsDangerZoneSendConfirmationEmail": "Enviar correo de confirmación",
+  "settingsDangerZoneVerificationEmailSent": "Revisa tu correo electrónico para confirmar la eliminación de tu cuenta.",
+  "settingsDangerZoneDeleteFailed": "No se pudo enviar el correo de confirmación de eliminación.",
+  "settingsDangerZoneReauthRequired": "Por tu seguridad, confirma que eres tú iniciando sesión con Google de nuevo. Volverás aquí para completar la solicitud.",
+  "settingsDangerZoneReauthenticate": "Verificar con Google",
+  "settingsDangerZoneReauthFailed": "No se pudo iniciar la verificación con Google. Inténtalo de nuevo."
+}

@@ -1,6 +1,13 @@
 import type { Page, Route } from '@playwright/test'
 import { buildSession, type MockUser, TEST_ACCOUNTS } from '../fixtures/users'
-import { delay, fulfillJson, readJsonBody, requestPath } from './http'
+import {
+  corsHeaders,
+  delay,
+  fulfillCorsPreflight,
+  fulfillJson,
+  readJsonBody,
+  requestPath,
+} from './http'
 
 /**
  * In-browser mock of the better-auth endpoints mounted by the NestJS API at
@@ -24,6 +31,8 @@ export type SignInOutcome =
   | { outcome: 'rate-limited' }
   | { outcome: 'server-error' }
   | { outcome: 'network-error' }
+  | { outcome: 'not-found' }
+  | { outcome: 'invalid-api-html' }
 
 /** Body the better-auth client sends to `sign-in/social`. */
 export interface SocialSignInPayload {
@@ -78,7 +87,11 @@ export class AuthApiMock {
 
   /** Registers the route handlers. Must run before the first navigation. */
   async install(): Promise<void> {
-    await this.page.route('**/api/auth/**', (route) => this.handle(route))
+    await this.page.route('**/api/auth/**', (route) =>
+      route.request().method() === 'OPTIONS'
+        ? fulfillCorsPreflight(route)
+        : this.handle(route),
+    )
   }
 
   /** Exposes an authenticated session to the app. */
@@ -208,6 +221,17 @@ export class AuthApiMock {
         return
       case 'network-error':
         await route.abort('connectionrefused')
+        return
+      case 'not-found':
+        await fulfillJson(route, 404, { message: 'Not Found' })
+        return
+      case 'invalid-api-html':
+        await route.fulfill({
+          status: 200,
+          headers: corsHeaders(route),
+          contentType: 'text/html',
+          body: '<!doctype html><html><body>Wrong Server</body></html>',
+        })
         return
       default:
         /* c8 ignore next -- exhaustive guard, unreachable by typing */

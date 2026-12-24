@@ -1,0 +1,14 @@
+.git
+.turbo
+.vscode
+.agents
+node_modules
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+apps/mobile
+apps/web/playwright-report
+apps/web/test-results

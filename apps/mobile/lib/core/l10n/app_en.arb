@@ -1,0 +1,593 @@
+{
+  "@@locale": "en",
+  "appName": "Job App Tracker",
+  "appShortName": "Job Tracker",
+  "appDescription": "Track every application, interview, and follow-up in one place.",
+  "navDashboard": "Dashboard",
+  "navApplications": "Applications",
+  "navCalendar": "Calendar",
+  "navSettings": "Settings",
+  "languageLabel": "Language",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "languageFilipino": "Filipino",
+  "languageJapanese": "日本語",
+  "languageKorean": "한국어",
+  "sessionSignOut": "Sign Out",
+  "sessionSigningOut": "Signing out…",
+  "statusLoading": "Loading…",
+  "loginSubtitle": "Sign in to manage your job applications",
+  "loginContinueWithGoogle": "Continue with Google",
+  "loginSubmitting": "Redirecting to Google…",
+  "loginGoogleHint": "Sign in or create an account automatically with Google.",
+  "loginAccountDeleted": "Your account and all associated data have been permanently deleted.",
+  "loginErrorUnexpected": "An unexpected error occurred. Please try again.",
+  "authErrorCancelled": "Google sign-in was cancelled. Please try again.",
+  "authErrorSessionExpired": "Your sign-in session expired. Please try again.",
+  "authErrorAccountLink": "Unable to link your Google account. Please try again.",
+  "authErrorUserInfo": "Could not retrieve your Google profile. Please try again.",
+  "authErrorSessionInvalid": "Your session has expired. Please sign in again.",
+  "authErrorValidation": "Please check your input and try again.",
+  "authErrorRateLimit": "Too many attempts. Please try again later.",
+  "authErrorNetwork": "Unable to reach the API server. Please check your internet connection and API server settings, then try again.",
+  "authErrorInvalidApiServer": "The configured server is not a valid Job App Tracker API. Please check your API server settings and try again.",
+  "offlineBannerMessage": "You're offline. Check your internet connection.",
+  "onlineBannerRestored": "Back online",
+  "retryAction": "Retry",
+  "comingSoonPlaceholder": "Coming soon",
+  "signedInAs": "Signed in as {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsTitle": "Applications",
+  "applicationsSearchPlaceholder": "Search company or position…",
+  "applicationsSearchAriaLabel": "Search applications",
+  "applicationsSearchClear": "Clear search",
+  "applicationsFiltersTitle": "Filters",
+  "applicationsFiltersOpen": "Open filters",
+  "applicationsFiltersOpenWithCount": "Open filters ({count} active)",
+  "@applicationsFiltersOpenWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsFiltersStatus": "Status",
+  "applicationsFiltersIncludeDeleted": "Include deleted applications",
+  "applicationsFiltersApply": "Apply filters",
+  "applicationsFiltersClearAll": "Clear all filters",
+  "statusDraft": "Draft",
+  "statusApplied": "Applied",
+  "statusScreening": "Screening",
+  "statusInterview": "Interview",
+  "statusTechnicalInterview": "Technical interview",
+  "statusFinalInterview": "Final interview",
+  "statusOffer": "Offer",
+  "statusAccepted": "Accepted",
+  "statusRejected": "Rejected",
+  "statusWithdrawn": "Withdrawn",
+  "employmentFullTime": "Full time",
+  "employmentPartTime": "Part time",
+  "employmentContract": "Contract",
+  "employmentInternship": "Internship",
+  "employmentTemporary": "Temporary",
+  "employmentFreelance": "Freelance",
+  "workplaceRemote": "Remote",
+  "workplaceHybrid": "Hybrid",
+  "workplaceOnsite": "On-site",
+  "applicationCardView": "View details for {company}",
+  "@applicationCardView": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardAppliedOn": "Applied {date}",
+  "@applicationCardAppliedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardCreatedOn": "Created {date}",
+  "@applicationCardCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDeletedOn": "Deleted {date}",
+  "@applicationCardDeletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardEdit": "Edit application for {company}",
+  "@applicationCardEdit": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDelete": "Delete application for {company}",
+  "@applicationCardDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardRestore": "Restore application for {company}",
+  "@applicationCardRestore": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardPermanentDelete": "Permanently delete application for {company}",
+  "@applicationCardPermanentDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsLoading": "Loading applications",
+  "applicationsLoadError": "Failed to load applications.",
+  "applicationsLoadMoreError": "Couldn't load more applications.",
+  "applicationsRefreshError": "Couldn't refresh applications. Please try again.",
+  "applicationsLoadMore": "Load more",
+  "applicationsLoadingMore": "Loading more applications…",
+  "applicationsShowingCount": "Showing {shown} of {total}",
+  "@applicationsShowingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsRetry": "Try again",
+  "applicationsEmpty": "No applications yet.",
+  "applicationsEmptyDeleted": "No deleted applications found.",
+  "applicationsEmptyFiltered": "No matching applications found.",
+  "applicationsEmptyFilteredHint": "Try adjusting or clearing your filters.",
+  "applicationsEmptyHint": "Tap the + button to add your first application.",
+  "applicationsFabLabel": "Add application",
+  "applicationFormCreateTitle": "New Application",
+  "applicationFormEditTitle": "Edit Application",
+  "applicationFormStepBasics": "Basics",
+  "applicationFormStepDetails": "Details",
+  "applicationFormStepHintBasics": "Step 1 — Basics",
+  "applicationFormStepHintDetails": "Step 2 — Details",
+  "applicationFormCompanyName": "Company name",
+  "applicationFormCompanyNamePlaceholder": "e.g. Google",
+  "applicationFormPositionTitle": "Position title",
+  "applicationFormPositionTitlePlaceholder": "e.g. Software Engineer",
+  "applicationFormEmploymentType": "Employment type",
+  "applicationFormWorkplaceType": "Workplace",
+  "applicationFormNone": "None",
+  "applicationFormLocation": "Location",
+  "applicationFormLocationPlaceholder": "City, Country",
+  "applicationFormWebsite": "Company website",
+  "applicationFormWebsitePlaceholder": "https://example.com",
+  "applicationFormSalaryMin": "Salary min",
+  "applicationFormSalaryMax": "Salary max",
+  "applicationFormCurrency": "Currency",
+  "applicationFormNotes": "Notes",
+  "applicationFormBack": "Back",
+  "applicationFormCancel": "Cancel",
+  "applicationFormNext": "Next",
+  "applicationFormSave": "Save",
+  "applicationFormCreate": "Create",
+  "applicationFormErrorCompanyName": "Company name is required.",
+  "applicationFormErrorPositionTitle": "Position title is required.",
+  "applicationFormErrorWebsite": "Enter a valid URL starting with http:// or https://.",
+  "applicationFormErrorSalaryNumber": "Must be a whole number.",
+  "applicationFormErrorSalaryNegative": "Salary must be non-negative.",
+  "applicationFormErrorSalaryMaxValue": "Salary value is too large.",
+  "applicationFormErrorSalaryRange": "Max salary must be greater than or equal to min salary.",
+  "applicationDeleteTitle": "Delete application?",
+  "applicationPermanentDeleteTitle": "Permanently delete application?",
+  "applicationDeleteBody": "Are you sure you want to delete the application for \"{company}\"? You can restore it later.",
+  "@applicationDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationPermanentDeleteBody": "This will permanently remove the application for \"{company}\". This action cannot be undone.",
+  "@applicationPermanentDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDeleteCancel": "Cancel",
+  "applicationDeleteConfirm": "Delete",
+  "applicationPermanentDeleteConfirm": "Delete forever",
+  "applicationMessageCreated": "Application created.",
+  "applicationMessageCreateFailed": "Failed to create application.",
+  "applicationMessageUpdated": "Application updated.",
+  "applicationMessageUpdateFailed": "Failed to update application.",
+  "applicationMessageDeleted": "Application deleted.",
+  "applicationMessageDeleteFailed": "Failed to delete application.",
+  "applicationMessageRestored": "Application restored.",
+  "applicationMessageRestoreFailed": "Failed to restore application.",
+  "applicationMessagePermanentDeleted": "Application permanently deleted.",
+  "applicationMessagePermanentDeleteFailed": "Failed to permanently delete application.",
+  "applicationErrorNetwork": "You're offline or the server is unreachable. Please check your connection and try again.",
+  "applicationErrorRateLimit": "Too many requests. Please wait a moment and try again.",
+  "applicationErrorUnauthorized": "Your session has expired. Please sign in again.",
+  "applicationErrorValidation": "Please check the highlighted fields and try again.",
+  "applicationErrorUnexpected": "Something went wrong. Please try again.",
+  "applicationDetailTitle": "Application details",
+  "applicationDetailBack": "Back to applications",
+  "applicationDetailLoading": "Loading application",
+  "applicationDetailLoadError": "Failed to load application.",
+  "applicationDetailLoadErrorHint": "Check your connection and try again.",
+  "applicationDetailRetry": "Try again",
+  "applicationDetailDeletedBanner": "This application is deleted. Restore it to keep tracking it.",
+  "applicationDetailApplied": "Applied",
+  "applicationDetailCreated": "Created",
+  "applicationDetailLocation": "Location",
+  "applicationDetailWebsite": "Website",
+  "applicationDetailWebsiteOpenError": "Could not open website link.",
+  "applicationDetailSalary": "Salary",
+  "applicationDetailSalaryRange": "{currency} {min} – {max}",
+  "@applicationDetailSalaryRange": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryFrom": "{currency} {min}+",
+  "@applicationDetailSalaryFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryUpTo": "{currency} up to {max}",
+  "@applicationDetailSalaryUpTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailNotes": "Notes",
+  "applicationDetailEdit": "Edit application",
+  "applicationDetailDelete": "Delete application",
+  "applicationDetailRestore": "Restore application",
+  "applicationDetailPermanentDelete": "Delete forever",
+  "applicationDetailChangeStatus": "Change status",
+  "applicationMessageStatusUpdated": "Status updated.",
+  "applicationMessageStatusUpdateFailed": "Failed to update the status.",
+  "applicationMessageInterviewCreated": "Interview added.",
+  "applicationMessageInterviewCreateFailed": "Failed to add the interview.",
+  "applicationMessageInterviewUpdated": "Interview updated.",
+  "applicationMessageInterviewUpdateFailed": "Failed to update the interview.",
+  "applicationMessageInterviewDeleted": "Interview removed.",
+  "applicationMessageInterviewDeleteFailed": "Failed to delete the interview.",
+  "interviewsTitle": "Interviews",
+  "interviewsAdd": "Add",
+  "interviewsAddInterview": "Add interview",
+  "interviewsCardCaption": "Interview",
+  "interviewsLoading": "Loading interviews",
+  "interviewsLoadError": "Could not load interviews.",
+  "interviewsEmpty": "No interviews yet",
+  "interviewsEdit": "Edit interview",
+  "interviewsEditLabel": "Edit {type} interview",
+  "@interviewsEditLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsDelete": "Delete interview",
+  "interviewsDeleteLabel": "Delete {type} interview",
+  "@interviewsDeleteLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsScheduledAt": "{date} ({timezone})",
+  "@interviewsScheduledAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewTypeScreening": "Screening",
+  "interviewTypePhone": "Phone",
+  "interviewTypeTechnical": "Technical",
+  "interviewTypeFinal": "Final round",
+  "interviewTypeHr": "HR",
+  "interviewTypeOther": "Other",
+  "interviewFormCreateTitle": "Add Interview",
+  "interviewFormEditTitle": "Edit Interview",
+  "interviewFormType": "Interview type",
+  "interviewFormScheduledDate": "Date",
+  "interviewFormScheduledTime": "Time",
+  "interviewFormSelectDate": "Select date",
+  "interviewFormSelectTime": "Select time",
+  "interviewFormTimezone": "Timezone",
+  "interviewFormLocation": "Location",
+  "interviewFormLocationPlaceholder": "e.g. Google Meet, Teams, On-site",
+  "interviewFormNotes": "Notes",
+  "interviewFormNotesPlaceholder": "Preparation notes…",
+  "interviewFormScheduledAtRequired": "Scheduled date & time is required.",
+  "interviewFormCancel": "Cancel",
+  "interviewFormCreate": "Add interview",
+  "interviewFormSave": "Save changes",
+  "statusDialogTitle": "Change status",
+  "statusDialogNewStatus": "New status",
+  "statusDialogChangedOn": "Changed on",
+  "statusDialogChangedOnRequired": "Changed on is required.",
+  "statusDialogCancel": "Cancel",
+  "statusDialogSave": "Save",
+  "statusHistoryTitle": "Status history",
+  "statusHistoryLoading": "Loading status history",
+  "statusHistoryLoadError": "Could not load status history.",
+  "statusHistoryEmpty": "No status changes recorded yet.",
+  "statusHistoryTransitionSemantics": "{oldStatus} to {newStatus} on {date}",
+  "@statusHistoryTransitionSemantics": {
+    "placeholders": {
+      "oldStatus": {
+        "type": "String"
+      },
+      "newStatus": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardGreetingTitle": "Welcome back!",
+  "dashboardGreetingSubtitle": "Track and manage your job applications.",
+  "dashboardSummaryAriaLabel": "Application summary",
+  "dashboardSummaryApplications": "Applications",
+  "dashboardSummaryInProgress": "In Progress",
+  "dashboardSummaryLoading": "loading",
+  "dashboardSummaryUnavailable": "unavailable",
+  "dashboardQuickActionsTitle": "Quick Actions",
+  "dashboardQuickActionAddTitle": "Add Application",
+  "dashboardQuickActionAddSubtitle": "Track a new job application",
+  "dashboardMessageCreated": "Application added successfully.",
+  "dashboardMessageCreateFailed": "Failed to add application.",
+  "dashboardUpcomingInterviewSectionLabel": "Upcoming interview",
+  "dashboardUpcomingInterviewHeading": "Next Interview",
+  "dashboardUpcomingInterviewPositionAtCompany": "{position} @ {company}",
+  "@dashboardUpcomingInterviewPositionAtCompany": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewTypeAndTime": "{type} · {time}",
+  "@dashboardUpcomingInterviewTypeAndTime": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewAriaLabel": "Next interview: {type} at {company}",
+  "@dashboardUpcomingInterviewAriaLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarTitle": "Calendar",
+  "calendarLoading": "Loading…",
+  "calendarUnknown": "Unknown",
+  "calendarToday": "Today",
+  "calendarPreviousMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarEventApplied": "Applied",
+  "calendarEventInterview": "Interview",
+  "calendarEventTitle": "{kind} · {company}",
+  "@calendarEventTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreEvents": "+{count} more",
+  "@calendarMoreEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDialogEmpty": "No events on this day.",
+  "calendarDialogInterviewPrimary": "{type} Interview",
+  "@calendarDialogInterviewPrimary": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogCompanyPosition": "{company} — {position}",
+  "@calendarDialogCompanyPosition": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogClose": "Close",
+  "calendarLoadError": "Couldn't load calendar events.",
+  "calendarDayNoEvents": "no events",
+  "calendarDayEventCount": "{count, plural, =1{1 event} other{{count} events}}",
+  "@calendarDayEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDaySemantics": "{date}, {eventSummary}",
+  "@calendarDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayTodaySemantics": "{date}, Today, {eventSummary}",
+  "@calendarDayTodaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerOpenTooltip": "API server settings",
+  "apiServerActiveChip": "Server: {url}",
+  "@apiServerActiveChip": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerActiveSemantics": "Active custom API server: {url}. Double tap to change.",
+  "@apiServerActiveSemantics": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerDialogTitle": "API Server",
+  "apiServerDialogDescription": "Choose the API server this app connects to. Your setting is saved until you change or reset it.",
+  "apiServerCurrentDefault": "Currently using: Default server",
+  "apiServerCurrentCustom": "Currently using: {url}",
+  "@apiServerCurrentCustom": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerUrlLabel": "API server URL",
+  "apiServerUrlPlaceholder": "https://api.example.com",
+  "apiServerUrlHelper": "Use HTTPS for remote servers. HTTP is allowed for local addresses (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerClearUrlTooltip": "Clear URL",
+  "apiServerTestConnection": "Test connection",
+  "apiServerTestingConnection": "Testing…",
+  "apiServerResetToDefault": "Reset to default",
+  "apiServerCancel": "Cancel",
+  "apiServerSave": "Save",
+  "apiServerErrorEmpty": "Enter an API server URL, or choose Reset to default.",
+  "apiServerErrorTooLong": "API server URL must be 512 characters or fewer.",
+  "apiServerErrorInvalidUrl": "Enter a valid URL (for example, https://api.example.com).",
+  "apiServerErrorInvalidProtocol": "Only https:// or local http:// URLs are supported.",
+  "apiServerErrorInsecureHttp": "Remote API servers must use HTTPS. HTTP is only allowed for local addresses (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerErrorCredentialsNotAllowed": "Do not include a username or password in the server URL.",
+  "apiServerErrorQueryOrFragmentNotAllowed": "Remove query parameters and fragments from the server URL.",
+  "apiServerErrorPathNotAllowed": "Enter the server origin only (for example, https://api.example.com), without endpoint paths.",
+  "apiServerConnectionSuccess": "Connected to {url}.",
+  "@apiServerConnectionSuccess": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerConnectionUnreachable": "Could not reach this server. Check the URL and network connection.",
+  "apiServerConnectionTimeout": "Connection timed out. Check that the server is running and reachable.",
+  "apiServerConnectionInvalidResponse": "Server responded, but it does not appear to be a valid Job App Tracker API.",
+  "settingsApiServerUrl": "API Server URL",
+  "settingsCurrency": "Currency",
+  "settingsSelectCurrency": "Select Currency",
+  "settingsCurrencyUpdated": "Currency updated.",
+  "settingsCurrencyUpdateFailed": "Failed to update currency.",
+  "settingsCurrencyLoadFailed": "Failed to load currency. Tap to retry.",
+  "settingsPickerSearchPlaceholder": "Search…",
+  "settingsPickerSearchAriaLabel": "Search options",
+  "settingsPickerNoResults": "No results",
+  "settingsPickerCancel": "Cancel",
+  "settingsDangerZoneHeading": "Danger Zone",
+  "settingsDangerZoneDeleteAllData": "Delete All Data",
+  "settingsDangerZoneDeleteAllDataDescription": "Permanently deletes your account, applications, and all associated data.",
+  "settingsDangerZoneDeleteConfirmTitle": "Delete All Data?",
+  "settingsDangerZoneDeleteConfirmBody": "We will send a confirmation link to your email address. Clicking that link will permanently delete your account and all associated data, including applications, interviews, and settings.",
+  "settingsDangerZoneDeleteConfirmWarning": "This action cannot be undone.",
+  "settingsDangerZoneTooManyAttempts": "Too many attempts. Please wait before trying again.",
+  "settingsDangerZoneCancel": "Cancel",
+  "settingsDangerZoneSendingConfirmation": "Sending…",
+  "settingsDangerZoneSendConfirmationEmail": "Send Confirmation Email",
+  "settingsDangerZoneVerificationEmailSent": "Check your email to confirm account deletion.",
+  "settingsDangerZoneDeleteFailed": "Failed to send account deletion confirmation email.",
+  "settingsDangerZoneReauthRequired": "For your security, please confirm it's you by signing in with Google again. You will return here to finish the request.",
+  "settingsDangerZoneReauthenticate": "Verify with Google",
+  "settingsDangerZoneReauthFailed": "Could not start Google verification. Please try again."
+}

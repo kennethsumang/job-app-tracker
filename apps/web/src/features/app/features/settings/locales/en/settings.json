@@ -13,6 +13,10 @@
     "currencyUpdated": "Currency updated.",
     "currencyUpdateFailed": "Failed to update currency."
   },
+  "server": {
+    "heading": "Server",
+    "apiUrl": "API Server URL"
+  },
   "session": {
     "heading": "Session",
     "signOut": "Sign Out",

@@ -1,9 +1,9 @@
 import { ConfigService } from '@nestjs/config';
 import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
-import { betterAuth } from 'better-auth';
+import { type BetterAuthPlugin, betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { openAPI } from 'better-auth/plugins';
+import { bearer, openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema';
 
@@ -41,6 +41,8 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
   const trustedOrigins = Array.from(
     new Set([...parsedCorsOrigins, ...(normalizedFrontendUrl.length > 0 ? [normalizedFrontendUrl] : [])]),
   );
+
+  const plugins: BetterAuthPlugin[] = [bearer(), ...(!isProduction ? [openAPI()] : [])];
 
   return betterAuth({
     appName: 'Job App Tracker',
@@ -105,7 +107,7 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
         '/delete-user': { window: 3600, max: 3 },
       },
     },
-    plugins: [...(!isProduction ? [openAPI()] : [])],
+    plugins,
     databaseHooks: {
       user: {
         create: {

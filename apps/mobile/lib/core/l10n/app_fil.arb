@@ -1,0 +1,593 @@
+{
+  "@@locale": "fil",
+  "appName": "Job App Tracker",
+  "appShortName": "Job Tracker",
+  "appDescription": "Subaybayan ang bawat aplikasyon, panayam, at follow-up sa iisang lugar.",
+  "navDashboard": "Dashboard",
+  "navApplications": "Mga Aplikasyon",
+  "navCalendar": "Kalendaryo",
+  "navSettings": "Mga Setting",
+  "languageLabel": "Wika",
+  "languageEnglish": "English",
+  "languageSpanish": "Español",
+  "languageFilipino": "Filipino",
+  "languageJapanese": "日本語",
+  "languageKorean": "한국어",
+  "sessionSignOut": "Mag-sign Out",
+  "sessionSigningOut": "Nagsa-sign out…",
+  "statusLoading": "Naglo-load…",
+  "loginSubtitle": "Mag-sign in upang pamahalaan ang iyong mga aplikasyon sa trabaho",
+  "loginContinueWithGoogle": "Magpatuloy gamit ang Google",
+  "loginSubmitting": "Nire-redirect sa Google…",
+  "loginGoogleHint": "Mag-sign in o awtomatikong gumawa ng account gamit ang Google.",
+  "loginAccountDeleted": "Permanenteng nabura ang iyong account at lahat ng kaugnay na data.",
+  "loginErrorUnexpected": "May naganap na hindi inaasahang error. Pakisubukan muli.",
+  "authErrorCancelled": "Kinansela ang pag-sign in sa Google. Pakisubukan muli.",
+  "authErrorSessionExpired": "Nag-expire ang iyong sesyon ng pag-sign in. Pakisubukan muli.",
+  "authErrorAccountLink": "Hindi maiugnay ang iyong Google account. Pakisubukan muli.",
+  "authErrorUserInfo": "Hindi makuha ang iyong profile sa Google. Pakisubukan muli.",
+  "authErrorSessionInvalid": "Nag-expire na ang iyong sesyon. Mag-sign in muli.",
+  "authErrorValidation": "Pakisuri ang iyong inilagay at subukan muli.",
+  "authErrorRateLimit": "Masyadong maraming pagsubok. Pakisubukan muli mamaya.",
+  "authErrorNetwork": "Hindi maabot ang API server. Suriin ang iyong koneksyon sa internet at mga setting ng API server, pagkatapos ay subukan muli.",
+  "authErrorInvalidApiServer": "Ang naka-configure na server ay hindi wastong Job App Tracker API. Pakisuri ang iyong mga setting ng API server at subukan muli.",
+  "offlineBannerMessage": "Offline ka. Suriin ang iyong koneksyon sa internet.",
+  "onlineBannerRestored": "Online na muli",
+  "retryAction": "Subukan muli",
+  "comingSoonPlaceholder": "Malapit na",
+  "signedInAs": "Naka-sign in bilang {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsTitle": "Mga Aplikasyon",
+  "applicationsSearchPlaceholder": "Maghanap ng kumpanya o posisyon…",
+  "applicationsSearchAriaLabel": "Maghanap ng mga aplikasyon",
+  "applicationsSearchClear": "Burahin ang paghahanap",
+  "applicationsFiltersTitle": "Mga Filter",
+  "applicationsFiltersOpen": "Buksan ang mga filter",
+  "applicationsFiltersOpenWithCount": "Buksan ang mga filter ({count} aktibo)",
+  "@applicationsFiltersOpenWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsFiltersStatus": "Katayuan",
+  "applicationsFiltersIncludeDeleted": "Isama ang mga binurang aplikasyon",
+  "applicationsFiltersApply": "Ilapat ang mga filter",
+  "applicationsFiltersClearAll": "Burahin lahat ng filter",
+  "statusDraft": "Draft",
+  "statusApplied": "Naipasa",
+  "statusScreening": "Pagsusuri",
+  "statusInterview": "Panayam",
+  "statusTechnicalInterview": "Teknikal na panayam",
+  "statusFinalInterview": "Huling panayam",
+  "statusOffer": "Alok",
+  "statusAccepted": "Tinanggap",
+  "statusRejected": "Tinanggihan",
+  "statusWithdrawn": "Binawi",
+  "employmentFullTime": "Full-time",
+  "employmentPartTime": "Part-time",
+  "employmentContract": "Kontrata",
+  "employmentInternship": "Internship",
+  "employmentTemporary": "Pansamantala",
+  "employmentFreelance": "Freelance",
+  "workplaceRemote": "Remote",
+  "workplaceHybrid": "Hybrid",
+  "workplaceOnsite": "On-site",
+  "applicationCardView": "Tingnan ang mga detalye para sa {company}",
+  "@applicationCardView": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardAppliedOn": "Naipasa noong {date}",
+  "@applicationCardAppliedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardCreatedOn": "Nagawa noong {date}",
+  "@applicationCardCreatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDeletedOn": "Nabura noong {date}",
+  "@applicationCardDeletedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardEdit": "I-edit ang aplikasyon para sa {company}",
+  "@applicationCardEdit": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardDelete": "Burahin ang aplikasyon para sa {company}",
+  "@applicationCardDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardRestore": "Ibalik ang aplikasyon para sa {company}",
+  "@applicationCardRestore": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationCardPermanentDelete": "Permanenteng burahin ang aplikasyon para sa {company}",
+  "@applicationCardPermanentDelete": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationsLoading": "Nilo-load ang mga aplikasyon",
+  "applicationsLoadError": "Hindi mai-load ang mga aplikasyon.",
+  "applicationsLoadMoreError": "Hindi mai-load ang karagdagang aplikasyon.",
+  "applicationsRefreshError": "Hindi ma-refresh ang mga aplikasyon. Pakisubukan muli.",
+  "applicationsLoadMore": "Mag-load pa",
+  "applicationsLoadingMore": "Naglo-load pa ng mga aplikasyon…",
+  "applicationsShowingCount": "Ipinapakita ang {shown} sa {total}",
+  "@applicationsShowingCount": {
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "applicationsRetry": "Subukan muli",
+  "applicationsEmpty": "Wala pang mga aplikasyon.",
+  "applicationsEmptyDeleted": "Walang nahanap na binurang aplikasyon.",
+  "applicationsEmptyFiltered": "Walang nahanap na tugmang aplikasyon.",
+  "applicationsEmptyFilteredHint": "Subukang ayusin o burahin ang iyong mga filter.",
+  "applicationsEmptyHint": "I-tap ang + na pindutan upang idagdag ang iyong unang aplikasyon.",
+  "applicationsFabLabel": "Magdagdag ng aplikasyon",
+  "applicationFormCreateTitle": "Bagong Aplikasyon",
+  "applicationFormEditTitle": "I-edit ang Aplikasyon",
+  "applicationFormStepBasics": "Pangunahing Impormasyon",
+  "applicationFormStepDetails": "Mga Detalye",
+  "applicationFormStepHintBasics": "Hakbang 1 — Pangunahing Impormasyon",
+  "applicationFormStepHintDetails": "Hakbang 2 — Mga Detalye",
+  "applicationFormCompanyName": "Pangalan ng kumpanya",
+  "applicationFormCompanyNamePlaceholder": "hal. Google",
+  "applicationFormPositionTitle": "Pamagat ng posisyon",
+  "applicationFormPositionTitlePlaceholder": "hal. Software Engineer",
+  "applicationFormEmploymentType": "Uri ng trabaho",
+  "applicationFormWorkplaceType": "Setup ng trabaho",
+  "applicationFormNone": "Wala",
+  "applicationFormLocation": "Lokasyon",
+  "applicationFormLocationPlaceholder": "Lungsod, Bansa",
+  "applicationFormWebsite": "Website ng kumpanya",
+  "applicationFormWebsitePlaceholder": "https://example.com",
+  "applicationFormSalaryMin": "Pinakamababang sahod",
+  "applicationFormSalaryMax": "Pinakamataas na sahod",
+  "applicationFormCurrency": "Salapi",
+  "applicationFormNotes": "Mga Tala",
+  "applicationFormBack": "Bumalik",
+  "applicationFormCancel": "Kanselahin",
+  "applicationFormNext": "Susunod",
+  "applicationFormSave": "I-save",
+  "applicationFormCreate": "Gawin",
+  "applicationFormErrorCompanyName": "Kinakailangan ang pangalan ng kumpanya.",
+  "applicationFormErrorPositionTitle": "Kinakailangan ang pamagat ng posisyon.",
+  "applicationFormErrorWebsite": "Maglagay ng wastong URL na nagsisimula sa http:// o https://.",
+  "applicationFormErrorSalaryNumber": "Dapat ay buong numero.",
+  "applicationFormErrorSalaryNegative": "Hindi maaaring negatibo ang sahod.",
+  "applicationFormErrorSalaryMaxValue": "Masyadong malaki ang halaga ng sahod.",
+  "applicationFormErrorSalaryRange": "Ang pinakamataas na sahod ay dapat mas malaki o katumbas ng pinakamababang sahod.",
+  "applicationDeleteTitle": "Burahin ang aplikasyon?",
+  "applicationPermanentDeleteTitle": "Permanenteng burahin ang aplikasyon?",
+  "applicationDeleteBody": "Sigurado ka bang gusto mong burahin ang aplikasyon para sa \"{company}\"? Maaari mo itong ibalik mamaya.",
+  "@applicationDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationPermanentDeleteBody": "Permanenteng aalisin nito ang aplikasyon para sa \"{company}\". Hindi na ito maibabalik.",
+  "@applicationPermanentDeleteBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDeleteCancel": "Kanselahin",
+  "applicationDeleteConfirm": "Burahin",
+  "applicationPermanentDeleteConfirm": "Burahin nang tuluyan",
+  "applicationMessageCreated": "Nagawa na ang aplikasyon.",
+  "applicationMessageCreateFailed": "Hindi nagawa ang aplikasyon.",
+  "applicationMessageUpdated": "Na-update na ang aplikasyon.",
+  "applicationMessageUpdateFailed": "Hindi na-update ang aplikasyon.",
+  "applicationMessageDeleted": "Nabura na ang aplikasyon.",
+  "applicationMessageDeleteFailed": "Hindi nabura ang aplikasyon.",
+  "applicationMessageRestored": "Naibalik na ang aplikasyon.",
+  "applicationMessageRestoreFailed": "Hindi naibalik ang aplikasyon.",
+  "applicationMessagePermanentDeleted": "Permanenteng nabura ang aplikasyon.",
+  "applicationMessagePermanentDeleteFailed": "Hindi permanenteng nabura ang aplikasyon.",
+  "applicationErrorNetwork": "Offline ka o hindi maabot ang server. Suriin ang iyong koneksyon at subukan muli.",
+  "applicationErrorRateLimit": "Masyadong maraming kahilingan. Maghintay sandali at subukan muli.",
+  "applicationErrorUnauthorized": "Nag-expire na ang iyong sesyon. Mag-sign in muli.",
+  "applicationErrorValidation": "Pakisuri ang mga nakamarkang field at subukan muli.",
+  "applicationErrorUnexpected": "May nangyaring mali. Pakisubukan muli.",
+  "applicationDetailTitle": "Mga detalye ng aplikasyon",
+  "applicationDetailBack": "Bumalik sa mga aplikasyon",
+  "applicationDetailLoading": "Nilo-load ang aplikasyon",
+  "applicationDetailLoadError": "Hindi ma-load ang aplikasyon.",
+  "applicationDetailLoadErrorHint": "Suriin ang iyong koneksyon at subukan muli.",
+  "applicationDetailRetry": "Subukan muli",
+  "applicationDetailDeletedBanner": "Nabura ang aplikasyong ito. Ibalik ito upang patuloy na masubaybayan.",
+  "applicationDetailApplied": "Nag-apply",
+  "applicationDetailCreated": "Nagawa",
+  "applicationDetailLocation": "Lokasyon",
+  "applicationDetailWebsite": "Website",
+  "applicationDetailWebsiteOpenError": "Hindi mabuksan ang link ng website.",
+  "applicationDetailSalary": "Sahod",
+  "applicationDetailSalaryRange": "{currency} {min} – {max}",
+  "@applicationDetailSalaryRange": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryFrom": "{currency} {min}+",
+  "@applicationDetailSalaryFrom": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailSalaryUpTo": "{currency} hanggang {max}",
+  "@applicationDetailSalaryUpTo": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationDetailNotes": "Mga Tala",
+  "applicationDetailEdit": "I-edit ang aplikasyon",
+  "applicationDetailDelete": "Burahin ang aplikasyon",
+  "applicationDetailRestore": "Ibalik ang aplikasyon",
+  "applicationDetailPermanentDelete": "Burahin nang tuluyan",
+  "applicationDetailChangeStatus": "Palitan ang katayuan",
+  "applicationMessageStatusUpdated": "Na-update na ang katayuan.",
+  "applicationMessageStatusUpdateFailed": "Hindi na-update ang katayuan.",
+  "applicationMessageInterviewCreated": "Naidagdag na ang panayam.",
+  "applicationMessageInterviewCreateFailed": "Hindi naidagdag ang panayam.",
+  "applicationMessageInterviewUpdated": "Na-update na ang panayam.",
+  "applicationMessageInterviewUpdateFailed": "Hindi na-update ang panayam.",
+  "applicationMessageInterviewDeleted": "Naalis na ang panayam.",
+  "applicationMessageInterviewDeleteFailed": "Hindi nabura ang panayam.",
+  "interviewsTitle": "Mga Panayam",
+  "interviewsAdd": "Magdagdag",
+  "interviewsAddInterview": "Magdagdag ng panayam",
+  "interviewsCardCaption": "Panayam",
+  "interviewsLoading": "Nilo-load ang mga panayam",
+  "interviewsLoadError": "Hindi ma-load ang mga panayam.",
+  "interviewsEmpty": "Wala pang mga panayam",
+  "interviewsEdit": "I-edit ang panayam",
+  "interviewsEditLabel": "I-edit ang {type} na panayam",
+  "@interviewsEditLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsDelete": "Burahin ang panayam",
+  "interviewsDeleteLabel": "Burahin ang {type} na panayam",
+  "@interviewsDeleteLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewsScheduledAt": "{date} ({timezone})",
+  "@interviewsScheduledAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "timezone": {
+        "type": "String"
+      }
+    }
+  },
+  "interviewTypeScreening": "Screening",
+  "interviewTypePhone": "Telepono",
+  "interviewTypeTechnical": "Teknikal",
+  "interviewTypeFinal": "Huling round",
+  "interviewTypeHr": "HR",
+  "interviewTypeOther": "Iba pa",
+  "interviewFormCreateTitle": "Magdagdag ng Panayam",
+  "interviewFormEditTitle": "I-edit ang Panayam",
+  "interviewFormType": "Uri ng panayam",
+  "interviewFormScheduledDate": "Petsa",
+  "interviewFormScheduledTime": "Oras",
+  "interviewFormSelectDate": "Pumili ng petsa",
+  "interviewFormSelectTime": "Pumili ng oras",
+  "interviewFormTimezone": "Timezone",
+  "interviewFormLocation": "Lokasyon",
+  "interviewFormLocationPlaceholder": "hal. Google Meet, Teams, On-site",
+  "interviewFormNotes": "Mga Tala",
+  "interviewFormNotesPlaceholder": "Mga tala sa paghahanda…",
+  "interviewFormScheduledAtRequired": "Kinakailangan ang petsa at oras ng panayam.",
+  "interviewFormCancel": "Kanselahin",
+  "interviewFormCreate": "Magdagdag ng panayam",
+  "interviewFormSave": "I-save ang mga pagbabago",
+  "statusDialogTitle": "Palitan ang katayuan",
+  "statusDialogNewStatus": "Bagong katayuan",
+  "statusDialogChangedOn": "Pinalitan noong",
+  "statusDialogChangedOnRequired": "Kinakailangan ang petsa ng pagpapalit.",
+  "statusDialogCancel": "Kanselahin",
+  "statusDialogSave": "I-save",
+  "statusHistoryTitle": "Kasaysayan ng katayuan",
+  "statusHistoryLoading": "Nilo-load ang kasaysayan ng katayuan",
+  "statusHistoryLoadError": "Hindi ma-load ang kasaysayan ng katayuan.",
+  "statusHistoryEmpty": "Wala pang naitalang pagbabago ng katayuan.",
+  "statusHistoryTransitionSemantics": "Mula {oldStatus} patungong {newStatus} noong {date}",
+  "@statusHistoryTransitionSemantics": {
+    "placeholders": {
+      "oldStatus": {
+        "type": "String"
+      },
+      "newStatus": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardGreetingTitle": "Maligayang pagbabalik!",
+  "dashboardGreetingSubtitle": "Subaybayan at pamahalaan ang iyong mga aplikasyon sa trabaho.",
+  "dashboardSummaryAriaLabel": "Buod ng aplikasyon",
+  "dashboardSummaryApplications": "Mga Aplikasyon",
+  "dashboardSummaryInProgress": "Kasalukuyang Pinoproseso",
+  "dashboardSummaryLoading": "naglo-load",
+  "dashboardSummaryUnavailable": "hindi available",
+  "dashboardQuickActionsTitle": "Mga Mabilisang Aksyon",
+  "dashboardQuickActionAddTitle": "Magdagdag ng Aplikasyon",
+  "dashboardQuickActionAddSubtitle": "Magsubaybay ng bagong aplikasyon sa trabaho",
+  "dashboardMessageCreated": "Matagumpay na naidagdag ang aplikasyon.",
+  "dashboardMessageCreateFailed": "Hindi naidagdag ang aplikasyon.",
+  "dashboardUpcomingInterviewSectionLabel": "Paparating na panayam",
+  "dashboardUpcomingInterviewHeading": "Susunod na Panayam",
+  "dashboardUpcomingInterviewPositionAtCompany": "{position} @ {company}",
+  "@dashboardUpcomingInterviewPositionAtCompany": {
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewTypeAndTime": "{type} · {time}",
+  "@dashboardUpcomingInterviewTypeAndTime": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboardUpcomingInterviewAriaLabel": "Susunod na panayam: {type} sa {company}",
+  "@dashboardUpcomingInterviewAriaLabel": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarTitle": "Kalendaryo",
+  "calendarLoading": "Naglo-load…",
+  "calendarUnknown": "Hindi alam",
+  "calendarToday": "Ngayon",
+  "calendarPreviousMonth": "Nakaraang buwan",
+  "calendarNextMonth": "Susunod na buwan",
+  "calendarEventApplied": "Naipasa",
+  "calendarEventInterview": "Panayam",
+  "calendarEventTitle": "{kind} · {company}",
+  "@calendarEventTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreEvents": "+{count} pa",
+  "@calendarMoreEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDialogEmpty": "Walang mga kaganapan sa araw na ito.",
+  "calendarDialogInterviewPrimary": "{type} na Panayam",
+  "@calendarDialogInterviewPrimary": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogCompanyPosition": "{company} — {position}",
+  "@calendarDialogCompanyPosition": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogClose": "Isara",
+  "calendarLoadError": "Hindi mai-load ang mga kaganapan sa kalendaryo.",
+  "calendarDayNoEvents": "walang kaganapan",
+  "calendarDayEventCount": "{count, plural, =1{1 kaganapan} other{{count} kaganapan}}",
+  "@calendarDayEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDaySemantics": "{date}, {eventSummary}",
+  "@calendarDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayTodaySemantics": "{date}, Ngayon, {eventSummary}",
+  "@calendarDayTodaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerOpenTooltip": "Mga setting ng API server",
+  "apiServerActiveChip": "Server: {url}",
+  "@apiServerActiveChip": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerActiveSemantics": "Aktibong custom na API server: {url}. I-tap upang baguhin.",
+  "@apiServerActiveSemantics": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerDialogTitle": "API Server",
+  "apiServerDialogDescription": "Piliin ang API server kung saan kokonekta ang app na ito. Mananatiling naka-save ang setting hanggang baguhin o i-reset mo ito.",
+  "apiServerCurrentDefault": "Kasalukuyang ginagamit: Default na server",
+  "apiServerCurrentCustom": "Kasalukuyang ginagamit: {url}",
+  "@apiServerCurrentCustom": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerUrlLabel": "URL ng API server",
+  "apiServerUrlPlaceholder": "https://api.example.com",
+  "apiServerUrlHelper": "Gumamit ng HTTPS para sa mga remote na server. Pinapayagan ang HTTP para sa mga lokal na address (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerClearUrlTooltip": "Burahin ang URL",
+  "apiServerTestConnection": "Subukan ang koneksyon",
+  "apiServerTestingConnection": "Sinusubukan…",
+  "apiServerResetToDefault": "I-reset sa default",
+  "apiServerCancel": "Kanselahin",
+  "apiServerSave": "I-save",
+  "apiServerErrorEmpty": "Maglagay ng URL ng API server, o piliin ang I-reset sa default.",
+  "apiServerErrorTooLong": "Ang URL ng API server ay dapat 512 character o mas kaunti.",
+  "apiServerErrorInvalidUrl": "Maglagay ng wastong URL (halimbawa, https://api.example.com).",
+  "apiServerErrorInvalidProtocol": "Mga https:// o lokal na http:// URL lamang ang sinusuportahan.",
+  "apiServerErrorInsecureHttp": "Dapat gumamit ng HTTPS ang mga remote na API server. Pinapayagan lamang ang HTTP para sa mga lokal na address (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerErrorCredentialsNotAllowed": "Huwag magsama ng username o password sa URL ng server.",
+  "apiServerErrorQueryOrFragmentNotAllowed": "Alisin ang mga query parameter at fragment sa URL ng server.",
+  "apiServerErrorPathNotAllowed": "Ilagay lamang ang origin ng server (halimbawa, https://api.example.com), nang walang endpoint path.",
+  "apiServerConnectionSuccess": "Nakakonekta sa {url}.",
+  "@apiServerConnectionSuccess": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerConnectionUnreachable": "Hindi maabot ang server na ito. Suriin ang URL at koneksyon sa network.",
+  "apiServerConnectionTimeout": "Nag-time out ang koneksyon. Tiyaking tumatakbo at naaabot ang server.",
+  "apiServerConnectionInvalidResponse": "Sumagot ang server, ngunit hindi ito mukhang wastong Job App Tracker API.",
+  "settingsApiServerUrl": "URL ng API Server",
+  "settingsCurrency": "Salapi",
+  "settingsSelectCurrency": "Pumili ng Salapi",
+  "settingsCurrencyUpdated": "Na-update ang salapi.",
+  "settingsCurrencyUpdateFailed": "Hindi na-update ang salapi.",
+  "settingsCurrencyLoadFailed": "Hindi na-load ang salapi. I-tap upang subukan muli.",
+  "settingsPickerSearchPlaceholder": "Maghanap…",
+  "settingsPickerSearchAriaLabel": "Maghanap ng mga opsyon",
+  "settingsPickerNoResults": "Walang resulta",
+  "settingsPickerCancel": "Kanselahin",
+  "settingsDangerZoneHeading": "Mapanganib na Bahagi",
+  "settingsDangerZoneDeleteAllData": "Burahin ang Lahat ng Data",
+  "settingsDangerZoneDeleteAllDataDescription": "Permanenteng buburahin ang iyong account, mga aplikasyon, at lahat ng kaugnay na data.",
+  "settingsDangerZoneDeleteConfirmTitle": "Burahin ang Lahat ng Data?",
+  "settingsDangerZoneDeleteConfirmBody": "Magpapadala kami ng link ng kumpirmasyon sa iyong email address. Ang pag-click sa link na iyon ay permanenteng magbubura ng iyong account at lahat ng kaugnay na data, kabilang ang mga aplikasyon, panayam, at mga setting.",
+  "settingsDangerZoneDeleteConfirmWarning": "Hindi na maaaring bawiin ang pagkilos na ito.",
+  "settingsDangerZoneTooManyAttempts": "Masyadong maraming pagsubok. Mangyaring maghintay bago subukang muli.",
+  "settingsDangerZoneCancel": "Kanselahin",
+  "settingsDangerZoneSendingConfirmation": "Ipinapadala…",
+  "settingsDangerZoneSendConfirmationEmail": "Magpadala ng Email ng Kumpirmasyon",
+  "settingsDangerZoneVerificationEmailSent": "Suriin ang iyong email upang kumpirmahin ang pagbura ng account.",
+  "settingsDangerZoneDeleteFailed": "Hindi naipadala ang email ng kumpirmasyon para sa pagbura ng account.",
+  "settingsDangerZoneReauthRequired": "Para sa iyong seguridad, pakikumpirma na ikaw ito sa pamamagitan ng pag-sign in muli gamit ang Google. Babalik ka rito upang tapusin ang kahilingan.",
+  "settingsDangerZoneReauthenticate": "I-verify gamit ang Google",
+  "settingsDangerZoneReauthFailed": "Hindi masimulan ang pag-verify gamit ang Google. Pakisubukan muli."
+}

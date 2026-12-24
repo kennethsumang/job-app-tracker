@@ -26,6 +26,40 @@ export interface ApiErrorBody {
 }
 
 /**
+ * Returns credentialed CORS headers matching `apps/api/src/main.ts` when a
+ * mocked request targets a different origin than the web app.
+ */
+export function corsHeaders(route: Route): Record<string, string> {
+  const origin = route.request().headers().origin
+  if (!origin) return {}
+
+  try {
+    if (new URL(route.request().url()).origin === origin) {
+      return {}
+    }
+  } catch {
+    return {}
+  }
+
+  return {
+    'access-control-allow-origin': origin,
+    'access-control-allow-credentials': 'true',
+    'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+    'access-control-allow-headers':
+      'Content-Type, X-Api-Version, Authorization',
+    vary: 'Origin',
+  }
+}
+
+/** Responds to a browser CORS preflight request with 204 and CORS headers. */
+export async function fulfillCorsPreflight(route: Route): Promise<void> {
+  await route.fulfill({
+    status: 204,
+    headers: corsHeaders(route),
+  })
+}
+
+/**
  * Fulfils a request with JSON. `null` is a legitimate body: better-auth returns
  * a literal `null` from `GET /api/auth/get-session` for anonymous visitors.
  */
@@ -37,7 +71,11 @@ export async function fulfillJson(
 ): Promise<void> {
   await route.fulfill({
     status,
-    headers: { 'content-type': 'application/json; charset=utf-8', ...headers },
+    headers: {
+      ...corsHeaders(route),
+      'content-type': 'application/json; charset=utf-8',
+      ...headers,
+    },
     body: JSON.stringify(body),
   })
 }

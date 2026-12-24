@@ -183,7 +183,7 @@ export function InterviewFormDialog({
           />
 
           <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
-            <Button onClick={onClose} disabled={isSubmitting}>
+            <Button variant="outlined" onClick={onClose} disabled={isSubmitting}>
               {t('interviews.form.cancel')}
             </Button>
             <Button

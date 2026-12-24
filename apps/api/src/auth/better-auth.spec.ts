@@ -187,6 +187,22 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
       expect(auth.options.trustedOrigins).toEqual(['https://app.example.com']);
     });
 
+    it('registers bearer without mobile-oauth, one-time-token, or expo plugins', () => {
+      const auth = createAuth({
+        config: makeConfig({ NODE_ENV: 'development' }),
+        db: mockDb,
+        mailer: mockMailer,
+      });
+
+      const pluginIds = (auth.options.plugins ?? []).map((p) => p.id);
+      expect(pluginIds).toContain('bearer');
+      expect(pluginIds).not.toContain('expo');
+      expect(pluginIds).not.toContain('one-time-token');
+      expect(pluginIds).not.toContain('mobile-oauth');
+      expect(auth.options.trustedOrigins).not.toContain('exp://');
+      expect(auth.options.trustedOrigins).not.toContain('exp://**');
+    });
+
     it('HTML-escapes confirmUrl in delete-account.hbs instead of using triple-stache', () => {
       const templatePath = resolve(__dirname, '../mail/templates/delete-account.hbs');
       const template = readFileSync(templatePath, 'utf-8');

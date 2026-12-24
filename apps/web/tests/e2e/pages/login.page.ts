@@ -14,6 +14,13 @@ export class LoginPage {
   readonly googleButton: Locator
   readonly errorBanner: Locator
   readonly accountDeletedBanner: Locator
+  readonly apiServerButton: Locator
+  readonly apiServerDialog: Locator
+  readonly apiServerInput: Locator
+  readonly apiServerTestButton: Locator
+  readonly apiServerResetButton: Locator
+  readonly apiServerSaveButton: Locator
+  readonly apiServerCancelButton: Locator
 
   constructor(page: Page) {
     this.page = page
@@ -29,6 +36,36 @@ export class LoginPage {
     })
     this.errorBanner = page.getByRole('alert')
     this.accountDeletedBanner = page.getByRole('status')
+    this.apiServerButton = page.getByRole('button', {
+      name: 'API server settings',
+    })
+    this.apiServerDialog = page.getByRole('dialog', { name: 'API Server' })
+    this.apiServerInput = this.apiServerDialog.getByLabel('API server URL')
+    this.apiServerTestButton = this.apiServerDialog.getByRole('button', {
+      name: /Test connection|Testing…/,
+    })
+    this.apiServerResetButton = this.apiServerDialog.getByRole('button', {
+      name: 'Reset to default',
+    })
+    this.apiServerSaveButton = this.apiServerDialog.getByRole('button', {
+      name: 'Save',
+    })
+    this.apiServerCancelButton = this.apiServerDialog.getByRole('button', {
+      name: 'Cancel',
+    })
+  }
+
+  /** Opens the API Server settings modal from the login screen. */
+  async openApiServerDialog(): Promise<void> {
+    await this.apiServerButton.click()
+    await expect(this.apiServerDialog).toBeVisible()
+  }
+
+  /** Returns the active custom API server indicator chip for `url`. */
+  activeServerChip(url: string): Locator {
+    return this.page.getByRole('button', {
+      name: `Active custom API server: ${url}. Activate to change.`,
+    })
   }
 
   /** Navigates to the login route and waits for the screen to be interactive. */
