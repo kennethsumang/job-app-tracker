@@ -427,5 +427,85 @@
         "type": "String"
       }
     }
+  },
+  "calendarTitle": "カレンダー",
+  "calendarLoading": "読み込み中…",
+  "calendarUnknown": "不明",
+  "calendarToday": "今日",
+  "calendarPreviousMonth": "前の月",
+  "calendarNextMonth": "次の月",
+  "calendarEventApplied": "応募済み",
+  "calendarEventInterview": "面接",
+  "calendarEventTitle": "{kind} · {company}",
+  "@calendarEventTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreEvents": "+{count}件",
+  "@calendarMoreEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDialogEmpty": "この日の予定はありません。",
+  "calendarDialogInterviewPrimary": "{type}面接",
+  "@calendarDialogInterviewPrimary": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogCompanyPosition": "{company} — {position}",
+  "@calendarDialogCompanyPosition": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogClose": "閉じる",
+  "calendarLoadError": "カレンダーの予定を読み込めませんでした。",
+  "calendarDayNoEvents": "予定なし",
+  "calendarDayEventCount": "{count, plural, other{{count}件の予定}}",
+  "@calendarDayEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDaySemantics": "{date}、{eventSummary}",
+  "@calendarDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayTodaySemantics": "{date}、今日、{eventSummary}",
+  "@calendarDayTodaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
   }
 }

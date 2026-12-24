@@ -1511,6 +1511,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next interview: {type} at {company}'**
   String dashboardUpcomingInterviewAriaLabel(String type, String company);
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get calendarLoading;
+
+  /// No description provided for @calendarUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get calendarUnknown;
+
+  /// No description provided for @calendarToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get calendarToday;
+
+  /// No description provided for @calendarPreviousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPreviousMonth;
+
+  /// No description provided for @calendarNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNextMonth;
+
+  /// No description provided for @calendarEventApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied'**
+  String get calendarEventApplied;
+
+  /// No description provided for @calendarEventInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview'**
+  String get calendarEventInterview;
+
+  /// No description provided for @calendarEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {company}'**
+  String calendarEventTitle(String kind, String company);
+
+  /// No description provided for @calendarMoreEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String calendarMoreEvents(int count);
+
+  /// No description provided for @calendarDialogEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No events on this day.'**
+  String get calendarDialogEmpty;
+
+  /// No description provided for @calendarDialogInterviewPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} Interview'**
+  String calendarDialogInterviewPrimary(String type);
+
+  /// No description provided for @calendarDialogCompanyPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} — {position}'**
+  String calendarDialogCompanyPosition(String company, String position);
+
+  /// No description provided for @calendarDialogClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get calendarDialogClose;
+
+  /// No description provided for @calendarLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load calendar events.'**
+  String get calendarLoadError;
+
+  /// No description provided for @calendarDayNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'no events'**
+  String get calendarDayNoEvents;
+
+  /// No description provided for @calendarDayEventCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 event} other{{count} events}}'**
+  String calendarDayEventCount(int count);
+
+  /// No description provided for @calendarDaySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, {eventSummary}'**
+  String calendarDaySemantics(String date, String eventSummary);
+
+  /// No description provided for @calendarDayTodaySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}, Today, {eventSummary}'**
+  String calendarDayTodaySemantics(String date, String eventSummary);
 }
 
 class _AppLocalizationsDelegate

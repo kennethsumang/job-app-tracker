@@ -1,13 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mobile/core/l10n/l10n_extension.dart';
 import 'package:mobile/core/widgets/app_shell_screen.dart';
 import 'package:mobile/features/applications/data/models/job_application.dart';
 import 'package:mobile/features/applications/presentation/screens/application_detail_screen.dart';
 import 'package:mobile/features/applications/presentation/screens/applications_screen.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/auth/presentation/screens/sign_in_screen.dart';
+import 'package:mobile/features/calendar/presentation/screens/calendar_screen.dart';
 import 'package:mobile/features/dashboard/presentation/screens/dashboard_screen.dart';
 
 /// Named route paths shared across the app.
@@ -106,10 +106,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.calendar,
-                builder: (context, state) => FeaturePlaceholderTab(
-                  icon: Icons.calendar_today_outlined,
-                  title: context.l10n.navCalendar,
-                ),
+                builder: (context, state) => const CalendarScreen(),
               ),
             ],
           ),

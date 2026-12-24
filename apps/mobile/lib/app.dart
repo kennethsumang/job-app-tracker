@@ -9,6 +9,7 @@ import 'package:mobile/core/storage/preferences_provider.dart';
 import 'package:mobile/core/theme/app_theme.dart';
 import 'package:mobile/core/utils/timezone_utils.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
+import 'package:mobile/features/calendar/application/calendar_notifier.dart';
 import 'package:mobile/features/dashboard/application/dashboard_notifier.dart';
 
 /// Root application widget wiring `GoRouter`, Material 3 themes, localization,
@@ -41,6 +42,7 @@ class _JobAppTrackerAppState extends ConsumerState<JobAppTrackerApp> {
     unawaited(ref.read(deviceTimezoneNotifierProvider.notifier).refresh());
     if (ref.read(authNotifierProvider) is AuthAuthenticated) {
       unawaited(ref.read(dashboardProvider.notifier).revalidateIfStale());
+      unawaited(ref.read(calendarProvider.notifier).revalidateIfStale());
     }
   }
 

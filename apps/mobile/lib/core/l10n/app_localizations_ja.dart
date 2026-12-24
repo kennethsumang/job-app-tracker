@@ -766,4 +766,80 @@ class AppLocalizationsJa extends AppLocalizations {
   String dashboardUpcomingInterviewAriaLabel(String type, String company) {
     return '次の面接: $company の$type';
   }
+
+  @override
+  String get calendarTitle => 'カレンダー';
+
+  @override
+  String get calendarLoading => '読み込み中…';
+
+  @override
+  String get calendarUnknown => '不明';
+
+  @override
+  String get calendarToday => '今日';
+
+  @override
+  String get calendarPreviousMonth => '前の月';
+
+  @override
+  String get calendarNextMonth => '次の月';
+
+  @override
+  String get calendarEventApplied => '応募済み';
+
+  @override
+  String get calendarEventInterview => '面接';
+
+  @override
+  String calendarEventTitle(String kind, String company) {
+    return '$kind · $company';
+  }
+
+  @override
+  String calendarMoreEvents(int count) {
+    return '+$count件';
+  }
+
+  @override
+  String get calendarDialogEmpty => 'この日の予定はありません。';
+
+  @override
+  String calendarDialogInterviewPrimary(String type) {
+    return '$type面接';
+  }
+
+  @override
+  String calendarDialogCompanyPosition(String company, String position) {
+    return '$company — $position';
+  }
+
+  @override
+  String get calendarDialogClose => '閉じる';
+
+  @override
+  String get calendarLoadError => 'カレンダーの予定を読み込めませんでした。';
+
+  @override
+  String get calendarDayNoEvents => '予定なし';
+
+  @override
+  String calendarDayEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の予定',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarDaySemantics(String date, String eventSummary) {
+    return '$date、$eventSummary';
+  }
+
+  @override
+  String calendarDayTodaySemantics(String date, String eventSummary) {
+    return '$date、今日、$eventSummary';
+  }
 }

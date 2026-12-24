@@ -279,4 +279,68 @@ void main() {
       expect(changelogs.first.newStatus, ApplicationStatus.applied);
     });
   });
+
+  group('ApplicationsRepository.listApplicationsAppliedInRange', () {
+    test(
+      'sends naive wall-clock bounds with normalized timezone and auto-paginates',
+      () async {
+        final capturedQueries = <Map<String, dynamic>>[];
+
+        when(
+          () => dio.get<dynamic>(
+            '/api/applications',
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer((invocation) async {
+          final query =
+              invocation.namedArguments[#queryParameters]
+                  as Map<String, dynamic>;
+          capturedQueries.add(Map<String, dynamic>.from(query));
+          final page = query['page'] as int;
+          if (page == 1) {
+            return Response<dynamic>(
+              requestOptions: RequestOptions(path: '/api/applications'),
+              statusCode: 200,
+              data: {
+                'data': [
+                  {...sampleAppJson, 'id': 'app-1'},
+                  {...sampleAppJson, 'id': 'app-2'},
+                ],
+                'count': 3,
+              },
+            );
+          }
+          return Response<dynamic>(
+            requestOptions: RequestOptions(path: '/api/applications'),
+            statusCode: 200,
+            data: {
+              'data': [
+                {...sampleAppJson, 'id': 'app-3'},
+              ],
+              'count': 3,
+            },
+          );
+        });
+
+        final results = await repository.listApplicationsAppliedInRange(
+          appliedFromWallClock: '2026-11-29T00:00:00.000',
+          appliedToWallClock: '2027-01-09T23:59:59.999',
+          timezone: 'US/Eastern',
+          pageSize: 2,
+        );
+
+        expect(results.map((a) => a.id).toList(), ['app-1', 'app-2', 'app-3']);
+        expect(capturedQueries, hasLength(2));
+        expect(capturedQueries.first, {
+          'page': 1,
+          'limit': 2,
+          'appliedFrom': '2026-11-29T00:00:00.000',
+          'appliedTo': '2027-01-09T23:59:59.999',
+          'timezone': 'America/New_York',
+        });
+        expect(capturedQueries.last['page'], 2);
+      },
+    );
+  });
 }

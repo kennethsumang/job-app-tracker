@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/l10n/l10n_extension.dart';
 import 'package:mobile/core/widgets/language_dropdown.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
+import 'package:mobile/features/calendar/application/calendar_notifier.dart';
 import 'package:mobile/features/dashboard/application/dashboard_notifier.dart';
 
 /// Authenticated 4-tab application shell mirroring mobile
@@ -39,6 +40,8 @@ class AppShellScreen extends ConsumerWidget {
         onDestinationSelected: (index) {
           if (index == 0) {
             unawaited(ref.read(dashboardProvider.notifier).revalidateIfStale());
+          } else if (index == 2) {
+            unawaited(ref.read(calendarProvider.notifier).revalidateIfStale());
           }
           navigationShell.goBranch(
             index,
@@ -67,63 +70,6 @@ class AppShellScreen extends ConsumerWidget {
             label: l10n.navSettings,
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Lightweight placeholder tab for Dashboard / Applications / Calendar until
-/// their dedicated feature phases are implemented.
-class FeaturePlaceholderTab extends ConsumerWidget {
-  const FeaturePlaceholderTab({
-    super.key,
-    required this.icon,
-    required this.title,
-  });
-
-  final IconData icon;
-  final String title;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final authState = ref.watch(authNotifierProvider);
-    final user = authState is AuthAuthenticated ? authState.user : null;
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 48, color: theme.colorScheme.primary),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              l10n.comingSoonPlaceholder,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            if (user != null) ...[
-              const SizedBox(height: 16),
-              Text(
-                l10n.signedInAs(user.email),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ],
-        ),
       ),
     );
   }

@@ -817,4 +817,82 @@ class AppLocalizationsFil extends AppLocalizations {
   String dashboardUpcomingInterviewAriaLabel(String type, String company) {
     return 'Susunod na panayam: $type sa $company';
   }
+
+  @override
+  String get calendarTitle => 'Kalendaryo';
+
+  @override
+  String get calendarLoading => 'Naglo-load…';
+
+  @override
+  String get calendarUnknown => 'Hindi alam';
+
+  @override
+  String get calendarToday => 'Ngayon';
+
+  @override
+  String get calendarPreviousMonth => 'Nakaraang buwan';
+
+  @override
+  String get calendarNextMonth => 'Susunod na buwan';
+
+  @override
+  String get calendarEventApplied => 'Naipasa';
+
+  @override
+  String get calendarEventInterview => 'Panayam';
+
+  @override
+  String calendarEventTitle(String kind, String company) {
+    return '$kind · $company';
+  }
+
+  @override
+  String calendarMoreEvents(int count) {
+    return '+$count pa';
+  }
+
+  @override
+  String get calendarDialogEmpty => 'Walang mga kaganapan sa araw na ito.';
+
+  @override
+  String calendarDialogInterviewPrimary(String type) {
+    return '$type na Panayam';
+  }
+
+  @override
+  String calendarDialogCompanyPosition(String company, String position) {
+    return '$company — $position';
+  }
+
+  @override
+  String get calendarDialogClose => 'Isara';
+
+  @override
+  String get calendarLoadError =>
+      'Hindi mai-load ang mga kaganapan sa kalendaryo.';
+
+  @override
+  String get calendarDayNoEvents => 'walang kaganapan';
+
+  @override
+  String calendarDayEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kaganapan',
+      one: '1 kaganapan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarDaySemantics(String date, String eventSummary) {
+    return '$date, $eventSummary';
+  }
+
+  @override
+  String calendarDayTodaySemantics(String date, String eventSummary) {
+    return '$date, Ngayon, $eventSummary';
+  }
 }

@@ -427,5 +427,85 @@
         "type": "String"
       }
     }
+  },
+  "calendarTitle": "Calendario",
+  "calendarLoading": "Cargando…",
+  "calendarUnknown": "Desconocido",
+  "calendarToday": "Hoy",
+  "calendarPreviousMonth": "Mes anterior",
+  "calendarNextMonth": "Mes siguiente",
+  "calendarEventApplied": "Enviada",
+  "calendarEventInterview": "Entrevista",
+  "calendarEventTitle": "{kind} · {company}",
+  "@calendarEventTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreEvents": "+{count} más",
+  "@calendarMoreEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDialogEmpty": "No hay eventos este día.",
+  "calendarDialogInterviewPrimary": "Entrevista de {type}",
+  "@calendarDialogInterviewPrimary": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogCompanyPosition": "{company} — {position}",
+  "@calendarDialogCompanyPosition": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogClose": "Cerrar",
+  "calendarLoadError": "No se pudieron cargar los eventos del calendario.",
+  "calendarDayNoEvents": "sin eventos",
+  "calendarDayEventCount": "{count, plural, =1{1 evento} other{{count} eventos}}",
+  "@calendarDayEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDaySemantics": "{date}, {eventSummary}",
+  "@calendarDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayTodaySemantics": "{date}, Hoy, {eventSummary}",
+  "@calendarDayTodaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
   }
 }

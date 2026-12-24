@@ -427,5 +427,85 @@
         "type": "String"
       }
     }
+  },
+  "calendarTitle": "Kalendaryo",
+  "calendarLoading": "Naglo-load…",
+  "calendarUnknown": "Hindi alam",
+  "calendarToday": "Ngayon",
+  "calendarPreviousMonth": "Nakaraang buwan",
+  "calendarNextMonth": "Susunod na buwan",
+  "calendarEventApplied": "Naipasa",
+  "calendarEventInterview": "Panayam",
+  "calendarEventTitle": "{kind} · {company}",
+  "@calendarEventTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreEvents": "+{count} pa",
+  "@calendarMoreEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDialogEmpty": "Walang mga kaganapan sa araw na ito.",
+  "calendarDialogInterviewPrimary": "{type} na Panayam",
+  "@calendarDialogInterviewPrimary": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogCompanyPosition": "{company} — {position}",
+  "@calendarDialogCompanyPosition": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogClose": "Isara",
+  "calendarLoadError": "Hindi mai-load ang mga kaganapan sa kalendaryo.",
+  "calendarDayNoEvents": "walang kaganapan",
+  "calendarDayEventCount": "{count, plural, =1{1 kaganapan} other{{count} kaganapan}}",
+  "@calendarDayEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDaySemantics": "{date}, {eventSummary}",
+  "@calendarDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayTodaySemantics": "{date}, Ngayon, {eventSummary}",
+  "@calendarDayTodaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -249,5 +249,55 @@ void main() {
         throwsA(isA<UnexpectedApiException>()),
       );
     });
+
+    test(
+      'listInterviewsInRange sends explicit UTC ISO timestamps and normalized timezone',
+      () async {
+        when(
+          () => mockDio.get<dynamic>(
+            '/api/interviews',
+            queryParameters: any(named: 'queryParameters'),
+            cancelToken: any(named: 'cancelToken'),
+          ),
+        ).thenAnswer(
+          (_) async => Response<dynamic>(
+            requestOptions: RequestOptions(path: '/api/interviews'),
+            data: [_sampleInterviewJson()],
+            statusCode: 200,
+          ),
+        );
+
+        final result = await repo.listInterviewsInRange(
+          fromUtc: DateTime.utc(2026, 11, 28, 16, 0),
+          toUtc: DateTime.utc(2027, 1, 9, 15, 59, 59, 999),
+          timezone: 'Asia/Calcutta',
+        );
+
+        expect(result, hasLength(1));
+        final captured =
+            verify(
+                  () => mockDio.get<dynamic>(
+                    '/api/interviews',
+                    queryParameters: captureAny(named: 'queryParameters'),
+                    cancelToken: any(named: 'cancelToken'),
+                  ),
+                ).captured.single
+                as Map<String, dynamic>;
+        expect(captured['from'], '2026-11-28T16:00:00.000Z');
+        expect(captured['to'], '2027-01-09T15:59:59.999Z');
+        expect(captured['timezone'], 'Asia/Kolkata');
+      },
+    );
+
+    test('listInterviewsInRange rejects toUtc before fromUtc', () async {
+      await expectLater(
+        repo.listInterviewsInRange(
+          fromUtc: DateTime.utc(2026, 12, 2),
+          toUtc: DateTime.utc(2026, 12, 1),
+          timezone: 'UTC',
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
   });
 }

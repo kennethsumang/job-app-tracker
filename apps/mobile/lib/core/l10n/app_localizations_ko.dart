@@ -766,4 +766,80 @@ class AppLocalizationsKo extends AppLocalizations {
   String dashboardUpcomingInterviewAriaLabel(String type, String company) {
     return '다음 면접: $company $type';
   }
+
+  @override
+  String get calendarTitle => '캘린더';
+
+  @override
+  String get calendarLoading => '불러오는 중…';
+
+  @override
+  String get calendarUnknown => '알 수 없음';
+
+  @override
+  String get calendarToday => '오늘';
+
+  @override
+  String get calendarPreviousMonth => '이전 달';
+
+  @override
+  String get calendarNextMonth => '다음 달';
+
+  @override
+  String get calendarEventApplied => '지원 완료';
+
+  @override
+  String get calendarEventInterview => '면접';
+
+  @override
+  String calendarEventTitle(String kind, String company) {
+    return '$kind · $company';
+  }
+
+  @override
+  String calendarMoreEvents(int count) {
+    return '+$count개 더보기';
+  }
+
+  @override
+  String get calendarDialogEmpty => '이 날에는 일정이 없습니다.';
+
+  @override
+  String calendarDialogInterviewPrimary(String type) {
+    return '$type 면접';
+  }
+
+  @override
+  String calendarDialogCompanyPosition(String company, String position) {
+    return '$company — $position';
+  }
+
+  @override
+  String get calendarDialogClose => '닫기';
+
+  @override
+  String get calendarLoadError => '캘린더 일정을 불러오지 못했습니다.';
+
+  @override
+  String get calendarDayNoEvents => '일정 없음';
+
+  @override
+  String calendarDayEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '일정 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarDaySemantics(String date, String eventSummary) {
+    return '$date, $eventSummary';
+  }
+
+  @override
+  String calendarDayTodaySemantics(String date, String eventSummary) {
+    return '$date, 오늘, $eventSummary';
+  }
 }

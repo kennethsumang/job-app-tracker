@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/core/theme/calendar_colors.dart';
 import 'package:mobile/core/theme/dashboard_colors.dart';
 import 'package:mobile/core/theme/status_colors.dart';
 
@@ -63,6 +64,9 @@ abstract final class AppTheme {
         brightness == Brightness.dark
             ? AppDashboardColors.dark
             : AppDashboardColors.light,
+        brightness == Brightness.dark
+            ? AppCalendarColors.dark
+            : AppCalendarColors.light,
       ],
     );
   }

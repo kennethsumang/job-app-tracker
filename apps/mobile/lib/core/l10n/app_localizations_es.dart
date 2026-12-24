@@ -814,4 +814,82 @@ class AppLocalizationsEs extends AppLocalizations {
   String dashboardUpcomingInterviewAriaLabel(String type, String company) {
     return 'Próxima entrevista: $type en $company';
   }
+
+  @override
+  String get calendarTitle => 'Calendario';
+
+  @override
+  String get calendarLoading => 'Cargando…';
+
+  @override
+  String get calendarUnknown => 'Desconocido';
+
+  @override
+  String get calendarToday => 'Hoy';
+
+  @override
+  String get calendarPreviousMonth => 'Mes anterior';
+
+  @override
+  String get calendarNextMonth => 'Mes siguiente';
+
+  @override
+  String get calendarEventApplied => 'Enviada';
+
+  @override
+  String get calendarEventInterview => 'Entrevista';
+
+  @override
+  String calendarEventTitle(String kind, String company) {
+    return '$kind · $company';
+  }
+
+  @override
+  String calendarMoreEvents(int count) {
+    return '+$count más';
+  }
+
+  @override
+  String get calendarDialogEmpty => 'No hay eventos este día.';
+
+  @override
+  String calendarDialogInterviewPrimary(String type) {
+    return 'Entrevista de $type';
+  }
+
+  @override
+  String calendarDialogCompanyPosition(String company, String position) {
+    return '$company — $position';
+  }
+
+  @override
+  String get calendarDialogClose => 'Cerrar';
+
+  @override
+  String get calendarLoadError =>
+      'No se pudieron cargar los eventos del calendario.';
+
+  @override
+  String get calendarDayNoEvents => 'sin eventos';
+
+  @override
+  String calendarDayEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count eventos',
+      one: '1 evento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarDaySemantics(String date, String eventSummary) {
+    return '$date, $eventSummary';
+  }
+
+  @override
+  String calendarDayTodaySemantics(String date, String eventSummary) {
+    return '$date, Hoy, $eventSummary';
+  }
 }

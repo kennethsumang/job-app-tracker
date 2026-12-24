@@ -801,4 +801,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String dashboardUpcomingInterviewAriaLabel(String type, String company) {
     return 'Next interview: $type at $company';
   }
+
+  @override
+  String get calendarTitle => 'Calendar';
+
+  @override
+  String get calendarLoading => 'Loading…';
+
+  @override
+  String get calendarUnknown => 'Unknown';
+
+  @override
+  String get calendarToday => 'Today';
+
+  @override
+  String get calendarPreviousMonth => 'Previous month';
+
+  @override
+  String get calendarNextMonth => 'Next month';
+
+  @override
+  String get calendarEventApplied => 'Applied';
+
+  @override
+  String get calendarEventInterview => 'Interview';
+
+  @override
+  String calendarEventTitle(String kind, String company) {
+    return '$kind · $company';
+  }
+
+  @override
+  String calendarMoreEvents(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get calendarDialogEmpty => 'No events on this day.';
+
+  @override
+  String calendarDialogInterviewPrimary(String type) {
+    return '$type Interview';
+  }
+
+  @override
+  String calendarDialogCompanyPosition(String company, String position) {
+    return '$company — $position';
+  }
+
+  @override
+  String get calendarDialogClose => 'Close';
+
+  @override
+  String get calendarLoadError => 'Couldn\'t load calendar events.';
+
+  @override
+  String get calendarDayNoEvents => 'no events';
+
+  @override
+  String calendarDayEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String calendarDaySemantics(String date, String eventSummary) {
+    return '$date, $eventSummary';
+  }
+
+  @override
+  String calendarDayTodaySemantics(String date, String eventSummary) {
+    return '$date, Today, $eventSummary';
+  }
 }

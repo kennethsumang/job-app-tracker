@@ -11,9 +11,61 @@ class InterviewsRepository {
   InterviewsRepository(this._dio);
 
   static const _applicationsPath = '/api/applications';
+  static const _interviewsPath = '/api/interviews';
   static const _upcomingPath = '/api/interviews/upcoming';
 
   final Dio _dio;
+
+  /// Lists the authenticated user's interviews whose `scheduledAt` falls
+  /// within `[fromUtc, toUtc]` (inclusive), ordered by `scheduledAt` ascending.
+  ///
+  /// Serializes [fromUtc] and [toUtc] as explicit UTC ISO-8601 (`...Z`)
+  /// instants so the backend's `fromTimezoneToUtc` parses exact UTC moments
+  /// without host-OS timezone ambiguity, alongside a normalized IANA [timezone].
+  Future<List<JobApplicationInterview>> listInterviewsInRange({
+    required DateTime fromUtc,
+    required DateTime toUtc,
+    required String timezone,
+    CancelToken? cancelToken,
+  }) async {
+    final normalizedFrom = fromUtc.toUtc();
+    final normalizedTo = toUtc.toUtc();
+    if (normalizedTo.isBefore(normalizedFrom)) {
+      throw ArgumentError.value(
+        toUtc,
+        'toUtc',
+        'must not be before fromUtc',
+      );
+    }
+
+    final normalizedTimezone =
+        TimezoneUtils.normalizeIanaTimezone(timezone) ?? 'UTC';
+
+    try {
+      final response = await _dio.get<dynamic>(
+        _interviewsPath,
+        queryParameters: <String, dynamic>{
+          'from': normalizedFrom.toIso8601String(),
+          'to': normalizedTo.toIso8601String(),
+          'timezone': normalizedTimezone,
+        },
+        cancelToken: cancelToken,
+      );
+
+      final data = response.data;
+      if (data is! List) {
+        throw const UnexpectedApiException(
+          'Unexpected response payload from GET $_interviewsPath.',
+        );
+      }
+
+      return data
+          .map((item) => _parseInterview(item, 'GET $_interviewsPath'))
+          .toList(growable: false);
+    } on DioException catch (error) {
+      throw mapDioException(error);
+    }
+  }
 
   /// Lists the nearest [top] upcoming interviews on or after [from]
   /// (serialized in UTC ISO-8601 format with a normalized IANA [timezone]),

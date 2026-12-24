@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/network/dio_provider.dart';
+import 'package:mobile/core/utils/timezone_utils.dart';
 import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/applications/data/models/job_application.dart';
 import 'package:mobile/features/applications/data/models/status_changelog.dart';
@@ -74,6 +75,89 @@ class ApplicationsRepository {
       cancelToken: cancelToken,
     );
     return response.count;
+  }
+
+  /// Fetches all non-deleted job applications whose `APPLIED` status change
+  /// falls within `[appliedFromWallClock, appliedToWallClock]` in [timezone],
+  /// automatically paginating beyond the API's default page size.
+  ///
+  /// [appliedFromWallClock] and [appliedToWallClock] must be naive wall-clock
+  /// ISO-8601 strings (e.g. `2026-12-01T00:00:00.000`) expressed in [timezone],
+  /// matching `JobApplicationsService.toUtcDate`, which strips trailing offsets
+  /// and applies [timezone]'s UTC offset once.
+  Future<List<JobApplication>> listApplicationsAppliedInRange({
+    required String appliedFromWallClock,
+    required String appliedToWallClock,
+    required String timezone,
+    int pageSize = 100,
+    int maxPages = 10,
+    CancelToken? cancelToken,
+  }) async {
+    final trimmedFrom = appliedFromWallClock.trim();
+    final trimmedTo = appliedToWallClock.trim();
+    if (trimmedFrom.isEmpty) {
+      throw ArgumentError.value(
+        appliedFromWallClock,
+        'appliedFromWallClock',
+        'must not be empty',
+      );
+    }
+    if (trimmedTo.isEmpty) {
+      throw ArgumentError.value(
+        appliedToWallClock,
+        'appliedToWallClock',
+        'must not be empty',
+      );
+    }
+    if (pageSize < 1) {
+      throw ArgumentError.value(pageSize, 'pageSize', 'must be at least 1');
+    }
+    if (maxPages < 1) {
+      throw ArgumentError.value(maxPages, 'maxPages', 'must be at least 1');
+    }
+
+    final normalizedTimezone =
+        TimezoneUtils.normalizeIanaTimezone(timezone) ?? 'UTC';
+
+    final collected = <String, JobApplication>{};
+    var page = 1;
+
+    while (page <= maxPages) {
+      try {
+        final response = await _dio.get<dynamic>(
+          _basePath,
+          queryParameters: <String, dynamic>{
+            'page': page,
+            'limit': pageSize,
+            'appliedFrom': trimmedFrom,
+            'appliedTo': trimmedTo,
+            'timezone': normalizedTimezone,
+          },
+          cancelToken: cancelToken,
+        );
+
+        final data = response.data;
+        if (data is! Map<String, dynamic>) {
+          throw const UnexpectedApiException(
+            'Unexpected response payload from GET /api/applications.',
+          );
+        }
+
+        final parsed = PaginatedApplications.fromJson(data);
+        for (final app in parsed.data) {
+          collected[app.id] = app;
+        }
+
+        if (parsed.data.length < pageSize || collected.length >= parsed.count) {
+          break;
+        }
+        page++;
+      } on DioException catch (error) {
+        throw mapDioException(error);
+      }
+    }
+
+    return collected.values.toList(growable: false);
   }
 
   /// Fetches a single job application by [id], including `appliedAt`.

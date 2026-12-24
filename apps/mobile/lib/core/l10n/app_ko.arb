@@ -427,5 +427,85 @@
         "type": "String"
       }
     }
+  },
+  "calendarTitle": "캘린더",
+  "calendarLoading": "불러오는 중…",
+  "calendarUnknown": "알 수 없음",
+  "calendarToday": "오늘",
+  "calendarPreviousMonth": "이전 달",
+  "calendarNextMonth": "다음 달",
+  "calendarEventApplied": "지원 완료",
+  "calendarEventInterview": "면접",
+  "calendarEventTitle": "{kind} · {company}",
+  "@calendarEventTitle": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreEvents": "+{count}개 더보기",
+  "@calendarMoreEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDialogEmpty": "이 날에는 일정이 없습니다.",
+  "calendarDialogInterviewPrimary": "{type} 면접",
+  "@calendarDialogInterviewPrimary": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogCompanyPosition": "{company} — {position}",
+  "@calendarDialogCompanyPosition": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDialogClose": "닫기",
+  "calendarLoadError": "캘린더 일정을 불러오지 못했습니다.",
+  "calendarDayNoEvents": "일정 없음",
+  "calendarDayEventCount": "{count, plural, other{일정 {count}개}}",
+  "@calendarDayEventCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDaySemantics": "{date}, {eventSummary}",
+  "@calendarDaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayTodaySemantics": "{date}, 오늘, {eventSummary}",
+  "@calendarDayTodaySemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "eventSummary": {
+        "type": "String"
+      }
+    }
   }
 }
