@@ -4,6 +4,8 @@ import { ConfigService } from '@nestjs/config';
 import { MailerModule as NestMailerModule } from '@nestjs-modules/mailer';
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/adapters/handlebars.adapter';
 
+const LOCAL_SMTP_HOSTS = new Set(['localhost', '127.0.0.1', '::1', 'mailpit']);
+
 /**
  * Configures the NestJS Mailer package with SMTP transport options sourced
  * entirely from environment variables. The exported module makes `MailerService`
@@ -14,6 +16,7 @@ import { HandlebarsAdapter } from '@nestjs-modules/mailer/adapters/handlebars.ad
     NestMailerModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
+        const host = configService.getOrThrow<string>('MAIL_HOST');
         const port = Number.parseInt(String(configService.getOrThrow<number | string>('MAIL_PORT')), 10);
 
         if (Number.isNaN(port)) {
@@ -22,20 +25,26 @@ import { HandlebarsAdapter } from '@nestjs-modules/mailer/adapters/handlebars.ad
 
         const rawSecure = configService.get<boolean | string>('MAIL_SECURE');
         const secure = rawSecure === true || rawSecure === 'true';
+        const isProduction = configService.get<string>('NODE_ENV') === 'production';
+        const isLocalDevSmtp = !isProduction && LOCAL_SMTP_HOSTS.has(host.toLowerCase());
+        const user = configService.get<string>('MAIL_USER') ?? '';
+        const pass = configService.get<string>('MAIL_PASSWORD') ?? '';
 
         return {
           transport: {
-            host: configService.getOrThrow<string>('MAIL_HOST'),
+            host,
             port,
             secure,
-            ...(secure ? {} : { requireTLS: true }),
-            tls: {
-              minVersion: 'TLSv1.2',
-            },
-            auth: {
-              user: configService.getOrThrow<string>('MAIL_USER'),
-              pass: configService.getOrThrow<string>('MAIL_PASSWORD'),
-            },
+            ...(!secure && !isLocalDevSmtp ? { requireTLS: true } : {}),
+            ...(isLocalDevSmtp && !secure ? {} : { tls: { minVersion: 'TLSv1.2' } }),
+            ...(!isLocalDevSmtp && user
+              ? {
+                  auth: {
+                    user,
+                    pass,
+                  },
+                }
+              : {}),
           },
           defaults: {
             from: configService.getOrThrow<string>('MAIL_FROM'),
