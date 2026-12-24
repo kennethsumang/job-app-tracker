@@ -565,5 +565,14 @@
   "apiServerConnectionUnreachable": "Hindi maabot ang server na ito. Suriin ang URL at koneksyon sa network.",
   "apiServerConnectionTimeout": "Nag-time out ang koneksyon. Tiyaking tumatakbo at naaabot ang server.",
   "apiServerConnectionInvalidResponse": "Sumagot ang server, ngunit hindi ito mukhang wastong Job App Tracker API.",
-  "settingsApiServerUrl": "URL ng API Server"
+  "settingsApiServerUrl": "URL ng API Server",
+  "settingsCurrency": "Salapi",
+  "settingsSelectCurrency": "Pumili ng Salapi",
+  "settingsCurrencyUpdated": "Na-update ang salapi.",
+  "settingsCurrencyUpdateFailed": "Hindi na-update ang salapi.",
+  "settingsCurrencyLoadFailed": "Hindi na-load ang salapi. I-tap upang subukan muli.",
+  "settingsPickerSearchPlaceholder": "Maghanap…",
+  "settingsPickerSearchAriaLabel": "Maghanap ng mga opsyon",
+  "settingsPickerNoResults": "Walang resulta",
+  "settingsPickerCancel": "Kanselahin"
 }

@@ -565,5 +565,14 @@
   "apiServerConnectionUnreachable": "Could not reach this server. Check the URL and network connection.",
   "apiServerConnectionTimeout": "Connection timed out. Check that the server is running and reachable.",
   "apiServerConnectionInvalidResponse": "Server responded, but it does not appear to be a valid Job App Tracker API.",
-  "settingsApiServerUrl": "API Server URL"
+  "settingsApiServerUrl": "API Server URL",
+  "settingsCurrency": "Currency",
+  "settingsSelectCurrency": "Select Currency",
+  "settingsCurrencyUpdated": "Currency updated.",
+  "settingsCurrencyUpdateFailed": "Failed to update currency.",
+  "settingsCurrencyLoadFailed": "Failed to load currency. Tap to retry.",
+  "settingsPickerSearchPlaceholder": "Search…",
+  "settingsPickerSearchAriaLabel": "Search options",
+  "settingsPickerNoResults": "No results",
+  "settingsPickerCancel": "Cancel"
 }

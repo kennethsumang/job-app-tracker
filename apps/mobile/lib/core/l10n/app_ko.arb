@@ -565,5 +565,14 @@
   "apiServerConnectionUnreachable": "이 서버에 연결할 수 없습니다. URL과 네트워크 연결을 확인해 주세요.",
   "apiServerConnectionTimeout": "연결 시간이 초과되었습니다. 서버가 실행 중이고 접근 가능한지 확인해 주세요.",
   "apiServerConnectionInvalidResponse": "서버가 응답했지만 유효한 Job App Tracker API가 아닌 것 같습니다.",
-  "settingsApiServerUrl": "API 서버 URL"
+  "settingsApiServerUrl": "API 서버 URL",
+  "settingsCurrency": "통화",
+  "settingsSelectCurrency": "통화 선택",
+  "settingsCurrencyUpdated": "통화가 업데이트되었습니다.",
+  "settingsCurrencyUpdateFailed": "통화 업데이트에 실패했습니다.",
+  "settingsCurrencyLoadFailed": "통화를 불러오지 못했습니다. 탭하여 다시 시도하세요.",
+  "settingsPickerSearchPlaceholder": "검색…",
+  "settingsPickerSearchAriaLabel": "옵션 검색",
+  "settingsPickerNoResults": "결과 없음",
+  "settingsPickerCancel": "취소"
 }

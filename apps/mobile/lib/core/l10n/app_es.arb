@@ -565,5 +565,14 @@
   "apiServerConnectionUnreachable": "No se pudo conectar con este servidor. Revisa la URL y tu conexión de red.",
   "apiServerConnectionTimeout": "Se agotó el tiempo de conexión. Verifica que el servidor esté activo y accesible.",
   "apiServerConnectionInvalidResponse": "El servidor respondió, pero no parece ser una API válida de Job App Tracker.",
-  "settingsApiServerUrl": "URL del servidor API"
+  "settingsApiServerUrl": "URL del servidor API",
+  "settingsCurrency": "Moneda",
+  "settingsSelectCurrency": "Seleccionar moneda",
+  "settingsCurrencyUpdated": "Moneda actualizada.",
+  "settingsCurrencyUpdateFailed": "No se pudo actualizar la moneda.",
+  "settingsCurrencyLoadFailed": "No se pudo cargar la moneda. Toca para reintentar.",
+  "settingsPickerSearchPlaceholder": "Buscar…",
+  "settingsPickerSearchAriaLabel": "Buscar opciones",
+  "settingsPickerNoResults": "Sin resultados",
+  "settingsPickerCancel": "Cancelar"
 }

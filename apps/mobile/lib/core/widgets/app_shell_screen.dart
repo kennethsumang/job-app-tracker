@@ -9,6 +9,8 @@ import 'package:mobile/core/widgets/language_dropdown.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/calendar/application/calendar_notifier.dart';
 import 'package:mobile/features/dashboard/application/dashboard_notifier.dart';
+import 'package:mobile/features/settings/application/settings_notifier.dart';
+import 'package:mobile/features/settings/presentation/widgets/currency_picker_dialog.dart';
 
 /// Authenticated 4-tab application shell mirroring mobile
 /// `apps/web/src/app/layouts/app/AppLayout.tsx`.
@@ -90,6 +92,48 @@ class _SettingsPlaceholderTabState
     extends ConsumerState<SettingsPlaceholderTab> {
   bool _signingOut = false;
 
+  void _showSnackBar(String message, {bool isError = false}) {
+    if (!mounted) return;
+    final colorScheme = Theme.of(context).colorScheme;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            message,
+            style: isError ? TextStyle(color: colorScheme.onError) : null,
+          ),
+          backgroundColor: isError ? colorScheme.error : null,
+        ),
+      );
+  }
+
+  Future<void> _handleCurrencyTap(SettingsState settingsState) async {
+    if (settingsState.isLoading || settingsState.isUpdating) return;
+    if (settingsState.settings == null && settingsState.loadError != null) {
+      await ref.read(settingsProvider.notifier).loadSettings();
+      return;
+    }
+
+    final currentCurrency = settingsState.settings?.defaultCurrency ?? '';
+    final selected = await CurrencyPickerDialog.show(
+      context,
+      selectedCurrency: currentCurrency,
+    );
+    if (!mounted || selected == null || selected == currentCurrency) return;
+
+    final l10n = context.l10n;
+    final error = await ref
+        .read(settingsProvider.notifier)
+        .updateDefaultCurrency(selected);
+    if (!mounted) return;
+    if (error == null) {
+      _showSnackBar(l10n.settingsCurrencyUpdated);
+    } else {
+      _showSnackBar(l10n.settingsCurrencyUpdateFailed, isError: true);
+    }
+  }
+
   Future<void> _handleSignOut() async {
     if (_signingOut) return;
     setState(() => _signingOut = true);
@@ -110,6 +154,10 @@ class _SettingsPlaceholderTabState
     final authState = ref.watch(authNotifierProvider);
     final user = authState is AuthAuthenticated ? authState.user : null;
     final apiBaseUrl = ref.watch(effectiveApiBaseUrlProvider);
+    final settingsState = ref.watch(settingsProvider);
+    final hasLoadErrorWithoutData =
+        settingsState.settings == null && settingsState.loadError != null;
+    final isBusy = settingsState.isLoading || settingsState.isUpdating;
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -133,6 +181,37 @@ class _SettingsPlaceholderTabState
           child: Padding(
             padding: EdgeInsets.all(16),
             child: LanguageDropdown(),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            enabled: !isBusy,
+            leading: const Icon(Icons.attach_money_rounded),
+            title: Text(l10n.settingsCurrency),
+            subtitle: Text(
+              hasLoadErrorWithoutData
+                  ? l10n.settingsCurrencyLoadFailed
+                  : settingsState.settings?.defaultCurrency ?? '—',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: hasLoadErrorWithoutData
+                    ? colorScheme.error
+                    : colorScheme.onSurfaceVariant,
+              ),
+            ),
+            trailing: isBusy
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Icon(
+                    hasLoadErrorWithoutData
+                        ? Icons.refresh_rounded
+                        : Icons.chevron_right_rounded,
+                  ),
+            onTap: isBusy ? null : () => _handleCurrencyTap(settingsState),
           ),
         ),
         const SizedBox(height: 16),

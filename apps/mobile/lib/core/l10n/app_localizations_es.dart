@@ -1005,4 +1005,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsApiServerUrl => 'URL del servidor API';
+
+  @override
+  String get settingsCurrency => 'Moneda';
+
+  @override
+  String get settingsSelectCurrency => 'Seleccionar moneda';
+
+  @override
+  String get settingsCurrencyUpdated => 'Moneda actualizada.';
+
+  @override
+  String get settingsCurrencyUpdateFailed => 'No se pudo actualizar la moneda.';
+
+  @override
+  String get settingsCurrencyLoadFailed =>
+      'No se pudo cargar la moneda. Toca para reintentar.';
+
+  @override
+  String get settingsPickerSearchPlaceholder => 'Buscar…';
+
+  @override
+  String get settingsPickerSearchAriaLabel => 'Buscar opciones';
+
+  @override
+  String get settingsPickerNoResults => 'Sin resultados';
+
+  @override
+  String get settingsPickerCancel => 'Cancelar';
 }

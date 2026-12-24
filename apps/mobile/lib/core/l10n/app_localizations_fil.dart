@@ -1008,4 +1008,32 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsApiServerUrl => 'URL ng API Server';
+
+  @override
+  String get settingsCurrency => 'Salapi';
+
+  @override
+  String get settingsSelectCurrency => 'Pumili ng Salapi';
+
+  @override
+  String get settingsCurrencyUpdated => 'Na-update ang salapi.';
+
+  @override
+  String get settingsCurrencyUpdateFailed => 'Hindi na-update ang salapi.';
+
+  @override
+  String get settingsCurrencyLoadFailed =>
+      'Hindi na-load ang salapi. I-tap upang subukan muli.';
+
+  @override
+  String get settingsPickerSearchPlaceholder => 'Maghanap…';
+
+  @override
+  String get settingsPickerSearchAriaLabel => 'Maghanap ng mga opsyon';
+
+  @override
+  String get settingsPickerNoResults => 'Walang resulta';
+
+  @override
+  String get settingsPickerCancel => 'Kanselahin';
 }

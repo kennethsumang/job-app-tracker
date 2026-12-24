@@ -1805,6 +1805,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'API Server URL'**
   String get settingsApiServerUrl;
+
+  /// No description provided for @settingsCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get settingsCurrency;
+
+  /// No description provided for @settingsSelectCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Currency'**
+  String get settingsSelectCurrency;
+
+  /// No description provided for @settingsCurrencyUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency updated.'**
+  String get settingsCurrencyUpdated;
+
+  /// No description provided for @settingsCurrencyUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update currency.'**
+  String get settingsCurrencyUpdateFailed;
+
+  /// No description provided for @settingsCurrencyLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load currency. Tap to retry.'**
+  String get settingsCurrencyLoadFailed;
+
+  /// No description provided for @settingsPickerSearchPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search…'**
+  String get settingsPickerSearchPlaceholder;
+
+  /// No description provided for @settingsPickerSearchAriaLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search options'**
+  String get settingsPickerSearchAriaLabel;
+
+  /// No description provided for @settingsPickerNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get settingsPickerNoResults;
+
+  /// No description provided for @settingsPickerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settingsPickerCancel;
 }
 
 class _AppLocalizationsDelegate

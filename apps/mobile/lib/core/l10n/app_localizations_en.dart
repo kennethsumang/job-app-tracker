@@ -990,4 +990,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsApiServerUrl => 'API Server URL';
+
+  @override
+  String get settingsCurrency => 'Currency';
+
+  @override
+  String get settingsSelectCurrency => 'Select Currency';
+
+  @override
+  String get settingsCurrencyUpdated => 'Currency updated.';
+
+  @override
+  String get settingsCurrencyUpdateFailed => 'Failed to update currency.';
+
+  @override
+  String get settingsCurrencyLoadFailed =>
+      'Failed to load currency. Tap to retry.';
+
+  @override
+  String get settingsPickerSearchPlaceholder => 'Search…';
+
+  @override
+  String get settingsPickerSearchAriaLabel => 'Search options';
+
+  @override
+  String get settingsPickerNoResults => 'No results';
+
+  @override
+  String get settingsPickerCancel => 'Cancel';
 }

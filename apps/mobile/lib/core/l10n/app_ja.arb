@@ -565,5 +565,14 @@
   "apiServerConnectionUnreachable": "このサーバーに接続できませんでした。URLとネットワーク接続を確認してください。",
   "apiServerConnectionTimeout": "接続がタイムアウトしました。サーバーが起動し到達可能であることを確認してください。",
   "apiServerConnectionInvalidResponse": "サーバーから応答がありましたが、有効なJob App Tracker APIではないようです。",
-  "settingsApiServerUrl": "APIサーバーURL"
+  "settingsApiServerUrl": "APIサーバーURL",
+  "settingsCurrency": "通貨",
+  "settingsSelectCurrency": "通貨を選択",
+  "settingsCurrencyUpdated": "通貨を更新しました。",
+  "settingsCurrencyUpdateFailed": "通貨の更新に失敗しました。",
+  "settingsCurrencyLoadFailed": "通貨を読み込めませんでした。タップして再試行してください。",
+  "settingsPickerSearchPlaceholder": "検索…",
+  "settingsPickerSearchAriaLabel": "オプションを検索",
+  "settingsPickerNoResults": "結果がありません",
+  "settingsPickerCancel": "キャンセル"
 }

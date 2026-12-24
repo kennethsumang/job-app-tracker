@@ -953,4 +953,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsApiServerUrl => 'API 서버 URL';
+
+  @override
+  String get settingsCurrency => '통화';
+
+  @override
+  String get settingsSelectCurrency => '통화 선택';
+
+  @override
+  String get settingsCurrencyUpdated => '통화가 업데이트되었습니다.';
+
+  @override
+  String get settingsCurrencyUpdateFailed => '통화 업데이트에 실패했습니다.';
+
+  @override
+  String get settingsCurrencyLoadFailed => '통화를 불러오지 못했습니다. 탭하여 다시 시도하세요.';
+
+  @override
+  String get settingsPickerSearchPlaceholder => '검색…';
+
+  @override
+  String get settingsPickerSearchAriaLabel => '옵션 검색';
+
+  @override
+  String get settingsPickerNoResults => '결과 없음';
+
+  @override
+  String get settingsPickerCancel => '취소';
 }

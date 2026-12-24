@@ -953,4 +953,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsApiServerUrl => 'APIサーバーURL';
+
+  @override
+  String get settingsCurrency => '通貨';
+
+  @override
+  String get settingsSelectCurrency => '通貨を選択';
+
+  @override
+  String get settingsCurrencyUpdated => '通貨を更新しました。';
+
+  @override
+  String get settingsCurrencyUpdateFailed => '通貨の更新に失敗しました。';
+
+  @override
+  String get settingsCurrencyLoadFailed => '通貨を読み込めませんでした。タップして再試行してください。';
+
+  @override
+  String get settingsPickerSearchPlaceholder => '検索…';
+
+  @override
+  String get settingsPickerSearchAriaLabel => 'オプションを検索';
+
+  @override
+  String get settingsPickerNoResults => '結果がありません';
+
+  @override
+  String get settingsPickerCancel => 'キャンセル';
 }
