@@ -6,9 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/app.dart';
+import 'package:mobile/core/config/api_server_config_provider.dart';
+import 'package:mobile/core/config/env.dart';
 import 'package:mobile/core/connectivity/connectivity_provider.dart';
 import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/storage/preferences_provider.dart';
+import 'package:mobile/core/storage/secure_storage_service.dart';
 import 'package:mobile/features/applications/data/applications_repository.dart';
 import 'package:mobile/features/applications/data/models/job_application.dart';
 import 'package:mobile/features/auth/data/auth_repository.dart';
@@ -24,10 +27,13 @@ class _MockApplicationsRepository extends Mock
 
 class _MockInterviewsRepository extends Mock implements InterviewsRepository {}
 
+class _MockSecureStorageService extends Mock implements SecureStorageService {}
+
 void main() {
   late _MockAuthRepository mockAuthRepo;
   late _MockApplicationsRepository mockAppsRepo;
   late _MockInterviewsRepository mockInterviewsRepo;
+  late _MockSecureStorageService mockSecureStorage;
   late SharedPreferences prefs;
 
   const sampleUser = AuthUser(
@@ -46,9 +52,12 @@ void main() {
     mockAuthRepo = _MockAuthRepository();
     mockAppsRepo = _MockApplicationsRepository();
     mockInterviewsRepo = _MockInterviewsRepository();
+    mockSecureStorage = _MockSecureStorageService();
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
 
+    when(() => mockSecureStorage.clearSession()).thenAnswer((_) async {});
+    when(() => mockSecureStorage.readAuthToken()).thenAnswer((_) async => null);
     when(() => mockAuthRepo.getCurrentSession()).thenAnswer((_) async => null);
     when(() => mockAuthRepo.signOut()).thenAnswer((_) async {});
     when(
@@ -67,10 +76,16 @@ void main() {
     ).thenAnswer((_) async => const []);
   });
 
-  Widget buildTestApp({bool isOnline = true}) {
+  Widget buildTestApp({
+    bool isOnline = true,
+    ApiServerConnectionTester? connectionTester,
+  }) {
     return ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        secureStorageServiceProvider.overrideWithValue(mockSecureStorage),
+        if (connectionTester != null)
+          apiServerConnectionTesterProvider.overrideWithValue(connectionTester),
         authRepositoryProvider.overrideWithValue(mockAuthRepo),
         applicationsRepositoryProvider.overrideWithValue(mockAppsRepo),
         interviewsRepositoryProvider.overrideWithValue(mockInterviewsRepo),
@@ -145,10 +160,12 @@ void main() {
       expect(find.text('Job Tracker'), findsOneWidget);
       expect(find.text('Welcome back!'), findsOneWidget);
 
-      // Navigate to Settings tab and Sign Out -> returns to /sign-in
+      // Navigate to Settings tab and verify user info + read-only API Server URL, then Sign Out
       await tester.tap(find.text('Settings'));
       await tester.pumpAndSettle();
       expect(find.text('Ada Lovelace'), findsOneWidget);
+      expect(find.text('API Server URL'), findsOneWidget);
+      expect(find.text(Env.apiBaseUrl), findsOneWidget);
 
       await tester.tap(find.text('Sign Out'));
       await tester.pumpAndSettle();
@@ -195,6 +212,96 @@ void main() {
         findsOneWidget,
       );
       verifyNever(() => mockAuthRepo.signInWithGoogle());
+    },
+  );
+
+  testWidgets(
+    'configures, tests, persists, and resets the custom API server from SignInScreen',
+    (tester) async {
+      final testedUrls = <String>[];
+      await tester.pumpWidget(
+        buildTestApp(
+          connectionTester: (rawUrl, {cancelToken}) async {
+            testedUrls.add(rawUrl);
+            if (rawUrl.contains('unreachable')) {
+              throw const ApiServerConnectionException(
+                ApiServerConnectionErrorCode.unreachable,
+              );
+            }
+            return rawUrl;
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open API Server dialog via top-right settings button
+      await tester.tap(find.byTooltip('API server settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('API Server'), findsOneWidget);
+
+      // Remote HTTP URL is rejected with clear validation error
+      await tester.enterText(
+        find.byType(TextField),
+        'http://remote.example.com',
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Remote API servers must use HTTPS'),
+        findsOneWidget,
+      );
+
+      // Test connection on a valid HTTPS URL
+      await tester.enterText(
+        find.byType(TextField),
+        'https://staging.example.com/api/',
+      );
+      await tester.pump();
+      await tester.tap(find.text('Test connection'));
+      await tester.pumpAndSettle();
+      expect(testedUrls, ['https://staging.example.com']);
+      expect(
+        find.text('Connected to https://staging.example.com.'),
+        findsOneWidget,
+      );
+
+      // Save custom server -> closes dialog, persists in SharedPreferences, shows active chip
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('API Server'), findsNothing);
+      expect(
+        find.text('Server: https://staging.example.com'),
+        findsOneWidget,
+      );
+      expect(
+        prefs.getString(CustomApiServerUrlNotifier.storageKey),
+        'https://staging.example.com',
+      );
+
+      // Sign in and verify the Settings tab shows the custom API Server URL read-only
+      when(() => mockAuthRepo.signInWithGoogle())
+          .thenAnswer((_) async => sampleUser);
+      await tester.tap(find.text('Continue with Google'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Settings'));
+      await tester.pumpAndSettle();
+      expect(find.text('API Server URL'), findsOneWidget);
+      expect(find.text('https://staging.example.com'), findsOneWidget);
+
+      await tester.tap(find.text('Sign Out'));
+      await tester.pumpAndSettle();
+
+      // Tap active chip -> reset to default removes persisted URL and hides chip
+      await tester.tap(find.text('Server: https://staging.example.com'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Reset to default'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Server: https://staging.example.com'),
+        findsNothing,
+      );
+      expect(prefs.getString(CustomApiServerUrlNotifier.storageKey), isNull);
     },
   );
 }

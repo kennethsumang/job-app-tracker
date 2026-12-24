@@ -507,5 +507,62 @@
         "type": "String"
       }
     }
-  }
+  },
+  "apiServerOpenTooltip": "Configuración del servidor API",
+  "apiServerActiveChip": "Servidor: {url}",
+  "@apiServerActiveChip": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerActiveSemantics": "Servidor API personalizado activo: {url}. Toca dos veces para cambiar.",
+  "@apiServerActiveSemantics": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerDialogTitle": "Servidor API",
+  "apiServerDialogDescription": "Elige el servidor API al que se conecta esta aplicación. Tu configuración se guardará hasta que la cambies o restablezcas.",
+  "apiServerCurrentDefault": "Usando actualmente: Servidor predeterminado",
+  "apiServerCurrentCustom": "Usando actualmente: {url}",
+  "@apiServerCurrentCustom": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerUrlLabel": "URL del servidor API",
+  "apiServerUrlPlaceholder": "https://api.example.com",
+  "apiServerUrlHelper": "Usa HTTPS para servidores remotos. HTTP solo se permite para direcciones locales (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerClearUrlTooltip": "Borrar URL",
+  "apiServerTestConnection": "Probar conexión",
+  "apiServerTestingConnection": "Probando…",
+  "apiServerResetToDefault": "Restablecer valor predeterminado",
+  "apiServerCancel": "Cancelar",
+  "apiServerSave": "Guardar",
+  "apiServerErrorEmpty": "Ingresa la URL del servidor API o selecciona Restablecer valor predeterminado.",
+  "apiServerErrorTooLong": "La URL del servidor API debe tener 512 caracteres o menos.",
+  "apiServerErrorInvalidUrl": "Ingresa una URL válida (por ejemplo, https://api.example.com).",
+  "apiServerErrorInvalidProtocol": "Solo se admiten URLs con https:// o http:// local.",
+  "apiServerErrorInsecureHttp": "Los servidores API remotos deben usar HTTPS. HTTP solo se permite para direcciones locales (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerErrorCredentialsNotAllowed": "No incluyas usuario ni contraseña en la URL del servidor.",
+  "apiServerErrorQueryOrFragmentNotAllowed": "Elimina los parámetros de consulta y fragmentos de la URL del servidor.",
+  "apiServerErrorPathNotAllowed": "Ingresa solo el origen del servidor (por ejemplo, https://api.example.com), sin rutas de endpoints.",
+  "apiServerConnectionSuccess": "Conectado a {url}.",
+  "@apiServerConnectionSuccess": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerConnectionUnreachable": "No se pudo conectar con este servidor. Revisa la URL y tu conexión de red.",
+  "apiServerConnectionTimeout": "Se agotó el tiempo de conexión. Verifica que el servidor esté activo y accesible.",
+  "apiServerConnectionInvalidResponse": "El servidor respondió, pero no parece ser una API válida de Job App Tracker.",
+  "settingsApiServerUrl": "URL del servidor API"
 }

@@ -8,6 +8,8 @@ import { useTranslation } from 'react-i18next'
 interface AuthShellProps {
   /** Contextual line shown under the app name. */
   subtitle: string
+  /** Optional utility action rendered in the upper-right corner of the shell. */
+  topRightAction?: ReactNode
   /** Form content. */
   children: ReactNode
 }
@@ -18,13 +20,18 @@ interface AuthShellProps {
  * Mirrors the auth screen in `job-app-tracker-web`, but lives outside the app
  * layout so auth pages do not render the application navigation.
  */
-export function AuthShell({ subtitle, children }: Readonly<AuthShellProps>) {
+export function AuthShell({
+  subtitle,
+  topRightAction,
+  children,
+}: Readonly<AuthShellProps>) {
   const { t } = useTranslation()
 
   return (
     <Box
       component="main"
       sx={{
+        position: 'relative',
         minHeight: '100svh',
         display: 'flex',
         alignItems: 'center',
@@ -34,6 +41,20 @@ export function AuthShell({ subtitle, children }: Readonly<AuthShellProps>) {
         bgcolor: 'background.default',
       }}
     >
+      {topRightAction ? (
+        <Box
+          sx={{
+            position: 'absolute',
+            top: 16,
+            right: 16,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+          }}
+        >
+          {topRightAction}
+        </Box>
+      ) : null}
       <Box sx={{ width: '100%', maxWidth: 400 }}>
         <Box sx={{ textAlign: 'center', mb: 3 }}>
           <WorkOutlineRoundedIcon

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mobile/core/config/api_server_config_provider.dart';
 import 'package:mobile/core/l10n/l10n_extension.dart';
 import 'package:mobile/core/widgets/language_dropdown.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
@@ -108,6 +109,7 @@ class _SettingsPlaceholderTabState
     final colorScheme = theme.colorScheme;
     final authState = ref.watch(authNotifierProvider);
     final user = authState is AuthAuthenticated ? authState.user : null;
+    final apiBaseUrl = ref.watch(effectiveApiBaseUrlProvider);
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -131,6 +133,19 @@ class _SettingsPlaceholderTabState
           child: Padding(
             padding: EdgeInsets.all(16),
             child: LanguageDropdown(),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.dns_outlined),
+            title: Text(l10n.settingsApiServerUrl),
+            subtitle: SelectableText(
+              apiBaseUrl,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
         ),
         const SizedBox(height: 24),

@@ -507,5 +507,62 @@
         "type": "String"
       }
     }
-  }
+  },
+  "apiServerOpenTooltip": "Mga setting ng API server",
+  "apiServerActiveChip": "Server: {url}",
+  "@apiServerActiveChip": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerActiveSemantics": "Aktibong custom na API server: {url}. I-tap upang baguhin.",
+  "@apiServerActiveSemantics": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerDialogTitle": "API Server",
+  "apiServerDialogDescription": "Piliin ang API server kung saan kokonekta ang app na ito. Mananatiling naka-save ang setting hanggang baguhin o i-reset mo ito.",
+  "apiServerCurrentDefault": "Kasalukuyang ginagamit: Default na server",
+  "apiServerCurrentCustom": "Kasalukuyang ginagamit: {url}",
+  "@apiServerCurrentCustom": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerUrlLabel": "URL ng API server",
+  "apiServerUrlPlaceholder": "https://api.example.com",
+  "apiServerUrlHelper": "Gumamit ng HTTPS para sa mga remote na server. Pinapayagan ang HTTP para sa mga lokal na address (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerClearUrlTooltip": "Burahin ang URL",
+  "apiServerTestConnection": "Subukan ang koneksyon",
+  "apiServerTestingConnection": "Sinusubukan…",
+  "apiServerResetToDefault": "I-reset sa default",
+  "apiServerCancel": "Kanselahin",
+  "apiServerSave": "I-save",
+  "apiServerErrorEmpty": "Maglagay ng URL ng API server, o piliin ang I-reset sa default.",
+  "apiServerErrorTooLong": "Ang URL ng API server ay dapat 512 character o mas kaunti.",
+  "apiServerErrorInvalidUrl": "Maglagay ng wastong URL (halimbawa, https://api.example.com).",
+  "apiServerErrorInvalidProtocol": "Mga https:// o lokal na http:// URL lamang ang sinusuportahan.",
+  "apiServerErrorInsecureHttp": "Dapat gumamit ng HTTPS ang mga remote na API server. Pinapayagan lamang ang HTTP para sa mga lokal na address (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerErrorCredentialsNotAllowed": "Huwag magsama ng username o password sa URL ng server.",
+  "apiServerErrorQueryOrFragmentNotAllowed": "Alisin ang mga query parameter at fragment sa URL ng server.",
+  "apiServerErrorPathNotAllowed": "Ilagay lamang ang origin ng server (halimbawa, https://api.example.com), nang walang endpoint path.",
+  "apiServerConnectionSuccess": "Nakakonekta sa {url}.",
+  "@apiServerConnectionSuccess": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerConnectionUnreachable": "Hindi maabot ang server na ito. Suriin ang URL at koneksyon sa network.",
+  "apiServerConnectionTimeout": "Nag-time out ang koneksyon. Tiyaking tumatakbo at naaabot ang server.",
+  "apiServerConnectionInvalidResponse": "Sumagot ang server, ngunit hindi ito mukhang wastong Job App Tracker API.",
+  "settingsApiServerUrl": "URL ng API Server"
 }

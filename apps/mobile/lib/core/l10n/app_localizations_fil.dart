@@ -895,4 +895,113 @@ class AppLocalizationsFil extends AppLocalizations {
   String calendarDayTodaySemantics(String date, String eventSummary) {
     return '$date, Ngayon, $eventSummary';
   }
+
+  @override
+  String get apiServerOpenTooltip => 'Mga setting ng API server';
+
+  @override
+  String apiServerActiveChip(String url) {
+    return 'Server: $url';
+  }
+
+  @override
+  String apiServerActiveSemantics(String url) {
+    return 'Aktibong custom na API server: $url. I-tap upang baguhin.';
+  }
+
+  @override
+  String get apiServerDialogTitle => 'API Server';
+
+  @override
+  String get apiServerDialogDescription =>
+      'Piliin ang API server kung saan kokonekta ang app na ito. Mananatiling naka-save ang setting hanggang baguhin o i-reset mo ito.';
+
+  @override
+  String get apiServerCurrentDefault =>
+      'Kasalukuyang ginagamit: Default na server';
+
+  @override
+  String apiServerCurrentCustom(String url) {
+    return 'Kasalukuyang ginagamit: $url';
+  }
+
+  @override
+  String get apiServerUrlLabel => 'URL ng API server';
+
+  @override
+  String get apiServerUrlPlaceholder => 'https://api.example.com';
+
+  @override
+  String get apiServerUrlHelper =>
+      'Gumamit ng HTTPS para sa mga remote na server. Pinapayagan ang HTTP para sa mga lokal na address (localhost, 127.0.0.1, 10.0.2.2).';
+
+  @override
+  String get apiServerClearUrlTooltip => 'Burahin ang URL';
+
+  @override
+  String get apiServerTestConnection => 'Subukan ang koneksyon';
+
+  @override
+  String get apiServerTestingConnection => 'Sinusubukan…';
+
+  @override
+  String get apiServerResetToDefault => 'I-reset sa default';
+
+  @override
+  String get apiServerCancel => 'Kanselahin';
+
+  @override
+  String get apiServerSave => 'I-save';
+
+  @override
+  String get apiServerErrorEmpty =>
+      'Maglagay ng URL ng API server, o piliin ang I-reset sa default.';
+
+  @override
+  String get apiServerErrorTooLong =>
+      'Ang URL ng API server ay dapat 512 character o mas kaunti.';
+
+  @override
+  String get apiServerErrorInvalidUrl =>
+      'Maglagay ng wastong URL (halimbawa, https://api.example.com).';
+
+  @override
+  String get apiServerErrorInvalidProtocol =>
+      'Mga https:// o lokal na http:// URL lamang ang sinusuportahan.';
+
+  @override
+  String get apiServerErrorInsecureHttp =>
+      'Dapat gumamit ng HTTPS ang mga remote na API server. Pinapayagan lamang ang HTTP para sa mga lokal na address (localhost, 127.0.0.1, 10.0.2.2).';
+
+  @override
+  String get apiServerErrorCredentialsNotAllowed =>
+      'Huwag magsama ng username o password sa URL ng server.';
+
+  @override
+  String get apiServerErrorQueryOrFragmentNotAllowed =>
+      'Alisin ang mga query parameter at fragment sa URL ng server.';
+
+  @override
+  String get apiServerErrorPathNotAllowed =>
+      'Ilagay lamang ang origin ng server (halimbawa, https://api.example.com), nang walang endpoint path.';
+
+  @override
+  String apiServerConnectionSuccess(String url) {
+    return 'Nakakonekta sa $url.';
+  }
+
+  @override
+  String get apiServerConnectionUnreachable =>
+      'Hindi maabot ang server na ito. Suriin ang URL at koneksyon sa network.';
+
+  @override
+  String get apiServerConnectionTimeout =>
+      'Nag-time out ang koneksyon. Tiyaking tumatakbo at naaabot ang server.';
+
+  @override
+  String get apiServerConnectionInvalidResponse =>
+      'Sumagot ang server, ngunit hindi ito mukhang wastong Job App Tracker API.';
+
+  @override
+  String get settingsApiServerUrl => 'URL ng API Server';
 }

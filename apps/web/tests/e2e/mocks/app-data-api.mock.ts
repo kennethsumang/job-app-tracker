@@ -1,5 +1,11 @@
 import type { Page, Route } from '@playwright/test'
-import { delay, fulfillApiError, fulfillEnvelope, readJsonBody } from './http'
+import {
+  delay,
+  fulfillApiError,
+  fulfillCorsPreflight,
+  fulfillEnvelope,
+  readJsonBody,
+} from './http'
 
 /**
  * In-browser mock of the API endpoints the authenticated shell needs.
@@ -400,10 +406,14 @@ export class AppDataApiMock {
   /** Registers the route handlers. Must run before the first navigation. */
   async install(): Promise<void> {
     await this.page.route('**/api/applications**', (route) =>
-      this.handleApplications(route),
+      route.request().method() === 'OPTIONS'
+        ? fulfillCorsPreflight(route)
+        : this.handleApplications(route),
     )
     await this.page.route('**/api/interviews**', (route) =>
-      this.handleInterviews(route),
+      route.request().method() === 'OPTIONS'
+        ? fulfillCorsPreflight(route)
+        : this.handleInterviews(route),
     )
   }
 

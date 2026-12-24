@@ -6,10 +6,16 @@ import 'package:mobile/core/widgets/language_dropdown.dart';
 /// Full-screen centered authentication shell mirroring
 /// `apps/web/src/features/auth/components/AuthShell.tsx`.
 class AuthShell extends ConsumerWidget {
-  const AuthShell({super.key, required this.subtitle, required this.child});
+  const AuthShell({
+    super.key,
+    required this.subtitle,
+    required this.child,
+    this.topAction,
+  });
 
   final String subtitle;
   final Widget child;
+  final Widget? topAction;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,10 +74,19 @@ class AuthShell extends ConsumerWidget {
                 ),
               ),
             ),
-            const Positioned(
+            Positioned(
               top: 8,
               right: 12,
-              child: LanguageDropdown(compact: true),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (topAction != null) ...[
+                    topAction!,
+                    const SizedBox(width: 8),
+                  ],
+                  const LanguageDropdown(compact: true),
+                ],
+              ),
             ),
           ],
         ),

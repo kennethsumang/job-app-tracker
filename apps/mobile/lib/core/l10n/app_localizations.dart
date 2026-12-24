@@ -1625,6 +1625,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}, Today, {eventSummary}'**
   String calendarDayTodaySemantics(String date, String eventSummary);
+
+  /// No description provided for @apiServerOpenTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'API server settings'**
+  String get apiServerOpenTooltip;
+
+  /// No description provided for @apiServerActiveChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Server: {url}'**
+  String apiServerActiveChip(String url);
+
+  /// No description provided for @apiServerActiveSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Active custom API server: {url}. Double tap to change.'**
+  String apiServerActiveSemantics(String url);
+
+  /// No description provided for @apiServerDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'API Server'**
+  String get apiServerDialogTitle;
+
+  /// No description provided for @apiServerDialogDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the API server this app connects to. Your setting is saved until you change or reset it.'**
+  String get apiServerDialogDescription;
+
+  /// No description provided for @apiServerCurrentDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently using: Default server'**
+  String get apiServerCurrentDefault;
+
+  /// No description provided for @apiServerCurrentCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently using: {url}'**
+  String apiServerCurrentCustom(String url);
+
+  /// No description provided for @apiServerUrlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'API server URL'**
+  String get apiServerUrlLabel;
+
+  /// No description provided for @apiServerUrlPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'https://api.example.com'**
+  String get apiServerUrlPlaceholder;
+
+  /// No description provided for @apiServerUrlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use HTTPS for remote servers. HTTP is allowed for local addresses (localhost, 127.0.0.1, 10.0.2.2).'**
+  String get apiServerUrlHelper;
+
+  /// No description provided for @apiServerClearUrlTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear URL'**
+  String get apiServerClearUrlTooltip;
+
+  /// No description provided for @apiServerTestConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection'**
+  String get apiServerTestConnection;
+
+  /// No description provided for @apiServerTestingConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get apiServerTestingConnection;
+
+  /// No description provided for @apiServerResetToDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get apiServerResetToDefault;
+
+  /// No description provided for @apiServerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get apiServerCancel;
+
+  /// No description provided for @apiServerSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get apiServerSave;
+
+  /// No description provided for @apiServerErrorEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an API server URL, or choose Reset to default.'**
+  String get apiServerErrorEmpty;
+
+  /// No description provided for @apiServerErrorTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'API server URL must be 512 characters or fewer.'**
+  String get apiServerErrorTooLong;
+
+  /// No description provided for @apiServerErrorInvalidUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid URL (for example, https://api.example.com).'**
+  String get apiServerErrorInvalidUrl;
+
+  /// No description provided for @apiServerErrorInvalidProtocol.
+  ///
+  /// In en, this message translates to:
+  /// **'Only https:// or local http:// URLs are supported.'**
+  String get apiServerErrorInvalidProtocol;
+
+  /// No description provided for @apiServerErrorInsecureHttp.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote API servers must use HTTPS. HTTP is only allowed for local addresses (localhost, 127.0.0.1, 10.0.2.2).'**
+  String get apiServerErrorInsecureHttp;
+
+  /// No description provided for @apiServerErrorCredentialsNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not include a username or password in the server URL.'**
+  String get apiServerErrorCredentialsNotAllowed;
+
+  /// No description provided for @apiServerErrorQueryOrFragmentNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove query parameters and fragments from the server URL.'**
+  String get apiServerErrorQueryOrFragmentNotAllowed;
+
+  /// No description provided for @apiServerErrorPathNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the server origin only (for example, https://api.example.com), without endpoint paths.'**
+  String get apiServerErrorPathNotAllowed;
+
+  /// No description provided for @apiServerConnectionSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {url}.'**
+  String apiServerConnectionSuccess(String url);
+
+  /// No description provided for @apiServerConnectionUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach this server. Check the URL and network connection.'**
+  String get apiServerConnectionUnreachable;
+
+  /// No description provided for @apiServerConnectionTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection timed out. Check that the server is running and reachable.'**
+  String get apiServerConnectionTimeout;
+
+  /// No description provided for @apiServerConnectionInvalidResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Server responded, but it does not appear to be a valid Job App Tracker API.'**
+  String get apiServerConnectionInvalidResponse;
+
+  /// No description provided for @settingsApiServerUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'API Server URL'**
+  String get settingsApiServerUrl;
 }
 
 class _AppLocalizationsDelegate

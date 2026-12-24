@@ -842,4 +842,110 @@ class AppLocalizationsJa extends AppLocalizations {
   String calendarDayTodaySemantics(String date, String eventSummary) {
     return '$date、今日、$eventSummary';
   }
+
+  @override
+  String get apiServerOpenTooltip => 'APIサーバー設定';
+
+  @override
+  String apiServerActiveChip(String url) {
+    return 'サーバー: $url';
+  }
+
+  @override
+  String apiServerActiveSemantics(String url) {
+    return '使用中のカスタムAPIサーバー: $url。タップして変更します。';
+  }
+
+  @override
+  String get apiServerDialogTitle => 'APIサーバー';
+
+  @override
+  String get apiServerDialogDescription =>
+      '接続先のAPIサーバーを設定します。この設定は変更またはリセットするまで保持されます。';
+
+  @override
+  String get apiServerCurrentDefault => '現在の接続先: デフォルトサーバー';
+
+  @override
+  String apiServerCurrentCustom(String url) {
+    return '現在の接続先: $url';
+  }
+
+  @override
+  String get apiServerUrlLabel => 'APIサーバーURL';
+
+  @override
+  String get apiServerUrlPlaceholder => 'https://api.example.com';
+
+  @override
+  String get apiServerUrlHelper =>
+      'リモートサーバーにはHTTPSを使用してください。HTTPはローカルアドレス（localhost、127.0.0.1、10.0.2.2）のみ許可されます。';
+
+  @override
+  String get apiServerClearUrlTooltip => 'URLをクリア';
+
+  @override
+  String get apiServerTestConnection => '接続テスト';
+
+  @override
+  String get apiServerTestingConnection => 'テスト中…';
+
+  @override
+  String get apiServerResetToDefault => 'デフォルトに戻す';
+
+  @override
+  String get apiServerCancel => 'キャンセル';
+
+  @override
+  String get apiServerSave => '保存';
+
+  @override
+  String get apiServerErrorEmpty => 'APIサーバーURLを入力するか、「デフォルトに戻す」を選択してください。';
+
+  @override
+  String get apiServerErrorTooLong => 'APIサーバーURLは512文字以内で入力してください。';
+
+  @override
+  String get apiServerErrorInvalidUrl =>
+      '有効なURLを入力してください（例: https://api.example.com）。';
+
+  @override
+  String get apiServerErrorInvalidProtocol =>
+      'https:// またはローカルの http:// のURLのみ使用できます。';
+
+  @override
+  String get apiServerErrorInsecureHttp =>
+      'リモートAPIサーバーにはHTTPSが必要です。HTTPはローカルアドレス（localhost、127.0.0.1、10.0.2.2）のみ許可されます。';
+
+  @override
+  String get apiServerErrorCredentialsNotAllowed =>
+      'サーバーURLにユーザー名やパスワードを含めないでください。';
+
+  @override
+  String get apiServerErrorQueryOrFragmentNotAllowed =>
+      'サーバーURLからクエリパラメータやフラグメントを削除してください。';
+
+  @override
+  String get apiServerErrorPathNotAllowed =>
+      'エンドポイントパスを含めず、サーバーのオリジンのみを入力してください（例: https://api.example.com）。';
+
+  @override
+  String apiServerConnectionSuccess(String url) {
+    return '$url に接続できました。';
+  }
+
+  @override
+  String get apiServerConnectionUnreachable =>
+      'このサーバーに接続できませんでした。URLとネットワーク接続を確認してください。';
+
+  @override
+  String get apiServerConnectionTimeout =>
+      '接続がタイムアウトしました。サーバーが起動し到達可能であることを確認してください。';
+
+  @override
+  String get apiServerConnectionInvalidResponse =>
+      'サーバーから応答がありましたが、有効なJob App Tracker APIではないようです。';
+
+  @override
+  String get settingsApiServerUrl => 'APIサーバーURL';
 }

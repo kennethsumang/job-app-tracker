@@ -878,4 +878,112 @@ class AppLocalizationsEn extends AppLocalizations {
   String calendarDayTodaySemantics(String date, String eventSummary) {
     return '$date, Today, $eventSummary';
   }
+
+  @override
+  String get apiServerOpenTooltip => 'API server settings';
+
+  @override
+  String apiServerActiveChip(String url) {
+    return 'Server: $url';
+  }
+
+  @override
+  String apiServerActiveSemantics(String url) {
+    return 'Active custom API server: $url. Double tap to change.';
+  }
+
+  @override
+  String get apiServerDialogTitle => 'API Server';
+
+  @override
+  String get apiServerDialogDescription =>
+      'Choose the API server this app connects to. Your setting is saved until you change or reset it.';
+
+  @override
+  String get apiServerCurrentDefault => 'Currently using: Default server';
+
+  @override
+  String apiServerCurrentCustom(String url) {
+    return 'Currently using: $url';
+  }
+
+  @override
+  String get apiServerUrlLabel => 'API server URL';
+
+  @override
+  String get apiServerUrlPlaceholder => 'https://api.example.com';
+
+  @override
+  String get apiServerUrlHelper =>
+      'Use HTTPS for remote servers. HTTP is allowed for local addresses (localhost, 127.0.0.1, 10.0.2.2).';
+
+  @override
+  String get apiServerClearUrlTooltip => 'Clear URL';
+
+  @override
+  String get apiServerTestConnection => 'Test connection';
+
+  @override
+  String get apiServerTestingConnection => 'Testing…';
+
+  @override
+  String get apiServerResetToDefault => 'Reset to default';
+
+  @override
+  String get apiServerCancel => 'Cancel';
+
+  @override
+  String get apiServerSave => 'Save';
+
+  @override
+  String get apiServerErrorEmpty =>
+      'Enter an API server URL, or choose Reset to default.';
+
+  @override
+  String get apiServerErrorTooLong =>
+      'API server URL must be 512 characters or fewer.';
+
+  @override
+  String get apiServerErrorInvalidUrl =>
+      'Enter a valid URL (for example, https://api.example.com).';
+
+  @override
+  String get apiServerErrorInvalidProtocol =>
+      'Only https:// or local http:// URLs are supported.';
+
+  @override
+  String get apiServerErrorInsecureHttp =>
+      'Remote API servers must use HTTPS. HTTP is only allowed for local addresses (localhost, 127.0.0.1, 10.0.2.2).';
+
+  @override
+  String get apiServerErrorCredentialsNotAllowed =>
+      'Do not include a username or password in the server URL.';
+
+  @override
+  String get apiServerErrorQueryOrFragmentNotAllowed =>
+      'Remove query parameters and fragments from the server URL.';
+
+  @override
+  String get apiServerErrorPathNotAllowed =>
+      'Enter the server origin only (for example, https://api.example.com), without endpoint paths.';
+
+  @override
+  String apiServerConnectionSuccess(String url) {
+    return 'Connected to $url.';
+  }
+
+  @override
+  String get apiServerConnectionUnreachable =>
+      'Could not reach this server. Check the URL and network connection.';
+
+  @override
+  String get apiServerConnectionTimeout =>
+      'Connection timed out. Check that the server is running and reachable.';
+
+  @override
+  String get apiServerConnectionInvalidResponse =>
+      'Server responded, but it does not appear to be a valid Job App Tracker API.';
+
+  @override
+  String get settingsApiServerUrl => 'API Server URL';
 }

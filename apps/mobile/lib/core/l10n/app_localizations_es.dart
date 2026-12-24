@@ -892,4 +892,113 @@ class AppLocalizationsEs extends AppLocalizations {
   String calendarDayTodaySemantics(String date, String eventSummary) {
     return '$date, Hoy, $eventSummary';
   }
+
+  @override
+  String get apiServerOpenTooltip => 'Configuración del servidor API';
+
+  @override
+  String apiServerActiveChip(String url) {
+    return 'Servidor: $url';
+  }
+
+  @override
+  String apiServerActiveSemantics(String url) {
+    return 'Servidor API personalizado activo: $url. Toca dos veces para cambiar.';
+  }
+
+  @override
+  String get apiServerDialogTitle => 'Servidor API';
+
+  @override
+  String get apiServerDialogDescription =>
+      'Elige el servidor API al que se conecta esta aplicación. Tu configuración se guardará hasta que la cambies o restablezcas.';
+
+  @override
+  String get apiServerCurrentDefault =>
+      'Usando actualmente: Servidor predeterminado';
+
+  @override
+  String apiServerCurrentCustom(String url) {
+    return 'Usando actualmente: $url';
+  }
+
+  @override
+  String get apiServerUrlLabel => 'URL del servidor API';
+
+  @override
+  String get apiServerUrlPlaceholder => 'https://api.example.com';
+
+  @override
+  String get apiServerUrlHelper =>
+      'Usa HTTPS para servidores remotos. HTTP solo se permite para direcciones locales (localhost, 127.0.0.1, 10.0.2.2).';
+
+  @override
+  String get apiServerClearUrlTooltip => 'Borrar URL';
+
+  @override
+  String get apiServerTestConnection => 'Probar conexión';
+
+  @override
+  String get apiServerTestingConnection => 'Probando…';
+
+  @override
+  String get apiServerResetToDefault => 'Restablecer valor predeterminado';
+
+  @override
+  String get apiServerCancel => 'Cancelar';
+
+  @override
+  String get apiServerSave => 'Guardar';
+
+  @override
+  String get apiServerErrorEmpty =>
+      'Ingresa la URL del servidor API o selecciona Restablecer valor predeterminado.';
+
+  @override
+  String get apiServerErrorTooLong =>
+      'La URL del servidor API debe tener 512 caracteres o menos.';
+
+  @override
+  String get apiServerErrorInvalidUrl =>
+      'Ingresa una URL válida (por ejemplo, https://api.example.com).';
+
+  @override
+  String get apiServerErrorInvalidProtocol =>
+      'Solo se admiten URLs con https:// o http:// local.';
+
+  @override
+  String get apiServerErrorInsecureHttp =>
+      'Los servidores API remotos deben usar HTTPS. HTTP solo se permite para direcciones locales (localhost, 127.0.0.1, 10.0.2.2).';
+
+  @override
+  String get apiServerErrorCredentialsNotAllowed =>
+      'No incluyas usuario ni contraseña en la URL del servidor.';
+
+  @override
+  String get apiServerErrorQueryOrFragmentNotAllowed =>
+      'Elimina los parámetros de consulta y fragmentos de la URL del servidor.';
+
+  @override
+  String get apiServerErrorPathNotAllowed =>
+      'Ingresa solo el origen del servidor (por ejemplo, https://api.example.com), sin rutas de endpoints.';
+
+  @override
+  String apiServerConnectionSuccess(String url) {
+    return 'Conectado a $url.';
+  }
+
+  @override
+  String get apiServerConnectionUnreachable =>
+      'No se pudo conectar con este servidor. Revisa la URL y tu conexión de red.';
+
+  @override
+  String get apiServerConnectionTimeout =>
+      'Se agotó el tiempo de conexión. Verifica que el servidor esté activo y accesible.';
+
+  @override
+  String get apiServerConnectionInvalidResponse =>
+      'El servidor respondió, pero no parece ser una API válida de Job App Tracker.';
+
+  @override
+  String get settingsApiServerUrl => 'URL del servidor API';
 }

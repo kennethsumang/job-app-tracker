@@ -842,4 +842,110 @@ class AppLocalizationsKo extends AppLocalizations {
   String calendarDayTodaySemantics(String date, String eventSummary) {
     return '$date, 오늘, $eventSummary';
   }
+
+  @override
+  String get apiServerOpenTooltip => 'API 서버 설정';
+
+  @override
+  String apiServerActiveChip(String url) {
+    return '서버: $url';
+  }
+
+  @override
+  String apiServerActiveSemantics(String url) {
+    return '사용 중인 사용자 지정 API 서버: $url. 변경하려면 탭하세요.';
+  }
+
+  @override
+  String get apiServerDialogTitle => 'API 서버';
+
+  @override
+  String get apiServerDialogDescription =>
+      '앱이 연결할 API 서버를 선택하세요. 설정은 변경하거나 초기화할 때까지 유지됩니다.';
+
+  @override
+  String get apiServerCurrentDefault => '현재 사용 중: 기본 서버';
+
+  @override
+  String apiServerCurrentCustom(String url) {
+    return '현재 사용 중: $url';
+  }
+
+  @override
+  String get apiServerUrlLabel => 'API 서버 URL';
+
+  @override
+  String get apiServerUrlPlaceholder => 'https://api.example.com';
+
+  @override
+  String get apiServerUrlHelper =>
+      '원격 서버에는 HTTPS를 사용하세요. HTTP는 로컬 주소(localhost, 127.0.0.1, 10.0.2.2)에서만 허용됩니다.';
+
+  @override
+  String get apiServerClearUrlTooltip => 'URL 지우기';
+
+  @override
+  String get apiServerTestConnection => '연결 테스트';
+
+  @override
+  String get apiServerTestingConnection => '테스트 중…';
+
+  @override
+  String get apiServerResetToDefault => '기본값으로 재설정';
+
+  @override
+  String get apiServerCancel => '취소';
+
+  @override
+  String get apiServerSave => '저장';
+
+  @override
+  String get apiServerErrorEmpty => 'API 서버 URL을 입력하거나 기본값으로 재설정을 선택하세요.';
+
+  @override
+  String get apiServerErrorTooLong => 'API 서버 URL은 512자 이하로 입력해 주세요.';
+
+  @override
+  String get apiServerErrorInvalidUrl =>
+      '유효한 URL을 입력해 주세요(예: https://api.example.com).';
+
+  @override
+  String get apiServerErrorInvalidProtocol =>
+      'https:// 또는 로컬 http:// URL만 지원됩니다.';
+
+  @override
+  String get apiServerErrorInsecureHttp =>
+      '원격 API 서버는 HTTPS를 사용해야 합니다. HTTP는 로컬 주소(localhost, 127.0.0.1, 10.0.2.2)에서만 허용됩니다.';
+
+  @override
+  String get apiServerErrorCredentialsNotAllowed =>
+      '서버 URL에 사용자 이름이나 비밀번호를 포함하지 마세요.';
+
+  @override
+  String get apiServerErrorQueryOrFragmentNotAllowed =>
+      '서버 URL에서 쿼리 매개변수와 프래그먼트를 제거해 주세요.';
+
+  @override
+  String get apiServerErrorPathNotAllowed =>
+      '엔드포인트 경로 없이 서버 오리진만 입력해 주세요(예: https://api.example.com).';
+
+  @override
+  String apiServerConnectionSuccess(String url) {
+    return '$url에 연결되었습니다.';
+  }
+
+  @override
+  String get apiServerConnectionUnreachable =>
+      '이 서버에 연결할 수 없습니다. URL과 네트워크 연결을 확인해 주세요.';
+
+  @override
+  String get apiServerConnectionTimeout =>
+      '연결 시간이 초과되었습니다. 서버가 실행 중이고 접근 가능한지 확인해 주세요.';
+
+  @override
+  String get apiServerConnectionInvalidResponse =>
+      '서버가 응답했지만 유효한 Job App Tracker API가 아닌 것 같습니다.';
+
+  @override
+  String get settingsApiServerUrl => 'API 서버 URL';
 }

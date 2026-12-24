@@ -10,6 +10,7 @@ import { useAuthStore } from '@/features/auth/store/auth.store'
 import { SettingsAccountSection } from '../components/SettingsAccountSection'
 import { SettingsDangerZoneSection } from '../components/SettingsDangerZoneSection'
 import { SettingsPreferencesSection } from '../components/SettingsPreferencesSection'
+import { SettingsServerSection } from '../components/SettingsServerSection'
 import { SettingsSessionSection } from '../components/SettingsSessionSection'
 import { useUserSettings } from '../hooks/use-user-settings'
 
@@ -79,6 +80,7 @@ export function SettingsPage() {
       <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
         <SettingsAccountSection email={user?.email ?? ''} />
         <SettingsPreferencesSection onSnackbar={showSnackbar} />
+        <SettingsServerSection />
         <SettingsSessionSection />
         <SettingsDangerZoneSection onSnackbar={showSnackbar} />
       </Paper>

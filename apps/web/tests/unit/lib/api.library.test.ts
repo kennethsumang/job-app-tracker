@@ -1,6 +1,10 @@
 /** @jest-environment node */
 
 import { ApiError, createApiClient } from '@/lib/api.library'
+import {
+  clearStoredApiServerUrl,
+  setStoredApiServerUrl,
+} from '@/lib/api-server'
 
 const BASE_URL = 'http://localhost:3000/api'
 
@@ -31,8 +35,13 @@ describe('api.library', () => {
   let fetchMock: jest.Mock
 
   beforeEach(() => {
+    clearStoredApiServerUrl()
     fetchMock = jest.fn()
     global.fetch = fetchMock as unknown as typeof fetch
+  })
+
+  afterEach(() => {
+    clearStoredApiServerUrl()
   })
 
   afterAll(() => {
@@ -74,6 +83,31 @@ describe('api.library', () => {
     // Assert
     const { url } = firstCall(fetchMock)
     expect(url).toBe('/api/applications')
+  })
+
+  it('dynamically resolves a persisted custom API server URL on every request', async () => {
+    // Arrange
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(jsonResponse(200, envelope(null))),
+    )
+    const api = createApiClient()
+
+    // Act — custom server saved
+    setStoredApiServerUrl('https://custom-api.example.com/api/')
+    await api.get('/applications')
+
+    // Assert
+    expect(firstCall(fetchMock).url).toBe(
+      'https://custom-api.example.com/api/applications',
+    )
+
+    // Act — reset back to default
+    fetchMock.mockClear()
+    clearStoredApiServerUrl()
+    await api.get('/applications')
+
+    // Assert
+    expect(firstCall(fetchMock).url).toBe('/api/applications')
   })
 
   it('allows overriding the API version per request', async () => {

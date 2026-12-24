@@ -13,6 +13,10 @@
     "currencyUpdated": "Moneda actualizada.",
     "currencyUpdateFailed": "No se pudo actualizar la moneda."
   },
+  "server": {
+    "heading": "Servidor",
+    "apiUrl": "URL del servidor API"
+  },
   "session": {
     "heading": "Sesión",
     "signOut": "Cerrar sesión",

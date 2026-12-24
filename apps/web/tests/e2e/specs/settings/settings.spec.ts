@@ -23,12 +23,28 @@ test.describe('Settings', () => {
     // Act
     await settingsPage.goto()
 
-    // Assert — account, preferences, session, danger zone visible; no Change Password
+    // Assert — account, preferences, server, session, danger zone visible; no Change Password
     await settingsPage.expectEmail(account.user.email)
     await settingsPage.expectCurrency(settingsApi.settings.defaultCurrency)
+    await settingsPage.expectApiServerUrl(
+      `${new URL(settingsPage.page.url()).origin}/api`,
+    )
     await expect(
       settingsPage.page.getByRole('button', { name: 'Change Password' }),
     ).toHaveCount(0)
+  })
+
+  test('displays the persisted custom API server URL as a read-only field', async ({
+    settingsPage,
+  }) => {
+    const customOrigin = 'https://custom-api.example.com'
+    await settingsPage.page.addInitScript((url) => {
+      window.localStorage.setItem('job-app-tracker.api-server-url', url)
+    }, customOrigin)
+
+    await settingsPage.goto()
+
+    await settingsPage.expectApiServerUrl(customOrigin)
   })
 
   test('updates the default currency', async ({

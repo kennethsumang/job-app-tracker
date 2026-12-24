@@ -507,5 +507,62 @@
         "type": "String"
       }
     }
-  }
+  },
+  "apiServerOpenTooltip": "API server settings",
+  "apiServerActiveChip": "Server: {url}",
+  "@apiServerActiveChip": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerActiveSemantics": "Active custom API server: {url}. Double tap to change.",
+  "@apiServerActiveSemantics": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerDialogTitle": "API Server",
+  "apiServerDialogDescription": "Choose the API server this app connects to. Your setting is saved until you change or reset it.",
+  "apiServerCurrentDefault": "Currently using: Default server",
+  "apiServerCurrentCustom": "Currently using: {url}",
+  "@apiServerCurrentCustom": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerUrlLabel": "API server URL",
+  "apiServerUrlPlaceholder": "https://api.example.com",
+  "apiServerUrlHelper": "Use HTTPS for remote servers. HTTP is allowed for local addresses (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerClearUrlTooltip": "Clear URL",
+  "apiServerTestConnection": "Test connection",
+  "apiServerTestingConnection": "Testing…",
+  "apiServerResetToDefault": "Reset to default",
+  "apiServerCancel": "Cancel",
+  "apiServerSave": "Save",
+  "apiServerErrorEmpty": "Enter an API server URL, or choose Reset to default.",
+  "apiServerErrorTooLong": "API server URL must be 512 characters or fewer.",
+  "apiServerErrorInvalidUrl": "Enter a valid URL (for example, https://api.example.com).",
+  "apiServerErrorInvalidProtocol": "Only https:// or local http:// URLs are supported.",
+  "apiServerErrorInsecureHttp": "Remote API servers must use HTTPS. HTTP is only allowed for local addresses (localhost, 127.0.0.1, 10.0.2.2).",
+  "apiServerErrorCredentialsNotAllowed": "Do not include a username or password in the server URL.",
+  "apiServerErrorQueryOrFragmentNotAllowed": "Remove query parameters and fragments from the server URL.",
+  "apiServerErrorPathNotAllowed": "Enter the server origin only (for example, https://api.example.com), without endpoint paths.",
+  "apiServerConnectionSuccess": "Connected to {url}.",
+  "@apiServerConnectionSuccess": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "apiServerConnectionUnreachable": "Could not reach this server. Check the URL and network connection.",
+  "apiServerConnectionTimeout": "Connection timed out. Check that the server is running and reachable.",
+  "apiServerConnectionInvalidResponse": "Server responded, but it does not appear to be a valid Job App Tracker API.",
+  "settingsApiServerUrl": "API Server URL"
 }

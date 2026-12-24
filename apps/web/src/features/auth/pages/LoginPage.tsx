@@ -1,15 +1,23 @@
+import DnsOutlinedIcon from '@mui/icons-material/DnsOutlined'
+import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
 import Alert from '@mui/material/Alert'
+import Badge from '@mui/material/Badge'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
+import Chip from '@mui/material/Chip'
 import CircularProgress from '@mui/material/CircularProgress'
+import IconButton from '@mui/material/IconButton'
+import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { humaniseError } from '@/lib/auth-errors'
 import { APP_HOME_PATH } from '@/shared/config/routes'
+import { ApiServerDialog } from '../components/ApiServerDialog'
 import { AuthShell } from '../components/AuthShell'
 import { ErrorBanner } from '../components/ErrorBanner'
+import { useApiServer } from '../hooks/use-api-server'
 import { useGoogleSignIn } from '../hooks/use-auth'
 import { useAuthStore } from '../store/auth.store'
 
@@ -71,9 +79,12 @@ export function LoginPage() {
   const [searchParams] = useSearchParams()
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
   const googleSignIn = useGoogleSignIn()
+  const { customApiServerUrl, saveApiServer, resetApiServer } = useApiServer()
   const isLoading = googleSignIn.isPending
 
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [serverDialogOpen, setServerDialogOpen] = useState(false)
+  const [serverDialogKey, setServerDialogKey] = useState(0)
 
   const queryError = searchParams.get('error')
   const accountDeleted = searchParams.get('accountDeleted') === 'true'
@@ -106,8 +117,51 @@ export function LoginPage() {
     }
   }
 
+  function handleOpenServerDialog() {
+    setServerDialogKey((prev) => prev + 1)
+    setServerDialogOpen(true)
+  }
+
+  function handleSaveApiServer(url: string) {
+    setSubmitError(null)
+    saveApiServer(url)
+  }
+
+  function handleResetApiServer() {
+    setSubmitError(null)
+    resetApiServer()
+  }
+
   return (
-    <AuthShell subtitle={t('login.subtitle')}>
+    <AuthShell
+      subtitle={t('login.subtitle')}
+      topRightAction={
+        <Tooltip title={t('apiServer.openButton')}>
+          <span>
+            <IconButton
+              type="button"
+              onClick={handleOpenServerDialog}
+              disabled={isLoading}
+              aria-label={t('apiServer.openButton')}
+              aria-haspopup="dialog"
+              sx={{
+                border: 1,
+                borderColor: 'divider',
+                bgcolor: 'background.paper',
+              }}
+            >
+              <Badge
+                color="primary"
+                variant="dot"
+                invisible={!customApiServerUrl}
+              >
+                <SettingsOutlinedIcon fontSize="small" />
+              </Badge>
+            </IconButton>
+          </span>
+        </Tooltip>
+      }
+    >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
         {accountDeleted ? (
           <Alert severity="success" role="status">
@@ -150,7 +204,35 @@ export function LoginPage() {
         <Typography variant="caption" color="text.secondary" align="center">
           {t('login.googleHint')}
         </Typography>
+
+        {customApiServerUrl ? (
+          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Chip
+              icon={<DnsOutlinedIcon fontSize="small" />}
+              label={t('apiServer.activeServerChip', {
+                url: customApiServerUrl,
+              })}
+              size="small"
+              variant="outlined"
+              onClick={isLoading ? undefined : handleOpenServerDialog}
+              disabled={isLoading}
+              aria-label={t('apiServer.activeServerAriaLabel', {
+                url: customApiServerUrl,
+              })}
+              sx={{ maxWidth: '100%' }}
+            />
+          </Box>
+        ) : null}
       </Box>
+
+      <ApiServerDialog
+        key={serverDialogKey}
+        open={serverDialogOpen}
+        currentUrl={customApiServerUrl}
+        onClose={() => setServerDialogOpen(false)}
+        onSave={handleSaveApiServer}
+        onReset={handleResetApiServer}
+      />
     </AuthShell>
   )
 }

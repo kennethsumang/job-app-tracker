@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mobile/core/config/env.dart';
+import 'package:mobile/core/config/api_server_config_provider.dart';
 import 'package:mobile/core/connectivity/connectivity_provider.dart';
 import 'package:mobile/core/network/auth_interceptor.dart';
 import 'package:mobile/core/network/envelope_interceptor.dart';
@@ -26,10 +26,11 @@ class SessionExpiredCallbackNotifier
 /// Configured [Dio] singleton shared across all repositories.
 final dioProvider = Provider<Dio>((ref) {
   final storage = ref.watch(secureStorageServiceProvider);
+  final baseUrl = ref.watch(effectiveApiBaseUrlProvider);
 
   final dio = Dio(
     BaseOptions(
-      baseUrl: Env.apiBaseUrl,
+      baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 15),
       receiveTimeout: const Duration(seconds: 15),
       sendTimeout: const Duration(seconds: 15),
