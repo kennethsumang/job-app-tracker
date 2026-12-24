@@ -14,6 +14,10 @@ abstract final class Env {
     defaultValue: 'jobapptracker',
   );
 
+  static const _rawGoogleServerClientId = String.fromEnvironment(
+    'GOOGLE_SERVER_CLIENT_ID',
+  );
+
   static const appEnv = String.fromEnvironment(
     'APP_ENV',
     defaultValue: 'development',
@@ -40,6 +44,11 @@ abstract final class Env {
     final normalized = _rawMobileScheme.trim().toLowerCase();
     return normalized.isEmpty ? 'jobapptracker' : normalized;
   }
+
+  /// Public Google OAuth Web Client ID (same value as `GOOGLE_CLIENT_ID` on
+  /// the API), used as `serverClientId` by `google_sign_in` so Google mints an
+  /// ID token whose `aud` matches the backend.
+  static String get googleServerClientId => _rawGoogleServerClientId.trim();
 
   static String _stripTrailingSlashes(String value) {
     var end = value.length;

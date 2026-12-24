@@ -2,60 +2,44 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mobile/core/config/env.dart';
 import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/network/dio_provider.dart';
 import 'package:mobile/core/storage/secure_storage_service.dart';
+import 'package:mobile/features/auth/data/google_auth_client.dart';
 import 'package:mobile/features/auth/data/models/auth_user.dart';
-import 'package:mobile/features/auth/data/web_auth_launcher.dart';
 
-/// Coordinates Better Auth's mobile OAuth 2.0 flow (`mobileOAuthPlugin`),
-/// one-time-token verification, session hydration, and sign-out.
+/// Coordinates native Google Sign-In (`google_sign_in` ID token exchange with
+/// Better Auth's `POST /api/auth/sign-in/social`), session hydration, and
+/// sign-out.
 class AuthRepository {
   AuthRepository({
     required this._dio,
     required this._storage,
-    required this._webAuthLauncher,
-    String? apiBaseUrl,
-    String? mobileScheme,
-  }) : _apiBaseUrl = apiBaseUrl ?? Env.apiBaseUrl,
-       _mobileScheme = mobileScheme ?? Env.mobileScheme;
+    required this._googleAuthClient,
+  });
 
   final Dio _dio;
   final SecureStorageService _storage;
-  final WebAuthLauncher _webAuthLauncher;
-  final String _apiBaseUrl;
-  final String _mobileScheme;
+  final GoogleAuthClient _googleAuthClient;
 
-  /// Launches `/api/auth/mobile/google` in the system browser, receives
-  /// `<scheme>://auth/callback?ott=<token>`, and exchanges `ott` for a Better
-  /// Auth signed Bearer token via `POST /api/auth/one-time-token/verify`.
+  /// Prompts the native OS Google account picker, sends the returned ID token
+  /// to `POST /api/auth/sign-in/social`, persists the signed Better Auth
+  /// Bearer token, and returns the authenticated [AuthUser].
   Future<AuthUser> signInWithGoogle() async {
-    final authUrl = Uri.parse('$_apiBaseUrl/api/auth/mobile/google');
-    final callbackUri = await _webAuthLauncher.authenticate(
-      url: authUrl,
-      callbackUrlScheme: _mobileScheme,
-    );
-
-    final callbackError = callbackUri.queryParameters['error'];
-    if (callbackError != null && callbackError.isNotEmpty) {
-      throw AuthFlowException(callbackError);
-    }
-
-    final ott = callbackUri.queryParameters['ott'];
-    if (ott == null || ott.isEmpty) {
-      throw const AuthFlowException('token_generation_failed');
-    }
+    final idToken = await _googleAuthClient.signInAndGetIdToken();
 
     try {
       final response = await _dio.post<Map<String, dynamic>>(
-        '/api/auth/one-time-token/verify',
-        data: {'token': ott},
+        '/api/auth/sign-in/social',
+        data: <String, dynamic>{
+          'provider': 'google',
+          'idToken': <String, dynamic>{'token': idToken},
+        },
       );
 
       final data = response.data;
       if (data == null) {
-        throw const UnexpectedApiException('Empty response from token verify.');
+        throw const UnexpectedApiException('Empty response from social sign-in.');
       }
 
       final bearerToken = _extractBearerToken(response, data);
@@ -111,8 +95,9 @@ class AuthRepository {
     }
   }
 
-  /// Revokes the active Better Auth session on the server (best-effort) and
-  /// unconditionally wipes local Keychain/Keystore credentials.
+  /// Revokes the active Better Auth session on the server (best-effort),
+  /// clears the native Google Sign-In selection, and unconditionally wipes
+  /// local Keychain/Keystore credentials.
   Future<void> signOut() async {
     try {
       final token = await _storage.readAuthToken();
@@ -128,6 +113,7 @@ class AuthRepository {
     } catch (_) {
       // Always clear local session even if the server cannot be reached.
     } finally {
+      await _googleAuthClient.signOut();
       await _storage.clearSession();
     }
   }
@@ -139,6 +125,10 @@ class AuthRepository {
     final headerToken = response.headers.value('set-auth-token');
     if (headerToken != null && headerToken.isNotEmpty) {
       return headerToken;
+    }
+    final topLevelToken = body['token'];
+    if (topLevelToken is String && topLevelToken.isNotEmpty) {
+      return topLevelToken;
     }
     final session = body['session'];
     if (session is Map<String, dynamic>) {
@@ -176,6 +166,6 @@ final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => AuthRepository(
     dio: ref.watch(dioProvider),
     storage: ref.watch(secureStorageServiceProvider),
-    webAuthLauncher: ref.watch(webAuthLauncherProvider),
+    googleAuthClient: ref.watch(googleAuthClientProvider),
   ),
 );
