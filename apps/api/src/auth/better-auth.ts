@@ -3,10 +3,9 @@ import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
 import { type BetterAuthPlugin, betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { bearer, oneTimeToken, openAPI } from 'better-auth/plugins';
+import { bearer, openAPI } from 'better-auth/plugins';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import * as schema from '../db/schema';
-import { mobileOAuthPlugin } from './mobile-oauth.plugin';
 
 export interface CreateAuthDeps {
   config: ConfigService;
@@ -31,7 +30,6 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
   const isProduction = config.get<string>('NODE_ENV') === 'production';
   const corsOrigin = config.get<string>('CORS_ORIGIN') ?? '';
   const frontendUrl = config.get<string>('FRONTEND_URL') ?? 'http://localhost:5173';
-  const mobileScheme = (config.get<string>('MOBILE_SCHEME') ?? 'jobapptracker').trim().toLowerCase();
   const googleClientId = config.getOrThrow<string>('GOOGLE_CLIENT_ID');
   const googleClientSecret = config.getOrThrow<string>('GOOGLE_CLIENT_SECRET');
 
@@ -40,25 +38,11 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     .map((origin) => origin.trim())
     .filter((origin) => origin.length > 0 && origin !== '*');
   const normalizedFrontendUrl = frontendUrl.trim();
-  const mobileTrustedOrigins = [`${mobileScheme}://`, `${mobileScheme}://*`];
   const trustedOrigins = Array.from(
-    new Set([
-      ...parsedCorsOrigins,
-      ...(normalizedFrontendUrl.length > 0 ? [normalizedFrontendUrl] : []),
-      ...mobileTrustedOrigins,
-    ]),
+    new Set([...parsedCorsOrigins, ...(normalizedFrontendUrl.length > 0 ? [normalizedFrontendUrl] : [])]),
   );
 
-  const plugins: BetterAuthPlugin[] = [
-    bearer(),
-    oneTimeToken({
-      storeToken: 'hashed',
-      expiresIn: 1,
-      disableClientRequest: true,
-    }),
-    mobileOAuthPlugin({ mobileScheme }),
-    ...(!isProduction ? [openAPI()] : []),
-  ];
+  const plugins: BetterAuthPlugin[] = [bearer(), ...(!isProduction ? [openAPI()] : [])];
 
   return betterAuth({
     appName: 'Job App Tracker',
@@ -120,9 +104,6 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
       customRules: {
         '/sign-in/social': { window: 60, max: 10 },
         '/callback/google': { window: 60, max: 10 },
-        '/mobile/google': { window: 60, max: 10 },
-        '/mobile/callback': { window: 60, max: 10 },
-        '/one-time-token/verify': { window: 60, max: 10 },
         '/delete-user': { window: 3600, max: 3 },
       },
     },

@@ -9,11 +9,6 @@ abstract final class Env {
     defaultValue: 'http://localhost:3000',
   );
 
-  static const _rawMobileScheme = String.fromEnvironment(
-    'MOBILE_SCHEME',
-    defaultValue: 'jobapptracker',
-  );
-
   static const _rawGoogleServerClientId = String.fromEnvironment(
     'GOOGLE_SERVER_CLIENT_ID',
   );
@@ -37,12 +32,6 @@ abstract final class Env {
       );
     }
     return normalized;
-  }
-
-  /// Custom URI scheme registered in AndroidManifest.xml and Info.plist.
-  static String get mobileScheme {
-    final normalized = _rawMobileScheme.trim().toLowerCase();
-    return normalized.isEmpty ? 'jobapptracker' : normalized;
   }
 
   /// Public Google OAuth Web Client ID (same value as `GOOGLE_CLIENT_ID` on

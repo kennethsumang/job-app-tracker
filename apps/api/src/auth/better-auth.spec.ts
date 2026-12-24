@@ -98,9 +98,6 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
     expect(auth.options.rateLimit?.customRules).toEqual({
       '/sign-in/social': { window: 60, max: 10 },
       '/callback/google': { window: 60, max: 10 },
-      '/mobile/google': { window: 60, max: 10 },
-      '/mobile/callback': { window: 60, max: 10 },
-      '/one-time-token/verify': { window: 60, max: 10 },
       '/delete-user': { window: 3600, max: 3 },
     });
   });
@@ -161,8 +158,6 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
         'https://admin.example.com',
         'https://other.example.com',
         'https://app.example.com',
-        'jobapptracker://',
-        'jobapptracker://*',
       ]);
     });
 
@@ -176,10 +171,10 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
         mailer: mockMailer,
       });
 
-      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com', 'jobapptracker://', 'jobapptracker://*']);
+      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com']);
     });
 
-    it('falls back to [FRONTEND_URL] plus mobile scheme when CORS_ORIGIN is empty', () => {
+    it('falls back to [FRONTEND_URL] when CORS_ORIGIN is empty', () => {
       const auth = createAuth({
         config: makeConfig({
           CORS_ORIGIN: '',
@@ -189,23 +184,21 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
         mailer: mockMailer,
       });
 
-      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com', 'jobapptracker://', 'jobapptracker://*']);
+      expect(auth.options.trustedOrigins).toEqual(['https://app.example.com']);
     });
 
-    it('includes custom MOBILE_SCHEME origins without exp:// or expo plugin', () => {
+    it('registers bearer without mobile-oauth, one-time-token, or expo plugins', () => {
       const auth = createAuth({
-        config: makeConfig({ NODE_ENV: 'development', MOBILE_SCHEME: 'customtracker' }),
+        config: makeConfig({ NODE_ENV: 'development' }),
         db: mockDb,
         mailer: mockMailer,
       });
 
       const pluginIds = (auth.options.plugins ?? []).map((p) => p.id);
-      expect(pluginIds).not.toContain('expo');
       expect(pluginIds).toContain('bearer');
-      expect(pluginIds).toContain('one-time-token');
-      expect(pluginIds).toContain('mobile-oauth');
-      expect(auth.options.trustedOrigins).toContain('customtracker://');
-      expect(auth.options.trustedOrigins).toContain('customtracker://*');
+      expect(pluginIds).not.toContain('expo');
+      expect(pluginIds).not.toContain('one-time-token');
+      expect(pluginIds).not.toContain('mobile-oauth');
       expect(auth.options.trustedOrigins).not.toContain('exp://');
       expect(auth.options.trustedOrigins).not.toContain('exp://**');
     });

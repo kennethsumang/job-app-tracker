@@ -11,7 +11,6 @@ class AuthInterceptor extends Interceptor {
 
   static const _skipUnauthorizedPaths = [
     '/api/auth/sign-in/social',
-    '/api/auth/one-time-token/verify',
     '/api/auth/sign-out',
   ];
 

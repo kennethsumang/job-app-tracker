@@ -4,7 +4,7 @@ part 'auth_user.freezed.dart';
 part 'auth_user.g.dart';
 
 /// Authenticated user returned by Better Auth (`/api/auth/get-session` and
-/// `/api/auth/one-time-token/verify`).
+/// `/api/auth/sign-in/social`).
 @freezed
 abstract class AuthUser with _$AuthUser {
   const factory AuthUser({

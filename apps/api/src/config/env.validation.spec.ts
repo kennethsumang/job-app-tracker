@@ -155,37 +155,6 @@ describe('validateEnv (JAT-26 production hardening)', () => {
     });
   });
 
-  describe('MOBILE_SCHEME (JAT-53)', () => {
-    it('defaults to "jobapptracker" when unset or empty', () => {
-      expect(validateEnv(baseEnv()).MOBILE_SCHEME).toBe('jobapptracker');
-      expect(validateEnv(baseEnv({ MOBILE_SCHEME: '' })).MOBILE_SCHEME).toBe('jobapptracker');
-    });
-
-    it.each(['jobapptracker', 'com.kennethsumang.jobapptracker', 'my-app+dev'])(
-      'accepts valid RFC 3986 custom scheme %j',
-      (scheme) => {
-        expect(validateEnv(baseEnv({ MOBILE_SCHEME: scheme })).MOBILE_SCHEME).toBe(scheme);
-      },
-    );
-
-    it('normalizes uppercase schemes to lowercase', () => {
-      expect(validateEnv(baseEnv({ MOBILE_SCHEME: 'JobAppTracker' })).MOBILE_SCHEME).toBe('jobapptracker');
-    });
-
-    it.each(['http', 'https', 'exp', 'ws', 'wss', 'javascript', 'data', 'file', '123app', 'bad_scheme', 'bad://app'])(
-      'rejects reserved or malformed MOBILE_SCHEME=%j',
-      (invalid) => {
-        expect(() => validateEnv(baseEnv({ MOBILE_SCHEME: invalid }))).toThrow(/MOBILE_SCHEME/);
-      },
-    );
-
-    it('documents MOBILE_SCHEME in .env.example', () => {
-      const envExamplePath = resolve(__dirname, '../../.env.example');
-      const envExample = readFileSync(envExamplePath, 'utf-8');
-      expect(envExample).toContain('MOBILE_SCHEME=');
-    });
-  });
-
   describe('TRUST_PROXY (JAT-23)', () => {
     it('defaults to false when unset, empty, "false", or "0"', () => {
       expect(validateEnv(baseEnv()).TRUST_PROXY).toBe(false);
