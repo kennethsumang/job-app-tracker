@@ -1,0 +1,37 @@
+{
+  "app": {
+    "name": "Job App Tracker",
+    "description": "すべての応募、面接、フォローアップを一元管理しましょう。"
+  },
+  "navigation": {
+    "primary": "メインナビゲーション",
+    "home": "ホーム",
+    "dashboard": "ダッシュボード",
+    "applications": "応募一覧",
+    "calendar": "カレンダー",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "skipToContent": "本文へスキップ"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "session": {
+    "signOut": "サインアウト",
+    "signingOut": "サインアウト中…"
+  },
+  "status": {
+    "loading": "読み込み中…"
+  },
+  "errors": {
+    "notFound": {
+      "title": "ページが見つかりません",
+      "description": "お探しのページは存在しないか、移動された可能性があります。",
+      "backToApplications": "応募一覧に戻る"
+    },
+    "unexpected": {
+      "title": "エラーが発生しました",
+      "description": "予期しないエラーが発生しました。もう一度お試しください。"
+    }
+  }
+}

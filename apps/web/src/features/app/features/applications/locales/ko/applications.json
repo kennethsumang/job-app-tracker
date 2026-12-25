@@ -1,0 +1,207 @@
+{
+  "title": "지원서",
+  "search": {
+    "placeholder": "회사 또는 직무 검색…",
+    "ariaLabel": "지원서 검색",
+    "clear": "검색어 지우기"
+  },
+  "filters": {
+    "title": "필터",
+    "open": "필터 열기",
+    "status": "상태",
+    "includeDeleted": "삭제된 지원서 포함",
+    "apply": "필터 적용",
+    "clearAll": "모든 필터 초기화"
+  },
+  "statuses": {
+    "DRAFT": "임시 저장",
+    "APPLIED": "지원 완료",
+    "SCREENING": "서류 심사",
+    "INTERVIEW": "면접",
+    "TECHNICAL_INTERVIEW": "기술 면접",
+    "FINAL_INTERVIEW": "최종 면접",
+    "OFFER": "합격 제안",
+    "ACCEPTED": "수락됨",
+    "REJECTED": "불합격",
+    "WITHDRAWN": "지원 철회"
+  },
+  "employmentTypes": {
+    "FULL_TIME": "정규직",
+    "PART_TIME": "파트타임",
+    "CONTRACT": "계약직",
+    "INTERNSHIP": "인턴십",
+    "TEMPORARY": "임시직",
+    "FREELANCE": "프리랜서"
+  },
+  "workplaceTypes": {
+    "REMOTE": "원격",
+    "HYBRID": "하이브리드",
+    "ONSITE": "출근"
+  },
+  "card": {
+    "view": "{{company}} 상세 정보 보기",
+    "appliedOn": "지원일: {{date}}",
+    "createdOn": "생성일: {{date}}",
+    "deletedOn": "삭제일: {{date}}",
+    "edit": "지원서 수정",
+    "delete": "지원서 삭제",
+    "restore": "지원서 복원",
+    "permanentDelete": "지원서 영구 삭제"
+  },
+  "list": {
+    "loading": "지원서 불러오는 중",
+    "error": "지원서를 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "empty": "아직 지원서가 없습니다.",
+    "emptyDeleted": "삭제된 지원서가 없습니다.",
+    "emptyHint": "+ 버튼을 클릭하여 첫 번째 지원서를 추가해 보세요.",
+    "pagination": "지원서 페이지"
+  },
+  "form": {
+    "createTitle": "새 지원서",
+    "editTitle": "지원서 수정",
+    "steps": {
+      "basics": "기본 정보",
+      "details": "상세 정보"
+    },
+    "stepHints": {
+      "basics": "1단계 — 기본 정보",
+      "details": "2단계 — 상세 정보"
+    },
+    "fields": {
+      "companyName": "회사명",
+      "companyNamePlaceholder": "예: Google",
+      "positionTitle": "직무명",
+      "positionTitlePlaceholder": "예: 소프트웨어 엔지니어",
+      "employmentType": "고용 형태",
+      "workplaceType": "근무 형태",
+      "none": "없음",
+      "location": "위치",
+      "locationPlaceholder": "도시, 국가",
+      "website": "회사 웹사이트",
+      "websitePlaceholder": "https://example.com",
+      "salaryMin": "최소 연봉",
+      "salaryMax": "최대 연봉",
+      "currency": "통화",
+      "notes": "메모"
+    },
+    "actions": {
+      "back": "이전",
+      "cancel": "취소",
+      "next": "다음",
+      "save": "저장",
+      "create": "생성"
+    },
+    "errors": {
+      "companyName": "회사명을 입력해 주세요.",
+      "positionTitle": "직무명을 입력해 주세요."
+    }
+  },
+  "deleteDialog": {
+    "title": "지원서를 삭제하시겠습니까?",
+    "permanentTitle": "지원서를 영구 삭제하시겠습니까?",
+    "body": "\"{{company}}\" 지원서를 삭제하시겠습니까? 나중에 복원할 수 있습니다.",
+    "permanentBody": "\"{{company}}\" 지원서가 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+    "cancel": "취소",
+    "confirm": "삭제",
+    "permanentConfirm": "영구 삭제"
+  },
+  "messages": {
+    "created": "지원서가 생성되었습니다.",
+    "createFailed": "지원서 생성에 실패했습니다.",
+    "updated": "지원서가 수정되었습니다.",
+    "updateFailed": "지원서 수정에 실패했습니다.",
+    "deleted": "지원서가 삭제되었습니다.",
+    "deleteFailed": "지원서 삭제에 실패했습니다.",
+    "restored": "지원서가 복원되었습니다.",
+    "restoreFailed": "지원서 복원에 실패했습니다.",
+    "permanentlyDeleted": "지원서가 영구 삭제되었습니다.",
+    "permanentDeleteFailed": "지원서 영구 삭제에 실패했습니다.",
+    "statusUpdated": "상태가 업데이트되었습니다.",
+    "statusUpdateFailed": "상태 업데이트에 실패했습니다.",
+    "interviewCreated": "면접이 추가되었습니다.",
+    "interviewCreateFailed": "면접 추가에 실패했습니다.",
+    "interviewUpdated": "면접이 수정되었습니다.",
+    "interviewUpdateFailed": "면접 수정에 실패했습니다.",
+    "interviewDeleted": "면접이 삭제되었습니다.",
+    "interviewDeleteFailed": "면접 삭제에 실패했습니다."
+  },
+  "fab": {
+    "label": "지원서 추가",
+    "tooltip": "지원서 추가"
+  },
+  "detail": {
+    "title": "지원서 상세",
+    "back": "지원서 목록으로 돌아가기",
+    "loading": "지원서 불러오는 중",
+    "loadError": "지원서를 불러오지 못했습니다.",
+    "loadErrorHint": "연결 상태를 확인하고 다시 시도해 주세요.",
+    "retry": "다시 시도",
+    "deletedBanner": "이 지원서는 삭제되었습니다. 계속 추적하려면 복원하세요.",
+    "applied": "지원일",
+    "created": "생성일",
+    "location": "위치",
+    "website": "웹사이트",
+    "salary": "급여",
+    "salaryRange": "{{currency}} {{min}} – {{max}}",
+    "salaryFrom": "{{currency}} {{min}}+",
+    "salaryUpTo": "{{currency}} 최대 {{max}}",
+    "notes": "메모",
+    "edit": "지원서 수정",
+    "delete": "지원서 삭제",
+    "restore": "지원서 복원",
+    "permanentDelete": "영구 삭제",
+    "changeStatus": "상태 변경"
+  },
+  "interviews": {
+    "title": "면접",
+    "add": "추가",
+    "addInterview": "면접 추가",
+    "cardCaption": "면접",
+    "loading": "면접 불러오는 중",
+    "loadError": "면접을 불러올 수 없습니다.",
+    "empty": "아직 면접 일정이 없습니다",
+    "edit": "면접 수정",
+    "editLabel": "{{type}} 면접 수정",
+    "delete": "면접 삭제",
+    "deleteLabel": "{{type}} 면접 삭제",
+    "scheduledAt": "{{date}} ({{timezone}})",
+    "types": {
+      "SCREENING": "서류/1차 심사",
+      "PHONE": "전화",
+      "TECHNICAL": "기술",
+      "FINAL": "최종",
+      "HR": "인사",
+      "OTHER": "기타"
+    },
+    "form": {
+      "createTitle": "면접 추가",
+      "editTitle": "면접 수정",
+      "type": "면접 유형",
+      "scheduledAt": "예정 날짜 및 시간",
+      "timezone": "시간대",
+      "location": "장소",
+      "locationPlaceholder": "예: Google Meet, Teams, 현장",
+      "notes": "메모",
+      "notesPlaceholder": "면접 준비 메모…",
+      "scheduledAtRequired": "예정 날짜 및 시간을 입력해 주세요.",
+      "cancel": "취소",
+      "create": "면접 추가",
+      "save": "변경 사항 저장"
+    }
+  },
+  "statusDialog": {
+    "title": "상태 변경",
+    "newStatus": "새 상태",
+    "changedOn": "변경일",
+    "changedOnRequired": "변경일을 입력해 주세요.",
+    "cancel": "취소",
+    "save": "저장"
+  },
+  "statusHistory": {
+    "title": "상태 변경 기록",
+    "loading": "상태 변경 기록 불러오는 중",
+    "loadError": "상태 변경 기록을 불러올 수 없습니다.",
+    "empty": "아직 기록된 상태 변경이 없습니다."
+  }
+}

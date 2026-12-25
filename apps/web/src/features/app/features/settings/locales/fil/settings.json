@@ -1,0 +1,51 @@
+{
+  "title": "Mga Setting",
+  "loading": "Naglo-load ng mga setting",
+  "error": "Nabigong i-load ang mga setting. Pakisubukang i-refresh ang pahina.",
+  "account": {
+    "heading": "Account",
+    "email": "Email"
+  },
+  "preferences": {
+    "heading": "Mga Kagustuhan",
+    "currency": "Salapi",
+    "selectCurrency": "Pumili ng Salapi",
+    "currencyUpdated": "Na-update na ang salapi.",
+    "currencyUpdateFailed": "Nabigong i-update ang salapi."
+  },
+  "server": {
+    "heading": "Server",
+    "apiUrl": "URL ng API Server"
+  },
+  "session": {
+    "heading": "Session",
+    "signOut": "Mag-sign Out",
+    "signOutConfirmTitle": "Mag-sign Out?",
+    "signOutConfirmBody": "Ibabalik ka sa screen ng pag-sign in.",
+    "cancel": "Kanselahin",
+    "signingOut": "Nagsa-sign out…"
+  },
+  "dangerZone": {
+    "heading": "Danger Zone",
+    "deleteAllData": "Burahin ang Lahat ng Data",
+    "deleteAllDataDescription": "Permanenteng buburahin ang iyong account, mga aplikasyon, at lahat ng kaugnay na data.",
+    "deleteConfirmTitle": "Burahin ang Lahat ng Data?",
+    "deleteConfirmBody": "Magpapadala kami ng link ng kumpirmasyon sa iyong email address. Ang pag-click sa link na iyon ay permanenteng magbubura sa iyong account at lahat ng kaugnay na data, kabilang ang mga aplikasyon, panayam, at setting.",
+    "deleteConfirmWarning": "Hindi na maibabalik ang aksyong ito.",
+    "tooManyAttempts": "Masyadong maraming pagsubok. Maghintay bago subukang muli.",
+    "cancel": "Kanselahin",
+    "sendingConfirmation": "Ipinapadala…",
+    "sendConfirmationEmail": "Ipadala ang Email ng Kumpirmasyon",
+    "verificationEmailSent": "Suriin ang iyong email upang kumpirmahin ang pagbura ng account.",
+    "deleteFailed": "Nabigong ipadala ang email ng kumpirmasyon para sa pagbura ng account.",
+    "reauthRequired": "Para sa iyong seguridad, pakikumpirma na ikaw ito sa pamamagitan ng muling pag-sign in gamit ang Google. Babalik ka rito upang tapusin ang kahilingan.",
+    "reauthenticate": "I-verify gamit ang Google",
+    "reauthFailed": "Hindi masimulan ang pag-verify sa Google. Pakisubukang muli."
+  },
+  "picker": {
+    "searchPlaceholder": "Maghanap…",
+    "searchAriaLabel": "Maghanap ng mga opsyon",
+    "noResults": "Walang resulta",
+    "cancel": "Kanselahin"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "캘린더",
+  "loading": "불러오는 중…",
+  "unknown": "알 수 없음",
+  "eventTypes": {
+    "applied": "지원 완료",
+    "interview": "면접"
+  },
+  "types": {
+    "SCREENING": "서류/1차 심사",
+    "PHONE": "전화",
+    "TECHNICAL": "기술",
+    "FINAL": "최종",
+    "HR": "인사",
+    "OTHER": "기타"
+  },
+  "dialog": {
+    "empty": "이 날짜에 일정이 없습니다.",
+    "interviewPrimary": "{{type}} 면접"
+  }
+}

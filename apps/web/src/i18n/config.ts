@@ -5,7 +5,7 @@
 export const defaultNamespace = 'common' as const
 export const fallbackLanguage = 'en' as const
 
-export const supportedLanguages = ['en', 'es'] as const
+export const supportedLanguages = ['en', 'es', 'fil', 'ja', 'ko'] as const
 export type SupportedLanguage = (typeof supportedLanguages)[number]
 
 /**

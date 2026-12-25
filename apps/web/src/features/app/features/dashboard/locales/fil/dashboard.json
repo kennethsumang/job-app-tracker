@@ -1,0 +1,38 @@
+{
+  "greeting": {
+    "title": "Maligayang pagbabalik!",
+    "subtitle": "Subaybayan at pamahalaan ang iyong mga aplikasyon sa trabaho."
+  },
+  "summary": {
+    "ariaLabel": "Buod ng aplikasyon",
+    "applications": "Mga Aplikasyon",
+    "inProgress": "Isinasagawa",
+    "loading": "naglo-load"
+  },
+  "quickActions": {
+    "title": "Mabibilis na Aksyon",
+    "addApplication": {
+      "title": "Magdagdag ng Aplikasyon",
+      "subtitle": "Subaybayan ang bagong aplikasyon sa trabaho"
+    }
+  },
+  "messages": {
+    "created": "Matagumpay na naidagdag ang aplikasyon.",
+    "createFailed": "Nabigong idagdag ang aplikasyon."
+  },
+  "upcomingInterview": {
+    "sectionLabel": "Paparating na panayam",
+    "heading": "Susunod na Panayam",
+    "positionAtCompany": "{{position}} @ {{company}}",
+    "typeAndTime": "{{type}} · {{time}}",
+    "ariaLabel": "Susunod na panayam: {{type}} sa {{company}}",
+    "types": {
+      "screening": "Screening",
+      "phone": "Telepono",
+      "technical": "Teknikal",
+      "final": "Final Round",
+      "hr": "HR",
+      "other": "Iba pa"
+    }
+  }
+}

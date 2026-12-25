@@ -1,0 +1,38 @@
+{
+  "greeting": {
+    "title": "おかえりなさい！",
+    "subtitle": "応募状況を追跡・管理しましょう。"
+  },
+  "summary": {
+    "ariaLabel": "応募サマリー",
+    "applications": "応募数",
+    "inProgress": "選考中",
+    "loading": "読み込み中"
+  },
+  "quickActions": {
+    "title": "クイックアクション",
+    "addApplication": {
+      "title": "応募を追加",
+      "subtitle": "新しい求人応募を記録する"
+    }
+  },
+  "messages": {
+    "created": "応募を追加しました。",
+    "createFailed": "応募の追加に失敗しました。"
+  },
+  "upcomingInterview": {
+    "sectionLabel": "予定されている面接",
+    "heading": "次の面接",
+    "positionAtCompany": "{{position}} @ {{company}}",
+    "typeAndTime": "{{type}} · {{time}}",
+    "ariaLabel": "次の面接: {{company}} の{{type}}",
+    "types": {
+      "screening": "書類・一次選考",
+      "phone": "電話面接",
+      "technical": "技術面接",
+      "final": "最終面接",
+      "hr": "人事面接",
+      "other": "その他"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "title": "応募者プロフィール",
+  "subtitle": "基本の履歴書情報と連絡先を最新の状態に保ちましょう。",
+  "loading": "応募者プロフィールを読み込み中…",
+  "actions": {
+    "save": "変更を保存",
+    "saving": "保存中…",
+    "discard": "変更を破棄",
+    "retry": "再試行"
+  },
+  "basic": {
+    "heading": "基本情報・連絡先",
+    "fullName": "氏名",
+    "fullNamePlaceholder": "山田 太郎",
+    "headline": "ヘッドライン",
+    "headlinePlaceholder": "シニアフルスタックエンジニア",
+    "email": "連絡先メールアドレス",
+    "emailPlaceholder": "taro.yamada@example.com",
+    "phone": "電話番号",
+    "phonePlaceholder": "+81 90-1234-5678",
+    "location": "居住地",
+    "locationPlaceholder": "東京都、日本",
+    "summary": "職務要約",
+    "summaryPlaceholder": "これまでの経験、強み、キャリア目標の概要を入力してください。",
+    "summaryCounter": "{{count}} / {{max}} 文字"
+  },
+  "links": {
+    "heading": "リンク",
+    "count": "{{count}} / {{max}}",
+    "add": "リンクを追加",
+    "empty": "リンクはまだ追加されていません。LinkedIn、GitHub、ポートフォリオ、個人ウェブサイトなどを追加できます。",
+    "label": "ラベル",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/taroyamada",
+    "type": "種類（任意）",
+    "typePlaceholder": "linkedin",
+    "removeAria": "リンク {{index}} を削除",
+    "openExternalAria": "{{label}} を新しいタブで開く",
+    "limitReached": "リンクの上限（{{max}} 件）に達しました。"
+  },
+  "customFields": {
+    "heading": "追加情報",
+    "count": "{{count}} / {{max}}",
+    "add": "項目を追加",
+    "empty": "追加項目はまだありません。就労資格、退職予告期間、入社可能時期などを追加できます。",
+    "label": "項目名",
+    "labelPlaceholder": "就労資格",
+    "value": "値",
+    "valuePlaceholder": "日本での就労資格あり",
+    "removeAria": "項目 {{index}} を削除",
+    "limitReached": "追加項目の上限（{{max}} 件）に達しました。"
+  },
+  "dangerZone": {
+    "heading": "プロフィールをリセット",
+    "description": "保存されている応募者プロフィールのすべての項目、リンク、追加情報を空の初期状態に戻します。",
+    "resetButton": "プロフィールをリセット",
+    "confirmTitle": "応募者プロフィールをリセットしますか？",
+    "confirmBody": "応募者プロフィールのすべての項目、リンク、追加情報が完全にクリアされます。",
+    "confirmWarning": "この操作は元に戻せません。",
+    "cancel": "キャンセル",
+    "confirm": "はい、リセットする",
+    "resetting": "リセット中…"
+  },
+  "feedback": {
+    "saved": "応募者プロフィールを保存しました。",
+    "resetSuccess": "応募者プロフィールを初期状態にリセットしました。"
+  },
+  "errors": {
+    "loadGeneric": "応募者プロフィールを読み込めませんでした。もう一度お試しください。",
+    "loadNetwork": "サーバーに接続できません。インターネット接続を確認してもう一度お試しください。",
+    "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+    "validationSummary": "保存する前に、強調表示された入力エラーを修正してください。",
+    "saveGeneric": "応募者プロフィールを保存できませんでした。もう一度お試しください。",
+    "saveNetwork": "保存中にネットワークエラーが発生しました。変更内容はこのページに残っていますので、もう一度お試しください。",
+    "saveUnauthorized": "セッションの有効期限が切れました。保存する前に再度サインインしてください。",
+    "tooManyRequests": "リクエストが多すぎます。しばらく待ってからもう一度お試しください。",
+    "resetGeneric": "応募者プロフィールをリセットできませんでした。もう一度お試しください。",
+    "resetNetwork": "プロフィールのリセット中にネットワークエラーが発生しました。接続を確認してもう一度お試しください。"
+  }
+}

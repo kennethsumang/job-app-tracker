@@ -1,0 +1,81 @@
+{
+  "title": "Profile ng Aplikante",
+  "subtitle": "Panatilihing napapanahon ang iyong pangunahing resume at mga detalye sa pakikipag-ugnayan.",
+  "loading": "Naglo-load ng profile ng aplikante…",
+  "actions": {
+    "save": "I-save ang mga pagbabago",
+    "saving": "Nagsa-save…",
+    "discard": "Itapon ang mga pagbabago",
+    "retry": "Subukang muli"
+  },
+  "basic": {
+    "heading": "Personal at Impormasyon sa Pakikipag-ugnayan",
+    "fullName": "Buong pangalan",
+    "fullNamePlaceholder": "Juan Dela Cruz",
+    "headline": "Headline",
+    "headlinePlaceholder": "Senior Full-Stack Engineer",
+    "email": "Email sa pakikipag-ugnayan",
+    "emailPlaceholder": "juan.delacruz@example.com",
+    "phone": "Numero ng telepono",
+    "phonePlaceholder": "+63 917 123 4567",
+    "location": "Lokasyon",
+    "locationPlaceholder": "Maynila, Pilipinas",
+    "summary": "Propesyonal na buod",
+    "summaryPlaceholder": "Maikling pangkalahatang-ideya ng iyong karanasan, mga kalakasan, at mga layunin sa karera.",
+    "summaryCounter": "{{count}} / {{max}} character"
+  },
+  "links": {
+    "heading": "Mga Link",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng link",
+    "empty": "Wala pang naidagdag na link. Idagdag ang iyong LinkedIn, GitHub, portfolio, o personal na website.",
+    "label": "Label",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/juandelacruz",
+    "type": "Uri (opsyonal)",
+    "typePlaceholder": "linkedin",
+    "removeAria": "Alisin ang link {{index}}",
+    "openExternalAria": "Buksan ang {{label}} sa bagong tab",
+    "limitReached": "Naabot na ang maximum na {{max}} link."
+  },
+  "customFields": {
+    "heading": "Karagdagang Detalye",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng field",
+    "empty": "Wala pang karagdagang field. Magdagdag ng mga detalye tulad ng pahintulot sa pagtatrabaho, notice period, o inaasahang availability.",
+    "label": "Label ng field",
+    "labelPlaceholder": "Pahintulot sa Pagtatrabaho",
+    "value": "Halaga",
+    "valuePlaceholder": "Awtorisadong magtrabaho sa Pilipinas",
+    "removeAria": "Alisin ang field {{index}}",
+    "limitReached": "Naabot na ang maximum na {{max}} karagdagang field."
+  },
+  "dangerZone": {
+    "heading": "I-reset ang Profile",
+    "description": "I-clear ang lahat ng naka-save na field, link, at karagdagang detalye ng profile ng aplikante pabalik sa blangkong default.",
+    "resetButton": "I-reset ang profile",
+    "confirmTitle": "I-reset ang profile ng aplikante?",
+    "confirmBody": "Permanenteng buburahin nito ang lahat ng field, link, at karagdagang detalye sa iyong profile ng aplikante.",
+    "confirmWarning": "Hindi na maibabalik ang aksyong ito.",
+    "cancel": "Kanselahin",
+    "confirm": "Oo, i-reset ang profile",
+    "resetting": "Nire-reset…"
+  },
+  "feedback": {
+    "saved": "Na-save na ang profile ng aplikante.",
+    "resetSuccess": "Na-reset na ang profile ng aplikante sa mga blangkong default."
+  },
+  "errors": {
+    "loadGeneric": "Hindi ma-load ang iyong profile ng aplikante. Pakisubukang muli.",
+    "loadNetwork": "Hindi maabot ang server. Suriin ang iyong koneksyon sa internet at subukang muli.",
+    "loadUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli.",
+    "validationSummary": "Pakitama ang mga naka-highlight na error sa pagpapatunay bago mag-save.",
+    "saveGeneric": "Hindi ma-save ang iyong profile ng aplikante. Pakisubukang muli.",
+    "saveNetwork": "Error sa network habang nagsa-save. Narito pa rin ang iyong mga pagbabago sa pahinang ito—pakisubukang muli.",
+    "saveUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli bago mag-save.",
+    "tooManyRequests": "Masyadong maraming kahilingan. Maghintay nang sandali at subukang muli.",
+    "resetGeneric": "Hindi ma-reset ang iyong profile ng aplikante. Pakisubukang muli.",
+    "resetNetwork": "Error sa network habang nire-reset ang iyong profile. Pakisuri ang iyong koneksyon at subukang muli."
+  }
+}

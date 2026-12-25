@@ -1,0 +1,38 @@
+{
+  "greeting": {
+    "title": "다시 오신 것을 환영합니다!",
+    "subtitle": "채용 지원 현황을 추적하고 관리하세요."
+  },
+  "summary": {
+    "ariaLabel": "지원 현황 요약",
+    "applications": "지원서",
+    "inProgress": "진행 중",
+    "loading": "불러오는 중"
+  },
+  "quickActions": {
+    "title": "빠른 작업",
+    "addApplication": {
+      "title": "지원서 추가",
+      "subtitle": "새 채용 지원 내역 기록하기"
+    }
+  },
+  "messages": {
+    "created": "지원서가 추가되었습니다.",
+    "createFailed": "지원서 추가에 실패했습니다."
+  },
+  "upcomingInterview": {
+    "sectionLabel": "예정된 면접",
+    "heading": "다음 면접",
+    "positionAtCompany": "{{position}} @ {{company}}",
+    "typeAndTime": "{{type}} · {{time}}",
+    "ariaLabel": "다음 면접: {{company}}의 {{type}}",
+    "types": {
+      "screening": "서류/1차 심사",
+      "phone": "전화 면접",
+      "technical": "기술 면접",
+      "final": "최종 면접",
+      "hr": "인사 면접",
+      "other": "기타"
+    }
+  }
+}
