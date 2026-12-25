@@ -17,6 +17,7 @@ export const namespaces = [
   'dashboard',
   'calendar',
   'applications',
+  'applicantProfile',
   'settings',
   'auth',
 ] as const

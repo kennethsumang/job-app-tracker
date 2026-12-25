@@ -1,0 +1,81 @@
+{
+  "title": "Applicant Profile",
+  "subtitle": "Keep your core resume and contact details up to date.",
+  "loading": "Loading applicant profile…",
+  "actions": {
+    "save": "Save changes",
+    "saving": "Saving…",
+    "discard": "Discard changes",
+    "retry": "Retry"
+  },
+  "basic": {
+    "heading": "Personal & Contact Information",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "Jane Doe",
+    "headline": "Headline",
+    "headlinePlaceholder": "Senior Full-Stack Engineer",
+    "email": "Contact email",
+    "emailPlaceholder": "jane.doe@example.com",
+    "phone": "Phone number",
+    "phonePlaceholder": "+63 917 123 4567",
+    "location": "Location",
+    "locationPlaceholder": "Manila, Philippines",
+    "summary": "Professional summary",
+    "summaryPlaceholder": "Brief overview of your experience, strengths, and career goals.",
+    "summaryCounter": "{{count}} / {{max}} characters"
+  },
+  "links": {
+    "heading": "Links",
+    "count": "{{count}} / {{max}}",
+    "add": "Add link",
+    "empty": "No links added yet. Add your LinkedIn, GitHub, portfolio, or personal website.",
+    "label": "Label",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/janedoe",
+    "type": "Type (optional)",
+    "typePlaceholder": "linkedin",
+    "removeAria": "Remove link {{index}}",
+    "openExternalAria": "Open {{label}} in a new tab",
+    "limitReached": "Maximum of {{max}} links reached."
+  },
+  "customFields": {
+    "heading": "Additional Details",
+    "count": "{{count}} / {{max}}",
+    "add": "Add field",
+    "empty": "No additional fields yet. Add items like work authorization, notice period, or expected availability.",
+    "label": "Field label",
+    "labelPlaceholder": "Work Authorization",
+    "value": "Value",
+    "valuePlaceholder": "Authorized to work in the Philippines",
+    "removeAria": "Remove field {{index}}",
+    "limitReached": "Maximum of {{max}} additional fields reached."
+  },
+  "dangerZone": {
+    "heading": "Reset Profile",
+    "description": "Clear all saved applicant profile fields, links, and additional details back to empty defaults.",
+    "resetButton": "Reset profile",
+    "confirmTitle": "Reset applicant profile?",
+    "confirmBody": "This will permanently clear all fields, links, and additional details in your applicant profile.",
+    "confirmWarning": "This action cannot be undone.",
+    "cancel": "Cancel",
+    "confirm": "Yes, reset profile",
+    "resetting": "Resetting…"
+  },
+  "feedback": {
+    "saved": "Applicant profile saved.",
+    "resetSuccess": "Applicant profile reset to empty defaults."
+  },
+  "errors": {
+    "loadGeneric": "Could not load your applicant profile. Please try again.",
+    "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+    "loadUnauthorized": "Your session has expired. Please sign in again.",
+    "validationSummary": "Please fix the highlighted validation errors before saving.",
+    "saveGeneric": "Could not save your applicant profile. Please try again.",
+    "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+    "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+    "tooManyRequests": "Too many requests. Please wait a moment and try again.",
+    "resetGeneric": "Could not reset your applicant profile. Please try again.",
+    "resetNetwork": "Network error while resetting your profile. Please check your connection and try again."
+  }
+}

@@ -1,3 +1,5 @@
+import enApplicantProfile from '@/features/app/features/applicant-profile/locales/en/applicantProfile.json'
+import esApplicantProfile from '@/features/app/features/applicant-profile/locales/es/applicantProfile.json'
 import enApplications from '@/features/app/features/applications/locales/en/applications.json'
 import esApplications from '@/features/app/features/applications/locales/es/applications.json'
 import enCalendar from '@/features/app/features/calendar/locales/en/calendar.json'
@@ -26,6 +28,7 @@ export const resources = {
     dashboard: enDashboard,
     calendar: enCalendar,
     applications: enApplications,
+    applicantProfile: enApplicantProfile,
     settings: enSettings,
     auth: enAuth,
     common: enCommon,
@@ -34,6 +37,7 @@ export const resources = {
     dashboard: esDashboard,
     calendar: esCalendar,
     applications: esApplications,
+    applicantProfile: esApplicantProfile,
     settings: esSettings,
     auth: esAuth,
     common: esCommon,

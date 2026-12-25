@@ -1,5 +1,6 @@
 import type { RouteObject } from 'react-router'
 import { APP_HOME_PATH } from '@/shared/config/routes'
+import { applicantProfileRoutes } from './features/applicant-profile'
 import { applicationsRoutes } from './features/applications'
 import { calendarRoutes } from './features/calendar'
 import { dashboardRoutes } from './features/dashboard/routes'
@@ -25,6 +26,7 @@ export const appRoutes: RouteObject[] = [
       ...dashboardRoutes,
       ...calendarRoutes,
       ...applicationsRoutes,
+      ...applicantProfileRoutes,
       ...settingsRoutes,
     ],
   },

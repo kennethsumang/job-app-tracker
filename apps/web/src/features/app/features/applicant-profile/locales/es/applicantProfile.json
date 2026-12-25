@@ -1,0 +1,81 @@
+{
+  "title": "Perfil de candidato",
+  "subtitle": "Mantén actualizados tus datos principales de currículum y contacto.",
+  "loading": "Cargando perfil de candidato…",
+  "actions": {
+    "save": "Guardar cambios",
+    "saving": "Guardando…",
+    "discard": "Descartar cambios",
+    "retry": "Reintentar"
+  },
+  "basic": {
+    "heading": "Información personal y de contacto",
+    "fullName": "Nombre completo",
+    "fullNamePlaceholder": "Jane Doe",
+    "headline": "Titular profesional",
+    "headlinePlaceholder": "Ingeniera Full-Stack Senior",
+    "email": "Correo de contacto",
+    "emailPlaceholder": "jane.doe@example.com",
+    "phone": "Número de teléfono",
+    "phonePlaceholder": "+63 917 123 4567",
+    "location": "Ubicación",
+    "locationPlaceholder": "Manila, Filipinas",
+    "summary": "Resumen profesional",
+    "summaryPlaceholder": "Breve descripción de tu experiencia, fortalezas y objetivos profesionales.",
+    "summaryCounter": "{{count}} / {{max}} caracteres"
+  },
+  "links": {
+    "heading": "Enlaces",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir enlace",
+    "empty": "Aún no hay enlaces. Añade tu LinkedIn, GitHub, portafolio o sitio web personal.",
+    "label": "Etiqueta",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/janedoe",
+    "type": "Tipo (opcional)",
+    "typePlaceholder": "linkedin",
+    "removeAria": "Eliminar enlace {{index}}",
+    "openExternalAria": "Abrir {{label}} en una nueva pestaña",
+    "limitReached": "Se alcanzó el máximo de {{max}} enlaces."
+  },
+  "customFields": {
+    "heading": "Detalles adicionales",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir campo",
+    "empty": "Aún no hay campos adicionales. Añade datos como permiso de trabajo, preaviso o disponibilidad.",
+    "label": "Nombre del campo",
+    "labelPlaceholder": "Permiso de trabajo",
+    "value": "Valor",
+    "valuePlaceholder": "Autorizada para trabajar",
+    "removeAria": "Eliminar campo {{index}}",
+    "limitReached": "Se alcanzó el máximo de {{max}} campos adicionales."
+  },
+  "dangerZone": {
+    "heading": "Restablecer perfil",
+    "description": "Borra todos los campos, enlaces y detalles adicionales guardados en tu perfil de candidato.",
+    "resetButton": "Restablecer perfil",
+    "confirmTitle": "¿Restablecer el perfil de candidato?",
+    "confirmBody": "Esto borrará permanentemente todos los campos, enlaces y detalles adicionales de tu perfil de candidato.",
+    "confirmWarning": "Esta acción no se puede deshacer.",
+    "cancel": "Cancelar",
+    "confirm": "Sí, restablecer perfil",
+    "resetting": "Restableciendo…"
+  },
+  "feedback": {
+    "saved": "Perfil de candidato guardado.",
+    "resetSuccess": "Perfil de candidato restablecido a valores vacíos."
+  },
+  "errors": {
+    "loadGeneric": "No se pudo cargar tu perfil de candidato. Inténtalo de nuevo.",
+    "loadNetwork": "No se puede conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.",
+    "loadUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+    "validationSummary": "Corrige los errores de validación resaltados antes de guardar.",
+    "saveGeneric": "No se pudo guardar tu perfil de candidato. Inténtalo de nuevo.",
+    "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+    "saveUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión antes de guardar.",
+    "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+    "resetGeneric": "No se pudo restablecer tu perfil de candidato. Inténtalo de nuevo.",
+    "resetNetwork": "Error de red al restablecer tu perfil. Revisa tu conexión e inténtalo de nuevo."
+  }
+}
