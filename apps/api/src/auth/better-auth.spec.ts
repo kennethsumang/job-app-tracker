@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MailerService } from '@nestjs-modules/mailer';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import type * as schema from '../db/schema';
+import * as schema from '../db/schema';
 import { createAuth } from './better-auth';
 
 const VALID_SECRET = 'a-very-strong-secret-that-is-at-least-32-chars-long';
@@ -210,6 +211,91 @@ describe('createAuth Google OAuth & passwordless account deletion (JAT-52)', () 
       expect(template).not.toMatch(/\{\{\{[^}]*\}\}\}/);
       expect(template).toContain('href="{{confirmUrl}}"');
       expect(template).toContain('>{{confirmUrl}}<');
+    });
+  });
+
+  describe('databaseHooks.user.create.after', () => {
+    it('atomically seeds default settings and an empty applicant profile inside a transaction', async () => {
+      const onConflictDoNothing = jest.fn().mockResolvedValue(undefined);
+      const values = jest.fn().mockReturnValue({ onConflictDoNothing });
+      const insert = jest.fn().mockReturnValue({ values });
+      const transaction = jest.fn().mockImplementation(async (callback: (tx: unknown) => Promise<void>) => {
+        await callback({ insert });
+      });
+      const dbMock = { transaction } as unknown as NodePgDatabase<typeof schema>;
+
+      const auth = createAuth({
+        config: makeConfig(),
+        db: dbMock,
+        mailer: mockMailer,
+      });
+
+      const afterHook = auth.options.databaseHooks?.user?.create?.after;
+      expect(typeof afterHook).toBe('function');
+
+      await afterHook?.({
+        id: 'user-new-1',
+        email: 'new@example.com',
+        name: 'New User',
+        emailVerified: true,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+
+      expect(transaction).toHaveBeenCalledTimes(1);
+      expect(insert).toHaveBeenNthCalledWith(1, schema.settings);
+      expect(values).toHaveBeenNthCalledWith(1, {
+        userId: 'user-new-1',
+        language: 'en',
+        defaultCurrency: 'PHP',
+        emailNotifications: true,
+      });
+
+      expect(insert).toHaveBeenNthCalledWith(2, schema.applicantProfiles);
+      expect(values).toHaveBeenNthCalledWith(2, {
+        userId: 'user-new-1',
+      });
+      expect(onConflictDoNothing).toHaveBeenCalledTimes(2);
+    });
+
+    it('logs and does not throw if the second insert inside the transaction rejects', async () => {
+      const errorSpy = jest.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+      const dbError = new Error('applicant_profiles insert failed');
+      const onConflictDoNothing = jest.fn().mockResolvedValueOnce(undefined).mockRejectedValueOnce(dbError);
+      const values = jest.fn().mockReturnValue({ onConflictDoNothing });
+      const insert = jest.fn().mockReturnValue({ values });
+      const transaction = jest.fn().mockImplementation(async (callback: (tx: unknown) => Promise<void>) => {
+        await callback({ insert });
+      });
+      const dbMock = { transaction } as unknown as NodePgDatabase<typeof schema>;
+
+      const auth = createAuth({
+        config: makeConfig(),
+        db: dbMock,
+        mailer: mockMailer,
+      });
+
+      const afterHook = auth.options.databaseHooks?.user?.create?.after;
+
+      await expect(
+        afterHook?.({
+          id: 'user-new-2',
+          email: 'new2@example.com',
+          name: 'New User 2',
+          emailVerified: true,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        }),
+      ).resolves.toBeUndefined();
+
+      expect(transaction).toHaveBeenCalledTimes(1);
+      expect(insert).toHaveBeenCalledTimes(2);
+      expect(errorSpy).toHaveBeenCalledWith(
+        'Failed to seed default settings and applicant profile on user creation',
+        dbError.stack,
+      );
+
+      errorSpy.mockRestore();
     });
   });
 });

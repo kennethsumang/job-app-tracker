@@ -18,6 +18,7 @@ const setup = async (): Promise<void> => {
     DROP TABLE IF EXISTS job_application_interviews CASCADE;
     DROP TABLE IF EXISTS status_changelogs CASCADE;
     DROP TABLE IF EXISTS job_applications CASCADE;
+    DROP TABLE IF EXISTS applicant_profiles CASCADE;
     DROP TABLE IF EXISTS settings CASCADE;
     DROP TABLE IF EXISTS verification CASCADE;
     DROP TABLE IF EXISTS session CASCADE;
@@ -100,6 +101,21 @@ const setup = async (): Promise<void> => {
       language TEXT NOT NULL DEFAULT 'en',
       default_currency TEXT NOT NULL DEFAULT 'PHP',
       email_notifications BOOLEAN NOT NULL DEFAULT true
+    );
+
+    CREATE TABLE IF NOT EXISTS applicant_profiles (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+      full_name TEXT,
+      headline TEXT,
+      summary TEXT,
+      email TEXT,
+      phone TEXT,
+      location TEXT,
+      links JSONB NOT NULL DEFAULT '[]'::jsonb,
+      custom_fields JSONB NOT NULL DEFAULT '[]'::jsonb,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS job_applications (

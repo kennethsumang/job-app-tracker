@@ -10,6 +10,7 @@ import { createAuth } from './auth/better-auth';
 import { validateEnv } from './config/env.validation';
 import { DrizzleModule } from './db/drizzle.module';
 import { DrizzleService } from './db/drizzle.service';
+import { ApplicantProfilesModule } from './features/applicant-profiles/applicant-profiles.module';
 import { ApplicationNotesModule } from './features/job-applications/application-notes/application-notes.module';
 import { JobApplicationsModule } from './features/job-applications/job-applications.module';
 import { SettingsModule } from './features/settings/settings.module';
@@ -65,6 +66,7 @@ export function getThrottlerTracker(req: Record<string, unknown>): string {
     JobApplicationsModule,
     SettingsModule,
     ApplicationNotesModule,
+    ApplicantProfilesModule,
   ],
   controllers: [AppController],
   providers: [

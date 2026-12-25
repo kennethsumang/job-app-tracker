@@ -1,0 +1,156 @@
+import { Test, TestingModule } from '@nestjs/testing';
+import { DrizzleService } from '../../db/drizzle.service';
+import type { ApplicantProfile } from './applicant-profiles.service';
+import { ApplicantProfilesService } from './applicant-profiles.service';
+
+describe('ApplicantProfilesService', () => {
+  let service: ApplicantProfilesService;
+
+  const now = new Date('2026-12-25T12:00:00.000Z');
+
+  const emptyProfile: ApplicantProfile = {
+    id: 'profile-1',
+    fullName: null,
+    headline: null,
+    summary: null,
+    email: null,
+    phone: null,
+    location: null,
+    links: [],
+    customFields: [],
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  function makeMockDb() {
+    return {
+      select: jest.fn().mockReturnThis(),
+      from: jest.fn().mockReturnThis(),
+      where: jest.fn().mockReturnThis(),
+      insert: jest.fn().mockReturnThis(),
+      values: jest.fn().mockReturnThis(),
+      onConflictDoNothing: jest.fn().mockResolvedValue(undefined),
+      update: jest.fn().mockReturnThis(),
+      set: jest.fn().mockReturnThis(),
+      returning: jest.fn().mockReturnThis(),
+    };
+  }
+
+  let mockDb: ReturnType<typeof makeMockDb>;
+
+  beforeEach(async () => {
+    mockDb = makeMockDb();
+
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        ApplicantProfilesService,
+        {
+          provide: DrizzleService,
+          useValue: { db: mockDb },
+        },
+      ],
+    }).compile();
+
+    service = module.get<ApplicantProfilesService>(ApplicantProfilesService);
+  });
+
+  it('should be defined', () => {
+    expect(service).toBeDefined();
+  });
+
+  describe('getProfile', () => {
+    it('returns the existing profile without inserting', async () => {
+      mockDb.where.mockResolvedValueOnce([emptyProfile]);
+
+      const result = await service.getProfile('user-1');
+
+      expect(result).toEqual(emptyProfile);
+      expect(mockDb.insert).not.toHaveBeenCalled();
+    });
+
+    it('auto-provisions an empty profile when missing (pre-existing user fallback)', async () => {
+      mockDb.where.mockResolvedValueOnce([]).mockResolvedValueOnce([emptyProfile]);
+
+      const result = await service.getProfile('user-legacy');
+
+      expect(mockDb.insert).toHaveBeenCalledTimes(1);
+      expect(mockDb.values).toHaveBeenCalledWith({ userId: 'user-legacy' });
+      expect(mockDb.onConflictDoNothing).toHaveBeenCalledTimes(1);
+      expect(result).toEqual(emptyProfile);
+    });
+  });
+
+  describe('updateProfile', () => {
+    it('returns the current profile unchanged when DTO has no defined fields', async () => {
+      mockDb.where.mockResolvedValueOnce([emptyProfile]);
+
+      const result = await service.updateProfile('user-1', {});
+
+      expect(result).toEqual(emptyProfile);
+      expect(mockDb.update).not.toHaveBeenCalled();
+    });
+
+    it('updates provided fields including explicit nulls and returns the updated profile', async () => {
+      const updatedProfile: ApplicantProfile = {
+        ...emptyProfile,
+        fullName: 'Jane Doe',
+        email: null,
+        links: [{ label: 'GitHub', url: 'https://github.com/janedoe', type: 'github' }],
+        customFields: [{ label: 'Work Auth', value: 'Authorized' }],
+      };
+
+      // 1st where() is from getProfile() existence check; 2nd is from update().set().where().returning()
+      mockDb.where.mockResolvedValueOnce([emptyProfile]).mockReturnValueOnce(mockDb);
+      mockDb.returning.mockResolvedValueOnce([updatedProfile]);
+
+      const result = await service.updateProfile('user-1', {
+        fullName: 'Jane Doe',
+        email: null,
+        links: [{ label: 'GitHub', url: 'https://github.com/janedoe', type: 'github' }],
+        customFields: [{ label: 'Work Auth', value: 'Authorized' }],
+      });
+
+      expect(mockDb.update).toHaveBeenCalledTimes(1);
+      expect(mockDb.set).toHaveBeenCalledWith(
+        expect.objectContaining({
+          fullName: 'Jane Doe',
+          email: null,
+          links: [{ label: 'GitHub', url: 'https://github.com/janedoe', type: 'github' }],
+          customFields: [{ label: 'Work Auth', value: 'Authorized' }],
+          updatedAt: expect.any(Date),
+        }),
+      );
+      expect(result).toEqual(updatedProfile);
+    });
+  });
+
+  describe('resetProfile', () => {
+    it('resets all mutable fields to default empty values and returns the reset profile', async () => {
+      const populatedProfile: ApplicantProfile = {
+        ...emptyProfile,
+        fullName: 'Jane Doe',
+        email: 'jane@example.com',
+        links: [{ label: 'GitHub', url: 'https://github.com/janedoe' }],
+      };
+
+      mockDb.where.mockResolvedValueOnce([populatedProfile]).mockReturnValueOnce(mockDb);
+      mockDb.returning.mockResolvedValueOnce([emptyProfile]);
+
+      const result = await service.resetProfile('user-1');
+
+      expect(mockDb.update).toHaveBeenCalledTimes(1);
+      expect(mockDb.set).toHaveBeenCalledWith({
+        fullName: null,
+        headline: null,
+        summary: null,
+        email: null,
+        phone: null,
+        location: null,
+        links: [],
+        customFields: [],
+        updatedAt: expect.any(Date),
+      });
+      expect(result).toEqual(emptyProfile);
+    });
+  });
+});

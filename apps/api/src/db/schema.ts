@@ -1,5 +1,5 @@
 import { createId } from '@paralleldrive/cuid2';
-import { boolean, integer, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { boolean, integer, jsonb, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 
 // ---------------------------------------------------------------------------
 // Users (better-auth core `user` model, mapped to the existing `users` table)
@@ -212,6 +212,45 @@ export const applicationNotes = pgTable('application_notes', {
     .notNull()
     .references(() => jobApplications.id, { onDelete: 'cascade' }),
   content: text('content').notNull(),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+// ---------------------------------------------------------------------------
+// Applicant profiles
+// ---------------------------------------------------------------------------
+
+export interface ApplicantProfileLink {
+  label: string;
+  url: string;
+  type?: string;
+}
+
+export interface ApplicantProfileCustomField {
+  label: string;
+  value: string;
+}
+
+export const applicantProfiles = pgTable('applicant_profiles', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  userId: text('user_id')
+    .notNull()
+    .unique()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  fullName: text('full_name'),
+  headline: text('headline'),
+  summary: text('summary'),
+  email: text('email'),
+  phone: text('phone'),
+  location: text('location'),
+  links: jsonb('links').$type<ApplicantProfileLink[]>().notNull().default([]),
+  customFields: jsonb('custom_fields').$type<ApplicantProfileCustomField[]>().notNull().default([]),
   createdAt: timestamp('created_at')
     .notNull()
     .$defaultFn(() => new Date()),
