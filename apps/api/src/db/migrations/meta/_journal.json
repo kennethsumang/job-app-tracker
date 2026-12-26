@@ -50,6 +50,13 @@
       "when": 1798273784520,
       "tag": "0006_create_applicant_educations",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798275930541,
+      "tag": "0007_create_applicant_credentials",
+      "breakpoints": true
     }
   ]
 }

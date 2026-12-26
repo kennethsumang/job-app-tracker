@@ -6,7 +6,73 @@
     "ariaLabel": "応募者プロフィールのセクション",
     "profile": "プロフィール",
     "workExperiences": "職務経歴",
-    "educations": "学歴"
+    "educations": "学歴",
+    "credentials": "資格・免許"
+  },
+  "credentials": {
+    "heading": "資格・免許",
+    "subtitle": "資格や専門免許を追加・編集・並び替えできます。変更はまとめて保存されます。",
+    "loading": "資格・免許を読み込み中…",
+    "count": "{{count}} / {{max}}",
+    "add": "資格を追加",
+    "empty": "資格・免許がまだ登録されていません。取得済みの資格や確認用URLを追加してください。",
+    "emptyCta": "最初の資格を追加",
+    "untitledEntry": "無題の資格",
+    "noExpiration": "有効期限なし",
+    "issuedPrefix": "取得 {{date}}",
+    "expiresPrefix": "有効期限 {{date}}",
+    "limitReached": "資格・免許は最大 {{max}} 件まで登録できます。",
+    "types": {
+      "CERTIFICATION": "認定資格",
+      "LICENSE": "免許"
+    },
+    "fields": {
+      "type": "種別",
+      "name": "資格・免許名",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "発行機関",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "認定番号・免許番号",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "確認用URL",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "取得日",
+      "expiresAt": "有効期限",
+      "doesNotExpire": "有効期限なし"
+    },
+    "metadata": {
+      "heading": "追加の詳細",
+      "count": "{{count}} / {{max}}",
+      "add": "詳細を追加",
+      "empty": "追加の詳細はありません。管轄地域などを任意で追加できます。",
+      "key": "項目名",
+      "keyPlaceholder": "管轄地域",
+      "value": "値",
+      "valuePlaceholder": "日本",
+      "removeAria": "{{entry}} の詳細 {{index}} を削除",
+      "limitReached": "追加の詳細は最大 {{max}} 件までです。"
+    },
+    "actions": {
+      "moveUpAria": "{{entry}} を上へ移動",
+      "moveDownAria": "{{entry}} を下へ移動",
+      "expandAria": "{{entry}} の詳細を開く",
+      "collapseAria": "{{entry}} の詳細を閉じる",
+      "removeAria": "{{entry}} を削除",
+      "openUrlAria": "{{entry}} の確認リンクを新しいタブで開く"
+    },
+    "feedback": {
+      "saved": "資格・免許を保存しました。"
+    },
+    "errors": {
+      "loadGeneric": "資格・免許を読み込めませんでした。もう一度お試しください。",
+      "loadNetwork": "サーバーに接続できません。インターネット接続を確認してください。",
+      "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+      "validationSummary": "保存する前にエラー項目を修正してください。",
+      "saveGeneric": "資格・免許を保存できませんでした。もう一度お試しください。",
+      "saveNetwork": "保存中にネットワークエラーが発生しました。入力内容は保持されていますので再度お試しください。",
+      "saveUnauthorized": "セッションの有効期限が切れました。再度サインインしてから保存してください。",
+      "tooManyRequests": "リクエストが多すぎます。しばらくしてからもう一度お試しください。"
+    }
   },
   "educations": {
     "heading": "学歴",

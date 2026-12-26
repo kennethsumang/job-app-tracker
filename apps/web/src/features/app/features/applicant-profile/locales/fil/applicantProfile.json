@@ -6,7 +6,73 @@
     "ariaLabel": "Mga seksyon ng profile ng aplikante",
     "profile": "Profile",
     "workExperiences": "Karanasan sa Trabaho",
-    "educations": "Edukasyon"
+    "educations": "Edukasyon",
+    "credentials": "Mga Kredensyal"
+  },
+  "credentials": {
+    "heading": "Mga Sertipikasyon at Lisensya",
+    "subtitle": "Magdagdag, mag-edit, at mag-ayos ng iyong mga sertipikasyon at lisensya. Sabay-sabay na ise-save ang mga pagbabago.",
+    "loading": "Naglo-load ng mga kredensyal…",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng kredensyal",
+    "empty": "Wala pang nakalagay na sertipikasyon o lisensya. Idagdag ang iyong mga propesyonal na kredensyal at link ng beripikasyon.",
+    "emptyCta": "Idagdag ang iyong unang kredensyal",
+    "untitledEntry": "Walang pamagat na kredensyal",
+    "noExpiration": "Walang expiration",
+    "issuedPrefix": "Inisyu {{date}}",
+    "expiresPrefix": "Mag-e-expire {{date}}",
+    "limitReached": "Naabot na ang maximum na {{max}} na kredensyal.",
+    "types": {
+      "CERTIFICATION": "Sertipikasyon",
+      "LICENSE": "Lisensya"
+    },
+    "fields": {
+      "type": "Uri",
+      "name": "Pangalan ng kredensyal",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "Organisasyong nag-isyu",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "ID ng kredensyal / lisensya",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "URL ng beripikasyon",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "Petsa ng pag-isyu",
+      "expiresAt": "Petsa ng pag-expire",
+      "doesNotExpire": "Hindi nag-e-expire ang kredensyal na ito"
+    },
+    "metadata": {
+      "heading": "Karagdagang Detalye",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng detalye",
+      "empty": "Walang karagdagang detalye. Opsyonal na magdagdag ng metadata tulad ng hurisdiksyon.",
+      "key": "Label ng detalye",
+      "keyPlaceholder": "Hurisdiksyon",
+      "value": "Halaga",
+      "valuePlaceholder": "Pilipinas",
+      "removeAria": "Alisin ang detalye {{index}} mula sa {{entry}}",
+      "limitReached": "Naabot na ang maximum na {{max}} na karagdagang detalye."
+    },
+    "actions": {
+      "moveUpAria": "Ilipat pataas ang {{entry}}",
+      "moveDownAria": "Ilipat pababa ang {{entry}}",
+      "expandAria": "Ipakita ang mga detalye ng {{entry}}",
+      "collapseAria": "Itago ang mga detalye ng {{entry}}",
+      "removeAria": "Alisin ang {{entry}}",
+      "openUrlAria": "Buksan ang verification link para sa {{entry}} sa bagong tab"
+    },
+    "feedback": {
+      "saved": "Na-save na ang mga kredensyal."
+    },
+    "errors": {
+      "loadGeneric": "Hindi ma-load ang iyong mga kredensyal. Pakisubukan muli.",
+      "loadNetwork": "Hindi maabot ang server. Suriin ang iyong koneksyon sa internet at subukan muli.",
+      "loadUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli.",
+      "validationSummary": "Pakitama ang mga naka-highlight na error bago mag-save.",
+      "saveGeneric": "Hindi ma-save ang iyong mga kredensyal. Pakisubukan muli.",
+      "saveNetwork": "May error sa network habang nagse-save. Nasa pahinang ito pa rin ang iyong mga pagbabago—pakisubukan muli.",
+      "saveUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli bago mag-save.",
+      "tooManyRequests": "Masyadong maraming request. Maghintay sandali at subukan muli."
+    }
   },
   "educations": {
     "heading": "Edukasyon",

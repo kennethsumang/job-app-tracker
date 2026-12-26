@@ -6,7 +6,73 @@
     "ariaLabel": "Secciones del perfil de candidato",
     "profile": "Perfil",
     "workExperiences": "Experiencia laboral",
-    "educations": "Educación"
+    "educations": "Educación",
+    "credentials": "Credenciales"
+  },
+  "credentials": {
+    "heading": "Certificaciones y licencias",
+    "subtitle": "Añade, edita y ordena tus certificaciones y licencias profesionales. Los cambios se guardan juntos.",
+    "loading": "Cargando credenciales…",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir credencial",
+    "empty": "Aún no hay certificaciones ni licencias. Añade tus credenciales profesionales y enlaces de verificación.",
+    "emptyCta": "Añadir tu primera credencial",
+    "untitledEntry": "Credencial sin título",
+    "noExpiration": "Sin vencimiento",
+    "issuedPrefix": "Emitido {{date}}",
+    "expiresPrefix": "Vence {{date}}",
+    "limitReached": "Se alcanzó el máximo de {{max}} credenciales.",
+    "types": {
+      "CERTIFICATION": "Certificación",
+      "LICENSE": "Licencia"
+    },
+    "fields": {
+      "type": "Tipo",
+      "name": "Nombre de la credencial",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "Entidad emisora",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "ID de credencial / licencia",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "URL de verificación",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "Fecha de emisión",
+      "expiresAt": "Fecha de vencimiento",
+      "doesNotExpire": "Esta credencial no caduca"
+    },
+    "metadata": {
+      "heading": "Detalles adicionales",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir detalle",
+      "empty": "Sin detalles adicionales. Opcionalmente añade metadatos como jurisdicción o ciclo de renovación.",
+      "key": "Etiqueta",
+      "keyPlaceholder": "Jurisdicción",
+      "value": "Valor",
+      "valuePlaceholder": "España",
+      "removeAria": "Eliminar detalle {{index}} de {{entry}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} detalles adicionales."
+    },
+    "actions": {
+      "moveUpAria": "Subir {{entry}}",
+      "moveDownAria": "Bajar {{entry}}",
+      "expandAria": "Expandir detalles de {{entry}}",
+      "collapseAria": "Contraer detalles de {{entry}}",
+      "removeAria": "Eliminar {{entry}}",
+      "openUrlAria": "Abrir enlace de verificación de {{entry}} en una nueva pestaña"
+    },
+    "feedback": {
+      "saved": "Credenciales guardadas."
+    },
+    "errors": {
+      "loadGeneric": "No se pudieron cargar tus credenciales. Inténtalo de nuevo.",
+      "loadNetwork": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+      "loadUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+      "validationSummary": "Corrige los errores de validación resaltados antes de guardar.",
+      "saveGeneric": "No se pudieron guardar tus credenciales. Inténtalo de nuevo.",
+      "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+      "saveUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión antes de guardar.",
+      "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+    }
   },
   "educations": {
     "heading": "Educación",

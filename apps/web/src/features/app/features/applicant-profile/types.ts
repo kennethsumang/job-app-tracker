@@ -6,7 +6,11 @@ import type {
 export type { EmploymentType, WorkplaceType }
 
 /** Valid tab keys supported by `/app/profile`. */
-export type ApplicantProfileTab = 'profile' | 'work-experiences' | 'educations'
+export type ApplicantProfileTab =
+  | 'profile'
+  | 'work-experiences'
+  | 'educations'
+  | 'credentials'
 
 /** An external link associated with an applicant profile. */
 export interface ApplicantProfileLink {
@@ -208,4 +212,65 @@ export interface FormEducationRow {
 /** Raw form state for editing the educations collection. */
 export interface EducationsFormInput {
   items: FormEducationRow[]
+}
+
+/** Supported credential categories matching the API `credential_type` enum. */
+export type CredentialType = 'CERTIFICATION' | 'LICENSE'
+
+/** A single credential (certification or license) entry returned by the API. */
+export interface ApplicantCredential {
+  id: string
+  type: CredentialType
+  name: string
+  issuingOrganization: string
+  credentialId: string | null
+  credentialUrl: string | null
+  issuedAt: string | null
+  expiresAt: string | null
+  doesNotExpire: boolean
+  sortOrder: number
+  metadata: Record<string, string>
+  createdAt: string
+  updatedAt: string
+}
+
+/** Item payload accepted inside `PUT /applicant-profiles/me/credentials`. */
+export interface SyncCredentialItemPayload {
+  id?: string
+  type: CredentialType
+  name: string
+  issuingOrganization: string
+  credentialId?: string | null
+  credentialUrl?: string | null
+  issuedAt?: string | null
+  expiresAt?: string | null
+  doesNotExpire?: boolean
+  sortOrder?: number
+  metadata?: Record<string, string>
+}
+
+/** Atomic sync payload accepted by `PUT /applicant-profiles/me/credentials`. */
+export interface SyncCredentialsPayload {
+  items: SyncCredentialItemPayload[]
+}
+
+/** Client-side editable row for a credential entry with a stable React key. */
+export interface FormCredentialRow {
+  _key: string
+  /** Preserved server ID for existing rows; undefined for newly added rows. */
+  id?: string
+  type: CredentialType
+  name: string
+  issuingOrganization: string
+  credentialId: string
+  credentialUrl: string
+  issuedAt: string
+  expiresAt: string
+  doesNotExpire: boolean
+  metadata: FormMetadataRow[]
+}
+
+/** Raw form state for editing the credentials collection. */
+export interface CredentialsFormInput {
+  items: FormCredentialRow[]
 }

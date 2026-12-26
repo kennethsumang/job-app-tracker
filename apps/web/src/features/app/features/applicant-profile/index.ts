@@ -1,5 +1,6 @@
 export { applicantProfilePaths, applicantProfileRoutes } from './routes'
 export type {
+  ApplicantCredential,
   ApplicantEducation,
   ApplicantProfile,
   ApplicantProfileCustomField,
@@ -7,7 +8,11 @@ export type {
   ApplicantProfileLink,
   ApplicantProfileTab,
   ApplicantWorkExperience,
+  CredentialsFormInput,
+  CredentialType,
   EducationsFormInput,
+  SyncCredentialItemPayload,
+  SyncCredentialsPayload,
   SyncEducationItemPayload,
   SyncEducationsPayload,
   SyncWorkExperienceItemPayload,

@@ -6,7 +6,73 @@
     "ariaLabel": "Applicant profile sections",
     "profile": "Profile",
     "workExperiences": "Work Experience",
-    "educations": "Education"
+    "educations": "Education",
+    "credentials": "Credentials"
+  },
+  "credentials": {
+    "heading": "Certifications & Licenses",
+    "subtitle": "Add, edit, and order your certifications and professional licenses. Changes are saved together.",
+    "loading": "Loading credentials…",
+    "count": "{{count}} / {{max}}",
+    "add": "Add credential",
+    "empty": "No certifications or licenses added yet. Add your professional credentials and verification links.",
+    "emptyCta": "Add your first credential",
+    "untitledEntry": "Untitled credential",
+    "noExpiration": "No expiration",
+    "issuedPrefix": "Issued {{date}}",
+    "expiresPrefix": "Expires {{date}}",
+    "limitReached": "Maximum of {{max}} credentials reached.",
+    "types": {
+      "CERTIFICATION": "Certification",
+      "LICENSE": "License"
+    },
+    "fields": {
+      "type": "Type",
+      "name": "Credential name",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "Issuing organization",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "Credential / license ID",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "Verification URL",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "Issue date",
+      "expiresAt": "Expiration date",
+      "doesNotExpire": "This credential does not expire"
+    },
+    "metadata": {
+      "heading": "Additional Details",
+      "count": "{{count}} / {{max}}",
+      "add": "Add detail",
+      "empty": "No additional details. Optionally add metadata such as jurisdiction or renewal cycle.",
+      "key": "Detail label",
+      "keyPlaceholder": "Jurisdiction",
+      "value": "Value",
+      "valuePlaceholder": "Philippines",
+      "removeAria": "Remove detail {{index}} from {{entry}}",
+      "limitReached": "Maximum of {{max}} additional details reached."
+    },
+    "actions": {
+      "moveUpAria": "Move {{entry}} up",
+      "moveDownAria": "Move {{entry}} down",
+      "expandAria": "Expand {{entry}} details",
+      "collapseAria": "Collapse {{entry}} details",
+      "removeAria": "Remove {{entry}}",
+      "openUrlAria": "Open verification link for {{entry}} in a new tab"
+    },
+    "feedback": {
+      "saved": "Credentials saved."
+    },
+    "errors": {
+      "loadGeneric": "Could not load your credentials. Please try again.",
+      "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+      "loadUnauthorized": "Your session has expired. Please sign in again.",
+      "validationSummary": "Please fix the highlighted validation errors before saving.",
+      "saveGeneric": "Could not save your credentials. Please try again.",
+      "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+      "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    }
   },
   "educations": {
     "heading": "Education",

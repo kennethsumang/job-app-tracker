@@ -6,7 +6,73 @@
     "ariaLabel": "지원자 프로필 섹션",
     "profile": "프로필",
     "workExperiences": "경력 사항",
-    "educations": "학력"
+    "educations": "학력",
+    "credentials": "자격증 및 면허"
+  },
+  "credentials": {
+    "heading": "자격증 및 면허",
+    "subtitle": "자격증과 전문 면허를 추가, 수정 및 정렬하세요. 변경 사항은 함께 저장됩니다.",
+    "loading": "자격증 및 면허 불러오는 중…",
+    "count": "{{count}} / {{max}}",
+    "add": "자격증 추가",
+    "empty": "아직 등록된 자격증이나 면허가 없습니다. 보유한 자격증과 확인 링크를 추가해 보세요.",
+    "emptyCta": "첫 자격증 추가",
+    "untitledEntry": "제목 없는 자격증",
+    "noExpiration": "만료 없음",
+    "issuedPrefix": "발급 {{date}}",
+    "expiresPrefix": "만료 {{date}}",
+    "limitReached": "최대 {{max}}개의 자격증 및 면허만 등록할 수 있습니다.",
+    "types": {
+      "CERTIFICATION": "자격증",
+      "LICENSE": "면허"
+    },
+    "fields": {
+      "type": "유형",
+      "name": "자격증 / 면허명",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "발급 기관",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "자격 / 면허 번호",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "확인 URL",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "발급일",
+      "expiresAt": "만료일",
+      "doesNotExpire": "유효기간 만료 없음"
+    },
+    "metadata": {
+      "heading": "추가 정보",
+      "count": "{{count}} / {{max}}",
+      "add": "정보 추가",
+      "empty": "추가 정보가 없습니다. 관할 지역 같은 정보를 선택적으로 추가할 수 있습니다.",
+      "key": "항목 이름",
+      "keyPlaceholder": "관할 지역",
+      "value": "값",
+      "valuePlaceholder": "대한민국",
+      "removeAria": "{{entry}}의 추가 정보 {{index}} 삭제",
+      "limitReached": "최대 {{max}}개의 추가 정보만 등록할 수 있습니다."
+    },
+    "actions": {
+      "moveUpAria": "{{entry}} 위로 이동",
+      "moveDownAria": "{{entry}} 아래로 이동",
+      "expandAria": "{{entry}} 상세 펼치기",
+      "collapseAria": "{{entry}} 상세 접기",
+      "removeAria": "{{entry}} 삭제",
+      "openUrlAria": "새 탭에서 {{entry}} 확인 링크 열기"
+    },
+    "feedback": {
+      "saved": "자격증 및 면허가 저장되었습니다."
+    },
+    "errors": {
+      "loadGeneric": "자격증 및 면허를 불러올 수 없습니다. 다시 시도해 주세요.",
+      "loadNetwork": "서버에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
+      "loadUnauthorized": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+      "validationSummary": "저장하기 전에 표시된 입력 오류를 수정해 주세요.",
+      "saveGeneric": "자격증 및 면허를 저장할 수 없습니다. 다시 시도해 주세요.",
+      "saveNetwork": "저장 중 네트워크 오류가 발생했습니다. 입력한 내용은 유지되니 다시 시도해 주세요.",
+      "saveUnauthorized": "세션이 만료되었습니다. 저장하기 전에 다시 로그인해 주세요.",
+      "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+    }
   },
   "educations": {
     "heading": "학력",

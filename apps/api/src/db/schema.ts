@@ -1,4 +1,5 @@
 import { createId } from '@paralleldrive/cuid2';
+import { sql } from 'drizzle-orm';
 import { boolean, date, index, integer, jsonb, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 
 // ---------------------------------------------------------------------------
@@ -317,4 +318,38 @@ export const applicantEducations = pgTable(
       .$defaultFn(() => new Date()),
   },
   (table) => [index('applicant_edu_profile_sort_idx').on(table.profileId, table.sortOrder, table.startDate)],
+);
+
+export const credentialTypeEnum = pgEnum('credential_type', ['CERTIFICATION', 'LICENSE']);
+
+export const applicantCredentials = pgTable(
+  'applicant_credentials',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => applicantProfiles.id, { onDelete: 'cascade' }),
+    type: credentialTypeEnum('type').notNull(),
+    name: text('name').notNull(),
+    issuingOrganization: text('issuing_organization').notNull(),
+    credentialId: text('credential_id'),
+    credentialUrl: text('credential_url'),
+    issuedAt: date('issued_at'),
+    expiresAt: date('expires_at'),
+    doesNotExpire: boolean('does_not_expire').notNull().default(false),
+    sortOrder: integer('sort_order').notNull().default(0),
+    metadata: jsonb('metadata').$type<Record<string, string>>().notNull().default({}),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [
+    index('applicant_cred_profile_type_sort_idx').on(table.profileId, table.type, table.sortOrder),
+    index('applicant_cred_expires_at_idx').on(table.expiresAt).where(sql`${table.expiresAt} is not null`),
+  ],
 );

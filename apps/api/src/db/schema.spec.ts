@@ -1,5 +1,11 @@
 import { getTableConfig } from 'drizzle-orm/pg-core';
-import { account, applicantEducations, applicantProfiles, applicantWorkExperiences } from './schema';
+import {
+  account,
+  applicantCredentials,
+  applicantEducations,
+  applicantProfiles,
+  applicantWorkExperiences,
+} from './schema';
 
 describe('db schema: account', () => {
   const config = getTableConfig(account);
@@ -137,5 +143,51 @@ describe('db schema: applicant_educations', () => {
   it('creates the composite index on (profile_id, sort_order, start_date)', () => {
     const names = config.indexes.map((idx) => idx.config.name);
     expect(names).toContain('applicant_edu_profile_sort_idx');
+  });
+});
+
+describe('db schema: applicant_credentials', () => {
+  const config = getTableConfig(applicantCredentials);
+
+  it('defines all expected columns with proper nullability and defaults', () => {
+    const byName = new Map(config.columns.map((column) => [column.name, column]));
+
+    for (const requiredCol of [
+      'id',
+      'profile_id',
+      'type',
+      'name',
+      'issuing_organization',
+      'created_at',
+      'updated_at',
+    ]) {
+      expect(byName.get(requiredCol)?.notNull).toBe(true);
+    }
+
+    for (const nullableCol of ['credential_id', 'credential_url', 'issued_at', 'expires_at']) {
+      expect(byName.get(nullableCol)).toBeDefined();
+      expect(byName.get(nullableCol)?.notNull).toBe(false);
+    }
+
+    expect(byName.get('does_not_expire')?.notNull).toBe(true);
+    expect(byName.get('does_not_expire')?.default).toBe(false);
+    expect(byName.get('sort_order')?.notNull).toBe(true);
+    expect(byName.get('sort_order')?.default).toBe(0);
+    expect(byName.get('metadata')?.notNull).toBe(true);
+    expect(byName.get('metadata')?.default).toEqual({});
+  });
+
+  it('cascades deletion when the owning applicant_profiles row is deleted', () => {
+    const profileFk = config.foreignKeys.find((fk) => fk.reference().columns.some((c) => c.name === 'profile_id'));
+
+    expect(profileFk).toBeDefined();
+    expect(profileFk?.onDelete).toBe('cascade');
+    expect(profileFk?.reference().foreignColumns.map((c) => c.name)).toEqual(['id']);
+  });
+
+  it('creates the expected indexes including partial expires_at index', () => {
+    const names = config.indexes.map((idx) => idx.config.name);
+    expect(names).toContain('applicant_cred_profile_type_sort_idx');
+    expect(names).toContain('applicant_cred_expires_at_idx');
   });
 });

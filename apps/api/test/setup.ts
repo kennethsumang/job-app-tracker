@@ -18,6 +18,7 @@ const setup = async (): Promise<void> => {
     DROP TABLE IF EXISTS job_application_interviews CASCADE;
     DROP TABLE IF EXISTS status_changelogs CASCADE;
     DROP TABLE IF EXISTS job_applications CASCADE;
+    DROP TABLE IF EXISTS applicant_credentials CASCADE;
     DROP TABLE IF EXISTS applicant_educations CASCADE;
     DROP TABLE IF EXISTS applicant_work_experiences CASCADE;
     DROP TABLE IF EXISTS applicant_profiles CASCADE;
@@ -31,6 +32,7 @@ const setup = async (): Promise<void> => {
     DROP TYPE IF EXISTS employment_type CASCADE;
     DROP TYPE IF EXISTS workplace_type CASCADE;
     DROP TYPE IF EXISTS interview_type CASCADE;
+    DROP TYPE IF EXISTS credential_type CASCADE;
 
     CREATE TYPE application_status AS ENUM (
       'DRAFT', 'APPLIED', 'SCREENING', 'INTERVIEW', 'TECHNICAL_INTERVIEW',
@@ -47,6 +49,10 @@ const setup = async (): Promise<void> => {
 
     CREATE TYPE interview_type AS ENUM (
       'SCREENING', 'PHONE', 'TECHNICAL', 'FINAL', 'HR', 'OTHER'
+    );
+
+    CREATE TYPE credential_type AS ENUM (
+      'CERTIFICATION', 'LICENSE'
     );
 
     CREATE TABLE IF NOT EXISTS users (
@@ -161,6 +167,30 @@ const setup = async (): Promise<void> => {
 
     CREATE INDEX IF NOT EXISTS applicant_edu_profile_sort_idx
       ON applicant_educations (profile_id, sort_order, start_date);
+
+    CREATE TABLE IF NOT EXISTS applicant_credentials (
+      id TEXT PRIMARY KEY,
+      profile_id TEXT NOT NULL REFERENCES applicant_profiles(id) ON DELETE CASCADE,
+      type credential_type NOT NULL,
+      name TEXT NOT NULL,
+      issuing_organization TEXT NOT NULL,
+      credential_id TEXT,
+      credential_url TEXT,
+      issued_at DATE,
+      expires_at DATE,
+      does_not_expire BOOLEAN NOT NULL DEFAULT false,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS applicant_cred_profile_type_sort_idx
+      ON applicant_credentials (profile_id, type, sort_order);
+
+    CREATE INDEX IF NOT EXISTS applicant_cred_expires_at_idx
+      ON applicant_credentials (expires_at)
+      WHERE expires_at IS NOT NULL;
 
     CREATE TABLE IF NOT EXISTS job_applications (
       id TEXT PRIMARY KEY,
