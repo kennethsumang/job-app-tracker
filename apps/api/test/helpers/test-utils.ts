@@ -11,6 +11,7 @@ import { DrizzleService } from '../../src/db/drizzle.service';
 import {
   account,
   applicantProfiles,
+  applicantWorkExperiences,
   jobApplications,
   session,
   settings,
@@ -44,6 +45,7 @@ export async function createTestingApp(): Promise<INestApplication> {
 
 export async function cleanDatabase(drizzle: DrizzleService): Promise<void> {
   await drizzle.db.delete(jobApplications);
+  await drizzle.db.delete(applicantWorkExperiences);
   await drizzle.db.delete(applicantProfiles);
   await drizzle.db.delete(settings);
   await drizzle.db.delete(verification);

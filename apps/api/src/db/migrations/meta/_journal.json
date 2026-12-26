@@ -36,6 +36,13 @@
       "when": 1798201207684,
       "tag": "0004_create_applicant_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798252136205,
+      "tag": "0005_create_applicant_work_experiences",
+      "breakpoints": true
     }
   ]
 }

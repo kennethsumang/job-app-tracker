@@ -1,5 +1,5 @@
 import { getTableConfig } from 'drizzle-orm/pg-core';
-import { account, applicantProfiles } from './schema';
+import { account, applicantProfiles, applicantWorkExperiences } from './schema';
 
 describe('db schema: account', () => {
   const config = getTableConfig(account);
@@ -51,5 +51,52 @@ describe('db schema: applicant_profiles', () => {
     expect(userFk?.onDelete).toBe('cascade');
     expect(userFk?.reference().foreignTable).toBeDefined();
     expect(userFk?.reference().foreignColumns.map((c) => c.name)).toEqual(['id']);
+  });
+});
+
+describe('db schema: applicant_work_experiences', () => {
+  const config = getTableConfig(applicantWorkExperiences);
+
+  it('defines all expected columns with proper nullability and defaults', () => {
+    const byName = new Map(config.columns.map((column) => [column.name, column]));
+
+    for (const requiredCol of [
+      'id',
+      'profile_id',
+      'company_name',
+      'job_title',
+      'start_date',
+      'created_at',
+      'updated_at',
+    ]) {
+      expect(byName.get(requiredCol)?.notNull).toBe(true);
+    }
+
+    for (const nullableCol of ['employment_type', 'workplace_type', 'location', 'end_date', 'summary']) {
+      expect(byName.get(nullableCol)).toBeDefined();
+      expect(byName.get(nullableCol)?.notNull).toBe(false);
+    }
+
+    expect(byName.get('is_current')?.notNull).toBe(true);
+    expect(byName.get('is_current')?.default).toBe(false);
+    expect(byName.get('highlights')?.notNull).toBe(true);
+    expect(byName.get('highlights')?.default).toEqual([]);
+    expect(byName.get('sort_order')?.notNull).toBe(true);
+    expect(byName.get('sort_order')?.default).toBe(0);
+    expect(byName.get('metadata')?.notNull).toBe(true);
+    expect(byName.get('metadata')?.default).toEqual({});
+  });
+
+  it('cascades deletion when the owning applicant_profiles row is deleted', () => {
+    const profileFk = config.foreignKeys.find((fk) => fk.reference().columns.some((c) => c.name === 'profile_id'));
+
+    expect(profileFk).toBeDefined();
+    expect(profileFk?.onDelete).toBe('cascade');
+    expect(profileFk?.reference().foreignColumns.map((c) => c.name)).toEqual(['id']);
+  });
+
+  it('creates the composite index on (profile_id, sort_order, start_date)', () => {
+    const names = config.indexes.map((idx) => idx.config.name);
+    expect(names).toContain('applicant_work_exp_profile_sort_idx');
   });
 });

@@ -1,5 +1,5 @@
 import { createId } from '@paralleldrive/cuid2';
-import { boolean, integer, jsonb, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { boolean, date, index, integer, jsonb, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 
 // ---------------------------------------------------------------------------
 // Users (better-auth core `user` model, mapped to the existing `users` table)
@@ -258,3 +258,34 @@ export const applicantProfiles = pgTable('applicant_profiles', {
     .notNull()
     .$defaultFn(() => new Date()),
 });
+
+export const applicantWorkExperiences = pgTable(
+  'applicant_work_experiences',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => applicantProfiles.id, { onDelete: 'cascade' }),
+    companyName: text('company_name').notNull(),
+    jobTitle: text('job_title').notNull(),
+    employmentType: employmentTypeEnum('employment_type'),
+    workplaceType: workplaceTypeEnum('workplace_type'),
+    location: text('location'),
+    startDate: date('start_date').notNull(),
+    endDate: date('end_date'),
+    isCurrent: boolean('is_current').notNull().default(false),
+    summary: text('summary'),
+    highlights: jsonb('highlights').$type<string[]>().notNull().default([]),
+    sortOrder: integer('sort_order').notNull().default(0),
+    metadata: jsonb('metadata').$type<Record<string, string>>().notNull().default({}),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [index('applicant_work_exp_profile_sort_idx').on(table.profileId, table.sortOrder, table.startDate)],
+);
