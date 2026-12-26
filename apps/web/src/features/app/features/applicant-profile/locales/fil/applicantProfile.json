@@ -5,7 +5,76 @@
   "tabs": {
     "ariaLabel": "Mga seksyon ng profile ng aplikante",
     "profile": "Profile",
-    "workExperiences": "Karanasan sa Trabaho"
+    "workExperiences": "Karanasan sa Trabaho",
+    "educations": "Edukasyon"
+  },
+  "educations": {
+    "heading": "Edukasyon",
+    "subtitle": "Magdagdag, mag-edit, at mag-ayos ng iyong edukasyon. Sabay-sabay na ise-save ang mga pagbabago.",
+    "loading": "Naglo-load ng edukasyon…",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng edukasyon",
+    "empty": "Wala pang nakalagay na edukasyon. Idagdag ang iyong mga paaralan, kurso, at parangal.",
+    "emptyCta": "Idagdag ang iyong unang edukasyon",
+    "untitledEntry": "Walang pamagat na edukasyon",
+    "present": "Kasalukuyan",
+    "limitReached": "Naabot na ang maximum na {{max}} na edukasyon.",
+    "fields": {
+      "institution": "Institusyon",
+      "institutionPlaceholder": "Unibersidad ng Pilipinas",
+      "program": "Kurso at larangan ng pag-aaral",
+      "programPlaceholder": "B.S. in Computer Science",
+      "location": "Lokasyon",
+      "locationPlaceholder": "Quezon City, Pilipinas",
+      "startDate": "Petsa ng simula",
+      "endDate": "Petsa ng pagtatapos",
+      "isCurrent": "Kasalukuyan akong nag-aaral dito",
+      "achievements": "Mga parangal at nakamit",
+      "achievementsPlaceholder": "Magna Cum Laude, Dean’s Lister",
+      "achievementsCounter": "{{count}} / {{max}} karakter"
+    },
+    "highlights": {
+      "heading": "Mga Highlight at Kurso",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng highlight",
+      "empty": "Wala pang highlight. Magdagdag ng thesis, mga kaugnay na asignatura, o organisasyon.",
+      "label": "Highlight {{index}}",
+      "placeholder": "Thesis tungkol sa distributed systems",
+      "removeAria": "Alisin ang highlight {{index}} mula sa {{entry}}",
+      "limitReached": "Naabot na ang maximum na {{max}} na highlight."
+    },
+    "metadata": {
+      "heading": "Karagdagang Detalye",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng detalye",
+      "empty": "Walang karagdagang detalye. Opsyonal na magdagdag ng metadata tulad ng thesis advisor o scholarship.",
+      "key": "Label ng detalye",
+      "keyPlaceholder": "Thesis advisor",
+      "value": "Halaga",
+      "valuePlaceholder": "Dr. Maria Santos",
+      "removeAria": "Alisin ang detalye {{index}} mula sa {{entry}}",
+      "limitReached": "Naabot na ang maximum na {{max}} na karagdagang detalye."
+    },
+    "actions": {
+      "moveUpAria": "Ilipat pataas ang {{entry}}",
+      "moveDownAria": "Ilipat pababa ang {{entry}}",
+      "expandAria": "Ipakita ang mga detalye ng {{entry}}",
+      "collapseAria": "Itago ang mga detalye ng {{entry}}",
+      "removeAria": "Alisin ang {{entry}}"
+    },
+    "feedback": {
+      "saved": "Na-save na ang edukasyon."
+    },
+    "errors": {
+      "loadGeneric": "Hindi ma-load ang iyong edukasyon. Pakisubukan muli.",
+      "loadNetwork": "Hindi maabot ang server. Suriin ang iyong koneksyon sa internet at subukan muli.",
+      "loadUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli.",
+      "validationSummary": "Pakitama ang mga naka-highlight na error bago mag-save.",
+      "saveGeneric": "Hindi ma-save ang iyong edukasyon. Pakisubukan muli.",
+      "saveNetwork": "May error sa network habang nagse-save. Nasa pahinang ito pa rin ang iyong mga pagbabago—pakisubukan muli.",
+      "saveUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli bago mag-save.",
+      "tooManyRequests": "Masyadong maraming request. Maghintay sandali at subukan muli."
+    }
   },
   "unsavedChanges": {
     "title": "Itapon ang mga hindi naka-save na pagbabago?",

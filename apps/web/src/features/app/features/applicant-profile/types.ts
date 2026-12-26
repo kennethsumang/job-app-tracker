@@ -6,7 +6,7 @@ import type {
 export type { EmploymentType, WorkplaceType }
 
 /** Valid tab keys supported by `/app/profile`. */
-export type ApplicantProfileTab = 'profile' | 'work-experiences'
+export type ApplicantProfileTab = 'profile' | 'work-experiences' | 'educations'
 
 /** An external link associated with an applicant profile. */
 export interface ApplicantProfileLink {
@@ -150,4 +150,62 @@ export interface FormWorkExperienceRow {
 /** Raw form state for editing the work experiences collection. */
 export interface WorkExperiencesFormInput {
   items: FormWorkExperienceRow[]
+}
+
+/** A single education entry returned by the API. */
+export interface ApplicantEducation {
+  id: string
+  institution: string
+  program: string | null
+  location: string | null
+  startDate: string | null
+  endDate: string | null
+  isCurrent: boolean
+  achievements: string | null
+  highlights: string[]
+  sortOrder: number
+  metadata: Record<string, string>
+  createdAt: string
+  updatedAt: string
+}
+
+/** Item payload accepted inside `PUT /applicant-profiles/me/educations`. */
+export interface SyncEducationItemPayload {
+  id?: string
+  institution: string
+  program?: string | null
+  location?: string | null
+  startDate?: string | null
+  endDate?: string | null
+  isCurrent?: boolean
+  achievements?: string | null
+  highlights?: string[]
+  sortOrder?: number
+  metadata?: Record<string, string>
+}
+
+/** Atomic sync payload accepted by `PUT /applicant-profiles/me/educations`. */
+export interface SyncEducationsPayload {
+  items: SyncEducationItemPayload[]
+}
+
+/** Client-side editable row for an education entry with a stable React key. */
+export interface FormEducationRow {
+  _key: string
+  /** Preserved server ID for existing rows; undefined for newly added rows. */
+  id?: string
+  institution: string
+  program: string
+  location: string
+  startDate: string
+  endDate: string
+  isCurrent: boolean
+  achievements: string
+  highlights: FormHighlightRow[]
+  metadata: FormMetadataRow[]
+}
+
+/** Raw form state for editing the educations collection. */
+export interface EducationsFormInput {
+  items: FormEducationRow[]
 }

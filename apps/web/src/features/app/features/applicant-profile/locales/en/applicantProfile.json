@@ -5,7 +5,76 @@
   "tabs": {
     "ariaLabel": "Applicant profile sections",
     "profile": "Profile",
-    "workExperiences": "Work Experience"
+    "workExperiences": "Work Experience",
+    "educations": "Education"
+  },
+  "educations": {
+    "heading": "Education",
+    "subtitle": "Add, edit, and order your academic background. Changes are saved together.",
+    "loading": "Loading education…",
+    "count": "{{count}} / {{max}}",
+    "add": "Add education",
+    "empty": "No education added yet. Add your schools, programs, and academic achievements.",
+    "emptyCta": "Add your first education",
+    "untitledEntry": "Untitled education",
+    "present": "Present",
+    "limitReached": "Maximum of {{max}} education entries reached.",
+    "fields": {
+      "institution": "Institution",
+      "institutionPlaceholder": "University of the Philippines",
+      "program": "Degree & field of study",
+      "programPlaceholder": "B.S. in Computer Science",
+      "location": "Location",
+      "locationPlaceholder": "Quezon City, Philippines",
+      "startDate": "Start date",
+      "endDate": "End / graduation date",
+      "isCurrent": "I currently study here",
+      "achievements": "Achievements & honors",
+      "achievementsPlaceholder": "Magna Cum Laude, Dean’s Lister, First Class Honours",
+      "achievementsCounter": "{{count}} / {{max}} characters"
+    },
+    "highlights": {
+      "heading": "Highlights & Coursework",
+      "count": "{{count}} / {{max}}",
+      "add": "Add highlight",
+      "empty": "No highlights yet. Add thesis topics, relevant coursework, or organizations.",
+      "label": "Highlight {{index}}",
+      "placeholder": "Thesis on distributed consensus algorithms",
+      "removeAria": "Remove highlight {{index}} from {{entry}}",
+      "limitReached": "Maximum of {{max}} highlights reached."
+    },
+    "metadata": {
+      "heading": "Additional Details",
+      "count": "{{count}} / {{max}}",
+      "add": "Add detail",
+      "empty": "No additional details. Optionally add metadata such as thesis advisor or scholarship.",
+      "key": "Detail label",
+      "keyPlaceholder": "Thesis advisor",
+      "value": "Value",
+      "valuePlaceholder": "Dr. Maria Santos",
+      "removeAria": "Remove detail {{index}} from {{entry}}",
+      "limitReached": "Maximum of {{max}} additional details reached."
+    },
+    "actions": {
+      "moveUpAria": "Move {{entry}} up",
+      "moveDownAria": "Move {{entry}} down",
+      "expandAria": "Expand {{entry}} details",
+      "collapseAria": "Collapse {{entry}} details",
+      "removeAria": "Remove {{entry}}"
+    },
+    "feedback": {
+      "saved": "Education saved."
+    },
+    "errors": {
+      "loadGeneric": "Could not load your education entries. Please try again.",
+      "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+      "loadUnauthorized": "Your session has expired. Please sign in again.",
+      "validationSummary": "Please fix the highlighted validation errors before saving.",
+      "saveGeneric": "Could not save your education entries. Please try again.",
+      "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+      "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    }
   },
   "unsavedChanges": {
     "title": "Discard unsaved changes?",

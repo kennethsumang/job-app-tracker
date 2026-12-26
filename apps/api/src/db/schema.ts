@@ -289,3 +289,32 @@ export const applicantWorkExperiences = pgTable(
   },
   (table) => [index('applicant_work_exp_profile_sort_idx').on(table.profileId, table.sortOrder, table.startDate)],
 );
+
+export const applicantEducations = pgTable(
+  'applicant_educations',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => applicantProfiles.id, { onDelete: 'cascade' }),
+    institution: text('institution').notNull(),
+    program: text('program'),
+    location: text('location'),
+    startDate: date('start_date'),
+    endDate: date('end_date'),
+    isCurrent: boolean('is_current').notNull().default(false),
+    achievements: text('achievements'),
+    highlights: jsonb('highlights').$type<string[]>().notNull().default([]),
+    sortOrder: integer('sort_order').notNull().default(0),
+    metadata: jsonb('metadata').$type<Record<string, string>>().notNull().default({}),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [index('applicant_edu_profile_sort_idx').on(table.profileId, table.sortOrder, table.startDate)],
+);

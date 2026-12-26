@@ -10,6 +10,7 @@ import { ResponseInterceptor } from '../../src/common/interceptors/response.inte
 import { DrizzleService } from '../../src/db/drizzle.service';
 import {
   account,
+  applicantEducations,
   applicantProfiles,
   applicantWorkExperiences,
   jobApplications,
@@ -45,6 +46,7 @@ export async function createTestingApp(): Promise<INestApplication> {
 
 export async function cleanDatabase(drizzle: DrizzleService): Promise<void> {
   await drizzle.db.delete(jobApplications);
+  await drizzle.db.delete(applicantEducations);
   await drizzle.db.delete(applicantWorkExperiences);
   await drizzle.db.delete(applicantProfiles);
   await drizzle.db.delete(settings);

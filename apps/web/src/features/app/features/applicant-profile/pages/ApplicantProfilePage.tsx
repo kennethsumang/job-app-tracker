@@ -1,4 +1,5 @@
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined'
+import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined'
 import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded'
 import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
@@ -9,6 +10,7 @@ import Typography from '@mui/material/Typography'
 import { type SyntheticEvent, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
+import { EducationsTabPanel } from '@/features/app/features/applicant-profile/components/EducationsTabPanel'
 import { ProfileTabPanel } from '@/features/app/features/applicant-profile/components/ProfileTabPanel'
 import { UnsavedChangesDialog } from '@/features/app/features/applicant-profile/components/UnsavedChangesDialog'
 import { WorkExperiencesTabPanel } from '@/features/app/features/applicant-profile/components/WorkExperiencesTabPanel'
@@ -21,7 +23,11 @@ interface SnackbarState {
 }
 
 const DEFAULT_TAB: ApplicantProfileTab = 'profile'
-const VALID_TABS = new Set<string>(['profile', 'work-experiences'])
+const VALID_TABS = new Set<string>([
+  'profile',
+  'work-experiences',
+  'educations',
+])
 
 function parseTabParam(raw: string | null): ApplicantProfileTab {
   if (raw && VALID_TABS.has(raw)) {
@@ -124,6 +130,14 @@ export function ApplicantProfilePage() {
             iconPosition="start"
             aria-controls="applicant-tabpanel-work-experiences"
           />
+          <Tab
+            id="applicant-tab-educations"
+            value="educations"
+            label={t('tabs.educations')}
+            icon={<SchoolOutlinedIcon fontSize="small" />}
+            iconPosition="start"
+            aria-controls="applicant-tabpanel-educations"
+          />
         </Tabs>
       </Box>
 
@@ -149,6 +163,20 @@ export function ApplicantProfilePage() {
       >
         {activeTab === 'work-experiences' ? (
           <WorkExperiencesTabPanel
+            onDirtyChange={handleDirtyChange}
+            onFeedback={handleFeedback}
+          />
+        ) : null}
+      </Box>
+
+      <Box
+        role="tabpanel"
+        id="applicant-tabpanel-educations"
+        aria-labelledby="applicant-tab-educations"
+        hidden={activeTab !== 'educations'}
+      >
+        {activeTab === 'educations' ? (
+          <EducationsTabPanel
             onDirtyChange={handleDirtyChange}
             onFeedback={handleFeedback}
           />

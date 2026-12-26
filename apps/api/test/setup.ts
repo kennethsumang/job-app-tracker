@@ -18,6 +18,7 @@ const setup = async (): Promise<void> => {
     DROP TABLE IF EXISTS job_application_interviews CASCADE;
     DROP TABLE IF EXISTS status_changelogs CASCADE;
     DROP TABLE IF EXISTS job_applications CASCADE;
+    DROP TABLE IF EXISTS applicant_educations CASCADE;
     DROP TABLE IF EXISTS applicant_work_experiences CASCADE;
     DROP TABLE IF EXISTS applicant_profiles CASCADE;
     DROP TABLE IF EXISTS settings CASCADE;
@@ -140,6 +141,26 @@ const setup = async (): Promise<void> => {
 
     CREATE INDEX IF NOT EXISTS applicant_work_exp_profile_sort_idx
       ON applicant_work_experiences (profile_id, sort_order, start_date);
+
+    CREATE TABLE IF NOT EXISTS applicant_educations (
+      id TEXT PRIMARY KEY,
+      profile_id TEXT NOT NULL REFERENCES applicant_profiles(id) ON DELETE CASCADE,
+      institution TEXT NOT NULL,
+      program TEXT,
+      location TEXT,
+      start_date DATE,
+      end_date DATE,
+      is_current BOOLEAN NOT NULL DEFAULT false,
+      achievements TEXT,
+      highlights JSONB NOT NULL DEFAULT '[]'::jsonb,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS applicant_edu_profile_sort_idx
+      ON applicant_educations (profile_id, sort_order, start_date);
 
     CREATE TABLE IF NOT EXISTS job_applications (
       id TEXT PRIMARY KEY,

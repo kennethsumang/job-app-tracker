@@ -5,7 +5,76 @@
   "tabs": {
     "ariaLabel": "応募者プロフィールのセクション",
     "profile": "プロフィール",
-    "workExperiences": "職務経歴"
+    "workExperiences": "職務経歴",
+    "educations": "学歴"
+  },
+  "educations": {
+    "heading": "学歴",
+    "subtitle": "学歴を追加・編集・並び替えできます。変更はまとめて保存されます。",
+    "loading": "学歴を読み込み中…",
+    "count": "{{count}} / {{max}}",
+    "add": "学歴を追加",
+    "empty": "学歴がまだ登録されていません。学校名や専攻、実績を追加してください。",
+    "emptyCta": "最初の学歴を追加",
+    "untitledEntry": "無題の学歴",
+    "present": "在学中",
+    "limitReached": "学歴は最大 {{max}} 件まで登録できます。",
+    "fields": {
+      "institution": "学校・教育機関",
+      "institutionPlaceholder": "東京大学",
+      "program": "学位・専攻",
+      "programPlaceholder": "情報科学 学士",
+      "location": "所在地",
+      "locationPlaceholder": "東京都",
+      "startDate": "入学日",
+      "endDate": "卒業日",
+      "isCurrent": "現在在学中",
+      "achievements": "実績・表彰",
+      "achievementsPlaceholder": "優等卒業、成績優秀者表彰",
+      "achievementsCounter": "{{count}} / {{max}} 文字"
+    },
+    "highlights": {
+      "heading": "ハイライト・履修内容",
+      "count": "{{count}} / {{max}}",
+      "add": "ハイライトを追加",
+      "empty": "ハイライトはまだありません。卒業論文や主な履修科目などを追加できます。",
+      "label": "ハイライト {{index}}",
+      "placeholder": "分散システムに関する卒業論文",
+      "removeAria": "{{entry}} のハイライト {{index}} を削除",
+      "limitReached": "ハイライトは最大 {{max}} 件までです。"
+    },
+    "metadata": {
+      "heading": "追加の詳細",
+      "count": "{{count}} / {{max}}",
+      "add": "詳細を追加",
+      "empty": "追加の詳細はありません。指導教員や奨学金などを任意で追加できます。",
+      "key": "項目名",
+      "keyPlaceholder": "指導教員",
+      "value": "値",
+      "valuePlaceholder": "佐藤 博士",
+      "removeAria": "{{entry}} の詳細 {{index}} を削除",
+      "limitReached": "追加の詳細は最大 {{max}} 件までです。"
+    },
+    "actions": {
+      "moveUpAria": "{{entry}} を上へ移動",
+      "moveDownAria": "{{entry}} を下へ移動",
+      "expandAria": "{{entry}} の詳細を開く",
+      "collapseAria": "{{entry}} の詳細を閉じる",
+      "removeAria": "{{entry}} を削除"
+    },
+    "feedback": {
+      "saved": "学歴を保存しました。"
+    },
+    "errors": {
+      "loadGeneric": "学歴を読み込めませんでした。もう一度お試しください。",
+      "loadNetwork": "サーバーに接続できません。インターネット接続を確認してください。",
+      "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+      "validationSummary": "保存する前にエラー項目を修正してください。",
+      "saveGeneric": "学歴を保存できませんでした。もう一度お試しください。",
+      "saveNetwork": "保存中にネットワークエラーが発生しました。入力内容は保持されていますので再度お試しください。",
+      "saveUnauthorized": "セッションの有効期限が切れました。再度サインインしてから保存してください。",
+      "tooManyRequests": "リクエストが多すぎます。しばらくしてからもう一度お試しください。"
+    }
   },
   "unsavedChanges": {
     "title": "未保存の変更を破棄しますか？",

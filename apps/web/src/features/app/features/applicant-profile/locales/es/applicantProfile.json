@@ -5,7 +5,76 @@
   "tabs": {
     "ariaLabel": "Secciones del perfil de candidato",
     "profile": "Perfil",
-    "workExperiences": "Experiencia laboral"
+    "workExperiences": "Experiencia laboral",
+    "educations": "Educación"
+  },
+  "educations": {
+    "heading": "Educación",
+    "subtitle": "Añade, edita y ordena tu formación académica. Los cambios se guardan juntos.",
+    "loading": "Cargando educación…",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir educación",
+    "empty": "Aún no hay educación añadida. Añade tus centros, programas y logros académicos.",
+    "emptyCta": "Añadir tu primera formación",
+    "untitledEntry": "Formación sin título",
+    "present": "Actualidad",
+    "limitReached": "Se alcanzó el máximo de {{max}} registros de educación.",
+    "fields": {
+      "institution": "Institución",
+      "institutionPlaceholder": "Universidad Complutense",
+      "program": "Título y área de estudio",
+      "programPlaceholder": "Grado en Ingeniería Informática",
+      "location": "Ubicación",
+      "locationPlaceholder": "Madrid, España",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha de finalización",
+      "isCurrent": "Estudio aquí actualmente",
+      "achievements": "Logros y honores",
+      "achievementsPlaceholder": "Matrícula de Honor, Sobresaliente",
+      "achievementsCounter": "{{count}} / {{max}} caracteres"
+    },
+    "highlights": {
+      "heading": "Destacados y asignaturas",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir destacado",
+      "empty": "Aún no hay destacados. Añade tesis, asignaturas relevantes o actividades.",
+      "label": "Destacado {{index}}",
+      "placeholder": "Tesis sobre algoritmos distribuidos",
+      "removeAria": "Eliminar destacado {{index}} de {{entry}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} destacados."
+    },
+    "metadata": {
+      "heading": "Detalles adicionales",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir detalle",
+      "empty": "Sin detalles adicionales. Opcionalmente añade metadatos como tutor o beca.",
+      "key": "Etiqueta",
+      "keyPlaceholder": "Tutor de tesis",
+      "value": "Valor",
+      "valuePlaceholder": "Dra. María Santos",
+      "removeAria": "Eliminar detalle {{index}} de {{entry}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} detalles adicionales."
+    },
+    "actions": {
+      "moveUpAria": "Subir {{entry}}",
+      "moveDownAria": "Bajar {{entry}}",
+      "expandAria": "Expandir detalles de {{entry}}",
+      "collapseAria": "Contraer detalles de {{entry}}",
+      "removeAria": "Eliminar {{entry}}"
+    },
+    "feedback": {
+      "saved": "Educación guardada."
+    },
+    "errors": {
+      "loadGeneric": "No se pudo cargar tu educación. Inténtalo de nuevo.",
+      "loadNetwork": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+      "loadUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+      "validationSummary": "Corrige los errores de validación resaltados antes de guardar.",
+      "saveGeneric": "No se pudo guardar tu educación. Inténtalo de nuevo.",
+      "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+      "saveUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión antes de guardar.",
+      "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+    }
   },
   "unsavedChanges": {
     "title": "¿Descartar los cambios sin guardar?",

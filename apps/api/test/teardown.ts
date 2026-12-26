@@ -10,6 +10,7 @@ const teardown = async (): Promise<void> => {
 
   try {
     await pool.query(`
+      DROP TABLE IF EXISTS applicant_educations CASCADE;
       DROP TABLE IF EXISTS applicant_work_experiences CASCADE;
       DROP TABLE IF EXISTS applicant_profiles CASCADE;
       DROP TABLE IF EXISTS verification CASCADE;
