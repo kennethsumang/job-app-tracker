@@ -4,5 +4,10 @@ export type {
   ApplicantProfileCustomField,
   ApplicantProfileFormInput,
   ApplicantProfileLink,
+  ApplicantProfileTab,
+  ApplicantWorkExperience,
+  SyncWorkExperienceItemPayload,
+  SyncWorkExperiencesPayload,
   UpdateApplicantProfilePayload,
+  WorkExperiencesFormInput,
 } from './types'

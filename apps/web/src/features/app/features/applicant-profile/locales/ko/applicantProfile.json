@@ -2,6 +2,101 @@
   "title": "지원자 프로필",
   "subtitle": "핵심 이력서 및 연락처 정보를 최신 상태로 유지하세요.",
   "loading": "지원자 프로필 불러오는 중…",
+  "tabs": {
+    "ariaLabel": "지원자 프로필 섹션",
+    "profile": "프로필",
+    "workExperiences": "경력 사항"
+  },
+  "unsavedChanges": {
+    "title": "저장하지 않은 변경 사항을 취소할까요?",
+    "body": "이 탭에 저장하지 않은 변경 사항이 있습니다. 지금 탭을 전환하면 변경 사항이 사라집니다.",
+    "stay": "이 탭에 머무르기",
+    "discard": "변경 사항 취소"
+  },
+  "workExperiences": {
+    "heading": "경력 사항",
+    "subtitle": "경력을 추가, 수정하고 순서를 조정하세요. 변경 사항은 한 번에 저장됩니다.",
+    "loading": "경력 사항 불러오는 중…",
+    "count": "{{count}} / {{max}}",
+    "add": "경력 추가",
+    "empty": "아직 등록된 경력이 없습니다. 직무, 주요 성과 및 경력 이력을 추가해 보세요.",
+    "emptyCta": "첫 경력 추가하기",
+    "untitledRole": "제목 없는 경력",
+    "present": "재직 중",
+    "limitReached": "최대 {{max}}개의 경력에 도달했습니다.",
+    "fields": {
+      "jobTitle": "직무 / 직책",
+      "jobTitlePlaceholder": "시니어 소프트웨어 엔지니어",
+      "companyName": "회사명",
+      "companyNamePlaceholder": "Acme Corp",
+      "employmentType": "고용 형태",
+      "workplaceType": "근무 형태",
+      "noneOption": "선택 안 함",
+      "location": "근무지",
+      "locationPlaceholder": "서울, 대한민국",
+      "startDate": "시작일",
+      "endDate": "종료일",
+      "isCurrent": "현재 재직 중",
+      "summary": "역할 요약",
+      "summaryPlaceholder": "담당 업무, 범위 및 성과를 간략히 작성해 주세요.",
+      "summaryCounter": "{{count}} / {{max}}자"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "정규직",
+      "PART_TIME": "파트타임",
+      "CONTRACT": "계약직",
+      "INTERNSHIP": "인턴십",
+      "TEMPORARY": "임시직",
+      "FREELANCE": "프리랜서"
+    },
+    "workplaceTypes": {
+      "REMOTE": "원격",
+      "HYBRID": "하이브리드",
+      "ONSITE": "출근"
+    },
+    "highlights": {
+      "heading": "주요 성과",
+      "count": "{{count}} / {{max}}",
+      "add": "성과 추가",
+      "empty": "아직 주요 성과가 없습니다. 측정 가능한 결과나 핵심 업무를 추가하세요.",
+      "label": "성과 {{index}}",
+      "placeholder": "핵심 엔드포인트 p95 API 지연 시간 40% 단축",
+      "removeAria": "{{role}}에서 성과 {{index}} 삭제",
+      "limitReached": "최대 {{max}}개의 성과에 도달했습니다."
+    },
+    "metadata": {
+      "heading": "추가 정보",
+      "count": "{{count}} / {{max}}",
+      "add": "항목 추가",
+      "empty": "추가 정보가 없습니다. 기술 스택이나 팀 규모 등을 선택적으로 입력할 수 있습니다.",
+      "key": "항목 이름",
+      "keyPlaceholder": "기술 스택",
+      "value": "값",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "{{role}}에서 추가 정보 {{index}} 삭제",
+      "limitReached": "최대 {{max}}개의 추가 항목에 도달했습니다."
+    },
+    "actions": {
+      "moveUpAria": "{{role}} 위로 이동",
+      "moveDownAria": "{{role}} 아래로 이동",
+      "expandAria": "{{role}} 상세 펼치기",
+      "collapseAria": "{{role}} 상세 접기",
+      "removeAria": "{{role}} 삭제"
+    },
+    "feedback": {
+      "saved": "경력 사항이 저장되었습니다."
+    },
+    "errors": {
+      "loadGeneric": "경력 사항을 불러올 수 없습니다. 다시 시도해 주세요.",
+      "loadNetwork": "서버에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "loadUnauthorized": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+      "validationSummary": "저장하기 전에 강조 표시된 입력 오류를 수정해 주세요.",
+      "saveGeneric": "경력 사항을 저장할 수 없습니다. 다시 시도해 주세요.",
+      "saveNetwork": "저장하는 중 네트워크 오류가 발생했습니다. 변경 사항은 이 페이지에 남아 있으니 다시 시도해 주세요.",
+      "saveUnauthorized": "세션이 만료되었습니다. 저장하기 전에 다시 로그인해 주세요.",
+      "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+    }
+  },
   "actions": {
     "save": "변경 사항 저장",
     "saving": "저장 중…",

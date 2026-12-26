@@ -1,35 +1,18 @@
-import RestartAltOutlinedIcon from '@mui/icons-material/RestartAltOutlined'
-import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined'
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined'
+import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded'
 import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import CircularProgress from '@mui/material/CircularProgress'
-import Divider from '@mui/material/Divider'
-import Paper from '@mui/material/Paper'
 import Snackbar from '@mui/material/Snackbar'
-import Stack from '@mui/material/Stack'
+import Tab from '@mui/material/Tab'
+import Tabs from '@mui/material/Tabs'
 import Typography from '@mui/material/Typography'
-import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { type SyntheticEvent, useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ApplicantProfileBasicSection } from '@/features/app/features/applicant-profile/components/ApplicantProfileBasicSection'
-import { ApplicantProfileCustomFieldsSection } from '@/features/app/features/applicant-profile/components/ApplicantProfileCustomFieldsSection'
-import { ApplicantProfileLinksSection } from '@/features/app/features/applicant-profile/components/ApplicantProfileLinksSection'
-import { ResetProfileDialog } from '@/features/app/features/applicant-profile/components/ResetProfileDialog'
-import {
-  useApplicantProfile,
-  useResetApplicantProfile,
-  useUpdateApplicantProfile,
-} from '@/features/app/features/applicant-profile/hooks/use-applicant-profile'
-import type { ApplicantProfileFormInput } from '@/features/app/features/applicant-profile/types'
-import {
-  ApplicantProfileFormValidator,
-  createEmptyCustomFieldRow,
-  createEmptyLinkRow,
-  profileToFormInput,
-  toUpdateApplicantProfilePayload,
-} from '@/features/app/features/applicant-profile/validators/applicant-profile-form.validator'
-import type { ValidationErrors } from '@/features/core/base.validator'
-import { ApiError } from '@/lib/api.library'
+import { useSearchParams } from 'react-router'
+import { ProfileTabPanel } from '@/features/app/features/applicant-profile/components/ProfileTabPanel'
+import { UnsavedChangesDialog } from '@/features/app/features/applicant-profile/components/UnsavedChangesDialog'
+import { WorkExperiencesTabPanel } from '@/features/app/features/applicant-profile/components/WorkExperiencesTabPanel'
+import type { ApplicantProfileTab } from '@/features/app/features/applicant-profile/types'
 
 interface SnackbarState {
   open: boolean
@@ -37,319 +20,78 @@ interface SnackbarState {
   error: boolean
 }
 
-type ErrorKey =
-  | 'errors.loadGeneric'
-  | 'errors.loadNetwork'
-  | 'errors.loadUnauthorized'
-  | 'errors.saveGeneric'
-  | 'errors.saveNetwork'
-  | 'errors.saveUnauthorized'
-  | 'errors.resetGeneric'
-  | 'errors.resetNetwork'
-  | 'errors.tooManyRequests'
+const DEFAULT_TAB: ApplicantProfileTab = 'profile'
+const VALID_TABS = new Set<string>(['profile', 'work-experiences'])
 
-const validator = new ApplicantProfileFormValidator()
-
-function mapApiValidationDetails(error: ApiError): ValidationErrors {
-  const mapped: ValidationErrors = {}
-  for (const detail of error.details ?? []) {
-    if (!mapped[detail.field]) {
-      mapped[detail.field] = []
-    }
-    mapped[detail.field].push(detail.message)
+function parseTabParam(raw: string | null): ApplicantProfileTab {
+  if (raw && VALID_TABS.has(raw)) {
+    return raw as ApplicantProfileTab
   }
-  return mapped
-}
-
-function getLoadErrorKey(error: unknown): ErrorKey {
-  if (!(error instanceof ApiError)) return 'errors.loadGeneric'
-  if (error.isNetworkError) return 'errors.loadNetwork'
-  if (error.isUnauthorized) return 'errors.loadUnauthorized'
-  return 'errors.loadGeneric'
-}
-
-function getMutationErrorKey(
-  error: unknown,
-  action: 'save' | 'reset',
-): ErrorKey {
-  const genericKey: ErrorKey =
-    action === 'save' ? 'errors.saveGeneric' : 'errors.resetGeneric'
-  if (!(error instanceof ApiError)) return genericKey
-  if (error.isNetworkError) {
-    return action === 'save' ? 'errors.saveNetwork' : 'errors.resetNetwork'
-  }
-  if (error.isUnauthorized) return 'errors.saveUnauthorized'
-  if (error.status === 429) return 'errors.tooManyRequests'
-  return genericKey
-}
-
-function stripErrorsWithPrefix(
-  errors: ValidationErrors,
-  prefix: string,
-): ValidationErrors {
-  const next: ValidationErrors = {}
-  for (const [key, value] of Object.entries(errors)) {
-    if (!key.startsWith(prefix)) next[key] = value
-  }
-  return next
+  return DEFAULT_TAB
 }
 
 /**
- * Applicant Profile page (`/app/profile`).
+ * Tabbed Applicant Profile page (`/app/profile`).
  *
- * Lets the authenticated user view, edit, validate, save, discard unsaved
- * edits, or reset their applicant profile back to empty default values.
+ * Hosts the core applicant profile (`?tab=profile` / default) and work
+ * experience (`?tab=work-experiences`) panels, synchronizing the active tab
+ * with the URL and guarding against accidental loss of unsaved edits on tab
+ * switch.
  */
 export function ApplicantProfilePage() {
   const { t } = useTranslation('applicantProfile')
-  const {
-    data: profile,
-    isPending,
-    isError,
-    error: loadError,
-    refetch,
-  } = useApplicantProfile()
-  const updateMutation = useUpdateApplicantProfile()
-  const resetMutation = useResetApplicantProfile()
+  const [searchParams, setSearchParams] = useSearchParams()
 
-  const [form, setForm] = useState<ApplicantProfileFormInput | null>(null)
-  const [baseline, setBaseline] = useState<ApplicantProfileFormInput | null>(
-    null,
-  )
-  const [fieldErrors, setFieldErrors] = useState<ValidationErrors>({})
-  const [formError, setFormError] = useState<string | null>(null)
-  const [resetDialogOpen, setResetDialogOpen] = useState(false)
-  const [resetDialogError, setResetDialogError] = useState<string | null>(null)
+  const activeTab = parseTabParam(searchParams.get('tab'))
+  const [isActiveTabDirty, setIsActiveTabDirty] = useState(false)
+  const [pendingTab, setPendingTab] = useState<ApplicantProfileTab | null>(null)
   const [snackbar, setSnackbar] = useState<SnackbarState>({
     open: false,
     message: '',
     error: false,
   })
 
-  const errorAlertRef = useRef<HTMLDivElement | null>(null)
+  const handleDirtyChange = useCallback((dirty: boolean) => {
+    setIsActiveTabDirty(dirty)
+  }, [])
 
-  // Initialize local form state once the server profile loads.
-  useEffect(() => {
-    if (profile && form === null) {
-      const initial = profileToFormInput(profile)
-      setForm(initial)
-      setBaseline(initial)
-    }
-  }, [profile, form])
-
-  const isDirty = useMemo(() => {
-    if (!form || !baseline) return false
-    return (
-      JSON.stringify(toUpdateApplicantProfilePayload(form)) !==
-      JSON.stringify(toUpdateApplicantProfilePayload(baseline))
-    )
-  }, [form, baseline])
-
-  const isMutating = updateMutation.isPending || resetMutation.isPending
-
-  function showSnackbar(message: string, error = false) {
+  const handleFeedback = useCallback((message: string, error = false) => {
     setSnackbar({ open: true, message, error })
+  }, [])
+
+  function commitTabChange(nextTab: ApplicantProfileTab) {
+    const nextParams = new URLSearchParams(searchParams)
+    if (nextTab === DEFAULT_TAB) {
+      nextParams.delete('tab')
+    } else {
+      nextParams.set('tab', nextTab)
+    }
+    setSearchParams(nextParams)
   }
 
-  function clearFieldError(path: string) {
-    setFieldErrors((prev) => {
-      if (!(path in prev)) return prev
-      const next = { ...prev }
-      delete next[path]
-      return next
-    })
-  }
-
-  function focusErrorBanner() {
-    queueMicrotask(() => {
-      errorAlertRef.current?.focus()
-    })
-  }
-
-  function handleScalarChange(
-    field: 'fullName' | 'headline' | 'email' | 'phone' | 'location' | 'summary',
-    value: string,
+  function handleTabChange(
+    _event: SyntheticEvent,
+    nextTab: ApplicantProfileTab,
   ) {
-    setForm((prev) => (prev ? { ...prev, [field]: value } : prev))
-    clearFieldError(field)
-    setFormError(null)
-  }
-
-  function handleAddLink() {
-    setForm((prev) =>
-      prev ? { ...prev, links: [...prev.links, createEmptyLinkRow()] } : prev,
-    )
-    clearFieldError('links')
-    setFormError(null)
-  }
-
-  function handleLinkChange(
-    index: number,
-    field: 'label' | 'url' | 'type',
-    value: string,
-  ) {
-    setForm((prev) => {
-      if (!prev) return prev
-      const nextLinks = prev.links.map((item, i) =>
-        i === index ? { ...item, [field]: value } : item,
-      )
-      return { ...prev, links: nextLinks }
-    })
-    clearFieldError(`links.${index}.${field}`)
-    setFormError(null)
-  }
-
-  function handleRemoveLink(index: number) {
-    setForm((prev) =>
-      prev
-        ? { ...prev, links: prev.links.filter((_, i) => i !== index) }
-        : prev,
-    )
-    setFieldErrors((prev) => stripErrorsWithPrefix(prev, 'links'))
-    setFormError(null)
-  }
-
-  function handleAddCustomField() {
-    setForm((prev) =>
-      prev
-        ? {
-            ...prev,
-            customFields: [...prev.customFields, createEmptyCustomFieldRow()],
-          }
-        : prev,
-    )
-    clearFieldError('customFields')
-    setFormError(null)
-  }
-
-  function handleCustomFieldChange(
-    index: number,
-    field: 'label' | 'value',
-    value: string,
-  ) {
-    setForm((prev) => {
-      if (!prev) return prev
-      const nextFields = prev.customFields.map((item, i) =>
-        i === index ? { ...item, [field]: value } : item,
-      )
-      return { ...prev, customFields: nextFields }
-    })
-    clearFieldError(`customFields.${index}.${field}`)
-    setFormError(null)
-  }
-
-  function handleRemoveCustomField(index: number) {
-    setForm((prev) =>
-      prev
-        ? {
-            ...prev,
-            customFields: prev.customFields.filter((_, i) => i !== index),
-          }
-        : prev,
-    )
-    setFieldErrors((prev) => stripErrorsWithPrefix(prev, 'customFields'))
-    setFormError(null)
-  }
-
-  function handleDiscardChanges() {
-    if (!baseline) return
-    setForm(baseline)
-    setFieldErrors({})
-    setFormError(null)
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    if (!form || isMutating) return
-
-    setFormError(null)
-    const validation = validator.validate(form)
-    if (!validation.success) {
-      setFieldErrors(validation.errors)
-      setFormError(t('errors.validationSummary'))
-      focusErrorBanner()
+    if (nextTab === activeTab) return
+    if (isActiveTabDirty) {
+      setPendingTab(nextTab)
       return
     }
-
-    setFieldErrors({})
-    const payload = toUpdateApplicantProfilePayload(validation.data)
-
-    try {
-      const updated = await updateMutation.mutateAsync(payload)
-      const synced = profileToFormInput(updated)
-      setForm(synced)
-      setBaseline(synced)
-      showSnackbar(t('feedback.saved'))
-    } catch (error) {
-      if (error instanceof ApiError && error.isValidationError) {
-        setFieldErrors(mapApiValidationDetails(error))
-        setFormError(t('errors.validationSummary'))
-      } else {
-        setFormError(t(getMutationErrorKey(error, 'save')))
-      }
-      focusErrorBanner()
-    }
+    commitTabChange(nextTab)
   }
 
-  async function handleConfirmReset() {
-    setResetDialogError(null)
-    try {
-      const reset = await resetMutation.mutateAsync()
-      const synced = profileToFormInput(reset)
-      setForm(synced)
-      setBaseline(synced)
-      setFieldErrors({})
-      setFormError(null)
-      setResetDialogOpen(false)
-      showSnackbar(t('feedback.resetSuccess'))
-    } catch (error) {
-      setResetDialogError(t(getMutationErrorKey(error, 'reset')))
-    }
-  }
-
-  if (isPending || (profile && !form)) {
-    return (
-      <Box
-        role="status"
-        aria-label={t('loading')}
-        sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center',
-          minHeight: '60vh',
-        }}
-      >
-        <CircularProgress />
-      </Box>
-    )
-  }
-
-  if (isError || !form) {
-    return (
-      <Box sx={{ maxWidth: 760, mx: 'auto', p: 3 }}>
-        <Alert
-          severity="error"
-          role="alert"
-          action={
-            <Button
-              type="button"
-              color="inherit"
-              size="small"
-              onClick={() => void refetch()}
-            >
-              {t('actions.retry')}
-            </Button>
-          }
-        >
-          {t(getLoadErrorKey(loadError))}
-        </Alert>
-      </Box>
-    )
+  function handleConfirmDiscardAndSwitch() {
+    if (!pendingTab) return
+    const target = pendingTab
+    setPendingTab(null)
+    setIsActiveTabDirty(false)
+    commitTabChange(target)
   }
 
   return (
-    <Box sx={{ maxWidth: 760, mx: 'auto', px: { xs: 2, sm: 3 }, py: 3 }}>
-      <Box sx={{ mb: 3 }}>
+    <Box sx={{ maxWidth: 820, mx: 'auto', px: { xs: 2, sm: 3 }, py: 3 }}>
+      <Box sx={{ mb: 2.5 }}>
         <Typography variant="h5" component="h1" sx={{ fontWeight: 700 }}>
           {t('title')}
         </Typography>
@@ -358,142 +100,65 @@ export function ApplicantProfilePage() {
         </Typography>
       </Box>
 
-      {formError ? (
-        <Alert
-          ref={errorAlertRef}
-          tabIndex={-1}
-          severity="error"
-          role="alert"
-          sx={{ mb: 2 }}
+      <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
+        <Tabs
+          value={activeTab}
+          onChange={handleTabChange}
+          aria-label={t('tabs.ariaLabel')}
+          variant="scrollable"
+          scrollButtons="auto"
         >
-          {formError}
-        </Alert>
-      ) : null}
+          <Tab
+            id="applicant-tab-profile"
+            value="profile"
+            label={t('tabs.profile')}
+            icon={<PersonOutlineOutlinedIcon fontSize="small" />}
+            iconPosition="start"
+            aria-controls="applicant-tabpanel-profile"
+          />
+          <Tab
+            id="applicant-tab-work-experiences"
+            value="work-experiences"
+            label={t('tabs.workExperiences')}
+            icon={<WorkOutlineRoundedIcon fontSize="small" />}
+            iconPosition="start"
+            aria-controls="applicant-tabpanel-work-experiences"
+          />
+        </Tabs>
+      </Box>
 
-      <Paper
-        component="form"
-        noValidate
-        onSubmit={handleSubmit}
-        variant="outlined"
-        sx={{ p: { xs: 2, sm: 3 }, borderRadius: 2 }}
+      <Box
+        role="tabpanel"
+        id="applicant-tabpanel-profile"
+        aria-labelledby="applicant-tab-profile"
+        hidden={activeTab !== 'profile'}
       >
-        <Stack spacing={3} divider={<Divider />}>
-          <ApplicantProfileBasicSection
-            form={form}
-            errors={fieldErrors}
-            disabled={isMutating}
-            onFieldChange={handleScalarChange}
+        {activeTab === 'profile' ? (
+          <ProfileTabPanel
+            onDirtyChange={handleDirtyChange}
+            onFeedback={handleFeedback}
           />
+        ) : null}
+      </Box>
 
-          <ApplicantProfileLinksSection
-            links={form.links}
-            errors={fieldErrors}
-            disabled={isMutating}
-            onAdd={handleAddLink}
-            onChange={handleLinkChange}
-            onRemove={handleRemoveLink}
-          />
-
-          <ApplicantProfileCustomFieldsSection
-            customFields={form.customFields}
-            errors={fieldErrors}
-            disabled={isMutating}
-            onAdd={handleAddCustomField}
-            onChange={handleCustomFieldChange}
-            onRemove={handleRemoveCustomField}
-          />
-
-          <Box
-            sx={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'flex-end',
-              gap: 1.5,
-            }}
-          >
-            <Button
-              type="button"
-              variant="outlined"
-              onClick={handleDiscardChanges}
-              disabled={!isDirty || isMutating}
-            >
-              {t('actions.discard')}
-            </Button>
-            <Button
-              type="submit"
-              variant="contained"
-              startIcon={<SaveOutlinedIcon />}
-              disabled={!isDirty || isMutating}
-            >
-              {updateMutation.isPending
-                ? t('actions.saving')
-                : t('actions.save')}
-            </Button>
-          </Box>
-        </Stack>
-      </Paper>
-
-      <Paper
-        component="section"
-        aria-labelledby="applicant-profile-reset-heading"
-        variant="outlined"
-        sx={{
-          mt: 3,
-          p: { xs: 2, sm: 3 },
-          borderRadius: 2,
-          borderColor: 'error.light',
-        }}
+      <Box
+        role="tabpanel"
+        id="applicant-tabpanel-work-experiences"
+        aria-labelledby="applicant-tab-work-experiences"
+        hidden={activeTab !== 'work-experiences'}
       >
-        <Box
-          sx={{
-            display: 'flex',
-            flexDirection: { xs: 'column', sm: 'row' },
-            alignItems: { xs: 'flex-start', sm: 'center' },
-            justifyContent: 'space-between',
-            gap: 2,
-          }}
-        >
-          <Box>
-            <Typography
-              id="applicant-profile-reset-heading"
-              variant="subtitle1"
-              component="h2"
-              color="error"
-              sx={{ fontWeight: 600 }}
-            >
-              {t('dangerZone.heading')}
-            </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-              {t('dangerZone.description')}
-            </Typography>
-          </Box>
+        {activeTab === 'work-experiences' ? (
+          <WorkExperiencesTabPanel
+            onDirtyChange={handleDirtyChange}
+            onFeedback={handleFeedback}
+          />
+        ) : null}
+      </Box>
 
-          <Button
-            type="button"
-            variant="outlined"
-            color="error"
-            startIcon={<RestartAltOutlinedIcon />}
-            onClick={() => {
-              setResetDialogError(null)
-              setResetDialogOpen(true)
-            }}
-            disabled={isMutating}
-            sx={{ flexShrink: 0 }}
-          >
-            {t('dangerZone.resetButton')}
-          </Button>
-        </Box>
-      </Paper>
-
-      <ResetProfileDialog
-        open={resetDialogOpen}
-        isPending={resetMutation.isPending}
-        errorMessage={resetDialogError}
-        onClose={() => {
-          setResetDialogOpen(false)
-          setResetDialogError(null)
-        }}
-        onConfirm={() => void handleConfirmReset()}
+      <UnsavedChangesDialog
+        open={pendingTab !== null}
+        onStay={() => setPendingTab(null)}
+        onDiscard={handleConfirmDiscardAndSwitch}
       />
 
       <Snackbar

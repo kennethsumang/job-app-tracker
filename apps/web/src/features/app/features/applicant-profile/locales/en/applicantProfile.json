@@ -2,6 +2,101 @@
   "title": "Applicant Profile",
   "subtitle": "Keep your core resume and contact details up to date.",
   "loading": "Loading applicant profile…",
+  "tabs": {
+    "ariaLabel": "Applicant profile sections",
+    "profile": "Profile",
+    "workExperiences": "Work Experience"
+  },
+  "unsavedChanges": {
+    "title": "Discard unsaved changes?",
+    "body": "You have unsaved changes on this tab. If you switch tabs now, your changes will be lost.",
+    "stay": "Stay on this tab",
+    "discard": "Discard changes"
+  },
+  "workExperiences": {
+    "heading": "Work Experience",
+    "subtitle": "Add, edit, and order your roles. Changes are saved together.",
+    "loading": "Loading work experiences…",
+    "count": "{{count}} / {{max}}",
+    "add": "Add experience",
+    "empty": "No work experience added yet. Add your roles, achievements, and career timeline.",
+    "emptyCta": "Add your first role",
+    "untitledRole": "Untitled role",
+    "present": "Present",
+    "limitReached": "Maximum of {{max}} work experiences reached.",
+    "fields": {
+      "jobTitle": "Job title",
+      "jobTitlePlaceholder": "Senior Software Engineer",
+      "companyName": "Company",
+      "companyNamePlaceholder": "Acme Corp",
+      "employmentType": "Employment type",
+      "workplaceType": "Workplace type",
+      "noneOption": "Not specified",
+      "location": "Location",
+      "locationPlaceholder": "Manila, Philippines",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "isCurrent": "I currently work here",
+      "summary": "Role summary",
+      "summaryPlaceholder": "Brief overview of your responsibilities, scope, and impact.",
+      "summaryCounter": "{{count}} / {{max}} characters"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Full-time",
+      "PART_TIME": "Part-time",
+      "CONTRACT": "Contract",
+      "INTERNSHIP": "Internship",
+      "TEMPORARY": "Temporary",
+      "FREELANCE": "Freelance"
+    },
+    "workplaceTypes": {
+      "REMOTE": "Remote",
+      "HYBRID": "Hybrid",
+      "ONSITE": "On-site"
+    },
+    "highlights": {
+      "heading": "Highlights & Achievements",
+      "count": "{{count}} / {{max}}",
+      "add": "Add highlight",
+      "empty": "No highlights yet. Add measurable outcomes or key responsibilities.",
+      "label": "Highlight {{index}}",
+      "placeholder": "Reduced API p95 latency by 40% across core endpoints",
+      "removeAria": "Remove highlight {{index}} from {{role}}",
+      "limitReached": "Maximum of {{max}} highlights reached."
+    },
+    "metadata": {
+      "heading": "Additional Details",
+      "count": "{{count}} / {{max}}",
+      "add": "Add detail",
+      "empty": "No additional details. Optionally add metadata such as tech stack or team size.",
+      "key": "Detail label",
+      "keyPlaceholder": "Tech stack",
+      "value": "Value",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "Remove detail {{index}} from {{role}}",
+      "limitReached": "Maximum of {{max}} additional details reached."
+    },
+    "actions": {
+      "moveUpAria": "Move {{role}} up",
+      "moveDownAria": "Move {{role}} down",
+      "expandAria": "Expand {{role}} details",
+      "collapseAria": "Collapse {{role}} details",
+      "removeAria": "Remove {{role}}"
+    },
+    "feedback": {
+      "saved": "Work experiences saved."
+    },
+    "errors": {
+      "loadGeneric": "Could not load your work experiences. Please try again.",
+      "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+      "loadUnauthorized": "Your session has expired. Please sign in again.",
+      "validationSummary": "Please fix the highlighted validation errors before saving.",
+      "saveGeneric": "Could not save your work experiences. Please try again.",
+      "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+      "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    }
+  },
   "actions": {
     "save": "Save changes",
     "saving": "Saving…",

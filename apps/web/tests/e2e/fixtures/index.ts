@@ -1,8 +1,10 @@
 import { test as base, expect } from '@playwright/test'
 import { AppDataApiMock } from '../mocks/app-data-api.mock'
+import { ApplicantProfileApiMock } from '../mocks/applicant-profile-api.mock'
 import { AuthApiMock } from '../mocks/auth-api.mock'
 import { SettingsApiMock } from '../mocks/settings-api.mock'
 import { AddApplicationDialogPage } from '../pages/add-application-dialog.page'
+import { ApplicantProfilePageObject } from '../pages/applicant-profile.page'
 import { ApplicationDetailPage } from '../pages/application-detail.page'
 import { ApplicationFormDialogPage } from '../pages/application-form-dialog.page'
 import { ApplicationsListPage } from '../pages/applications-list.page'
@@ -31,6 +33,10 @@ export interface Fixtures {
   appApi: AppDataApiMock
   /** Mock of the settings and account endpoints the settings page talks to. */
   settingsApi: SettingsApiMock
+  /** Mock of the applicant profile and work experiences endpoints. */
+  applicantProfileApi: ApplicantProfileApiMock
+  /** Tabbed Applicant Profile page object. */
+  applicantProfilePage: ApplicantProfilePageObject
   /** Sign-in page object. */
   loginPage: LoginPage
   /** Authenticated dashboard page object. */
@@ -82,6 +88,19 @@ export const test = base.extend<Fixtures>({
     },
     { auto: true },
   ],
+
+  applicantProfileApi: [
+    async ({ page }, provide) => {
+      const applicantProfileApi = new ApplicantProfileApiMock(page)
+      await applicantProfileApi.install()
+      await provide(applicantProfileApi)
+    },
+    { auto: true },
+  ],
+
+  applicantProfilePage: async ({ page }, provide) => {
+    await provide(new ApplicantProfilePageObject(page))
+  },
 
   loginPage: async ({ page }, provide) => {
     await provide(new LoginPage(page))

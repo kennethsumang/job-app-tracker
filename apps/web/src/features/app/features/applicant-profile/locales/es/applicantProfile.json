@@ -2,6 +2,101 @@
   "title": "Perfil de candidato",
   "subtitle": "Mantén actualizados tus datos principales de currículum y contacto.",
   "loading": "Cargando perfil de candidato…",
+  "tabs": {
+    "ariaLabel": "Secciones del perfil de candidato",
+    "profile": "Perfil",
+    "workExperiences": "Experiencia laboral"
+  },
+  "unsavedChanges": {
+    "title": "¿Descartar los cambios sin guardar?",
+    "body": "Tienes cambios sin guardar en esta pestaña. Si cambias de pestaña ahora, tus cambios se perderán.",
+    "stay": "Permanecer en esta pestaña",
+    "discard": "Descartar cambios"
+  },
+  "workExperiences": {
+    "heading": "Experiencia laboral",
+    "subtitle": "Añade, edita y ordena tus puestos. Los cambios se guardan juntos.",
+    "loading": "Cargando experiencia laboral…",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir experiencia",
+    "empty": "Aún no has añadido experiencia laboral. Añade tus puestos, logros y trayectoria profesional.",
+    "emptyCta": "Añade tu primer puesto",
+    "untitledRole": "Puesto sin título",
+    "present": "Actualidad",
+    "limitReached": "Se alcanzó el máximo de {{max}} experiencias laborales.",
+    "fields": {
+      "jobTitle": "Puesto",
+      "jobTitlePlaceholder": "Ingeniera de Software Senior",
+      "companyName": "Empresa",
+      "companyNamePlaceholder": "Acme Corp",
+      "employmentType": "Tipo de empleo",
+      "workplaceType": "Modalidad de trabajo",
+      "noneOption": "Sin especificar",
+      "location": "Ubicación",
+      "locationPlaceholder": "Manila, Filipinas",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha de fin",
+      "isCurrent": "Trabajo aquí actualmente",
+      "summary": "Resumen del puesto",
+      "summaryPlaceholder": "Breve descripción de tus responsabilidades, alcance e impacto.",
+      "summaryCounter": "{{count}} / {{max}} caracteres"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Tiempo completo",
+      "PART_TIME": "Medio tiempo",
+      "CONTRACT": "Contrato",
+      "INTERNSHIP": "Prácticas",
+      "TEMPORARY": "Temporal",
+      "FREELANCE": "Freelance"
+    },
+    "workplaceTypes": {
+      "REMOTE": "Remoto",
+      "HYBRID": "Híbrido",
+      "ONSITE": "Presencial"
+    },
+    "highlights": {
+      "heading": "Logros destacados",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir logro",
+      "empty": "Aún no hay logros. Añade resultados medibles o responsabilidades clave.",
+      "label": "Logro {{index}}",
+      "placeholder": "Reduje la latencia p95 de la API en un 40 %",
+      "removeAria": "Eliminar logro {{index}} de {{role}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} logros."
+    },
+    "metadata": {
+      "heading": "Detalles adicionales",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir detalle",
+      "empty": "Sin detalles adicionales. Opcionalmente añade metadatos como stack tecnológico o tamaño del equipo.",
+      "key": "Nombre del detalle",
+      "keyPlaceholder": "Stack tecnológico",
+      "value": "Valor",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "Eliminar detalle {{index}} de {{role}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} detalles adicionales."
+    },
+    "actions": {
+      "moveUpAria": "Subir {{role}}",
+      "moveDownAria": "Bajar {{role}}",
+      "expandAria": "Expandir detalles de {{role}}",
+      "collapseAria": "Contraer detalles de {{role}}",
+      "removeAria": "Eliminar {{role}}"
+    },
+    "feedback": {
+      "saved": "Experiencia laboral guardada."
+    },
+    "errors": {
+      "loadGeneric": "No se pudo cargar tu experiencia laboral. Inténtalo de nuevo.",
+      "loadNetwork": "No se puede conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.",
+      "loadUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+      "validationSummary": "Corrige los errores de validación resaltados antes de guardar.",
+      "saveGeneric": "No se pudo guardar tu experiencia laboral. Inténtalo de nuevo.",
+      "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+      "saveUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión antes de guardar.",
+      "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+    }
+  },
   "actions": {
     "save": "Guardar cambios",
     "saving": "Guardando…",

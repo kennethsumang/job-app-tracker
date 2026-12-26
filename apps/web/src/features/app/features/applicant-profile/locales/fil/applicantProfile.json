@@ -2,6 +2,101 @@
   "title": "Profile ng Aplikante",
   "subtitle": "Panatilihing napapanahon ang iyong pangunahing resume at mga detalye sa pakikipag-ugnayan.",
   "loading": "Naglo-load ng profile ng aplikante…",
+  "tabs": {
+    "ariaLabel": "Mga seksyon ng profile ng aplikante",
+    "profile": "Profile",
+    "workExperiences": "Karanasan sa Trabaho"
+  },
+  "unsavedChanges": {
+    "title": "Itapon ang mga hindi naka-save na pagbabago?",
+    "body": "Mayroon kang mga hindi naka-save na pagbabago sa tab na ito. Kung lilipat ka ng tab ngayon, mawawala ang iyong mga pagbabago.",
+    "stay": "Manatili sa tab na ito",
+    "discard": "Itapon ang mga pagbabago"
+  },
+  "workExperiences": {
+    "heading": "Karanasan sa Trabaho",
+    "subtitle": "Magdagdag, mag-edit, at ayusin ang pagkakasunod-sunod ng iyong mga posisyon. Sabay-sabay na ise-save ang mga pagbabago.",
+    "loading": "Naglo-load ng karanasan sa trabaho…",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng karanasan",
+    "empty": "Wala pang naidagdag na karanasan sa trabaho. Idagdag ang iyong mga posisyon, nakamit, at timeline ng karera.",
+    "emptyCta": "Idagdag ang iyong unang posisyon",
+    "untitledRole": "Walang pamagat na posisyon",
+    "present": "Kasalukuyan",
+    "limitReached": "Naabot na ang maximum na {{max}} karanasan sa trabaho.",
+    "fields": {
+      "jobTitle": "Titulo ng trabaho",
+      "jobTitlePlaceholder": "Senior Software Engineer",
+      "companyName": "Kumpanya",
+      "companyNamePlaceholder": "Acme Corp",
+      "employmentType": "Uri ng trabaho",
+      "workplaceType": "Setup ng trabaho",
+      "noneOption": "Hindi tinukoy",
+      "location": "Lokasyon",
+      "locationPlaceholder": "Maynila, Pilipinas",
+      "startDate": "Petsa ng pagsisimula",
+      "endDate": "Petsa ng pagtatapos",
+      "isCurrent": "Dito ako nagtatrabaho sa kasalukuyan",
+      "summary": "Buod ng posisyon",
+      "summaryPlaceholder": "Maikling pangkalahatang-ideya ng iyong mga responsibilidad, saklaw, at naging epekto.",
+      "summaryCounter": "{{count}} / {{max}} character"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Full-time",
+      "PART_TIME": "Part-time",
+      "CONTRACT": "Kontrata",
+      "INTERNSHIP": "Internship",
+      "TEMPORARY": "Pansamantala",
+      "FREELANCE": "Freelance"
+    },
+    "workplaceTypes": {
+      "REMOTE": "Remote",
+      "HYBRID": "Hybrid",
+      "ONSITE": "On-site"
+    },
+    "highlights": {
+      "heading": "Mga Highlight at Nakamit",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng highlight",
+      "empty": "Wala pang highlight. Magdagdag ng nasusukat na resulta o pangunahing responsibilidad.",
+      "label": "Highlight {{index}}",
+      "placeholder": "Binawasan ang p95 API latency ng 40%",
+      "removeAria": "Alisin ang highlight {{index}} mula sa {{role}}",
+      "limitReached": "Naabot na ang maximum na {{max}} highlight."
+    },
+    "metadata": {
+      "heading": "Karagdagang Detalye",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng detalye",
+      "empty": "Walang karagdagang detalye. Opsyonal na magdagdag ng metadata tulad ng tech stack o laki ng team.",
+      "key": "Label ng detalye",
+      "keyPlaceholder": "Tech stack",
+      "value": "Halaga",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "Alisin ang detalye {{index}} mula sa {{role}}",
+      "limitReached": "Naabot na ang maximum na {{max}} karagdagang detalye."
+    },
+    "actions": {
+      "moveUpAria": "Ilipat pataas ang {{role}}",
+      "moveDownAria": "Ilipat pababa ang {{role}}",
+      "expandAria": "Palawakin ang mga detalye ng {{role}}",
+      "collapseAria": "Itiklop ang mga detalye ng {{role}}",
+      "removeAria": "Alisin ang {{role}}"
+    },
+    "feedback": {
+      "saved": "Na-save na ang mga karanasan sa trabaho."
+    },
+    "errors": {
+      "loadGeneric": "Hindi ma-load ang iyong mga karanasan sa trabaho. Pakisubukang muli.",
+      "loadNetwork": "Hindi maabot ang server. Suriin ang iyong koneksyon sa internet at subukang muli.",
+      "loadUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli.",
+      "validationSummary": "Pakitama ang mga naka-highlight na error sa pagpapatunay bago mag-save.",
+      "saveGeneric": "Hindi ma-save ang iyong mga karanasan sa trabaho. Pakisubukang muli.",
+      "saveNetwork": "Error sa network habang nagsa-save. Narito pa rin ang iyong mga pagbabago sa pahinang ito—pakisubukang muli.",
+      "saveUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli bago mag-save.",
+      "tooManyRequests": "Masyadong maraming kahilingan. Maghintay nang sandali at subukang muli."
+    }
+  },
   "actions": {
     "save": "I-save ang mga pagbabago",
     "saving": "Nagsa-save…",

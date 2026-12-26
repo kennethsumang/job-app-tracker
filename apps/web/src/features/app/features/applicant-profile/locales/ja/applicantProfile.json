@@ -2,6 +2,101 @@
   "title": "応募者プロフィール",
   "subtitle": "基本の履歴書情報と連絡先を最新の状態に保ちましょう。",
   "loading": "応募者プロフィールを読み込み中…",
+  "tabs": {
+    "ariaLabel": "応募者プロフィールのセクション",
+    "profile": "プロフィール",
+    "workExperiences": "職務経歴"
+  },
+  "unsavedChanges": {
+    "title": "未保存の変更を破棄しますか？",
+    "body": "このタブに未保存の変更があります。このままタブを切り替えると、変更内容は失われます。",
+    "stay": "このタブにとどまる",
+    "discard": "変更を破棄"
+  },
+  "workExperiences": {
+    "heading": "職務経歴",
+    "subtitle": "職歴の追加・編集・並び替えができます。変更はまとめて保存されます。",
+    "loading": "職務経歴を読み込み中…",
+    "count": "{{count}} / {{max}}",
+    "add": "職歴を追加",
+    "empty": "職務経歴はまだ登録されていません。役職、実績、キャリアの履歴を追加しましょう。",
+    "emptyCta": "最初の職歴を追加",
+    "untitledRole": "無題の職歴",
+    "present": "現在",
+    "limitReached": "職務経歴の上限（{{max}} 件）に達しました。",
+    "fields": {
+      "jobTitle": "役職・職種",
+      "jobTitlePlaceholder": "シニアソフトウェアエンジニア",
+      "companyName": "会社名",
+      "companyNamePlaceholder": "株式会社サンプル",
+      "employmentType": "雇用形態",
+      "workplaceType": "勤務形態",
+      "noneOption": "指定なし",
+      "location": "勤務地",
+      "locationPlaceholder": "東京都、日本",
+      "startDate": "開始日",
+      "endDate": "終了日",
+      "isCurrent": "現在在職中",
+      "summary": "業務概要",
+      "summaryPlaceholder": "担当業務、役割、成果の概要を入力してください。",
+      "summaryCounter": "{{count}} / {{max}} 文字"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "正社員",
+      "PART_TIME": "パート・アルバイト",
+      "CONTRACT": "契約社員",
+      "INTERNSHIP": "インターンシップ",
+      "TEMPORARY": "派遣社員",
+      "FREELANCE": "フリーランス"
+    },
+    "workplaceTypes": {
+      "REMOTE": "リモート",
+      "HYBRID": "ハイブリッド",
+      "ONSITE": "出社"
+    },
+    "highlights": {
+      "heading": "主な実績・ハイライト",
+      "count": "{{count}} / {{max}}",
+      "add": "実績を追加",
+      "empty": "実績はまだありません。定量的な成果や主な担当業務を追加してください。",
+      "label": "実績 {{index}}",
+      "placeholder": "主要エンドポイントの p95 レイテンシを 40% 削減",
+      "removeAria": "{{role}} の実績 {{index}} を削除",
+      "limitReached": "実績の上限（{{max}} 件）に達しました。"
+    },
+    "metadata": {
+      "heading": "追加情報",
+      "count": "{{count}} / {{max}}",
+      "add": "項目を追加",
+      "empty": "追加情報はありません。技術スタックやチーム規模などを任意で追加できます。",
+      "key": "項目名",
+      "keyPlaceholder": "技術スタック",
+      "value": "値",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "{{role}} の追加情報 {{index}} を削除",
+      "limitReached": "追加情報の上限（{{max}} 件）に達しました。"
+    },
+    "actions": {
+      "moveUpAria": "{{role}} を上に移動",
+      "moveDownAria": "{{role}} を下に移動",
+      "expandAria": "{{role}} の詳細を展開",
+      "collapseAria": "{{role}} の詳細を折りたたむ",
+      "removeAria": "{{role}} を削除"
+    },
+    "feedback": {
+      "saved": "職務経歴を保存しました。"
+    },
+    "errors": {
+      "loadGeneric": "職務経歴を読み込めませんでした。もう一度お試しください。",
+      "loadNetwork": "サーバーに接続できません。インターネット接続を確認してもう一度お試しください。",
+      "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+      "validationSummary": "保存する前に、強調表示された入力エラーを修正してください。",
+      "saveGeneric": "職務経歴を保存できませんでした。もう一度お試しください。",
+      "saveNetwork": "保存中にネットワークエラーが発生しました。変更内容はこのページに残っていますので、もう一度お試しください。",
+      "saveUnauthorized": "セッションの有効期限が切れました。保存する前に再度サインインしてください。",
+      "tooManyRequests": "リクエストが多すぎます。しばらく待ってからもう一度お試しください。"
+    }
+  },
   "actions": {
     "save": "変更を保存",
     "saving": "保存中…",

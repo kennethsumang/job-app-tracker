@@ -1,3 +1,13 @@
+import type {
+  EmploymentType,
+  WorkplaceType,
+} from '@/features/app/features/applications/services/applications.service'
+
+export type { EmploymentType, WorkplaceType }
+
+/** Valid tab keys supported by `/app/profile`. */
+export type ApplicantProfileTab = 'profile' | 'work-experiences'
+
 /** An external link associated with an applicant profile. */
 export interface ApplicantProfileLink {
   label: string
@@ -63,4 +73,81 @@ export interface ApplicantProfileFormInput {
   location: string
   links: FormLinkRow[]
   customFields: FormCustomFieldRow[]
+}
+
+/** A single work experience entry returned by the API. */
+export interface ApplicantWorkExperience {
+  id: string
+  companyName: string
+  jobTitle: string
+  employmentType: EmploymentType | null
+  workplaceType: WorkplaceType | null
+  location: string | null
+  startDate: string
+  endDate: string | null
+  isCurrent: boolean
+  summary: string | null
+  highlights: string[]
+  sortOrder: number
+  metadata: Record<string, string>
+  createdAt: string
+  updatedAt: string
+}
+
+/** Item payload accepted inside `PUT /applicant-profiles/me/work-experiences`. */
+export interface SyncWorkExperienceItemPayload {
+  id?: string
+  companyName: string
+  jobTitle: string
+  employmentType?: EmploymentType | null
+  workplaceType?: WorkplaceType | null
+  location?: string | null
+  startDate: string
+  endDate?: string | null
+  isCurrent?: boolean
+  summary?: string | null
+  highlights?: string[]
+  sortOrder?: number
+  metadata?: Record<string, string>
+}
+
+/** Atomic sync payload accepted by `PUT /applicant-profiles/me/work-experiences`. */
+export interface SyncWorkExperiencesPayload {
+  items: SyncWorkExperienceItemPayload[]
+}
+
+/** Client-side editable highlight bullet with a stable React key. */
+export interface FormHighlightRow {
+  _key: string
+  value: string
+}
+
+/** Client-side editable metadata entry with a stable React key. */
+export interface FormMetadataRow {
+  _key: string
+  key: string
+  value: string
+}
+
+/** Client-side editable row for a work experience entry with a stable React key. */
+export interface FormWorkExperienceRow {
+  _key: string
+  /** Preserved server ID for existing rows; undefined for newly added rows. */
+  id?: string
+  companyName: string
+  jobTitle: string
+  employmentType: EmploymentType | ''
+  workplaceType: WorkplaceType | ''
+  location: string
+  startDate: string
+  endDate: string
+  isCurrent: boolean
+  summary: string
+  highlights: FormHighlightRow[]
+  metadata: FormMetadataRow[]
+}
+
+/** Raw form state for editing the work experiences collection. */
+export interface WorkExperiencesFormInput {
+  items: FormWorkExperienceRow[]
 }
