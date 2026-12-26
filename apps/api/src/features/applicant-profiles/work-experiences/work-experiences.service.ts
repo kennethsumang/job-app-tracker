@@ -3,6 +3,7 @@ import { and, asc, desc, eq, notInArray } from 'drizzle-orm';
 import { DrizzleService } from '../../../db/drizzle.service';
 import { applicantWorkExperiences } from '../../../db/schema';
 import type { EmploymentType, WorkplaceType } from '../../job-applications/types';
+import { WORK_EXPERIENCE_SELECT } from '../applicant-profile.selects';
 import { ApplicantProfilesService } from '../applicant-profiles.service';
 import type { SyncWorkExperienceItemDto, SyncWorkExperiencesDto } from './dto/sync-work-experiences.dto';
 import { sanitizeMetadata } from './validators/work-experience-validators';
@@ -24,24 +25,6 @@ export interface ApplicantWorkExperience {
   createdAt: Date;
   updatedAt: Date;
 }
-
-const WORK_EXPERIENCE_SELECT = {
-  id: applicantWorkExperiences.id,
-  companyName: applicantWorkExperiences.companyName,
-  jobTitle: applicantWorkExperiences.jobTitle,
-  employmentType: applicantWorkExperiences.employmentType,
-  workplaceType: applicantWorkExperiences.workplaceType,
-  location: applicantWorkExperiences.location,
-  startDate: applicantWorkExperiences.startDate,
-  endDate: applicantWorkExperiences.endDate,
-  isCurrent: applicantWorkExperiences.isCurrent,
-  summary: applicantWorkExperiences.summary,
-  highlights: applicantWorkExperiences.highlights,
-  sortOrder: applicantWorkExperiences.sortOrder,
-  metadata: applicantWorkExperiences.metadata,
-  createdAt: applicantWorkExperiences.createdAt,
-  updatedAt: applicantWorkExperiences.updatedAt,
-} as const;
 
 function assertValidItems(items: SyncWorkExperienceItemDto[]): Set<string> {
   const seenIds = new Set<string>();

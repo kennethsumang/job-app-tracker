@@ -27,6 +27,7 @@ describe('ApplicantProfilesService', () => {
       select: jest.fn().mockReturnThis(),
       from: jest.fn().mockReturnThis(),
       where: jest.fn().mockReturnThis(),
+      orderBy: jest.fn().mockReturnThis(),
       insert: jest.fn().mockReturnThis(),
       values: jest.fn().mockReturnThis(),
       onConflictDoNothing: jest.fn().mockResolvedValue(undefined),
@@ -77,6 +78,85 @@ describe('ApplicantProfilesService', () => {
       expect(mockDb.values).toHaveBeenCalledWith({ userId: 'user-legacy' });
       expect(mockDb.onConflictDoNothing).toHaveBeenCalledTimes(1);
       expect(result).toEqual(emptyProfile);
+    });
+  });
+
+  describe('getFullProfile', () => {
+    it('returns the profile along with work experiences, educations, and credentials', async () => {
+      const workExperiences = [
+        {
+          id: 'we-1',
+          companyName: 'Acme Corp',
+          jobTitle: 'Engineer',
+          employmentType: null,
+          workplaceType: null,
+          location: null,
+          startDate: '2024-01-01',
+          endDate: null,
+          isCurrent: true,
+          summary: null,
+          highlights: [],
+          sortOrder: 0,
+          metadata: {},
+          createdAt: now,
+          updatedAt: now,
+        },
+      ];
+      const educations = [
+        {
+          id: 'edu-1',
+          institution: 'State University',
+          program: 'BS Computer Science',
+          location: null,
+          startDate: '2018-06-01',
+          endDate: '2022-05-01',
+          isCurrent: false,
+          achievements: null,
+          highlights: [],
+          sortOrder: 0,
+          metadata: {},
+          createdAt: now,
+          updatedAt: now,
+        },
+      ];
+      const credentials = [
+        {
+          id: 'cred-1',
+          type: 'CERTIFICATION' as const,
+          name: 'AWS Solutions Architect',
+          issuingOrganization: 'Amazon Web Services',
+          credentialId: null,
+          credentialUrl: null,
+          issuedAt: '2025-01-01',
+          expiresAt: null,
+          doesNotExpire: true,
+          sortOrder: 0,
+          metadata: {},
+          createdAt: now,
+          updatedAt: now,
+        },
+      ];
+
+      // 1st where() is from getProfile(), next 3 are chained into orderBy()
+      mockDb.where
+        .mockResolvedValueOnce([emptyProfile])
+        .mockReturnValueOnce(mockDb)
+        .mockReturnValueOnce(mockDb)
+        .mockReturnValueOnce(mockDb);
+      mockDb.orderBy
+        .mockResolvedValueOnce(workExperiences)
+        .mockResolvedValueOnce(educations)
+        .mockResolvedValueOnce(credentials);
+
+      const result = await service.getFullProfile('user-1');
+
+      expect(result).toEqual({
+        ...emptyProfile,
+        workExperiences,
+        educations,
+        credentials,
+      });
+      expect(mockDb.orderBy).toHaveBeenCalledTimes(3);
     });
   });
 

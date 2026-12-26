@@ -1,10 +1,10 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Patch, Post } from '@nestjs/common';
 import { ApiHeader, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
-import type { ApplicantProfile } from './applicant-profiles.service';
+import type { ApplicantProfile, FullApplicantProfile } from './applicant-profiles.service';
 import { ApplicantProfilesService } from './applicant-profiles.service';
 import { UpdateApplicantProfileDto } from './dto/update-applicant-profile.dto';
-import { ApplicantProfileResponse } from './responses/applicant-profile.response';
+import { ApplicantProfileResponse, FullApplicantProfileResponse } from './responses/applicant-profile.response';
 
 @ApiTags('Applicant Profiles')
 @Controller({ version: '1', path: 'applicant-profiles' })
@@ -18,6 +18,17 @@ export class ApplicantProfilesController {
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
   async getMyProfile(@Session() session: UserSession): Promise<ApplicantProfile> {
     return this.applicantProfilesService.getProfile(session.user.id);
+  }
+
+  @Get('me/full')
+  @ApiOperation({
+    summary:
+      'Get the authenticated user full applicant profile including work experiences, educations, and credentials',
+  })
+  @ApiResponse({ status: 200, description: 'Full applicant profile returned.', type: FullApplicantProfileResponse })
+  @ApiResponse({ status: 401, description: 'Unauthorized.' })
+  async getMyFullProfile(@Session() session: UserSession): Promise<FullApplicantProfile> {
+    return this.applicantProfilesService.getFullProfile(session.user.id);
   }
 
   @Patch('me')

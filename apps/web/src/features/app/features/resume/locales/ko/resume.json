@@ -1,0 +1,46 @@
+{
+  "title": "이력서",
+  "subtitle": "실시간 Lexical JSON 직렬화와 함께 이력서를 작성하고 서식을 지정하세요.",
+  "loading": "지원자 프로필을 불러오는 중…",
+  "error": "지원자 프로필을 불러오지 못했습니다.",
+  "retry": "다시 시도",
+  "editor": {
+    "ariaLabel": "이력서 편집기",
+    "placeholder": "이력서 작성을 시작하세요…"
+  },
+  "toolbar": {
+    "label": "서식 도구 모음",
+    "blockType": "텍스트 스타일",
+    "blocks": {
+      "paragraph": "단락",
+      "h1": "제목 1",
+      "h2": "제목 2",
+      "h3": "제목 3",
+      "h4": "제목 4",
+      "h5": "제목 5",
+      "h6": "제목 6"
+    },
+    "undo": "실행 취소",
+    "redo": "다시 실행",
+    "bold": "굵게",
+    "italic": "기울임꼴",
+    "underline": "밑줄",
+    "strikethrough": "취소선",
+    "alignLeft": "왼쪽 정렬",
+    "alignCenter": "가운데 정렬",
+    "alignRight": "오른쪽 정렬",
+    "alignJustify": "양쪽 맞춤",
+    "bulletList": "글머리 기호 목록",
+    "numberedList": "번호 매기기 목록"
+  },
+  "json": {
+    "title": "직렬화된 JSON",
+    "placeholder": "편집기 상태 JSON이 여기에 표시됩니다…",
+    "copy": "JSON 복사",
+    "load": "JSON 불러오기",
+    "copied": "JSON이 클립보드에 복사되었습니다",
+    "copyError": "JSON을 클립보드에 복사할 수 없습니다.",
+    "loaded": "JSON에서 편집기 상태를 불러왔습니다",
+    "invalidError": "유효하지 않은 Lexical 편집기 상태 JSON입니다."
+  }
+}

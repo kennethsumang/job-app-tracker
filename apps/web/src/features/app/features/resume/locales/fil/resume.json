@@ -1,0 +1,46 @@
+{
+  "title": "Resume",
+  "subtitle": "Sumulat at mag-format ng iyong resume na may live na Lexical JSON serialization.",
+  "loading": "Nilo-load ang profile ng aplikante…",
+  "error": "Hindi ma-load ang profile ng aplikante.",
+  "retry": "Subukan muli",
+  "editor": {
+    "ariaLabel": "Editor ng resume",
+    "placeholder": "Magsimulang isulat ang iyong resume…"
+  },
+  "toolbar": {
+    "label": "Toolbar ng pag-format",
+    "blockType": "Estilo ng teksto",
+    "blocks": {
+      "paragraph": "Talata",
+      "h1": "Heading 1",
+      "h2": "Heading 2",
+      "h3": "Heading 3",
+      "h4": "Heading 4",
+      "h5": "Heading 5",
+      "h6": "Heading 6"
+    },
+    "undo": "I-undo",
+    "redo": "I-redo",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strikethrough": "Strikethrough",
+    "alignLeft": "Ihanay sa kaliwa",
+    "alignCenter": "Igitna",
+    "alignRight": "Ihanay sa kanan",
+    "alignJustify": "I-justify",
+    "bulletList": "Listahang may bullet",
+    "numberedList": "Listahang may numero"
+  },
+  "json": {
+    "title": "Na-serialize na JSON",
+    "placeholder": "Lalabas dito ang JSON ng estado ng editor…",
+    "copy": "Kopyahin ang JSON",
+    "load": "I-load ang JSON",
+    "copied": "Nakopya ang JSON sa clipboard",
+    "copyError": "Hindi makopya ang JSON sa clipboard.",
+    "loaded": "Na-load ang estado ng editor mula sa JSON",
+    "invalidError": "Hindi wastong Lexical editor state JSON."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Currículum",
+  "subtitle": "Redacta y da formato a tu currículum con serialización JSON de Lexical en vivo.",
+  "loading": "Cargando perfil del candidato…",
+  "error": "No se pudo cargar el perfil del candidato.",
+  "retry": "Reintentar",
+  "editor": {
+    "ariaLabel": "Editor de currículum",
+    "placeholder": "Empieza a escribir tu currículum…"
+  },
+  "toolbar": {
+    "label": "Barra de formato",
+    "blockType": "Estilo de texto",
+    "blocks": {
+      "paragraph": "Párrafo",
+      "h1": "Encabezado 1",
+      "h2": "Encabezado 2",
+      "h3": "Encabezado 3",
+      "h4": "Encabezado 4",
+      "h5": "Encabezado 5",
+      "h6": "Encabezado 6"
+    },
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "underline": "Subrayado",
+    "strikethrough": "Tachado",
+    "alignLeft": "Alinear a la izquierda",
+    "alignCenter": "Centrar",
+    "alignRight": "Alinear a la derecha",
+    "alignJustify": "Justificar",
+    "bulletList": "Lista con viñetas",
+    "numberedList": "Lista numerada"
+  },
+  "json": {
+    "title": "JSON serializado",
+    "placeholder": "El JSON del estado del editor aparecerá aquí…",
+    "copy": "Copiar JSON",
+    "load": "Cargar JSON",
+    "copied": "JSON copiado al portapapeles",
+    "copyError": "No se pudo copiar el JSON al portapapeles.",
+    "loaded": "Estado del editor cargado desde JSON",
+    "invalidError": "JSON de estado del editor Lexical no válido."
+  }
+}

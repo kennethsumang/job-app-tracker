@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { and, asc, desc, eq, notInArray } from 'drizzle-orm';
 import { DrizzleService } from '../../../db/drizzle.service';
 import { applicantCredentials } from '../../../db/schema';
+import { CREDENTIAL_SELECT } from '../applicant-profile.selects';
 import { ApplicantProfilesService } from '../applicant-profiles.service';
 import { sanitizeMetadata } from '../work-experiences/validators/work-experience-validators';
 import type { CredentialType, SyncCredentialItemDto, SyncCredentialsDto } from './dto/sync-credentials.dto';
@@ -21,22 +22,6 @@ export interface ApplicantCredential {
   createdAt: Date;
   updatedAt: Date;
 }
-
-const CREDENTIAL_SELECT = {
-  id: applicantCredentials.id,
-  type: applicantCredentials.type,
-  name: applicantCredentials.name,
-  issuingOrganization: applicantCredentials.issuingOrganization,
-  credentialId: applicantCredentials.credentialId,
-  credentialUrl: applicantCredentials.credentialUrl,
-  issuedAt: applicantCredentials.issuedAt,
-  expiresAt: applicantCredentials.expiresAt,
-  doesNotExpire: applicantCredentials.doesNotExpire,
-  sortOrder: applicantCredentials.sortOrder,
-  metadata: applicantCredentials.metadata,
-  createdAt: applicantCredentials.createdAt,
-  updatedAt: applicantCredentials.updatedAt,
-} as const;
 
 function assertValidItems(items: SyncCredentialItemDto[]): Set<string> {
   const seenIds = new Set<string>();

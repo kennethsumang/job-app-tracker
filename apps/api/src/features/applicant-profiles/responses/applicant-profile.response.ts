@@ -1,4 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { CredentialResponse } from '../credentials/responses/credential.response';
+import { EducationResponse } from '../educations/responses/education.response';
+import { WorkExperienceResponse } from '../work-experiences/responses/work-experience.response';
 
 export class ApplicantProfileLinkResponse {
   @ApiProperty({ description: 'Accessible display label for the link', example: 'LinkedIn' })
@@ -60,4 +63,19 @@ export class ApplicantProfileResponse {
 
   @ApiProperty({ description: 'Timestamp when the profile was last updated', example: '2026-12-25T12:00:00.000Z' })
   updatedAt!: Date;
+}
+
+/**
+ * Swagger documentation model for the full applicant profile response including
+ * work experiences, educations, and credentials.
+ */
+export class FullApplicantProfileResponse extends ApplicantProfileResponse {
+  @ApiProperty({ type: [WorkExperienceResponse], description: 'Ordered work experience entries' })
+  workExperiences!: WorkExperienceResponse[];
+
+  @ApiProperty({ type: [EducationResponse], description: 'Ordered education entries' })
+  educations!: EducationResponse[];
+
+  @ApiProperty({ type: [CredentialResponse], description: 'Ordered certification and license entries' })
+  credentials!: CredentialResponse[];
 }

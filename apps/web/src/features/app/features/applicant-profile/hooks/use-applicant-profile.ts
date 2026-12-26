@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { applicantProfileService } from '@/features/app/features/applicant-profile/services/applicant-profile.service'
 import type {
   ApplicantProfile,
+  FullApplicantProfile,
   UpdateApplicantProfilePayload,
 } from '@/features/app/features/applicant-profile/types'
 import { ApiError } from '@/lib/api.library'
@@ -12,6 +13,7 @@ import { ApiError } from '@/lib/api.library'
  */
 export const applicantProfileKeys = {
   all: ['applicant-profile'] as const,
+  full: ['applicant-profile', 'full'] as const,
 }
 
 /** Fetches the authenticated user's applicant profile. */
@@ -28,6 +30,19 @@ export function useApplicantProfile(enabled = true) {
   })
 }
 
+/** Fetches the authenticated user's full applicant profile including work experiences, educations, and credentials. */
+export function useFullApplicantProfile(enabled = true) {
+  return useQuery<FullApplicantProfile>({
+    queryKey: applicantProfileKeys.full,
+    queryFn: () => applicantProfileService.fetchFullProfile(),
+    enabled,
+    retry: (failureCount, error) => {
+      if (error instanceof ApiError && error.isClientError) return false
+      return failureCount < 2
+    },
+  })
+}
+
 /** Updates the applicant profile and synchronizes the query cache. */
 export function useUpdateApplicantProfile() {
   const queryClient = useQueryClient()
@@ -36,6 +51,9 @@ export function useUpdateApplicantProfile() {
     mutationFn: (payload) => applicantProfileService.updateProfile(payload),
     onSuccess: (updated) => {
       queryClient.setQueryData(applicantProfileKeys.all, updated)
+      void queryClient.invalidateQueries({
+        queryKey: applicantProfileKeys.full,
+      })
     },
     throwOnError: false,
   })
@@ -49,6 +67,9 @@ export function useResetApplicantProfile() {
     mutationFn: () => applicantProfileService.resetProfile(),
     onSuccess: (reset) => {
       queryClient.setQueryData(applicantProfileKeys.all, reset)
+      void queryClient.invalidateQueries({
+        queryKey: applicantProfileKeys.full,
+      })
     },
     throwOnError: false,
   })
