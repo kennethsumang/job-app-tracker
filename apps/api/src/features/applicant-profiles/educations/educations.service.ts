@@ -2,6 +2,7 @@ import { BadRequestException, Injectable } from '@nestjs/common';
 import { and, asc, desc, eq, notInArray } from 'drizzle-orm';
 import { DrizzleService } from '../../../db/drizzle.service';
 import { applicantEducations } from '../../../db/schema';
+import { EDUCATION_SELECT } from '../applicant-profile.selects';
 import { ApplicantProfilesService } from '../applicant-profiles.service';
 import { sanitizeMetadata } from '../work-experiences/validators/work-experience-validators';
 import type { SyncEducationItemDto, SyncEducationsDto } from './dto/sync-educations.dto';
@@ -21,22 +22,6 @@ export interface ApplicantEducation {
   createdAt: Date;
   updatedAt: Date;
 }
-
-const EDUCATION_SELECT = {
-  id: applicantEducations.id,
-  institution: applicantEducations.institution,
-  program: applicantEducations.program,
-  location: applicantEducations.location,
-  startDate: applicantEducations.startDate,
-  endDate: applicantEducations.endDate,
-  isCurrent: applicantEducations.isCurrent,
-  achievements: applicantEducations.achievements,
-  highlights: applicantEducations.highlights,
-  sortOrder: applicantEducations.sortOrder,
-  metadata: applicantEducations.metadata,
-  createdAt: applicantEducations.createdAt,
-  updatedAt: applicantEducations.updatedAt,
-} as const;
 
 function assertValidItems(items: SyncEducationItemDto[]): Set<string> {
   const seenIds = new Set<string>();

@@ -1,0 +1,105 @@
+.contentEditable {
+  min-height: 100%;
+  padding: 1in;
+  outline: none;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+.contentEditable:focus-visible {
+  outline: none;
+}
+
+.placeholder {
+  position: absolute;
+  top: 1in;
+  left: 1in;
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+.paragraph {
+  margin: 0 0 6pt;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.h1 {
+  margin: 0 0 9pt;
+  font-size: 21pt;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.h2 {
+  margin: 0 0 8pt;
+  font-size: 17pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.h3 {
+  margin: 0 0 6pt;
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.h4 {
+  margin: 0 0 6pt;
+  font-size: 12.5pt;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.h5 {
+  margin: 0 0 5pt;
+  font-size: 11.5pt;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.h6 {
+  margin: 0 0 5pt;
+  font-size: 10.5pt;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--mui-palette-text-secondary, #616161);
+}
+
+.ul,
+.ol {
+  margin: 0 0 6pt;
+  padding-left: 18pt;
+}
+
+.listItem {
+  margin: 0 0 2pt;
+}
+
+.textBold {
+  font-weight: 700;
+}
+
+.textItalic {
+  font-style: italic;
+}
+
+.textUnderline {
+  text-decoration: underline;
+}
+
+.textStrikethrough {
+  text-decoration: line-through;
+}
+
+.textUnderlineStrikethrough {
+  text-decoration: underline line-through;
+}

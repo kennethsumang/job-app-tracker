@@ -1,5 +1,6 @@
 import type {
   ApplicantProfile,
+  FullApplicantProfile,
   UpdateApplicantProfilePayload,
 } from '@/features/app/features/applicant-profile/types'
 import { api } from '@/lib/api.library'
@@ -13,6 +14,11 @@ class ApplicantProfileService {
   /** Fetches the authenticated user's applicant profile. */
   fetchProfile(): Promise<ApplicantProfile> {
     return api.get<ApplicantProfile>('/applicant-profiles/me')
+  }
+
+  /** Fetches the authenticated user's full applicant profile with all related collections. */
+  fetchFullProfile(): Promise<FullApplicantProfile> {
+    return api.get<FullApplicantProfile>('/applicant-profiles/me/full')
   }
 
   /** Partially updates the authenticated user's applicant profile. */

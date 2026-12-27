@@ -1,0 +1,73 @@
+{
+  "title": "履歴書",
+  "subtitle": "リアルタイムの Lexical JSON シリアライズ付きで履歴書を作成・書式設定します。",
+  "loading": "応募者プロフィールを読み込み中…",
+  "error": "応募者プロフィールの読み込みに失敗しました。",
+  "retry": "再試行",
+  "editor": {
+    "ariaLabel": "履歴書エディター",
+    "placeholder": "履歴書の入力を開始…"
+  },
+  "toolbar": {
+    "label": "書式ツールバー",
+    "blockType": "テキストスタイル",
+    "fontSize": "フォントサイズ",
+    "fontSizeDefault": "標準",
+    "blocks": {
+      "paragraph": "段落",
+      "h1": "見出し 1",
+      "h2": "見出し 2",
+      "h3": "見出し 3",
+      "h4": "見出し 4",
+      "h5": "見出し 5",
+      "h6": "見出し 6"
+    },
+    "undo": "元に戻す",
+    "redo": "やり直す",
+    "bold": "太字",
+    "italic": "斜体",
+    "underline": "下線",
+    "strikethrough": "取り消し線",
+    "alignLeft": "左揃え",
+    "alignCenter": "中央揃え",
+    "alignRight": "右揃え",
+    "alignJustify": "両端揃え",
+    "bulletList": "箇条書きリスト",
+    "numberedList": "番号付きリスト",
+    "pageSize": "ページサイズ",
+    "preview": "プレビュー",
+    "generate": "生成",
+    "generating": "生成中…"
+  },
+  "preview": {
+    "title": "ドキュメントのプレビュー",
+    "close": "閉じる"
+  },
+  "templates": {
+    "selectLabel": "保存済みの履歴書テンプレート",
+    "newTemplate": "新しいテンプレート",
+    "nameLabel": "テンプレート名",
+    "namePlaceholder": "テンプレート名（例: フルスタック履歴書）",
+    "save": "保存",
+    "update": "保存",
+    "saveAsNew": "新しいテンプレートとして保存",
+    "delete": "テンプレートを削除",
+    "saved": "テンプレートを保存しました",
+    "updated": "テンプレートを更新しました",
+    "loaded": "テンプレートを読み込みました",
+    "deleted": "テンプレートを削除しました",
+    "loadError": "テンプレートの読み込みに失敗しました。",
+    "saveError": "テンプレートの保存に失敗しました。",
+    "deleteError": "テンプレートの削除に失敗しました。"
+  },
+  "json": {
+    "title": "シリアライズされた JSON",
+    "placeholder": "エディター状態の JSON がここに表示されます…",
+    "copy": "JSON をコピー",
+    "load": "JSON を読み込む",
+    "copied": "JSON をクリップボードにコピーしました",
+    "copyError": "JSON をクリップボードにコピーできませんでした。",
+    "loaded": "JSON からエディター状態を読み込みました",
+    "invalidError": "無効な Lexical エディター状態の JSON です。"
+  }
+}

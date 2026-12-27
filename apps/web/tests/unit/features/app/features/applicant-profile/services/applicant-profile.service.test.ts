@@ -1,6 +1,7 @@
 import { ApplicantProfileService } from '@/features/app/features/applicant-profile/services/applicant-profile.service'
 import type {
   ApplicantProfile,
+  FullApplicantProfile,
   UpdateApplicantProfilePayload,
 } from '@/features/app/features/applicant-profile/types'
 import { api } from '@/lib/api.library'
@@ -49,6 +50,23 @@ describe('ApplicantProfileService', () => {
 
       expect(mockGet).toHaveBeenCalledWith('/applicant-profiles/me')
       expect(result).toEqual(mockProfile)
+    })
+  })
+
+  describe('fetchFullProfile', () => {
+    it('gets the full applicant profile from /applicant-profiles/me/full', async () => {
+      const mockFullProfile: FullApplicantProfile = {
+        ...mockProfile,
+        workExperiences: [],
+        educations: [],
+        credentials: [],
+      }
+      mockGet.mockResolvedValue(mockFullProfile)
+
+      const result = await service.fetchFullProfile()
+
+      expect(mockGet).toHaveBeenCalledWith('/applicant-profiles/me/full')
+      expect(result).toEqual(mockFullProfile)
     })
   })
 

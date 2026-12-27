@@ -236,7 +236,9 @@
     "save": "Save changes",
     "saving": "Saving…",
     "discard": "Discard changes",
-    "retry": "Retry"
+    "retry": "Retry",
+    "edit": "Edit",
+    "done": "Done"
   },
   "basic": {
     "heading": "Personal & Contact Information",

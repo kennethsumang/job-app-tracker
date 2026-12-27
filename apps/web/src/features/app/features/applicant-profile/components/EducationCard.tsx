@@ -2,8 +2,8 @@ import AddOutlinedIcon from '@mui/icons-material/AddOutlined'
 import ArrowDownwardOutlinedIcon from '@mui/icons-material/ArrowDownwardOutlined'
 import ArrowUpwardOutlinedIcon from '@mui/icons-material/ArrowUpwardOutlined'
 import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined'
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
 import ExpandLessOutlinedIcon from '@mui/icons-material/ExpandLessOutlined'
-import ExpandMoreOutlinedIcon from '@mui/icons-material/ExpandMoreOutlined'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Checkbox from '@mui/material/Checkbox'
@@ -501,7 +501,7 @@ export function EducationCard({
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: 0.25,
+            gap: 0.5,
             flexShrink: 0,
           }}
         >
@@ -529,9 +529,17 @@ export function EducationCard({
             <ArrowDownwardOutlinedIcon fontSize="small" />
           </IconButton>
 
-          <IconButton
+          <Button
             type="button"
             size="small"
+            variant={expanded ? 'outlined' : 'text'}
+            startIcon={
+              expanded ? (
+                <ExpandLessOutlinedIcon fontSize="small" />
+              ) : (
+                <EditOutlinedIcon fontSize="small" />
+              )
+            }
             onClick={onToggleExpand}
             aria-expanded={expanded}
             aria-controls={bodyId}
@@ -540,13 +548,10 @@ export function EducationCard({
                 ? t('educations.actions.collapseAria', { entry: entryLabel })
                 : t('educations.actions.expandAria', { entry: entryLabel })
             }
+            sx={{ minWidth: 'auto', px: 1 }}
           >
-            {expanded ? (
-              <ExpandLessOutlinedIcon fontSize="small" />
-            ) : (
-              <ExpandMoreOutlinedIcon fontSize="small" />
-            )}
-          </IconButton>
+            {expanded ? t('actions.done') : t('actions.edit')}
+          </Button>
 
           <IconButton
             type="button"

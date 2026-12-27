@@ -13,6 +13,7 @@ import { DrizzleService } from './db/drizzle.service';
 import { ApplicantProfilesModule } from './features/applicant-profiles/applicant-profiles.module';
 import { ApplicationNotesModule } from './features/job-applications/application-notes/application-notes.module';
 import { JobApplicationsModule } from './features/job-applications/job-applications.module';
+import { ResumeTemplatesModule } from './features/resume-templates/resume-templates.module';
 import { SettingsModule } from './features/settings/settings.module';
 import { UsersModule } from './features/users/users.module';
 import { MailerModule } from './mailer/mailer.module';
@@ -67,6 +68,7 @@ export function getThrottlerTracker(req: Record<string, unknown>): string {
     SettingsModule,
     ApplicationNotesModule,
     ApplicantProfilesModule,
+    ResumeTemplatesModule,
   ],
   controllers: [AppController],
   providers: [

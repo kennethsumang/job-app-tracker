@@ -236,7 +236,9 @@
     "save": "변경 사항 저장",
     "saving": "저장 중…",
     "discard": "변경 사항 취소",
-    "retry": "다시 시도"
+    "retry": "다시 시도",
+    "edit": "편집",
+    "done": "완료"
   },
   "basic": {
     "heading": "개인 및 연락처 정보",

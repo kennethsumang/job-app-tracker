@@ -1,0 +1,73 @@
+{
+  "title": "Resume",
+  "subtitle": "Draft and format your resume with live Lexical JSON serialization.",
+  "loading": "Loading applicant profile…",
+  "error": "Failed to load applicant profile.",
+  "retry": "Retry",
+  "editor": {
+    "ariaLabel": "Resume editor",
+    "placeholder": "Start writing your resume…"
+  },
+  "toolbar": {
+    "label": "Formatting toolbar",
+    "blockType": "Text style",
+    "fontSize": "Font size",
+    "fontSizeDefault": "Default",
+    "blocks": {
+      "paragraph": "Paragraph",
+      "h1": "Heading 1",
+      "h2": "Heading 2",
+      "h3": "Heading 3",
+      "h4": "Heading 4",
+      "h5": "Heading 5",
+      "h6": "Heading 6"
+    },
+    "undo": "Undo",
+    "redo": "Redo",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strikethrough": "Strikethrough",
+    "alignLeft": "Align left",
+    "alignCenter": "Align center",
+    "alignRight": "Align right",
+    "alignJustify": "Justify",
+    "bulletList": "Bulleted list",
+    "numberedList": "Numbered list",
+    "pageSize": "Page size",
+    "preview": "Preview",
+    "generate": "Generate",
+    "generating": "Generating…"
+  },
+  "preview": {
+    "title": "Document preview",
+    "close": "Close"
+  },
+  "templates": {
+    "selectLabel": "Saved resume templates",
+    "newTemplate": "New template",
+    "nameLabel": "Template name",
+    "namePlaceholder": "Template name (e.g. Full-Stack Resume)",
+    "save": "Save",
+    "update": "Save",
+    "saveAsNew": "Save as new template",
+    "delete": "Delete template",
+    "saved": "Template saved",
+    "updated": "Template updated",
+    "loaded": "Template loaded",
+    "deleted": "Template deleted",
+    "loadError": "Failed to load template.",
+    "saveError": "Failed to save template.",
+    "deleteError": "Failed to delete template."
+  },
+  "json": {
+    "title": "Serialized JSON",
+    "placeholder": "Editor state JSON will appear here…",
+    "copy": "Copy JSON",
+    "load": "Load JSON",
+    "copied": "JSON copied to clipboard",
+    "copyError": "Unable to copy JSON to clipboard.",
+    "loaded": "Editor state loaded from JSON",
+    "invalidError": "Invalid Lexical editor state JSON."
+  }
+}

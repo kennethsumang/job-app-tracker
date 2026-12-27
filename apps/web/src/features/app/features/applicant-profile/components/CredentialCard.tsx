@@ -2,8 +2,8 @@ import AddOutlinedIcon from '@mui/icons-material/AddOutlined'
 import ArrowDownwardOutlinedIcon from '@mui/icons-material/ArrowDownwardOutlined'
 import ArrowUpwardOutlinedIcon from '@mui/icons-material/ArrowUpwardOutlined'
 import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined'
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
 import ExpandLessOutlinedIcon from '@mui/icons-material/ExpandLessOutlined'
-import ExpandMoreOutlinedIcon from '@mui/icons-material/ExpandMoreOutlined'
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -82,6 +82,17 @@ function buildEntryLabel(
   const org = item.issuingOrganization.trim()
   if (name && org) return `${name} · ${org}`
   return name || org || `${untitledFallback} ${index + 1}`
+}
+
+function buildExpiryLabel(
+  item: FormCredentialRow,
+  locale: string,
+  noExpirationLabel: string,
+  formatExpires: (date: string) => string,
+): string | null {
+  if (item.doesNotExpire) return noExpirationLabel
+  const formatted = formatIsoMonthYear(item.expiresAt, locale)
+  return formatted ? formatExpires(formatted) : null
 }
 
 interface CredentialMetadataSectionProps {
@@ -282,9 +293,12 @@ export function CredentialCard({
     : null
 
   const issuedFormatted = formatIsoMonthYear(item.issuedAt, i18n.language)
-  const expiresFormatted = item.doesNotExpire
-    ? t('credentials.noExpiration')
-    : formatIsoMonthYear(item.expiresAt, i18n.language)
+  const expiryLabel = buildExpiryLabel(
+    item,
+    i18n.language,
+    t('credentials.noExpiration'),
+    (date) => t('credentials.expiresPrefix', { date }),
+  )
 
   const typeError = errors[`${prefix}.type`]?.[0]
   const nameError = errors[`${prefix}.name`]?.[0]
@@ -347,12 +361,9 @@ export function CredentialCard({
                 {t('credentials.issuedPrefix', { date: issuedFormatted })}
               </Typography>
             ) : null}
-            {expiresFormatted ? (
+            {expiryLabel ? (
               <Typography variant="caption" color="text.secondary">
-                •{' '}
-                {item.doesNotExpire
-                  ? expiresFormatted
-                  : t('credentials.expiresPrefix', { date: expiresFormatted })}
+                • {expiryLabel}
               </Typography>
             ) : null}
           </Box>
@@ -362,7 +373,7 @@ export function CredentialCard({
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: 0.25,
+            gap: 0.5,
             flexShrink: 0,
           }}
         >
@@ -405,9 +416,17 @@ export function CredentialCard({
             <ArrowDownwardOutlinedIcon fontSize="small" />
           </IconButton>
 
-          <IconButton
+          <Button
             type="button"
             size="small"
+            variant={expanded ? 'outlined' : 'text'}
+            startIcon={
+              expanded ? (
+                <ExpandLessOutlinedIcon fontSize="small" />
+              ) : (
+                <EditOutlinedIcon fontSize="small" />
+              )
+            }
             onClick={onToggleExpand}
             aria-expanded={expanded}
             aria-controls={bodyId}
@@ -416,13 +435,10 @@ export function CredentialCard({
                 ? t('credentials.actions.collapseAria', { entry: entryLabel })
                 : t('credentials.actions.expandAria', { entry: entryLabel })
             }
+            sx={{ minWidth: 'auto', px: 1 }}
           >
-            {expanded ? (
-              <ExpandLessOutlinedIcon fontSize="small" />
-            ) : (
-              <ExpandMoreOutlinedIcon fontSize="small" />
-            )}
-          </IconButton>
+            {expanded ? t('actions.done') : t('actions.edit')}
+          </Button>
 
           <IconButton
             type="button"

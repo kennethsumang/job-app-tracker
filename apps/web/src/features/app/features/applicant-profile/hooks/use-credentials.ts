@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { applicantProfileKeys } from '@/features/app/features/applicant-profile/hooks/use-applicant-profile'
 import { credentialsService } from '@/features/app/features/applicant-profile/services/credentials.service'
 import type {
   ApplicantCredential,
@@ -33,6 +34,12 @@ export function useSyncCredentials() {
     mutationFn: (payload) => credentialsService.syncCredentials(payload),
     onSuccess: (synced) => {
       queryClient.setQueryData(credentialsKeys.all, synced)
+      void queryClient.invalidateQueries({
+        queryKey: applicantProfileKeys.full,
+      })
+      void queryClient.invalidateQueries({
+        queryKey: applicantProfileKeys.full,
+      })
     },
     throwOnError: false,
   })

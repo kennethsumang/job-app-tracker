@@ -4,6 +4,7 @@ import { applicantProfileRoutes } from './features/applicant-profile'
 import { applicationsRoutes } from './features/applications'
 import { calendarRoutes } from './features/calendar'
 import { dashboardRoutes } from './features/dashboard/routes'
+import { resumeRoutes } from './features/resume'
 import { settingsRoutes } from './features/settings'
 
 const appSegment = 'app'
@@ -27,6 +28,7 @@ export const appRoutes: RouteObject[] = [
       ...calendarRoutes,
       ...applicationsRoutes,
       ...applicantProfileRoutes,
+      ...resumeRoutes,
       ...settingsRoutes,
     ],
   },

@@ -353,3 +353,29 @@ export const applicantCredentials = pgTable(
     index('applicant_cred_expires_at_idx').on(table.expiresAt).where(sql`${table.expiresAt} is not null`),
   ],
 );
+
+export const resumePageSizeEnum = pgEnum('resume_page_size', ['A4', 'LETTER', 'LEGAL']);
+
+export type SerializedResumeTemplateContent = Record<string, unknown>;
+
+export const resumeTemplates = pgTable(
+  'resume_templates',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    pageSize: resumePageSizeEnum('page_size').notNull().default('A4'),
+    content: jsonb('content').$type<SerializedResumeTemplateContent>().notNull(),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [index('resume_templates_user_updated_idx').on(table.userId, table.updatedAt)],
+);

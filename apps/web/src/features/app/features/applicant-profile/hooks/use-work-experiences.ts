@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { applicantProfileKeys } from '@/features/app/features/applicant-profile/hooks/use-applicant-profile'
 import { workExperiencesService } from '@/features/app/features/applicant-profile/services/work-experiences.service'
 import type {
   ApplicantWorkExperience,
@@ -38,6 +39,12 @@ export function useSyncWorkExperiences() {
       workExperiencesService.syncWorkExperiences(payload),
     onSuccess: (synced) => {
       queryClient.setQueryData(workExperiencesKeys.all, synced)
+      void queryClient.invalidateQueries({
+        queryKey: applicantProfileKeys.full,
+      })
+      void queryClient.invalidateQueries({
+        queryKey: applicantProfileKeys.full,
+      })
     },
     throwOnError: false,
   })

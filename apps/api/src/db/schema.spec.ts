@@ -5,6 +5,7 @@ import {
   applicantEducations,
   applicantProfiles,
   applicantWorkExperiences,
+  resumeTemplates,
 } from './schema';
 
 describe('db schema: account', () => {
@@ -189,5 +190,32 @@ describe('db schema: applicant_credentials', () => {
     const names = config.indexes.map((idx) => idx.config.name);
     expect(names).toContain('applicant_cred_profile_type_sort_idx');
     expect(names).toContain('applicant_cred_expires_at_idx');
+  });
+});
+
+describe('db schema: resume_templates', () => {
+  const config = getTableConfig(resumeTemplates);
+
+  it('defines all expected columns with proper nullability and defaults', () => {
+    const byName = new Map(config.columns.map((column) => [column.name, column]));
+
+    for (const requiredCol of ['id', 'user_id', 'name', 'page_size', 'content', 'created_at', 'updated_at']) {
+      expect(byName.get(requiredCol)?.notNull).toBe(true);
+    }
+
+    expect(byName.get('page_size')?.default).toBe('A4');
+  });
+
+  it('cascades deletion when the owning user is deleted', () => {
+    const userFk = config.foreignKeys.find((fk) => fk.reference().columns.some((c) => c.name === 'user_id'));
+
+    expect(userFk).toBeDefined();
+    expect(userFk?.onDelete).toBe('cascade');
+    expect(userFk?.reference().foreignColumns.map((c) => c.name)).toEqual(['id']);
+  });
+
+  it('creates the composite index on (user_id, updated_at)', () => {
+    const names = config.indexes.map((idx) => idx.config.name);
+    expect(names).toContain('resume_templates_user_updated_idx');
   });
 });

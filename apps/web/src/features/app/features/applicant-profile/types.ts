@@ -274,3 +274,13 @@ export interface FormCredentialRow {
 export interface CredentialsFormInput {
   items: FormCredentialRow[]
 }
+
+/**
+ * Composite applicant profile including all related collections
+ * returned by `GET /applicant-profiles/me/full`.
+ */
+export interface FullApplicantProfile extends ApplicantProfile {
+  workExperiences: ApplicantWorkExperience[]
+  educations: ApplicantEducation[]
+  credentials: ApplicantCredential[]
+}

@@ -18,6 +18,11 @@ import esDashboard from '@/features/app/features/dashboard/locales/es/dashboard.
 import filDashboard from '@/features/app/features/dashboard/locales/fil/dashboard.json'
 import jaDashboard from '@/features/app/features/dashboard/locales/ja/dashboard.json'
 import koDashboard from '@/features/app/features/dashboard/locales/ko/dashboard.json'
+import enResume from '@/features/app/features/resume/locales/en/resume.json'
+import esResume from '@/features/app/features/resume/locales/es/resume.json'
+import filResume from '@/features/app/features/resume/locales/fil/resume.json'
+import jaResume from '@/features/app/features/resume/locales/ja/resume.json'
+import koResume from '@/features/app/features/resume/locales/ko/resume.json'
 import enSettings from '@/features/app/features/settings/locales/en/settings.json'
 import esSettings from '@/features/app/features/settings/locales/es/settings.json'
 import filSettings from '@/features/app/features/settings/locales/fil/settings.json'
@@ -49,6 +54,7 @@ export const resources = {
     calendar: enCalendar,
     applications: enApplications,
     applicantProfile: enApplicantProfile,
+    resume: enResume,
     settings: enSettings,
     auth: enAuth,
     common: enCommon,
@@ -58,6 +64,7 @@ export const resources = {
     calendar: esCalendar,
     applications: esApplications,
     applicantProfile: esApplicantProfile,
+    resume: esResume,
     settings: esSettings,
     auth: esAuth,
     common: esCommon,
@@ -67,6 +74,7 @@ export const resources = {
     calendar: filCalendar,
     applications: filApplications,
     applicantProfile: filApplicantProfile,
+    resume: filResume,
     settings: filSettings,
     auth: filAuth,
     common: filCommon,
@@ -76,6 +84,7 @@ export const resources = {
     calendar: jaCalendar,
     applications: jaApplications,
     applicantProfile: jaApplicantProfile,
+    resume: jaResume,
     settings: jaSettings,
     auth: jaAuth,
     common: jaCommon,
@@ -85,6 +94,7 @@ export const resources = {
     calendar: koCalendar,
     applications: koApplications,
     applicantProfile: koApplicantProfile,
+    resume: koResume,
     settings: koSettings,
     auth: koAuth,
     common: koCommon,

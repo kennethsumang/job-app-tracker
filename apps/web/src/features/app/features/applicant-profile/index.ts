@@ -1,3 +1,8 @@
+export {
+  applicantProfileKeys,
+  useApplicantProfile,
+  useFullApplicantProfile,
+} from './hooks/use-applicant-profile'
 export { applicantProfilePaths, applicantProfileRoutes } from './routes'
 export type {
   ApplicantCredential,
@@ -11,6 +16,7 @@ export type {
   CredentialsFormInput,
   CredentialType,
   EducationsFormInput,
+  FullApplicantProfile,
   SyncCredentialItemPayload,
   SyncCredentialsPayload,
   SyncEducationItemPayload,

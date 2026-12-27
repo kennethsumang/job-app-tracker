@@ -1,8 +1,19 @@
 import { Injectable } from '@nestjs/common';
-import { eq } from 'drizzle-orm';
+import { asc, desc, eq } from 'drizzle-orm';
 import { DrizzleService } from '../../db/drizzle.service';
-import { type ApplicantProfileCustomField, type ApplicantProfileLink, applicantProfiles } from '../../db/schema';
+import {
+  type ApplicantProfileCustomField,
+  type ApplicantProfileLink,
+  applicantCredentials,
+  applicantEducations,
+  applicantProfiles,
+  applicantWorkExperiences,
+} from '../../db/schema';
+import { CREDENTIAL_SELECT, EDUCATION_SELECT, WORK_EXPERIENCE_SELECT } from './applicant-profile.selects';
+import type { ApplicantCredential } from './credentials/credentials.service';
 import type { UpdateApplicantProfileDto } from './dto/update-applicant-profile.dto';
+import type { ApplicantEducation } from './educations/educations.service';
+import type { ApplicantWorkExperience } from './work-experiences/work-experiences.service';
 
 export interface ApplicantProfile {
   id: string;
@@ -16,6 +27,12 @@ export interface ApplicantProfile {
   customFields: ApplicantProfileCustomField[];
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface FullApplicantProfile extends ApplicantProfile {
+  workExperiences: ApplicantWorkExperience[];
+  educations: ApplicantEducation[];
+  credentials: ApplicantCredential[];
 }
 
 const PROFILE_SELECT = {
@@ -62,6 +79,47 @@ export class ApplicantProfilesService {
       .where(eq(applicantProfiles.userId, userId));
 
     return created;
+  }
+
+  async getFullProfile(userId: string): Promise<FullApplicantProfile> {
+    const profile = await this.getProfile(userId);
+
+    const [workExperiences, educations, credentials] = await Promise.all([
+      this.drizzle.db
+        .select(WORK_EXPERIENCE_SELECT)
+        .from(applicantWorkExperiences)
+        .where(eq(applicantWorkExperiences.profileId, profile.id))
+        .orderBy(
+          asc(applicantWorkExperiences.sortOrder),
+          desc(applicantWorkExperiences.startDate),
+          desc(applicantWorkExperiences.createdAt),
+        ),
+      this.drizzle.db
+        .select(EDUCATION_SELECT)
+        .from(applicantEducations)
+        .where(eq(applicantEducations.profileId, profile.id))
+        .orderBy(
+          asc(applicantEducations.sortOrder),
+          desc(applicantEducations.startDate),
+          desc(applicantEducations.createdAt),
+        ),
+      this.drizzle.db
+        .select(CREDENTIAL_SELECT)
+        .from(applicantCredentials)
+        .where(eq(applicantCredentials.profileId, profile.id))
+        .orderBy(
+          asc(applicantCredentials.sortOrder),
+          desc(applicantCredentials.issuedAt),
+          desc(applicantCredentials.createdAt),
+        ),
+    ]);
+
+    return {
+      ...profile,
+      workExperiences,
+      educations,
+      credentials,
+    };
   }
 
   async updateProfile(userId: string, dto: UpdateApplicantProfileDto): Promise<ApplicantProfile> {

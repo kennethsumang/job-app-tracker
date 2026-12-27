@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import type { UserSession } from '@thallesp/nestjs-better-auth';
 import { ApplicantProfilesController } from './applicant-profiles.controller';
-import type { ApplicantProfile } from './applicant-profiles.service';
+import type { ApplicantProfile, FullApplicantProfile } from './applicant-profiles.service';
 import { ApplicantProfilesService } from './applicant-profiles.service';
 
 describe('ApplicantProfilesController', () => {
@@ -23,6 +23,13 @@ describe('ApplicantProfilesController', () => {
     customFields: [{ label: 'Notice Period', value: '30 days' }],
     createdAt: now,
     updatedAt: now,
+  };
+
+  const mockFullProfile: FullApplicantProfile = {
+    ...mockProfile,
+    workExperiences: [],
+    educations: [],
+    credentials: [],
   };
 
   const emptyProfile: ApplicantProfile = {
@@ -47,6 +54,7 @@ describe('ApplicantProfilesController', () => {
           provide: ApplicantProfilesService,
           useValue: {
             getProfile: jest.fn().mockResolvedValue(mockProfile),
+            getFullProfile: jest.fn().mockResolvedValue(mockFullProfile),
             updateProfile: jest.fn().mockResolvedValue(mockProfile),
             resetProfile: jest.fn().mockResolvedValue(emptyProfile),
           },
@@ -67,6 +75,14 @@ describe('ApplicantProfilesController', () => {
       const result = await controller.getMyProfile(session);
       expect(result).toEqual(mockProfile);
       expect(service.getProfile).toHaveBeenCalledWith('user-1');
+    });
+  });
+
+  describe('getMyFullProfile', () => {
+    it('delegates to service.getFullProfile with session.user.id', async () => {
+      const result = await controller.getMyFullProfile(session);
+      expect(result).toEqual(mockFullProfile);
+      expect(service.getFullProfile).toHaveBeenCalledWith('user-1');
     });
   });
 
