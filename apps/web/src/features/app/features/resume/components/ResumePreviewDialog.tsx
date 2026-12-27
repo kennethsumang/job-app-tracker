@@ -22,10 +22,7 @@ import {
 import { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
-import {
-  RESUME_PAGE_SIZES,
-  type ResumePageSize,
-} from '../constants/pageSizes'
+import { RESUME_PAGE_SIZES, type ResumePageSize } from '../constants/pageSizes'
 import { resolveResumeTemplate } from '../lib/template-resolver'
 import { PaginationPlugin } from './PaginationPlugin'
 import styles from './ResumeEditor.module.css'

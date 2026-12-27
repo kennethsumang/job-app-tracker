@@ -236,7 +236,9 @@
     "save": "I-save ang mga pagbabago",
     "saving": "Nagsa-save…",
     "discard": "Itapon ang mga pagbabago",
-    "retry": "Subukang muli"
+    "retry": "Subukang muli",
+    "edit": "I-edit",
+    "done": "Tapos na"
   },
   "basic": {
     "heading": "Personal at Impormasyon sa Pakikipag-ugnayan",

@@ -14,7 +14,10 @@ import {
   $getSelection,
   $isElementNode,
   $isRangeSelection,
+  $isTextNode,
   type ElementFormatType,
+  type LexicalNode,
+  type RangeSelection,
 } from 'lexical'
 import type {
   ApplicantCredential,
@@ -28,7 +31,7 @@ import type {
 } from '../types/data-fields'
 
 export type TextBlockType = 'paragraph' | HeadingTagType
-export type BlockType = TextBlockType | 'bullet' | 'number'
+export type BlockType = TextBlockType | 'bullet' | 'number' | 'mixed'
 export type Alignment = 'left' | 'center' | 'right' | 'justify'
 
 export const HEADING_OPTIONS: readonly TextBlockType[] = [
@@ -41,17 +44,39 @@ export const HEADING_OPTIONS: readonly TextBlockType[] = [
   'h6',
 ]
 
+export const BLOCK_DEFAULT_FONT_SIZE: Record<
+  Exclude<BlockType, 'mixed'>,
+  string
+> = {
+  paragraph: '11pt',
+  bullet: '11pt',
+  number: '11pt',
+  h1: '21pt',
+  h2: '17pt',
+  h3: '14pt',
+  h4: '12.5pt',
+  h5: '11.5pt',
+  h6: '10.5pt',
+}
+
 export const FONT_SIZE_OPTIONS: readonly string[] = [
-  '',
-  '10px',
-  '12px',
-  '14px',
-  '16px',
-  '18px',
-  '20px',
-  '24px',
-  '28px',
-  '32px',
+  '8pt',
+  '9pt',
+  '10pt',
+  '10.5pt',
+  '11pt',
+  '11.5pt',
+  '12pt',
+  '12.5pt',
+  '14pt',
+  '16pt',
+  '17pt',
+  '18pt',
+  '20pt',
+  '21pt',
+  '24pt',
+  '28pt',
+  '32pt',
 ]
 
 export interface EditorSelectionFormatState {
@@ -61,7 +86,7 @@ export interface EditorSelectionFormatState {
   isStrikethrough: boolean
   blockType: BlockType
   fontSize: string
-  alignment: Alignment
+  alignment: Alignment | null
 }
 
 /** A navigable drill-down group inside the `#` data-field typeahead menu. */
@@ -103,6 +128,125 @@ export function normalizeAlignment(formatType: ElementFormatType): Alignment {
   return 'left'
 }
 
+function resolveFormatElement(
+  node: LexicalNode,
+  offset: number,
+): LexicalNode | null {
+  if (node.getKey() === 'root' && $isElementNode(node)) {
+    return node.getChildAtIndex(offset) ?? node.getLastChild()
+  }
+  if ($isElementNode(node)) {
+    return node
+  }
+  const parent = node.getParent()
+  if (parent && parent.getKey() !== 'root') {
+    return parent
+  }
+  return node.getTopLevelElement()
+}
+
+function getElementBlockType(
+  node: LexicalNode,
+  offset: number,
+): Exclude<BlockType, 'mixed'> {
+  let current: LexicalNode | null = resolveFormatElement(node, offset)
+  while (current && current.getKey() !== 'root') {
+    if ($isListNode(current)) {
+      return current.getListType() === 'number' ? 'number' : 'bullet'
+    }
+    if ($isHeadingNode(current)) {
+      return current.getTag()
+    }
+    current = current.getParent()
+  }
+  return 'paragraph'
+}
+
+function normalizeFontSizeToPt(rawSize: string): string {
+  const trimmed = rawSize.trim()
+  if (!trimmed) return ''
+  const pxMatch = /^([\d.]+)px$/i.exec(trimmed)
+  if (pxMatch) {
+    const pt = Number.parseFloat(pxMatch[1]) * 0.75
+    if (Number.isFinite(pt) && pt > 0) {
+      return `${Number(pt.toFixed(1))}pt`
+    }
+  }
+  return trimmed
+}
+
+function resolveSelectionBlockType(selection: RangeSelection): BlockType {
+  const anchorType = getElementBlockType(
+    selection.anchor.getNode(),
+    selection.anchor.offset,
+  )
+  const focusType = getElementBlockType(
+    selection.focus.getNode(),
+    selection.focus.offset,
+  )
+  return anchorType === focusType ? anchorType : 'mixed'
+}
+
+function resolveSelectionAlignment(
+  selection: RangeSelection,
+): Alignment | null {
+  const anchorEl = resolveFormatElement(
+    selection.anchor.getNode(),
+    selection.anchor.offset,
+  )
+  const focusEl = resolveFormatElement(
+    selection.focus.getNode(),
+    selection.focus.offset,
+  )
+
+  const anchorAlign = $isElementNode(anchorEl)
+    ? normalizeAlignment(anchorEl.getFormatType())
+    : 'left'
+
+  if (anchorEl === focusEl) {
+    return anchorAlign
+  }
+
+  const focusAlign = $isElementNode(focusEl)
+    ? normalizeAlignment(focusEl.getFormatType())
+    : 'left'
+
+  return anchorAlign === focusAlign ? anchorAlign : null
+}
+
+function resolveSelectionFontSize(
+  selection: RangeSelection,
+  blockType: BlockType,
+): string {
+  const explicitSize = $getSelectionStyleValueForProperty(
+    selection,
+    'font-size',
+    '',
+  )
+  if (explicitSize) {
+    return normalizeFontSizeToPt(explicitSize)
+  }
+
+  if (blockType === 'mixed') {
+    return ''
+  }
+
+  // If the selection spans multiple text nodes with differing inline sizes,
+  // treat the selection as mixed rather than falling back to the block default.
+  const textNodes = selection.getNodes().filter($isTextNode)
+  const explicitSizes = new Set(
+    textNodes.map((node) => {
+      const match = /font-size:\s*([^;]+)/i.exec(node.getStyle())
+      return match ? normalizeFontSizeToPt(match[1]) : ''
+    }),
+  )
+  if (explicitSizes.size > 1) {
+    return ''
+  }
+
+  return BLOCK_DEFAULT_FONT_SIZE[blockType]
+}
+
 /**
  * Reads formatting state (marks, block type, font size, alignment) from the
  * active Lexical range selection. Must be called inside `editor.read` / `editorState.read`.
@@ -111,30 +255,9 @@ export function readSelectionFormatState(): EditorSelectionFormatState | null {
   const selection = $getSelection()
   if (!$isRangeSelection(selection)) return null
 
-  const anchorNode = selection.anchor.getNode()
-  const topElement =
-    anchorNode.getKey() === 'root'
-      ? anchorNode
-      : anchorNode.getTopLevelElementOrThrow()
-
-  let blockType: BlockType = 'paragraph'
-  if ($isHeadingNode(topElement)) {
-    blockType = topElement.getTag()
-  } else if ($isListNode(topElement)) {
-    blockType = topElement.getListType() === 'number' ? 'number' : 'bullet'
-  }
-
-  const parent = anchorNode.getParent()
-  const alignmentNode = $isElementNode(parent) ? parent : topElement
-  const alignment = $isElementNode(alignmentNode)
-    ? normalizeAlignment(alignmentNode.getFormatType())
-    : 'left'
-
-  const fontSize = $getSelectionStyleValueForProperty(
-    selection,
-    'font-size',
-    '',
-  )
+  const blockType = resolveSelectionBlockType(selection)
+  const alignment = resolveSelectionAlignment(selection)
+  const fontSize = resolveSelectionFontSize(selection, blockType)
 
   return {
     isBold: selection.hasFormat('bold'),
@@ -148,7 +271,8 @@ export function readSelectionFormatState(): EditorSelectionFormatState | null {
 }
 
 /**
- * Applies a paragraph or heading block type to the current Lexical selection.
+ * Applies a paragraph or heading block type to the current Lexical selection
+ * and clears any inline font-size override so the block's native size takes effect.
  * Must be called inside `editor.update`.
  */
 export function applyBlockTypeToSelection(target: TextBlockType): void {
@@ -160,6 +284,8 @@ export function applyBlockTypeToSelection(target: TextBlockType): void {
   } else {
     $setBlocksType(selection, () => $createHeadingNode(target))
   }
+
+  $patchStyleText(selection, { 'font-size': null })
 }
 
 /**
@@ -211,7 +337,8 @@ function buildWorkExperienceGroup(
       shortLabel: label,
       chipLabel: `${prefix} · ${label}`,
       hint: `work.${field}`,
-      searchText: `${entry.companyName} ${entry.jobTitle} ${label} ${field}`.toLowerCase(),
+      searchText:
+        `${entry.companyName} ${entry.jobTitle} ${label} ${field}`.toLowerCase(),
     }),
   )
 
@@ -222,7 +349,8 @@ function buildWorkExperienceGroup(
     shortLabel: `Highlights (${entry.highlights.length})`,
     chipLabel: `${prefix} · Highlights`,
     hint: 'list',
-    searchText: `${entry.companyName} ${entry.jobTitle} highlights bullets list`.toLowerCase(),
+    searchText:
+      `${entry.companyName} ${entry.jobTitle} highlights bullets list`.toLowerCase(),
   })
 
   for (const metadataKey of Object.keys(entry.metadata)) {
@@ -238,7 +366,8 @@ function buildWorkExperienceGroup(
       shortLabel: metadataKey,
       chipLabel: `${prefix} · ${metadataKey}`,
       hint: `meta.${metadataKey}`,
-      searchText: `${entry.companyName} ${entry.jobTitle} metadata ${metadataKey}`.toLowerCase(),
+      searchText:
+        `${entry.companyName} ${entry.jobTitle} metadata ${metadataKey}`.toLowerCase(),
     })
   }
 
@@ -280,7 +409,8 @@ function buildEducationGroup(entry: ApplicantEducation): DataFieldMenuGroup {
       shortLabel: label,
       chipLabel: `${prefix} · ${label}`,
       hint: `edu.${field}`,
-      searchText: `${entry.institution} ${entry.program ?? ''} ${label} ${field}`.toLowerCase(),
+      searchText:
+        `${entry.institution} ${entry.program ?? ''} ${label} ${field}`.toLowerCase(),
     }),
   )
 
@@ -291,7 +421,8 @@ function buildEducationGroup(entry: ApplicantEducation): DataFieldMenuGroup {
     shortLabel: `Highlights (${entry.highlights.length})`,
     chipLabel: `${prefix} · Highlights`,
     hint: 'list',
-    searchText: `${entry.institution} ${entry.program ?? ''} highlights bullets list`.toLowerCase(),
+    searchText:
+      `${entry.institution} ${entry.program ?? ''} highlights bullets list`.toLowerCase(),
   })
 
   for (const metadataKey of Object.keys(entry.metadata)) {
@@ -349,7 +480,8 @@ function buildCredentialGroup(entry: ApplicantCredential): DataFieldMenuGroup {
       shortLabel: label,
       chipLabel: `${prefix} · ${label}`,
       hint: `cred.${field}`,
-      searchText: `${entry.name} ${entry.issuingOrganization} ${label} ${field}`.toLowerCase(),
+      searchText:
+        `${entry.name} ${entry.issuingOrganization} ${label} ${field}`.toLowerCase(),
     }),
   )
 

@@ -12,11 +12,7 @@ import MenuItem from '@mui/material/MenuItem'
 import MenuList from '@mui/material/MenuList'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
-import {
-  $createParagraphNode,
-  $createTextNode,
-  type TextNode,
-} from 'lexical'
+import { $createParagraphNode, $createTextNode, type TextNode } from 'lexical'
 import { useCallback, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
@@ -297,7 +293,10 @@ function DataFieldMenuItem({
               </Typography>
             )}
           </Box>
-          <ChevronRightIcon sx={{ fontSize: 18, flexShrink: 0 }} color="action" />
+          <ChevronRightIcon
+            sx={{ fontSize: 18, flexShrink: 0 }}
+            color="action"
+          />
         </>
       )}
 

@@ -236,7 +236,9 @@
     "save": "変更を保存",
     "saving": "保存中…",
     "discard": "変更を破棄",
-    "retry": "再試行"
+    "retry": "再試行",
+    "edit": "編集",
+    "done": "完了"
   },
   "basic": {
     "heading": "基本情報・連絡先",

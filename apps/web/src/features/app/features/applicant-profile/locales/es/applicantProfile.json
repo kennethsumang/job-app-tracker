@@ -236,7 +236,9 @@
     "save": "Guardar cambios",
     "saving": "Guardando…",
     "discard": "Descartar cambios",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "edit": "Editar",
+    "done": "Listo"
   },
   "basic": {
     "heading": "Información personal y de contacto",

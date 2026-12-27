@@ -37,7 +37,9 @@ export function useSyncCredentials() {
       void queryClient.invalidateQueries({
         queryKey: applicantProfileKeys.full,
       })
-      void queryClient.invalidateQueries({ queryKey: applicantProfileKeys.full })
+      void queryClient.invalidateQueries({
+        queryKey: applicantProfileKeys.full,
+      })
     },
     throwOnError: false,
   })

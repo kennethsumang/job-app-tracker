@@ -5,10 +5,7 @@ import type {
   ApplicantWorkExperience,
   FullApplicantProfile,
 } from '@/features/app/features/applicant-profile'
-import type {
-  InlineDataFieldRef,
-  ListDataFieldRef,
-} from '../types/data-fields'
+import type { InlineDataFieldRef, ListDataFieldRef } from '../types/data-fields'
 
 const ENUM_DISPLAY_LABELS: Record<string, string> = {
   FULL_TIME: 'Full-time',

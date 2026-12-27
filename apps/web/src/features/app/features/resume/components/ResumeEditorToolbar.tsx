@@ -68,8 +68,16 @@ const INITIAL_TOOLBAR_STATE: ToolbarState = {
   isUnderline: false,
   isStrikethrough: false,
   blockType: 'paragraph',
-  fontSize: '',
+  fontSize: '11pt',
   alignment: 'left',
+}
+
+function resolveToolbarSelectBlockType(
+  blockType: ToolbarState['blockType'],
+): TextBlockType | '' {
+  if (blockType === 'mixed') return ''
+  if (blockType === 'bullet' || blockType === 'number') return 'paragraph'
+  return blockType
 }
 
 interface ToolbarDocumentActionsProps {
@@ -162,6 +170,10 @@ export function ResumeEditorToolbar({
   }, [])
 
   useEffect(() => {
+    editor.getEditorState().read(() => {
+      syncToolbar()
+    })
+
     const unsubUpdate = editor.registerUpdateListener(({ editorState }) => {
       editorState.read(() => {
         syncToolbar()
@@ -200,8 +212,9 @@ export function ResumeEditorToolbar({
     }
   }, [editor, syncToolbar])
 
-  function handleBlockTypeChange(event: SelectChangeEvent<TextBlockType>) {
+  function handleBlockTypeChange(event: SelectChangeEvent<string>) {
     const target = event.target.value as TextBlockType
+    if (!target) return
     editor.update(() => {
       applyBlockTypeToSelection(target)
     })
@@ -231,10 +244,7 @@ export function ResumeEditorToolbar({
     editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, alignment)
   }
 
-  const selectedTextBlock: TextBlockType =
-    state.blockType === 'bullet' || state.blockType === 'number'
-      ? 'paragraph'
-      : state.blockType
+  const selectedTextBlock = resolveToolbarSelectBlockType(state.blockType)
 
   return (
     <Box
@@ -253,9 +263,13 @@ export function ResumeEditorToolbar({
     >
       <Select
         size="small"
+        displayEmpty
         value={selectedTextBlock}
         onChange={handleBlockTypeChange}
         inputProps={{ 'aria-label': t('toolbar.blockType') }}
+        renderValue={(selected) =>
+          selected ? t(`toolbar.blocks.${selected}`) : '—'
+        }
         sx={{
           minWidth: 132,
           '& .MuiSelect-select': {
@@ -277,11 +291,9 @@ export function ResumeEditorToolbar({
         value={FONT_SIZE_OPTIONS.includes(state.fontSize) ? state.fontSize : ''}
         onChange={handleFontSizeChange}
         inputProps={{ 'aria-label': t('toolbar.fontSize') }}
-        renderValue={(selected) =>
-          selected || state.fontSize || t('toolbar.fontSizeDefault')
-        }
+        renderValue={(selected) => selected || state.fontSize || '—'}
         sx={{
-          minWidth: 88,
+          minWidth: 84,
           '& .MuiSelect-select': {
             py: 0.5,
             fontSize: '0.85rem',
@@ -289,8 +301,8 @@ export function ResumeEditorToolbar({
         }}
       >
         {FONT_SIZE_OPTIONS.map((size) => (
-          <MenuItem key={size || 'default'} value={size}>
-            {size || t('toolbar.fontSizeDefault')}
+          <MenuItem key={size} value={size}>
+            {size}
           </MenuItem>
         ))}
       </Select>

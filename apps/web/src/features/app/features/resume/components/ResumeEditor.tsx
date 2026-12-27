@@ -10,12 +10,22 @@ import Paper from '@mui/material/Paper'
 import {
   $createParagraphNode,
   $getRoot,
+  $getSelection,
+  $isRangeSelection,
+  COMMAND_PRIORITY_HIGH,
   defineExtension,
   type EditorState,
   type EditorThemeClasses,
+  INSERT_PARAGRAPH_COMMAND,
   type SerializedEditorState,
 } from 'lexical'
-import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import {
+  type Ref,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
 import {
@@ -92,6 +102,30 @@ const resumeEditorExtension = defineExtension({
 
 interface EditorHandlePluginProps {
   editorRef?: Ref<ResumeEditorHandle>
+}
+
+function ResetFormatOnNewBlockPlugin() {
+  const [editor] = useLexicalComposerContext()
+
+  useEffect(() => {
+    return editor.registerCommand(
+      INSERT_PARAGRAPH_COMMAND,
+      () => {
+        queueMicrotask(() => {
+          editor.update(() => {
+            const selection = $getSelection()
+            if ($isRangeSelection(selection) && selection.isCollapsed()) {
+              selection.setFormat(0)
+            }
+          })
+        })
+        return false
+      },
+      COMMAND_PRIORITY_HIGH,
+    )
+  }, [editor])
+
+  return null
 }
 
 function EditorHandlePlugin({ editorRef }: Readonly<EditorHandlePluginProps>) {
@@ -256,6 +290,7 @@ export function ResumeEditor({
               />
             </Box>
             <HistoryPlugin />
+            <ResetFormatOnNewBlockPlugin />
             {onJsonChange && <OnChangePlugin onChange={handleChange} />}
             <DataFieldTypeaheadPlugin applicantProfile={applicantProfile} />
             <EditorHandlePlugin editorRef={ref} />

@@ -254,7 +254,9 @@ export function ResumePdfDocument({
   return (
     <Document>
       <Page size={pageSize} style={styles.page}>
-        {rootChildren.map((node, index) => renderBlockNode(node, index, 'root'))}
+        {rootChildren.map((node, index) =>
+          renderBlockNode(node, index, 'root'),
+        )}
       </Page>
     </Document>
   )

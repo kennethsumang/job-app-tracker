@@ -110,9 +110,7 @@ export function ResumeTemplatesBar({
               onClick={onSave}
               sx={{ textTransform: 'none', whiteSpace: 'nowrap' }}
             >
-              {selectedTemplateId
-                ? t('templates.update')
-                : t('templates.save')}
+              {selectedTemplateId ? t('templates.update') : t('templates.save')}
             </Button>
 
             {selectedTemplateId && (
