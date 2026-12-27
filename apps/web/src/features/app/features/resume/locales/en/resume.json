@@ -11,6 +11,8 @@
   "toolbar": {
     "label": "Formatting toolbar",
     "blockType": "Text style",
+    "fontSize": "Font size",
+    "fontSizeDefault": "Default",
     "blocks": {
       "paragraph": "Paragraph",
       "h1": "Heading 1",
@@ -31,7 +33,12 @@
     "alignRight": "Align right",
     "alignJustify": "Justify",
     "bulletList": "Bulleted list",
-    "numberedList": "Numbered list"
+    "numberedList": "Numbered list",
+    "preview": "Preview"
+  },
+  "preview": {
+    "title": "Document preview",
+    "close": "Close"
   },
   "json": {
     "title": "Serialized JSON",

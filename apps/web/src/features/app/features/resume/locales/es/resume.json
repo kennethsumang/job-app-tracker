@@ -11,6 +11,8 @@
   "toolbar": {
     "label": "Barra de formato",
     "blockType": "Estilo de texto",
+    "fontSize": "Tamaño de fuente",
+    "fontSizeDefault": "Predeterminado",
     "blocks": {
       "paragraph": "Párrafo",
       "h1": "Encabezado 1",
@@ -31,7 +33,12 @@
     "alignRight": "Alinear a la derecha",
     "alignJustify": "Justificar",
     "bulletList": "Lista con viñetas",
-    "numberedList": "Lista numerada"
+    "numberedList": "Lista numerada",
+    "preview": "Vista previa"
+  },
+  "preview": {
+    "title": "Vista previa del documento",
+    "close": "Cerrar"
   },
   "json": {
     "title": "JSON serializado",

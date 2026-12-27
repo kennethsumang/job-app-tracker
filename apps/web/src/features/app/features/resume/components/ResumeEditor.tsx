@@ -10,11 +10,16 @@ import {
   defineExtension,
   type EditorState,
   type EditorThemeClasses,
+  type SerializedEditorState,
 } from 'lexical'
-import { type Ref, useImperativeHandle } from 'react'
+import { type Ref, useImperativeHandle, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import type { ApplicantProfile } from '@/features/app/features/applicant-profile'
+import { DataFieldNode } from '../nodes/DataFieldNode'
+import { DataFieldTypeaheadPlugin } from '../plugins/DataFieldTypeaheadPlugin'
 import styles from './ResumeEditor.module.css'
 import { ResumeEditorToolbar } from './ResumeEditorToolbar'
+import { ResumePreviewDialog } from './ResumePreviewDialog'
 
 /** Imperative handle exposed by {@link ResumeEditor}. */
 export interface ResumeEditorHandle {
@@ -25,6 +30,8 @@ export interface ResumeEditorHandle {
 interface ResumeEditorProps {
   /** Ref exposing imperative editor actions such as loading JSON. */
   ref?: Ref<ResumeEditorHandle>
+  /** Applicant profile used to resolve data fields in document preview. */
+  applicantProfile: ApplicantProfile
   /** Called whenever the editor state changes with the formatted JSON string. */
   onJsonChange: (serializedJson: string) => void
 }
@@ -57,6 +64,7 @@ const resumeEditorExtension = defineExtension({
   name: 'ResumeEditor',
   namespace: 'ResumeEditor',
   theme: editorTheme,
+  nodes: [DataFieldNode],
   dependencies: [RichTextExtension, ListExtension],
   onError: (error: Error) => {
     console.error(error)
@@ -89,37 +97,51 @@ function EditorHandlePlugin({ editorRef }: Readonly<EditorHandlePluginProps>) {
  */
 export function ResumeEditor({
   ref,
+  applicantProfile,
   onJsonChange,
 }: Readonly<ResumeEditorProps>) {
   const { t } = useTranslation('resume')
+  const [previewState, setPreviewState] =
+    useState<SerializedEditorState | null>(null)
 
   function handleChange(editorState: EditorState) {
     onJsonChange(JSON.stringify(editorState.toJSON(), null, 2))
   }
 
   return (
-    <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
-      <LexicalExtensionComposer
-        extension={resumeEditorExtension}
-        contentEditable={null}
-      >
-        <ResumeEditorToolbar />
-        <div className={styles.editorSurface}>
-          <ContentEditable
-            className={styles.contentEditable}
-            aria-label={t('editor.ariaLabel')}
-            aria-placeholder={t('editor.placeholder')}
-            placeholder={
-              <div className={styles.placeholder}>
-                {t('editor.placeholder')}
-              </div>
-            }
-          />
-          <HistoryPlugin />
-          <OnChangePlugin onChange={handleChange} />
-          <EditorHandlePlugin editorRef={ref} />
-        </div>
-      </LexicalExtensionComposer>
-    </Paper>
+    <>
+      <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
+        <LexicalExtensionComposer
+          extension={resumeEditorExtension}
+          contentEditable={null}
+        >
+          <ResumeEditorToolbar onPreview={setPreviewState} />
+          <div className={styles.editorSurface}>
+            <ContentEditable
+              className={styles.contentEditable}
+              aria-label={t('editor.ariaLabel')}
+              aria-placeholder={t('editor.placeholder')}
+              placeholder={
+                <div className={styles.placeholder}>
+                  {t('editor.placeholder')}
+                </div>
+              }
+            />
+            <HistoryPlugin />
+            <OnChangePlugin onChange={handleChange} />
+            <DataFieldTypeaheadPlugin />
+            <EditorHandlePlugin editorRef={ref} />
+          </div>
+        </LexicalExtensionComposer>
+      </Paper>
+
+      <ResumePreviewDialog
+        open={previewState !== null}
+        onClose={() => setPreviewState(null)}
+        editorStateJson={previewState}
+        applicantProfile={applicantProfile}
+        theme={editorTheme}
+      />
+    </>
   )
 }

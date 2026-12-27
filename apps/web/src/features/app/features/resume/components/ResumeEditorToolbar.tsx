@@ -10,7 +10,11 @@ import {
   $isHeadingNode,
   type HeadingTagType,
 } from '@lexical/rich-text'
-import { $setBlocksType } from '@lexical/selection'
+import {
+  $getSelectionStyleValueForProperty,
+  $patchStyleText,
+  $setBlocksType,
+} from '@lexical/selection'
 import FormatAlignCenterIcon from '@mui/icons-material/FormatAlignCenter'
 import FormatAlignJustifyIcon from '@mui/icons-material/FormatAlignJustify'
 import FormatAlignLeftIcon from '@mui/icons-material/FormatAlignLeft'
@@ -23,7 +27,9 @@ import FormatUnderlinedIcon from '@mui/icons-material/FormatUnderlined'
 import RedoIcon from '@mui/icons-material/Redo'
 import StrikethroughSIcon from '@mui/icons-material/StrikethroughS'
 import UndoIcon from '@mui/icons-material/Undo'
+import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 import Divider from '@mui/material/Divider'
 import IconButton from '@mui/material/IconButton'
 import MenuItem from '@mui/material/MenuItem'
@@ -42,6 +48,7 @@ import {
   FORMAT_TEXT_COMMAND,
   REDO_COMMAND,
   SELECTION_CHANGE_COMMAND,
+  type SerializedEditorState,
   UNDO_COMMAND,
 } from 'lexical'
 import { useCallback, useEffect, useState } from 'react'
@@ -61,6 +68,19 @@ const HEADING_OPTIONS: readonly TextBlockType[] = [
   'h6',
 ]
 
+const FONT_SIZE_OPTIONS: readonly string[] = [
+  '',
+  '10px',
+  '12px',
+  '14px',
+  '16px',
+  '18px',
+  '20px',
+  '24px',
+  '28px',
+  '32px',
+]
+
 interface ToolbarState {
   canUndo: boolean
   canRedo: boolean
@@ -69,6 +89,7 @@ interface ToolbarState {
   isUnderline: boolean
   isStrikethrough: boolean
   blockType: BlockType
+  fontSize: string
   alignment: Alignment
 }
 
@@ -80,6 +101,7 @@ const INITIAL_TOOLBAR_STATE: ToolbarState = {
   isUnderline: false,
   isStrikethrough: false,
   blockType: 'paragraph',
+  fontSize: '',
   alignment: 'left',
 }
 
@@ -94,10 +116,17 @@ function normalizeAlignment(formatType: ElementFormatType): Alignment {
   return 'left'
 }
 
+interface ResumeEditorToolbarProps {
+  /** Called when the user clicks Preview with the current serialized editor state. */
+  onPreview?: (editorStateJson: SerializedEditorState) => void
+}
+
 /**
  * Minimal formatting toolbar for the Lexical resume editor.
  */
-export function ResumeEditorToolbar() {
+export function ResumeEditorToolbar({
+  onPreview,
+}: Readonly<ResumeEditorToolbarProps>) {
   const { t } = useTranslation('resume')
   const [editor] = useLexicalComposerContext()
   const [state, setState] = useState<ToolbarState>(INITIAL_TOOLBAR_STATE)
@@ -125,6 +154,12 @@ export function ResumeEditorToolbar() {
       ? normalizeAlignment(alignmentNode.getFormatType())
       : 'left'
 
+    const fontSize = $getSelectionStyleValueForProperty(
+      selection,
+      'font-size',
+      '',
+    )
+
     setState((prev) => ({
       ...prev,
       isBold: selection.hasFormat('bold'),
@@ -132,6 +167,7 @@ export function ResumeEditorToolbar() {
       isUnderline: selection.hasFormat('underline'),
       isStrikethrough: selection.hasFormat('strikethrough'),
       blockType,
+      fontSize,
       alignment,
     }))
   }, [])
@@ -186,6 +222,17 @@ export function ResumeEditorToolbar() {
       } else {
         $setBlocksType(selection, () => $createHeadingNode(target))
       }
+    })
+  }
+
+  function handleFontSizeChange(event: SelectChangeEvent<string>) {
+    const nextSize = event.target.value
+    editor.update(() => {
+      const selection = $getSelection()
+      if (!$isRangeSelection(selection)) return
+      $patchStyleText(selection, {
+        'font-size': nextSize || null,
+      })
     })
   }
 
@@ -269,6 +316,30 @@ export function ResumeEditorToolbar() {
         {HEADING_OPTIONS.map((option) => (
           <MenuItem key={option} value={option}>
             {t(`toolbar.blocks.${option}`)}
+          </MenuItem>
+        ))}
+      </Select>
+
+      <Select
+        size="small"
+        displayEmpty
+        value={FONT_SIZE_OPTIONS.includes(state.fontSize) ? state.fontSize : ''}
+        onChange={handleFontSizeChange}
+        inputProps={{ 'aria-label': t('toolbar.fontSize') }}
+        renderValue={(selected) =>
+          selected || state.fontSize || t('toolbar.fontSizeDefault')
+        }
+        sx={{
+          minWidth: 88,
+          '& .MuiSelect-select': {
+            py: 0.5,
+            fontSize: '0.85rem',
+          },
+        }}
+      >
+        {FONT_SIZE_OPTIONS.map((size) => (
+          <MenuItem key={size || 'default'} value={size}>
+            {size || t('toolbar.fontSizeDefault')}
           </MenuItem>
         ))}
       </Select>
@@ -395,6 +466,18 @@ export function ResumeEditorToolbar() {
           <FormatListNumberedIcon fontSize="small" />
         </IconButton>
       </Tooltip>
+
+      {onPreview && (
+        <Button
+          size="small"
+          variant="outlined"
+          startIcon={<VisibilityOutlinedIcon fontSize="small" />}
+          onClick={() => onPreview(editor.getEditorState().toJSON())}
+          sx={{ ml: 'auto', textTransform: 'none' }}
+        >
+          {t('toolbar.preview')}
+        </Button>
+      )}
     </Box>
   )
 }

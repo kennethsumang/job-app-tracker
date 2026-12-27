@@ -11,6 +11,8 @@
   "toolbar": {
     "label": "서식 도구 모음",
     "blockType": "텍스트 스타일",
+    "fontSize": "글꼴 크기",
+    "fontSizeDefault": "기본값",
     "blocks": {
       "paragraph": "단락",
       "h1": "제목 1",
@@ -31,7 +33,12 @@
     "alignRight": "오른쪽 정렬",
     "alignJustify": "양쪽 맞춤",
     "bulletList": "글머리 기호 목록",
-    "numberedList": "번호 매기기 목록"
+    "numberedList": "번호 매기기 목록",
+    "preview": "미리보기"
+  },
+  "preview": {
+    "title": "문서 미리보기",
+    "close": "닫기"
   },
   "json": {
     "title": "직렬화된 JSON",

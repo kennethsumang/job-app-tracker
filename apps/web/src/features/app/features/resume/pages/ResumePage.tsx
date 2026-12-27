@@ -105,7 +105,11 @@ export function ResumePage() {
       </Box>
 
       <Stack spacing={3}>
-        <ResumeEditor ref={editorRef} onJsonChange={handleJsonChange} />
+        <ResumeEditor
+          ref={editorRef}
+          applicantProfile={applicantProfile}
+          onJsonChange={handleJsonChange}
+        />
 
         <Paper variant="outlined" sx={{ borderRadius: 2, p: 2 }}>
           <Stack

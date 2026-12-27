@@ -11,6 +11,8 @@
   "toolbar": {
     "label": "書式ツールバー",
     "blockType": "テキストスタイル",
+    "fontSize": "フォントサイズ",
+    "fontSizeDefault": "標準",
     "blocks": {
       "paragraph": "段落",
       "h1": "見出し 1",
@@ -31,7 +33,12 @@
     "alignRight": "右揃え",
     "alignJustify": "両端揃え",
     "bulletList": "箇条書きリスト",
-    "numberedList": "番号付きリスト"
+    "numberedList": "番号付きリスト",
+    "preview": "プレビュー"
+  },
+  "preview": {
+    "title": "ドキュメントのプレビュー",
+    "close": "閉じる"
   },
   "json": {
     "title": "シリアライズされた JSON",

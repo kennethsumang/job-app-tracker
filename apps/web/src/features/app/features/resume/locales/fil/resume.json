@@ -11,6 +11,8 @@
   "toolbar": {
     "label": "Toolbar ng pag-format",
     "blockType": "Estilo ng teksto",
+    "fontSize": "Laki ng font",
+    "fontSizeDefault": "Default",
     "blocks": {
       "paragraph": "Talata",
       "h1": "Heading 1",
@@ -31,7 +33,12 @@
     "alignRight": "Ihanay sa kanan",
     "alignJustify": "I-justify",
     "bulletList": "Listahang may bullet",
-    "numberedList": "Listahang may numero"
+    "numberedList": "Listahang may numero",
+    "preview": "I-preview"
+  },
+  "preview": {
+    "title": "Preview ng dokumento",
+    "close": "Isara"
   },
   "json": {
     "title": "Na-serialize na JSON",

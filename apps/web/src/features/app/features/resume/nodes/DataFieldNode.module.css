@@ -1,0 +1,23 @@
+.dataField {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 1px;
+  border-radius: 4px;
+  background-color: color-mix(
+    in srgb,
+    var(--mui-palette-primary-main, #1976d2) 14%,
+    transparent
+  );
+  color: var(--mui-palette-primary-main, #1976d2);
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--mui-palette-primary-main, #1976d2) 32%,
+      transparent
+    );
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.4;
+  vertical-align: baseline;
+  user-select: all;
+}
