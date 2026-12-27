@@ -25,10 +25,13 @@ import type {
   ApplicantWorkExperience,
   FullApplicantProfile,
 } from '@/features/app/features/applicant-profile'
-import type {
-  DataFieldCatalogItem,
-  ProfileScalarField,
-} from '../types/data-fields'
+import type { DataFieldCatalogItem } from '../types/data-fields'
+import {
+  CREDENTIAL_SCALAR_FIELDS,
+  EDUCATION_SCALAR_FIELDS,
+  PROFILE_SCALAR_FIELDS,
+  WORK_EXPERIENCE_SCALAR_FIELDS,
+} from './data-field-labels'
 
 export type TextBlockType = 'paragraph' | HeadingTagType
 export type BlockType = TextBlockType | 'bullet' | 'number' | 'mixed'
@@ -103,18 +106,6 @@ export interface DataFieldCatalog {
   groups: DataFieldMenuGroup[]
   allItems: DataFieldCatalogItem[]
 }
-
-const PROFILE_SCALAR_FIELDS: readonly {
-  field: ProfileScalarField
-  label: string
-}[] = [
-  { field: 'fullName', label: 'Full Name' },
-  { field: 'headline', label: 'Headline' },
-  { field: 'summary', label: 'Summary' },
-  { field: 'email', label: 'Email' },
-  { field: 'phone', label: 'Phone' },
-  { field: 'location', label: 'Location' },
-]
 
 /** Normalizes a Lexical `ElementFormatType` to one of the four toolbar alignments. */
 export function normalizeAlignment(formatType: ElementFormatType): Alignment {
@@ -305,31 +296,8 @@ function buildWorkExperienceGroup(
   entry: ApplicantWorkExperience,
 ): DataFieldMenuGroup {
   const prefix = entry.companyName
-  const scalarFields: {
-    field:
-      | 'jobTitle'
-      | 'companyName'
-      | 'dateRange'
-      | 'startDate'
-      | 'endDate'
-      | 'location'
-      | 'employmentType'
-      | 'workplaceType'
-      | 'summary'
-    label: string
-  }[] = [
-    { field: 'jobTitle', label: 'Job Title' },
-    { field: 'companyName', label: 'Company' },
-    { field: 'dateRange', label: 'Date Range' },
-    { field: 'startDate', label: 'Start Date' },
-    { field: 'endDate', label: 'End Date' },
-    { field: 'location', label: 'Location' },
-    { field: 'employmentType', label: 'Employment Type' },
-    { field: 'workplaceType', label: 'Workplace Type' },
-    { field: 'summary', label: 'Summary' },
-  ]
 
-  const items: DataFieldCatalogItem[] = scalarFields.map(
+  const items: DataFieldCatalogItem[] = WORK_EXPERIENCE_SCALAR_FIELDS.map(
     ({ field, label }) => ({
       id: `work.${entry.id}.${field}`,
       kind: 'inline',
@@ -381,27 +349,8 @@ function buildWorkExperienceGroup(
 
 function buildEducationGroup(entry: ApplicantEducation): DataFieldMenuGroup {
   const prefix = entry.institution
-  const scalarFields: {
-    field:
-      | 'institution'
-      | 'program'
-      | 'dateRange'
-      | 'startDate'
-      | 'endDate'
-      | 'location'
-      | 'achievements'
-    label: string
-  }[] = [
-    { field: 'institution', label: 'Institution' },
-    { field: 'program', label: 'Program' },
-    { field: 'dateRange', label: 'Date Range' },
-    { field: 'startDate', label: 'Start Date' },
-    { field: 'endDate', label: 'End Date' },
-    { field: 'location', label: 'Location' },
-    { field: 'achievements', label: 'Achievements' },
-  ]
 
-  const items: DataFieldCatalogItem[] = scalarFields.map(
+  const items: DataFieldCatalogItem[] = EDUCATION_SCALAR_FIELDS.map(
     ({ field, label }) => ({
       id: `edu.${entry.id}.${field}`,
       kind: 'inline',
@@ -452,27 +401,8 @@ function buildEducationGroup(entry: ApplicantEducation): DataFieldMenuGroup {
 
 function buildCredentialGroup(entry: ApplicantCredential): DataFieldMenuGroup {
   const prefix = entry.name
-  const scalarFields: {
-    field:
-      | 'name'
-      | 'issuingOrganization'
-      | 'type'
-      | 'credentialId'
-      | 'credentialUrl'
-      | 'issuedAt'
-      | 'expiresAt'
-    label: string
-  }[] = [
-    { field: 'name', label: 'Name' },
-    { field: 'issuingOrganization', label: 'Issuing Organization' },
-    { field: 'type', label: 'Type' },
-    { field: 'credentialId', label: 'Credential ID' },
-    { field: 'credentialUrl', label: 'Credential URL' },
-    { field: 'issuedAt', label: 'Issued Date' },
-    { field: 'expiresAt', label: 'Expiration Date' },
-  ]
 
-  const items: DataFieldCatalogItem[] = scalarFields.map(
+  const items: DataFieldCatalogItem[] = CREDENTIAL_SCALAR_FIELDS.map(
     ({ field, label }) => ({
       id: `cred.${entry.id}.${field}`,
       kind: 'inline',

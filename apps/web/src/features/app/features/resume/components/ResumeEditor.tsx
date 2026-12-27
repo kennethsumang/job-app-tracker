@@ -35,6 +35,7 @@ import {
   RESUME_PAGE_SIZES,
   type ResumePageSize,
 } from '../constants/pageSizes'
+import { refreshTemplateDataFieldLabels } from '../lib/template-resolver'
 import { DataFieldNode } from '../nodes/DataFieldNode'
 import { DataListFieldNode } from '../nodes/DataListFieldNode'
 import { generateResumePdfBlob } from '../pdf/generateResumePdf'
@@ -104,6 +105,7 @@ const resumeEditorExtension = defineExtension({
 
 interface EditorHandlePluginProps {
   editorRef?: Ref<ResumeEditorHandle>
+  applicantProfile: FullApplicantProfile
 }
 
 function ResetFormatOnNewBlockPlugin() {
@@ -130,14 +132,39 @@ function ResetFormatOnNewBlockPlugin() {
   return null
 }
 
-function EditorHandlePlugin({ editorRef }: Readonly<EditorHandlePluginProps>) {
+function EditorHandlePlugin({
+  editorRef,
+  applicantProfile,
+}: Readonly<EditorHandlePluginProps>) {
   const [editor] = useLexicalComposerContext()
+  const applicantProfileRef = useRef(applicantProfile)
+  applicantProfileRef.current = applicantProfile
 
   useImperativeHandle(
     editorRef,
     () => ({
       loadJson(rawJson: string) {
-        const parsed = editor.parseEditorState(rawJson)
+        let nextJson = rawJson
+        try {
+          const parsedJson = JSON.parse(rawJson) as SerializedEditorState
+          if (
+            parsedJson &&
+            typeof parsedJson === 'object' &&
+            'root' in parsedJson &&
+            parsedJson.root
+          ) {
+            const refreshed = refreshTemplateDataFieldLabels(
+              parsedJson,
+              applicantProfileRef.current,
+            )
+            if (refreshed !== parsedJson) {
+              nextJson = JSON.stringify(refreshed)
+            }
+          }
+        } catch {
+          // Let Lexical handle invalid JSON parsing errors directly.
+        }
+        const parsed = editor.parseEditorState(nextJson)
         editor.setEditorState(parsed)
       },
       getJson() {
@@ -315,7 +342,10 @@ export const ResumeEditor = memo(function ResumeEditor({
             <ResetFormatOnNewBlockPlugin />
             {onJsonChange && <OnChangePlugin onChange={handleChange} />}
             <DataFieldTypeaheadPlugin applicantProfile={applicantProfile} />
-            <EditorHandlePlugin editorRef={ref} />
+            <EditorHandlePlugin
+              editorRef={ref}
+              applicantProfile={applicantProfile}
+            />
           </Box>
         </LexicalExtensionComposer>
       </Paper>

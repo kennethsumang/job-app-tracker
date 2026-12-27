@@ -8,6 +8,11 @@ import type { SerializedDataFieldNode } from '../nodes/DataFieldNode'
 import type { SerializedDataListFieldNode } from '../nodes/DataListFieldNode'
 import type { InlineDataFieldRef } from '../types/data-fields'
 import {
+  createProfileRecordLookup,
+  type ProfileRecordLookup,
+  resolveDataFieldLabel,
+} from './data-field-labels'
+import {
   resolveInlineFieldValue,
   resolveListFieldValues,
 } from './data-field-values'
@@ -188,5 +193,83 @@ export function resolveResumeTemplate(
   return {
     ...editorStateJson,
     root: resolvedRoot as SerializedEditorState['root'],
+  }
+}
+
+function refreshNodeLabels(
+  node: SerializedLexicalNode,
+  profile: FullApplicantProfile,
+  lookup: ProfileRecordLookup,
+): SerializedLexicalNode {
+  if (isSerializedDataFieldNode(node)) {
+    const nextLabel = resolveDataFieldLabel(
+      resolveFieldRef(node),
+      profile,
+      lookup,
+    )
+    if (nextLabel && (node.label !== nextLabel || node.text !== nextLabel)) {
+      const updated: SerializedDataFieldNode = {
+        ...node,
+        label: nextLabel,
+        text: nextLabel,
+      }
+      return updated
+    }
+    return node
+  }
+
+  if (isSerializedDataListFieldNode(node)) {
+    const nextLabel = resolveDataFieldLabel(node.fieldRef, profile, lookup)
+    if (nextLabel && node.label !== nextLabel) {
+      const updated: SerializedDataListFieldNode = {
+        ...node,
+        label: nextLabel,
+      }
+      return updated
+    }
+    return node
+  }
+
+  const elementNode = node as SerializedElementLikeNode
+  if (Array.isArray(elementNode.children)) {
+    let changed = false
+    const nextChildren = elementNode.children.map((child) => {
+      const nextChild = refreshNodeLabels(child, profile, lookup)
+      if (nextChild !== child) {
+        changed = true
+      }
+      return nextChild
+    })
+
+    if (changed) {
+      return {
+        ...elementNode,
+        children: nextChildren,
+      } as SerializedLexicalNode
+    }
+  }
+
+  return node
+}
+
+/**
+ * Rechecks all `data-field` and `data-list-field` chip labels in a serialized
+ * Lexical template against the latest `FullApplicantProfile`, updating stale
+ * labels (e.g. after editing a Work Experience, Education, or Credential).
+ *
+ * Nodes referencing deleted/missing records keep their existing saved labels.
+ */
+export function refreshTemplateDataFieldLabels(
+  editorStateJson: SerializedEditorState,
+  profile: FullApplicantProfile,
+): SerializedEditorState {
+  const lookup = createProfileRecordLookup(profile)
+  const nextRoot = refreshNodeLabels(editorStateJson.root, profile, lookup)
+  if (nextRoot === editorStateJson.root) {
+    return editorStateJson
+  }
+  return {
+    ...editorStateJson,
+    root: nextRoot as SerializedEditorState['root'],
   }
 }
