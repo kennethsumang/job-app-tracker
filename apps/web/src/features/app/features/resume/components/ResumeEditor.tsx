@@ -12,10 +12,15 @@ import {
   type EditorThemeClasses,
   type SerializedEditorState,
 } from 'lexical'
-import { type Ref, useImperativeHandle, useState } from 'react'
+import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ApplicantProfile } from '@/features/app/features/applicant-profile'
+import {
+  DEFAULT_RESUME_PAGE_SIZE,
+  type ResumePageSize,
+} from '../constants/pageSizes'
 import { DataFieldNode } from '../nodes/DataFieldNode'
+import { generateResumePdfBlob } from '../pdf/generateResumePdf'
 import { DataFieldTypeaheadPlugin } from '../plugins/DataFieldTypeaheadPlugin'
 import styles from './ResumeEditor.module.css'
 import { ResumeEditorToolbar } from './ResumeEditorToolbar'
@@ -101,11 +106,53 @@ export function ResumeEditor({
   onJsonChange,
 }: Readonly<ResumeEditorProps>) {
   const { t } = useTranslation('resume')
+  const [pageSize, setPageSize] = useState<ResumePageSize>(
+    DEFAULT_RESUME_PAGE_SIZE,
+  )
   const [previewState, setPreviewState] =
     useState<SerializedEditorState | null>(null)
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false)
+  const lastPdfUrlRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (lastPdfUrlRef.current) {
+        URL.revokeObjectURL(lastPdfUrlRef.current)
+      }
+    }
+  }, [])
 
   function handleChange(editorState: EditorState) {
     onJsonChange(JSON.stringify(editorState.toJSON(), null, 2))
+  }
+
+  async function handleGeneratePdf(editorStateJson: SerializedEditorState) {
+    setIsGeneratingPdf(true)
+    const viewerWindow = window.open('', '_blank')
+    try {
+      const blob = await generateResumePdfBlob(
+        editorStateJson,
+        applicantProfile,
+        pageSize,
+      )
+      const blobUrl = URL.createObjectURL(blob)
+
+      if (lastPdfUrlRef.current) {
+        URL.revokeObjectURL(lastPdfUrlRef.current)
+      }
+      lastPdfUrlRef.current = blobUrl
+
+      if (viewerWindow) {
+        viewerWindow.location.href = blobUrl
+      } else {
+        window.open(blobUrl, '_blank', 'noopener,noreferrer')
+      }
+    } catch (error) {
+      viewerWindow?.close()
+      console.error('Failed to generate resume PDF:', error)
+    } finally {
+      setIsGeneratingPdf(false)
+    }
   }
 
   return (
@@ -115,7 +162,13 @@ export function ResumeEditor({
           extension={resumeEditorExtension}
           contentEditable={null}
         >
-          <ResumeEditorToolbar onPreview={setPreviewState} />
+          <ResumeEditorToolbar
+            pageSize={pageSize}
+            onPageSizeChange={setPageSize}
+            onPreview={setPreviewState}
+            onGeneratePdf={(stateJson) => void handleGeneratePdf(stateJson)}
+            isGeneratingPdf={isGeneratingPdf}
+          />
           <div className={styles.editorSurface}>
             <ContentEditable
               className={styles.contentEditable}
@@ -140,6 +193,7 @@ export function ResumeEditor({
         onClose={() => setPreviewState(null)}
         editorStateJson={previewState}
         applicantProfile={applicantProfile}
+        pageSize={pageSize}
         theme={editorTheme}
       />
     </>

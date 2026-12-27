@@ -4,13 +4,16 @@ import { ContentEditable } from '@lexical/react/LexicalContentEditable'
 import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionComposer'
 import { RichTextExtension } from '@lexical/rich-text'
 import CloseIcon from '@mui/icons-material/Close'
+import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
+import Chip from '@mui/material/Chip'
 import Dialog from '@mui/material/Dialog'
 import DialogActions from '@mui/material/DialogActions'
 import DialogContent from '@mui/material/DialogContent'
 import DialogTitle from '@mui/material/DialogTitle'
 import IconButton from '@mui/material/IconButton'
 import Paper from '@mui/material/Paper'
+import Stack from '@mui/material/Stack'
 import {
   defineExtension,
   type EditorThemeClasses,
@@ -19,7 +22,11 @@ import {
 import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ApplicantProfile } from '@/features/app/features/applicant-profile'
-import { resolveResumeTemplate } from '../utils/resolveResumeTemplate'
+import {
+  RESUME_PAGE_SIZES,
+  type ResumePageSize,
+} from '../constants/pageSizes'
+import { resolveResumeTemplate } from '../lib/template-resolver'
 import styles from './ResumeEditor.module.css'
 
 interface ResumePreviewDialogProps {
@@ -27,6 +34,7 @@ interface ResumePreviewDialogProps {
   onClose: () => void
   editorStateJson: SerializedEditorState | null
   applicantProfile: ApplicantProfile
+  pageSize: ResumePageSize
   theme: EditorThemeClasses
 }
 
@@ -56,9 +64,11 @@ export function ResumePreviewDialog({
   onClose,
   editorStateJson,
   applicantProfile,
+  pageSize,
   theme,
 }: Readonly<ResumePreviewDialogProps>) {
   const { t } = useTranslation('resume')
+  const pageConfig = RESUME_PAGE_SIZES[pageSize]
 
   const serializedResolvedState = useMemo(() => {
     if (!open || !editorStateJson) return null
@@ -82,7 +92,7 @@ export function ResumePreviewDialog({
   )
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+    <Dialog open={open} onClose={onClose} maxWidth="lg" fullWidth>
       <DialogTitle
         sx={{
           display: 'flex',
@@ -91,7 +101,14 @@ export function ResumePreviewDialog({
           pr: 1.5,
         }}
       >
-        {t('preview.title')}
+        <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
+          <span>{t('preview.title')}</span>
+          <Chip
+            size="small"
+            variant="outlined"
+            label={`${pageConfig.label} (${pageConfig.dimensionsLabel})`}
+          />
+        </Stack>
         <IconButton
           size="small"
           onClick={onClose}
@@ -100,30 +117,38 @@ export function ResumePreviewDialog({
           <CloseIcon fontSize="small" />
         </IconButton>
       </DialogTitle>
-      <DialogContent dividers sx={{ bgcolor: 'action.hover', p: 3 }}>
+      <DialogContent
+        dividers
+        sx={{ bgcolor: 'action.hover', p: 3, overflowX: 'auto' }}
+      >
         {serializedResolvedState && (
-          <Paper
-            variant="outlined"
-            sx={{
-              borderRadius: 1.5,
-              bgcolor: 'background.paper',
-              minHeight: 320,
-              p: 1,
-            }}
-          >
-            <LexicalExtensionComposer
-              extension={previewExtension}
-              contentEditable={null}
+          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+            <Paper
+              elevation={2}
+              sx={{
+                width: pageConfig.widthCss,
+                minHeight: pageConfig.minHeightCss,
+                flexShrink: 0,
+                boxSizing: 'border-box',
+                borderRadius: 0.5,
+                bgcolor: 'background.paper',
+                p: '14mm',
+              }}
             >
-              <ContentEditable
-                className={styles.contentEditable}
-                aria-label={t('preview.title')}
-              />
-              <PreviewStateSyncPlugin
-                serializedState={serializedResolvedState}
-              />
-            </LexicalExtensionComposer>
-          </Paper>
+              <LexicalExtensionComposer
+                extension={previewExtension}
+                contentEditable={null}
+              >
+                <ContentEditable
+                  className={styles.contentEditable}
+                  aria-label={t('preview.title')}
+                />
+                <PreviewStateSyncPlugin
+                  serializedState={serializedResolvedState}
+                />
+              </LexicalExtensionComposer>
+            </Paper>
+          </Box>
         )}
       </DialogContent>
       <DialogActions>

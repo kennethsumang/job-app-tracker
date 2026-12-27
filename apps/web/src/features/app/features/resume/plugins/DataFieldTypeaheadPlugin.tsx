@@ -11,9 +11,9 @@ import Typography from '@mui/material/Typography'
 import { $createTextNode, type TextNode } from 'lexical'
 import { useCallback, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { filterDataFieldOptions } from '../lib/editor'
 import {
   $createDataFieldNode,
-  APPLICANT_PROFILE_DATA_FIELDS,
   type ApplicantProfileFieldKey,
 } from '../nodes/DataFieldNode'
 
@@ -40,15 +40,13 @@ export function DataFieldTypeaheadPlugin() {
     minLength: 0,
   })
 
-  const options = useMemo(() => {
-    const normalized = queryString?.trim().toLowerCase() ?? ''
-    return APPLICANT_PROFILE_DATA_FIELDS.filter(
-      (field) =>
-        !normalized ||
-        field.label.toLowerCase().includes(normalized) ||
-        field.fieldKey.toLowerCase().includes(normalized),
-    ).map((field) => new DataFieldMenuOption(field.fieldKey, field.label))
-  }, [queryString])
+  const options = useMemo(
+    () =>
+      filterDataFieldOptions(queryString).map(
+        (field) => new DataFieldMenuOption(field.fieldKey, field.label),
+      ),
+    [queryString],
+  )
 
   const handleSelectOption = useCallback(
     (

@@ -4,18 +4,15 @@ import type {
   SerializedTextNode,
 } from 'lexical'
 import type { ApplicantProfile } from '@/features/app/features/applicant-profile'
-import type {
-  ApplicantProfileFieldKey,
-  SerializedDataFieldNode,
-} from '../nodes/DataFieldNode'
+import type { SerializedDataFieldNode } from '../nodes/DataFieldNode'
+import {
+  isSupportedDataFieldKey,
+  resolveDataFieldValue,
+} from './data-field-values'
 
 type SerializedElementLikeNode = SerializedLexicalNode & {
   children?: SerializedLexicalNode[]
 }
-
-const SUPPORTED_FIELD_KEYS: ReadonlySet<string> = new Set<
-  ApplicantProfileFieldKey
->(['fullName', 'headline', 'summary', 'email', 'phone', 'location'])
 
 function isSerializedDataFieldNode(
   node: SerializedLexicalNode,
@@ -24,20 +21,8 @@ function isSerializedDataFieldNode(
     node.type === 'data-field' &&
     'fieldKey' in node &&
     typeof node.fieldKey === 'string' &&
-    SUPPORTED_FIELD_KEYS.has(node.fieldKey)
+    isSupportedDataFieldKey(node.fieldKey)
   )
-}
-
-function resolveFieldValue(
-  fieldKey: ApplicantProfileFieldKey,
-  label: string,
-  profile: ApplicantProfile,
-): string {
-  const raw = profile[fieldKey]
-  if (typeof raw === 'string' && raw.trim().length > 0) {
-    return raw
-  }
-  return `[${label}]`
 }
 
 function resolveNode(
@@ -50,7 +35,7 @@ function resolveNode(
       format: node.format,
       mode: 'normal',
       style: node.style,
-      text: resolveFieldValue(node.fieldKey, node.label, profile),
+      text: resolveDataFieldValue(node.fieldKey, node.label, profile),
       type: 'text',
       version: 1,
     }
@@ -72,7 +57,7 @@ function resolveNode(
 
 /**
  * Produces a new serialized Lexical editor state with every `data-field` node
- * substituted with the corresponding value from the applicant profile.
+ * substituted with the resolved value from the applicant profile.
  */
 export function resolveResumeTemplate(
   editorStateJson: SerializedEditorState,

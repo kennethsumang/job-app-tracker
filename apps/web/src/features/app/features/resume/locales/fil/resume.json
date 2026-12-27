@@ -34,7 +34,10 @@
     "alignJustify": "I-justify",
     "bulletList": "Listahang may bullet",
     "numberedList": "Listahang may numero",
-    "preview": "I-preview"
+    "pageSize": "Laki ng pahina",
+    "preview": "I-preview",
+    "generate": "Gumawa ng PDF",
+    "generating": "Gumagawa…"
   },
   "preview": {
     "title": "Preview ng dokumento",

@@ -1,20 +1,9 @@
 import {
-  $isListNode,
   INSERT_ORDERED_LIST_COMMAND,
   INSERT_UNORDERED_LIST_COMMAND,
   REMOVE_LIST_COMMAND,
 } from '@lexical/list'
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext'
-import {
-  $createHeadingNode,
-  $isHeadingNode,
-  type HeadingTagType,
-} from '@lexical/rich-text'
-import {
-  $getSelectionStyleValueForProperty,
-  $patchStyleText,
-  $setBlocksType,
-} from '@lexical/selection'
 import FormatAlignCenterIcon from '@mui/icons-material/FormatAlignCenter'
 import FormatAlignJustifyIcon from '@mui/icons-material/FormatAlignJustify'
 import FormatAlignLeftIcon from '@mui/icons-material/FormatAlignLeft'
@@ -24,26 +13,24 @@ import FormatItalicIcon from '@mui/icons-material/FormatItalic'
 import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted'
 import FormatListNumberedIcon from '@mui/icons-material/FormatListNumbered'
 import FormatUnderlinedIcon from '@mui/icons-material/FormatUnderlined'
+import PictureAsPdfOutlinedIcon from '@mui/icons-material/PictureAsPdfOutlined'
 import RedoIcon from '@mui/icons-material/Redo'
 import StrikethroughSIcon from '@mui/icons-material/StrikethroughS'
 import UndoIcon from '@mui/icons-material/Undo'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
+import CircularProgress from '@mui/material/CircularProgress'
 import Divider from '@mui/material/Divider'
 import IconButton from '@mui/material/IconButton'
 import MenuItem from '@mui/material/MenuItem'
 import Select, { type SelectChangeEvent } from '@mui/material/Select'
+import Stack from '@mui/material/Stack'
 import Tooltip from '@mui/material/Tooltip'
 import {
-  $createParagraphNode,
-  $getSelection,
-  $isElementNode,
-  $isRangeSelection,
   CAN_REDO_COMMAND,
   CAN_UNDO_COMMAND,
   COMMAND_PRIORITY_CRITICAL,
-  type ElementFormatType,
   FORMAT_ELEMENT_COMMAND,
   FORMAT_TEXT_COMMAND,
   REDO_COMMAND,
@@ -53,44 +40,24 @@ import {
 } from 'lexical'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import {
+  RESUME_PAGE_SIZE_OPTIONS,
+  type ResumePageSize,
+} from '../constants/pageSizes'
+import {
+  type Alignment,
+  applyBlockTypeToSelection,
+  applyFontSizeToSelection,
+  type EditorSelectionFormatState,
+  FONT_SIZE_OPTIONS,
+  HEADING_OPTIONS,
+  readSelectionFormatState,
+  type TextBlockType,
+} from '../lib/editor'
 
-type TextBlockType = 'paragraph' | HeadingTagType
-type BlockType = TextBlockType | 'bullet' | 'number'
-type Alignment = 'left' | 'center' | 'right' | 'justify'
-
-const HEADING_OPTIONS: readonly TextBlockType[] = [
-  'paragraph',
-  'h1',
-  'h2',
-  'h3',
-  'h4',
-  'h5',
-  'h6',
-]
-
-const FONT_SIZE_OPTIONS: readonly string[] = [
-  '',
-  '10px',
-  '12px',
-  '14px',
-  '16px',
-  '18px',
-  '20px',
-  '24px',
-  '28px',
-  '32px',
-]
-
-interface ToolbarState {
+interface ToolbarState extends EditorSelectionFormatState {
   canUndo: boolean
   canRedo: boolean
-  isBold: boolean
-  isItalic: boolean
-  isUnderline: boolean
-  isStrikethrough: boolean
-  blockType: BlockType
-  fontSize: string
-  alignment: Alignment
 }
 
 const INITIAL_TOOLBAR_STATE: ToolbarState = {
@@ -105,70 +72,92 @@ const INITIAL_TOOLBAR_STATE: ToolbarState = {
   alignment: 'left',
 }
 
-function normalizeAlignment(formatType: ElementFormatType): Alignment {
-  if (
-    formatType === 'center' ||
-    formatType === 'right' ||
-    formatType === 'justify'
-  ) {
-    return formatType
+interface ToolbarDocumentActionsProps {
+  onPreview?: () => void
+  onGeneratePdf?: () => void
+  isGeneratingPdf: boolean
+}
+
+function ToolbarDocumentActions({
+  onPreview,
+  onGeneratePdf,
+  isGeneratingPdf,
+}: Readonly<ToolbarDocumentActionsProps>) {
+  const { t } = useTranslation('resume')
+
+  if (!onPreview && !onGeneratePdf) {
+    return null
   }
-  return 'left'
+
+  return (
+    <Stack direction="row" spacing={0.75} sx={{ ml: 'auto' }}>
+      {onPreview && (
+        <Button
+          size="small"
+          variant="outlined"
+          startIcon={<VisibilityOutlinedIcon fontSize="small" />}
+          onClick={onPreview}
+          sx={{ textTransform: 'none' }}
+        >
+          {t('toolbar.preview')}
+        </Button>
+      )}
+      {onGeneratePdf && (
+        <Button
+          size="small"
+          variant="contained"
+          disabled={isGeneratingPdf}
+          startIcon={
+            isGeneratingPdf ? (
+              <CircularProgress size={14} color="inherit" />
+            ) : (
+              <PictureAsPdfOutlinedIcon fontSize="small" />
+            )
+          }
+          onClick={onGeneratePdf}
+          sx={{ textTransform: 'none' }}
+        >
+          {isGeneratingPdf ? t('toolbar.generating') : t('toolbar.generate')}
+        </Button>
+      )}
+    </Stack>
+  )
 }
 
 interface ResumeEditorToolbarProps {
+  /** Active page size used for document preview and PDF generation. */
+  pageSize: ResumePageSize
+  /** Called when the user changes the page size. */
+  onPageSizeChange: (pageSize: ResumePageSize) => void
   /** Called when the user clicks Preview with the current serialized editor state. */
   onPreview?: (editorStateJson: SerializedEditorState) => void
+  /** Called when the user clicks Generate to produce and open a PDF. */
+  onGeneratePdf?: (editorStateJson: SerializedEditorState) => void
+  /** Disables the Generate button while a PDF is being generated. */
+  isGeneratingPdf?: boolean
 }
 
 /**
  * Minimal formatting toolbar for the Lexical resume editor.
  */
 export function ResumeEditorToolbar({
+  pageSize,
+  onPageSizeChange,
   onPreview,
+  onGeneratePdf,
+  isGeneratingPdf = false,
 }: Readonly<ResumeEditorToolbarProps>) {
   const { t } = useTranslation('resume')
   const [editor] = useLexicalComposerContext()
   const [state, setState] = useState<ToolbarState>(INITIAL_TOOLBAR_STATE)
 
   const syncToolbar = useCallback(() => {
-    const selection = $getSelection()
-    if (!$isRangeSelection(selection)) return
-
-    const anchorNode = selection.anchor.getNode()
-    const topElement =
-      anchorNode.getKey() === 'root'
-        ? anchorNode
-        : anchorNode.getTopLevelElementOrThrow()
-
-    let blockType: BlockType = 'paragraph'
-    if ($isHeadingNode(topElement)) {
-      blockType = topElement.getTag()
-    } else if ($isListNode(topElement)) {
-      blockType = topElement.getListType() === 'number' ? 'number' : 'bullet'
-    }
-
-    const parent = anchorNode.getParent()
-    const alignmentNode = $isElementNode(parent) ? parent : topElement
-    const alignment = $isElementNode(alignmentNode)
-      ? normalizeAlignment(alignmentNode.getFormatType())
-      : 'left'
-
-    const fontSize = $getSelectionStyleValueForProperty(
-      selection,
-      'font-size',
-      '',
-    )
+    const selectionState = readSelectionFormatState()
+    if (!selectionState) return
 
     setState((prev) => ({
       ...prev,
-      isBold: selection.hasFormat('bold'),
-      isItalic: selection.hasFormat('italic'),
-      isUnderline: selection.hasFormat('underline'),
-      isStrikethrough: selection.hasFormat('strikethrough'),
-      blockType,
-      fontSize,
-      alignment,
+      ...selectionState,
     }))
   }, [])
 
@@ -214,25 +203,14 @@ export function ResumeEditorToolbar({
   function handleBlockTypeChange(event: SelectChangeEvent<TextBlockType>) {
     const target = event.target.value as TextBlockType
     editor.update(() => {
-      const selection = $getSelection()
-      if (!$isRangeSelection(selection)) return
-
-      if (target === 'paragraph') {
-        $setBlocksType(selection, () => $createParagraphNode())
-      } else {
-        $setBlocksType(selection, () => $createHeadingNode(target))
-      }
+      applyBlockTypeToSelection(target)
     })
   }
 
   function handleFontSizeChange(event: SelectChangeEvent<string>) {
     const nextSize = event.target.value
     editor.update(() => {
-      const selection = $getSelection()
-      if (!$isRangeSelection(selection)) return
-      $patchStyleText(selection, {
-        'font-size': nextSize || null,
-      })
+      applyFontSizeToSelection(nextSize)
     })
   }
 
@@ -273,33 +251,6 @@ export function ResumeEditorToolbar({
         borderColor: 'divider',
       }}
     >
-      <Tooltip title={t('toolbar.undo')}>
-        <span>
-          <IconButton
-            size="small"
-            disabled={!state.canUndo}
-            onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)}
-            aria-label={t('toolbar.undo')}
-          >
-            <UndoIcon fontSize="small" />
-          </IconButton>
-        </span>
-      </Tooltip>
-      <Tooltip title={t('toolbar.redo')}>
-        <span>
-          <IconButton
-            size="small"
-            disabled={!state.canRedo}
-            onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)}
-            aria-label={t('toolbar.redo')}
-          >
-            <RedoIcon fontSize="small" />
-          </IconButton>
-        </span>
-      </Tooltip>
-
-      <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
-
       <Select
         size="small"
         value={selectedTextBlock}
@@ -340,6 +291,28 @@ export function ResumeEditorToolbar({
         {FONT_SIZE_OPTIONS.map((size) => (
           <MenuItem key={size || 'default'} value={size}>
             {size || t('toolbar.fontSizeDefault')}
+          </MenuItem>
+        ))}
+      </Select>
+
+      <Select
+        size="small"
+        value={pageSize}
+        onChange={(event) =>
+          onPageSizeChange(event.target.value as ResumePageSize)
+        }
+        inputProps={{ 'aria-label': t('toolbar.pageSize') }}
+        sx={{
+          minWidth: 92,
+          '& .MuiSelect-select': {
+            py: 0.5,
+            fontSize: '0.85rem',
+          },
+        }}
+      >
+        {RESUME_PAGE_SIZE_OPTIONS.map((option) => (
+          <MenuItem key={option.id} value={option.id}>
+            {option.label}
           </MenuItem>
         ))}
       </Select>
@@ -467,17 +440,46 @@ export function ResumeEditorToolbar({
         </IconButton>
       </Tooltip>
 
-      {onPreview && (
-        <Button
-          size="small"
-          variant="outlined"
-          startIcon={<VisibilityOutlinedIcon fontSize="small" />}
-          onClick={() => onPreview(editor.getEditorState().toJSON())}
-          sx={{ ml: 'auto', textTransform: 'none' }}
-        >
-          {t('toolbar.preview')}
-        </Button>
-      )}
+      <Divider orientation="vertical" flexItem sx={{ mx: 0.5 }} />
+
+      <Tooltip title={t('toolbar.undo')}>
+        <span>
+          <IconButton
+            size="small"
+            disabled={!state.canUndo}
+            onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)}
+            aria-label={t('toolbar.undo')}
+          >
+            <UndoIcon fontSize="small" />
+          </IconButton>
+        </span>
+      </Tooltip>
+      <Tooltip title={t('toolbar.redo')}>
+        <span>
+          <IconButton
+            size="small"
+            disabled={!state.canRedo}
+            onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)}
+            aria-label={t('toolbar.redo')}
+          >
+            <RedoIcon fontSize="small" />
+          </IconButton>
+        </span>
+      </Tooltip>
+
+      <ToolbarDocumentActions
+        onPreview={
+          onPreview
+            ? () => onPreview(editor.getEditorState().toJSON())
+            : undefined
+        }
+        onGeneratePdf={
+          onGeneratePdf
+            ? () => onGeneratePdf(editor.getEditorState().toJSON())
+            : undefined
+        }
+        isGeneratingPdf={isGeneratingPdf}
+      />
     </Box>
   )
 }

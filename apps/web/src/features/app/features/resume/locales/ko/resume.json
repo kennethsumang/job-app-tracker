@@ -34,7 +34,10 @@
     "alignJustify": "양쪽 맞춤",
     "bulletList": "글머리 기호 목록",
     "numberedList": "번호 매기기 목록",
-    "preview": "미리보기"
+    "pageSize": "페이지 크기",
+    "preview": "미리보기",
+    "generate": "생성",
+    "generating": "생성 중…"
   },
   "preview": {
     "title": "문서 미리보기",

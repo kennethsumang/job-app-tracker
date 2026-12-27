@@ -34,7 +34,10 @@
     "alignJustify": "Justify",
     "bulletList": "Bulleted list",
     "numberedList": "Numbered list",
-    "preview": "Preview"
+    "pageSize": "Page size",
+    "preview": "Preview",
+    "generate": "Generate",
+    "generating": "Generating…"
   },
   "preview": {
     "title": "Document preview",

@@ -34,7 +34,10 @@
     "alignJustify": "両端揃え",
     "bulletList": "箇条書きリスト",
     "numberedList": "番号付きリスト",
-    "preview": "プレビュー"
+    "pageSize": "ページサイズ",
+    "preview": "プレビュー",
+    "generate": "生成",
+    "generating": "生成中…"
   },
   "preview": {
     "title": "ドキュメントのプレビュー",

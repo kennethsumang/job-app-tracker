@@ -34,7 +34,10 @@
     "alignJustify": "Justificar",
     "bulletList": "Lista con viñetas",
     "numberedList": "Lista numerada",
-    "preview": "Vista previa"
+    "pageSize": "Tamaño de página",
+    "preview": "Vista previa",
+    "generate": "Generar",
+    "generating": "Generando…"
   },
   "preview": {
     "title": "Vista previa del documento",
