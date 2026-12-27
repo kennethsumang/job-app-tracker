@@ -1,29 +1,212 @@
-import type { ApplicantProfile } from '@/features/app/features/applicant-profile'
-import type { ApplicantProfileFieldKey } from '../nodes/DataFieldNode'
+import dayjs from 'dayjs'
+import type {
+  ApplicantCredential,
+  ApplicantEducation,
+  ApplicantWorkExperience,
+  FullApplicantProfile,
+} from '@/features/app/features/applicant-profile'
+import type {
+  InlineDataFieldRef,
+  ListDataFieldRef,
+} from '../types/data-fields'
 
-const SUPPORTED_FIELD_KEYS: ReadonlySet<string> = new Set<
-  ApplicantProfileFieldKey
->(['fullName', 'headline', 'summary', 'email', 'phone', 'location'])
+const ENUM_DISPLAY_LABELS: Record<string, string> = {
+  FULL_TIME: 'Full-time',
+  PART_TIME: 'Part-time',
+  CONTRACT: 'Contract',
+  INTERNSHIP: 'Internship',
+  TEMPORARY: 'Temporary',
+  FREELANCE: 'Freelance',
+  REMOTE: 'Remote',
+  HYBRID: 'Hybrid',
+  ONSITE: 'On-site',
+  CERTIFICATION: 'Certification',
+  LICENSE: 'License',
+}
 
-/** Type guard checking whether a field key is a supported scalar applicant profile field. */
-export function isSupportedDataFieldKey(
-  fieldKey: string,
-): fieldKey is ApplicantProfileFieldKey {
-  return SUPPORTED_FIELD_KEYS.has(fieldKey)
+function normalizeLabel(value: string): string {
+  return value.trim().toLowerCase()
+}
+
+function formatDateValue(rawDate: string | null | undefined): string {
+  if (!rawDate) return ''
+  const parsed = dayjs(rawDate)
+  return parsed.isValid() ? parsed.format('MMM YYYY') : rawDate
+}
+
+function formatDateRange(
+  startDate: string | null | undefined,
+  endDate: string | null | undefined,
+  isCurrent: boolean,
+): string {
+  const start = formatDateValue(startDate)
+  const end = isCurrent ? 'Present' : formatDateValue(endDate)
+  if (start && end) return `${start} – ${end}`
+  return start || end
+}
+
+function formatEnumValue(value: string | null | undefined): string {
+  if (!value) return ''
+  return ENUM_DISPLAY_LABELS[value] ?? value
+}
+
+function resolveWorkExperienceField(
+  entry: ApplicantWorkExperience,
+  field: Extract<InlineDataFieldRef, { source: 'workExperience' }>['field'],
+  metadataKey?: string,
+): string | null | undefined {
+  switch (field) {
+    case 'companyName':
+      return entry.companyName
+    case 'jobTitle':
+      return entry.jobTitle
+    case 'employmentType':
+      return formatEnumValue(entry.employmentType)
+    case 'workplaceType':
+      return formatEnumValue(entry.workplaceType)
+    case 'location':
+      return entry.location
+    case 'startDate':
+      return formatDateValue(entry.startDate)
+    case 'endDate':
+      return entry.isCurrent ? 'Present' : formatDateValue(entry.endDate)
+    case 'dateRange':
+      return formatDateRange(entry.startDate, entry.endDate, entry.isCurrent)
+    case 'summary':
+      return entry.summary
+    case 'metadata':
+      return metadataKey ? entry.metadata[metadataKey] : undefined
+  }
+}
+
+function resolveEducationField(
+  entry: ApplicantEducation,
+  field: Extract<InlineDataFieldRef, { source: 'education' }>['field'],
+  metadataKey?: string,
+): string | null | undefined {
+  switch (field) {
+    case 'institution':
+      return entry.institution
+    case 'program':
+      return entry.program
+    case 'location':
+      return entry.location
+    case 'startDate':
+      return formatDateValue(entry.startDate)
+    case 'endDate':
+      return entry.isCurrent ? 'Present' : formatDateValue(entry.endDate)
+    case 'dateRange':
+      return formatDateRange(entry.startDate, entry.endDate, entry.isCurrent)
+    case 'achievements':
+      return entry.achievements
+    case 'metadata':
+      return metadataKey ? entry.metadata[metadataKey] : undefined
+  }
+}
+
+function resolveCredentialField(
+  entry: ApplicantCredential,
+  field: Extract<InlineDataFieldRef, { source: 'credential' }>['field'],
+  metadataKey?: string,
+): string | null | undefined {
+  switch (field) {
+    case 'type':
+      return formatEnumValue(entry.type)
+    case 'name':
+      return entry.name
+    case 'issuingOrganization':
+      return entry.issuingOrganization
+    case 'credentialId':
+      return entry.credentialId
+    case 'credentialUrl':
+      return entry.credentialUrl
+    case 'issuedAt':
+      return formatDateValue(entry.issuedAt)
+    case 'expiresAt':
+      return entry.doesNotExpire
+        ? 'No expiration'
+        : formatDateValue(entry.expiresAt)
+    case 'metadata':
+      return metadataKey ? entry.metadata[metadataKey] : undefined
+  }
+}
+
+function resolveRawInlineValue(
+  ref: InlineDataFieldRef,
+  profile: FullApplicantProfile,
+): string | null | undefined {
+  switch (ref.source) {
+    case 'profile':
+      return profile[ref.field]
+    case 'profileLink': {
+      const target = normalizeLabel(ref.label)
+      const link = profile.links.find(
+        (item) => normalizeLabel(item.label) === target,
+      )
+      return link?.[ref.prop]
+    }
+    case 'profileCustomField': {
+      const target = normalizeLabel(ref.label)
+      const field = profile.customFields.find(
+        (item) => normalizeLabel(item.label) === target,
+      )
+      return field?.[ref.prop]
+    }
+    case 'workExperience': {
+      const entry = profile.workExperiences.find(
+        (item) => item.id === ref.recordId,
+      )
+      if (!entry) return undefined
+      return resolveWorkExperienceField(entry, ref.field, ref.metadataKey)
+    }
+    case 'education': {
+      const entry = profile.educations.find((item) => item.id === ref.recordId)
+      if (!entry) return undefined
+      return resolveEducationField(entry, ref.field, ref.metadataKey)
+    }
+    case 'credential': {
+      const entry = profile.credentials.find((item) => item.id === ref.recordId)
+      if (!entry) return undefined
+      return resolveCredentialField(entry, ref.field, ref.metadataKey)
+    }
+  }
 }
 
 /**
- * Resolves the display value for a single applicant profile data field,
- * falling back to `[label]` when the profile field is empty or unset.
+ * Resolves the display string for any inline data field reference,
+ * falling back to `[label]` when missing or empty.
  */
-export function resolveDataFieldValue(
-  fieldKey: ApplicantProfileFieldKey,
+export function resolveInlineFieldValue(
+  ref: InlineDataFieldRef,
   label: string,
-  profile: ApplicantProfile,
+  profile: FullApplicantProfile,
 ): string {
-  const raw = profile[fieldKey]
+  const raw = resolveRawInlineValue(ref, profile)
   if (typeof raw === 'string' && raw.trim().length > 0) {
     return raw
   }
   return `[${label}]`
+}
+
+/**
+ * Resolves a block-level list data field reference (e.g. `highlights`)
+ * into its array of non-empty bullet strings.
+ */
+export function resolveListFieldValues(
+  ref: ListDataFieldRef,
+  profile: FullApplicantProfile,
+): string[] {
+  if (ref.source === 'workExperience') {
+    const entry = profile.workExperiences.find(
+      (item) => item.id === ref.recordId,
+    )
+    return (entry?.highlights ?? []).filter((item) => item.trim().length > 0)
+  }
+
+  if (ref.source === 'education') {
+    const entry = profile.educations.find((item) => item.id === ref.recordId)
+    return (entry?.highlights ?? []).filter((item) => item.trim().length > 0)
+  }
+
+  return []
 }

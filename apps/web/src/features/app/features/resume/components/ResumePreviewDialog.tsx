@@ -21,7 +21,7 @@ import {
 } from 'lexical'
 import { useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { ApplicantProfile } from '@/features/app/features/applicant-profile'
+import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
 import {
   RESUME_PAGE_SIZES,
   type ResumePageSize,
@@ -33,7 +33,7 @@ interface ResumePreviewDialogProps {
   open: boolean
   onClose: () => void
   editorStateJson: SerializedEditorState | null
-  applicantProfile: ApplicantProfile
+  applicantProfile: FullApplicantProfile
   pageSize: ResumePageSize
   theme: EditorThemeClasses
 }

@@ -14,12 +14,13 @@ import {
 } from 'lexical'
 import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { ApplicantProfile } from '@/features/app/features/applicant-profile'
+import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
 import {
   DEFAULT_RESUME_PAGE_SIZE,
   type ResumePageSize,
 } from '../constants/pageSizes'
 import { DataFieldNode } from '../nodes/DataFieldNode'
+import { DataListFieldNode } from '../nodes/DataListFieldNode'
 import { generateResumePdfBlob } from '../pdf/generateResumePdf'
 import { DataFieldTypeaheadPlugin } from '../plugins/DataFieldTypeaheadPlugin'
 import styles from './ResumeEditor.module.css'
@@ -35,8 +36,8 @@ export interface ResumeEditorHandle {
 interface ResumeEditorProps {
   /** Ref exposing imperative editor actions such as loading JSON. */
   ref?: Ref<ResumeEditorHandle>
-  /** Applicant profile used to resolve data fields in document preview. */
-  applicantProfile: ApplicantProfile
+  /** Full applicant profile used for `#` suggestions, preview, and PDF generation. */
+  applicantProfile: FullApplicantProfile
   /** Called whenever the editor state changes with the formatted JSON string. */
   onJsonChange: (serializedJson: string) => void
 }
@@ -69,7 +70,7 @@ const resumeEditorExtension = defineExtension({
   name: 'ResumeEditor',
   namespace: 'ResumeEditor',
   theme: editorTheme,
-  nodes: [DataFieldNode],
+  nodes: [DataFieldNode, DataListFieldNode],
   dependencies: [RichTextExtension, ListExtension],
   onError: (error: Error) => {
     console.error(error)
@@ -182,7 +183,7 @@ export function ResumeEditor({
             />
             <HistoryPlugin />
             <OnChangePlugin onChange={handleChange} />
-            <DataFieldTypeaheadPlugin />
+            <DataFieldTypeaheadPlugin applicantProfile={applicantProfile} />
             <EditorHandlePlugin editorRef={ref} />
           </div>
         </LexicalExtensionComposer>

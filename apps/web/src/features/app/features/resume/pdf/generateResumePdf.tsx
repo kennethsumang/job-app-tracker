@@ -1,5 +1,5 @@
 import type { SerializedEditorState } from 'lexical'
-import type { ApplicantProfile } from '@/features/app/features/applicant-profile'
+import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
 import type { ResumePageSize } from '../constants/pageSizes'
 import { resolveResumeTemplate } from '../lib/template-resolver'
 
@@ -9,7 +9,7 @@ import { resolveResumeTemplate } from '../lib/template-resolver'
  */
 export async function generateResumePdfBlob(
   editorStateJson: SerializedEditorState,
-  applicantProfile: ApplicantProfile,
+  applicantProfile: FullApplicantProfile,
   pageSize: ResumePageSize,
 ): Promise<Blob> {
   const [{ pdf }, { ResumePdfDocument }] = await Promise.all([
