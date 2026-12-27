@@ -16,10 +16,22 @@ import {
   ResumeEditor,
   type ResumeEditorHandle,
 } from '../components/ResumeEditor'
+import { ResumeTemplatesBar } from '../components/ResumeTemplatesBar'
+import {
+  DEFAULT_RESUME_PAGE_SIZE,
+  type ResumePageSize,
+} from '../constants/pageSizes'
+import {
+  useCreateResumeTemplate,
+  useDeleteResumeTemplate,
+  useResumeTemplates,
+  useUpdateResumeTemplate,
+} from '../hooks/use-resume-templates'
+import { resumeTemplatesService } from '../services/resume-templates.service'
 
 /**
- * Resume page with a minimalist Lexical rich-text editor and JSON serialization panel.
- * Loads the full applicant profile before mounting the editor.
+ * Resume page with a minimalist Lexical rich-text editor, saved template
+ * management via the API, and live JSON serialization panel.
  */
 export function ResumePage() {
   const { t } = useTranslation('resume')
@@ -29,7 +41,20 @@ export function ResumePage() {
     isError,
     refetch,
   } = useFullApplicantProfile()
+  const { data: templates = [] } = useResumeTemplates(Boolean(applicantProfile))
+  const createTemplate = useCreateResumeTemplate()
+  const updateTemplate = useUpdateResumeTemplate()
+  const deleteTemplate = useDeleteResumeTemplate()
+
   const editorRef = useRef<ResumeEditorHandle>(null)
+  const [selectedTemplateId, setSelectedTemplateId] = useState('')
+  const [templateName, setTemplateName] = useState('')
+  const [pageSize, setPageSize] = useState<ResumePageSize>(
+    DEFAULT_RESUME_PAGE_SIZE,
+  )
+  const [isLoadingTemplate, setIsLoadingTemplate] = useState(false)
+  const [templateError, setTemplateError] = useState<string | null>(null)
+
   const [serializedJson, setSerializedJson] = useState('')
   const [jsonError, setJsonError] = useState<string | null>(null)
   const [snackbarMessage, setSnackbarMessage] = useState<string | null>(null)
@@ -38,6 +63,107 @@ export function ResumePage() {
     setSerializedJson(json)
     setJsonError(null)
   }, [])
+
+  async function handleSelectTemplate(templateId: string) {
+    setTemplateError(null)
+
+    if (!templateId) {
+      setSelectedTemplateId('')
+      setTemplateName('')
+      setPageSize(DEFAULT_RESUME_PAGE_SIZE)
+      editorRef.current?.clear()
+      return
+    }
+
+    setIsLoadingTemplate(true)
+    try {
+      const loaded = await resumeTemplatesService.getTemplate(templateId)
+      setSelectedTemplateId(loaded.id)
+      setTemplateName(loaded.name)
+      setPageSize(loaded.pageSize)
+      editorRef.current?.loadJson(JSON.stringify(loaded.content))
+      setSnackbarMessage(t('templates.loaded'))
+    } catch {
+      setTemplateError(t('templates.loadError'))
+    } finally {
+      setIsLoadingTemplate(false)
+    }
+  }
+
+  async function handleSaveTemplate() {
+    const trimmedName = templateName.trim()
+    const content = editorRef.current?.getJson()
+    if (!trimmedName || !content) return
+
+    setTemplateError(null)
+    try {
+      if (selectedTemplateId) {
+        const updated = await updateTemplate.mutateAsync({
+          id: selectedTemplateId,
+          payload: {
+            name: trimmedName,
+            pageSize,
+            content: content as unknown as Record<string, unknown>,
+          },
+        })
+        setTemplateName(updated.name)
+        setSnackbarMessage(t('templates.updated'))
+      } else {
+        const created = await createTemplate.mutateAsync({
+          name: trimmedName,
+          pageSize,
+          content: content as unknown as Record<string, unknown>,
+        })
+        setSelectedTemplateId(created.id)
+        setTemplateName(created.name)
+        setSnackbarMessage(t('templates.saved'))
+      }
+    } catch (error) {
+      setTemplateError(
+        error instanceof Error ? error.message : t('templates.saveError'),
+      )
+    }
+  }
+
+  async function handleSaveAsNewTemplate() {
+    const trimmedName = templateName.trim()
+    const content = editorRef.current?.getJson()
+    if (!trimmedName || !content) return
+
+    setTemplateError(null)
+    try {
+      const created = await createTemplate.mutateAsync({
+        name: trimmedName,
+        pageSize,
+        content: content as unknown as Record<string, unknown>,
+      })
+      setSelectedTemplateId(created.id)
+      setTemplateName(created.name)
+      setSnackbarMessage(t('templates.saved'))
+    } catch (error) {
+      setTemplateError(
+        error instanceof Error ? error.message : t('templates.saveError'),
+      )
+    }
+  }
+
+  async function handleDeleteTemplate() {
+    if (!selectedTemplateId) return
+
+    setTemplateError(null)
+    try {
+      await deleteTemplate.mutateAsync(selectedTemplateId)
+      setSelectedTemplateId('')
+      setTemplateName('')
+      setPageSize(DEFAULT_RESUME_PAGE_SIZE)
+      editorRef.current?.clear()
+      setSnackbarMessage(t('templates.deleted'))
+    } catch (error) {
+      setTemplateError(
+        error instanceof Error ? error.message : t('templates.deleteError'),
+      )
+    }
+  }
 
   async function handleCopyJson() {
     if (!serializedJson) return
@@ -105,9 +231,29 @@ export function ResumePage() {
       </Box>
 
       <Stack spacing={3}>
+        <ResumeTemplatesBar
+          templates={templates}
+          selectedTemplateId={selectedTemplateId}
+          templateName={templateName}
+          isLoadingTemplate={isLoadingTemplate}
+          isSaving={createTemplate.isPending || updateTemplate.isPending}
+          isDeleting={deleteTemplate.isPending}
+          errorMessage={templateError}
+          onSelectTemplate={(id) => void handleSelectTemplate(id)}
+          onTemplateNameChange={(value) => {
+            setTemplateName(value)
+            if (templateError) setTemplateError(null)
+          }}
+          onSave={() => void handleSaveTemplate()}
+          onSaveAsNew={() => void handleSaveAsNewTemplate()}
+          onDelete={() => void handleDeleteTemplate()}
+        />
+
         <ResumeEditor
           ref={editorRef}
           applicantProfile={applicantProfile}
+          pageSize={pageSize}
+          onPageSizeChange={setPageSize}
           onJsonChange={handleJsonChange}
         />
 

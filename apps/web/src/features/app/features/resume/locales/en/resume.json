@@ -43,6 +43,23 @@
     "title": "Document preview",
     "close": "Close"
   },
+  "templates": {
+    "selectLabel": "Saved resume templates",
+    "newTemplate": "New template",
+    "nameLabel": "Template name",
+    "namePlaceholder": "Template name (e.g. Full-Stack Resume)",
+    "save": "Save",
+    "update": "Save",
+    "saveAsNew": "Save as new template",
+    "delete": "Delete template",
+    "saved": "Template saved",
+    "updated": "Template updated",
+    "loaded": "Template loaded",
+    "deleted": "Template deleted",
+    "loadError": "Failed to load template.",
+    "saveError": "Failed to save template.",
+    "deleteError": "Failed to delete template."
+  },
   "json": {
     "title": "Serialized JSON",
     "placeholder": "Editor state JSON will appear here…",

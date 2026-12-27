@@ -43,6 +43,23 @@
     "title": "ドキュメントのプレビュー",
     "close": "閉じる"
   },
+  "templates": {
+    "selectLabel": "保存済みの履歴書テンプレート",
+    "newTemplate": "新しいテンプレート",
+    "nameLabel": "テンプレート名",
+    "namePlaceholder": "テンプレート名（例: フルスタック履歴書）",
+    "save": "保存",
+    "update": "保存",
+    "saveAsNew": "新しいテンプレートとして保存",
+    "delete": "テンプレートを削除",
+    "saved": "テンプレートを保存しました",
+    "updated": "テンプレートを更新しました",
+    "loaded": "テンプレートを読み込みました",
+    "deleted": "テンプレートを削除しました",
+    "loadError": "テンプレートの読み込みに失敗しました。",
+    "saveError": "テンプレートの保存に失敗しました。",
+    "deleteError": "テンプレートの削除に失敗しました。"
+  },
   "json": {
     "title": "シリアライズされた JSON",
     "placeholder": "エディター状態の JSON がここに表示されます…",

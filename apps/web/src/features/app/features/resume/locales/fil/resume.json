@@ -43,6 +43,23 @@
     "title": "Preview ng dokumento",
     "close": "Isara"
   },
+  "templates": {
+    "selectLabel": "Mga naka-save na template ng resume",
+    "newTemplate": "Bagong template",
+    "nameLabel": "Pangalan ng template",
+    "namePlaceholder": "Pangalan ng template (hal. Full-Stack Resume)",
+    "save": "I-save",
+    "update": "I-save",
+    "saveAsNew": "I-save bilang bagong template",
+    "delete": "Tanggalin ang template",
+    "saved": "Nai-save ang template",
+    "updated": "Na-update ang template",
+    "loaded": "Na-load ang template",
+    "deleted": "Natanggal ang template",
+    "loadError": "Hindi ma-load ang template.",
+    "saveError": "Hindi mai-save ang template.",
+    "deleteError": "Hindi matanggal ang template."
+  },
   "json": {
     "title": "Na-serialize na JSON",
     "placeholder": "Lalabas dito ang JSON ng estado ng editor…",

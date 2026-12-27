@@ -7,6 +7,8 @@ import { OnChangePlugin } from '@lexical/react/LexicalOnChangePlugin'
 import { RichTextExtension } from '@lexical/rich-text'
 import Paper from '@mui/material/Paper'
 import {
+  $createParagraphNode,
+  $getRoot,
   defineExtension,
   type EditorState,
   type EditorThemeClasses,
@@ -31,6 +33,10 @@ import { ResumePreviewDialog } from './ResumePreviewDialog'
 export interface ResumeEditorHandle {
   /** Parses and applies a serialized Lexical JSON string to the editor. */
   loadJson: (rawJson: string) => void
+  /** Returns the current serialized Lexical editor state object. */
+  getJson: () => SerializedEditorState
+  /** Clears the editor back to a single empty paragraph. */
+  clear: () => void
 }
 
 interface ResumeEditorProps {
@@ -38,6 +44,10 @@ interface ResumeEditorProps {
   ref?: Ref<ResumeEditorHandle>
   /** Full applicant profile used for `#` suggestions, preview, and PDF generation. */
   applicantProfile: FullApplicantProfile
+  /** Controlled page size (optional; defaults to internal A4 state when omitted). */
+  pageSize?: ResumePageSize
+  /** Called when the user changes page size in the toolbar. */
+  onPageSizeChange?: (pageSize: ResumePageSize) => void
   /** Called whenever the editor state changes with the formatted JSON string. */
   onJsonChange: (serializedJson: string) => void
 }
@@ -91,6 +101,16 @@ function EditorHandlePlugin({ editorRef }: Readonly<EditorHandlePluginProps>) {
         const parsed = editor.parseEditorState(rawJson)
         editor.setEditorState(parsed)
       },
+      getJson() {
+        return editor.getEditorState().toJSON()
+      },
+      clear() {
+        editor.update(() => {
+          const root = $getRoot()
+          root.clear()
+          root.append($createParagraphNode())
+        })
+      },
     }),
     [editor],
   )
@@ -104,12 +124,19 @@ function EditorHandlePlugin({ editorRef }: Readonly<EditorHandlePluginProps>) {
 export function ResumeEditor({
   ref,
   applicantProfile,
+  pageSize: controlledPageSize,
+  onPageSizeChange,
   onJsonChange,
 }: Readonly<ResumeEditorProps>) {
   const { t } = useTranslation('resume')
-  const [pageSize, setPageSize] = useState<ResumePageSize>(
+  const [internalPageSize, setInternalPageSize] = useState<ResumePageSize>(
     DEFAULT_RESUME_PAGE_SIZE,
   )
+  const pageSize = controlledPageSize ?? internalPageSize
+  const handlePageSizeChange = (nextSize: ResumePageSize) => {
+    setInternalPageSize(nextSize)
+    onPageSizeChange?.(nextSize)
+  }
   const [previewState, setPreviewState] =
     useState<SerializedEditorState | null>(null)
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false)
@@ -165,7 +192,7 @@ export function ResumeEditor({
         >
           <ResumeEditorToolbar
             pageSize={pageSize}
-            onPageSizeChange={setPageSize}
+            onPageSizeChange={handlePageSizeChange}
             onPreview={setPreviewState}
             onGeneratePdf={(stateJson) => void handleGeneratePdf(stateJson)}
             isGeneratingPdf={isGeneratingPdf}

@@ -43,6 +43,23 @@
     "title": "Vista previa del documento",
     "close": "Cerrar"
   },
+  "templates": {
+    "selectLabel": "Plantillas de currículum guardadas",
+    "newTemplate": "Nueva plantilla",
+    "nameLabel": "Nombre de la plantilla",
+    "namePlaceholder": "Nombre de la plantilla (ej. Currículum Full-Stack)",
+    "save": "Guardar",
+    "update": "Guardar",
+    "saveAsNew": "Guardar como nueva plantilla",
+    "delete": "Eliminar plantilla",
+    "saved": "Plantilla guardada",
+    "updated": "Plantilla actualizada",
+    "loaded": "Plantilla cargada",
+    "deleted": "Plantilla eliminada",
+    "loadError": "No se pudo cargar la plantilla.",
+    "saveError": "No se pudo guardar la plantilla.",
+    "deleteError": "No se pudo eliminar la plantilla."
+  },
   "json": {
     "title": "JSON serializado",
     "placeholder": "El JSON del estado del editor aparecerá aquí…",
