@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/settings/data/models/user_settings.dart';
 import 'package:mobile/features/settings/data/settings_repository.dart';
@@ -98,6 +99,34 @@ class SettingsNotifier extends Notifier<SettingsState> {
       final updated = await ref
           .read(settingsRepositoryProvider)
           .updateSettings(defaultCurrency: currency);
+      if (!ref.mounted || generation != _generation) return null;
+      state = state.copyWith(
+        settings: updated,
+        isUpdating: false,
+        clearLoadError: true,
+      );
+      return null;
+    } catch (error) {
+      if (!ref.mounted || generation != _generation) return error;
+      state = state.copyWith(isUpdating: false);
+      return error;
+    }
+  }
+
+  /// Updates the user's default salary period via `PATCH /api/settings`.
+  ///
+  /// Returns `null` when the update succeeds or is a no-op, or the caught
+  /// error object when the update fails.
+  Future<Object?> updateDefaultSalaryPeriod(SalaryPeriod period) async {
+    if (_userId == null || state.isUpdating) return null;
+    if (period == state.settings?.defaultSalaryPeriod) return null;
+
+    final generation = _generation;
+    state = state.copyWith(isUpdating: true);
+    try {
+      final updated = await ref
+          .read(settingsRepositoryProvider)
+          .updateSettings(defaultSalaryPeriod: period);
       if (!ref.mounted || generation != _generation) return null;
       state = state.copyWith(
         settings: updated,

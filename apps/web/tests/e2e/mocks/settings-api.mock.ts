@@ -21,6 +21,7 @@ import {
 export interface MockSettings {
   language: string
   defaultCurrency: string
+  defaultSalaryPeriod: 'HOURLY' | 'DAILY' | 'MONTHLY' | 'ANNUAL'
   emailNotifications: boolean
 }
 
@@ -33,12 +34,14 @@ export type SettingsFailure =
 export interface RecordedSettingsUpdate {
   language?: string
   defaultCurrency?: string
+  defaultSalaryPeriod?: 'HOURLY' | 'DAILY' | 'MONTHLY' | 'ANNUAL'
   emailNotifications?: boolean
 }
 
 export const DEFAULT_SETTINGS: MockSettings = {
   language: 'en',
   defaultCurrency: 'USD',
+  defaultSalaryPeriod: 'MONTHLY',
   emailNotifications: true,
 }
 

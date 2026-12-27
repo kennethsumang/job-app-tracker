@@ -10,10 +10,15 @@ import Divider from '@mui/material/Divider'
 import Link from '@mui/material/Link'
 import Typography from '@mui/material/Typography'
 import dayjs from 'dayjs'
-import type { TFunction } from 'i18next'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useUserSettings } from '@/features/app/features/settings/hooks/use-user-settings'
+import { DEFAULT_SALARY_PERIOD } from '../constants'
 import type { JobApplication } from '../services/applications.service'
+import {
+  formatNormalizedSalaryRange,
+  formatSalaryRange,
+} from '../utils/salary.utils'
 
 /** Props for the local {@link DetailRow} helper. */
 interface DetailRowProps {
@@ -23,6 +28,8 @@ interface DetailRowProps {
   label: string
   /** Field value, e.g. a date. */
   value: string
+  /** Optional muted secondary caption rendered beneath the primary value. */
+  secondaryValue?: string | null
   /** When set, the value is rendered as an external link. */
   href?: string
 }
@@ -30,7 +37,13 @@ interface DetailRowProps {
 /**
  * One label/value row of the detail information card.
  */
-function DetailRow({ icon, label, value, href }: Readonly<DetailRowProps>) {
+function DetailRow({
+  icon,
+  label,
+  value,
+  secondaryValue,
+  href,
+}: Readonly<DetailRowProps>) {
   return (
     <Box
       sx={{ display: 'flex', alignItems: 'flex-start', gap: 2, px: 2, py: 1.5 }}
@@ -69,55 +82,21 @@ function DetailRow({ icon, label, value, href }: Readonly<DetailRowProps>) {
           {value}
         </Link>
       ) : (
-        <Typography variant="body2" sx={{ flex: 1 }}>
-          {value}
-        </Typography>
+        <Box sx={{ flex: 1 }}>
+          <Typography variant="body2">{value}</Typography>
+          {secondaryValue && (
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: 'block', mt: 0.25 }}
+            >
+              {secondaryValue}
+            </Typography>
+          )}
+        </Box>
       )}
     </Box>
   )
-}
-
-/**
- * Compacts a salary into `k` notation.
- *
- * @param value - Raw salary amount.
- * @returns The amount, e.g. `80k` or `1250`.
- */
-function formatSalary(value: number): string {
-  if (value < 1000) return value.toFixed(0)
-
-  const thousands = value / 1000
-  return `${thousands % 1 === 0 ? thousands.toFixed(0) : thousands.toFixed(1)}k`
-}
-
-/**
- * Formats the salary range of an application.
- *
- * @param application - Application providing the salary fields.
- * @param t - Translator of the `applications` namespace.
- * @returns The range text, or `null` when no salary is set.
- */
-function formatSalaryRange(
-  application: JobApplication,
-  t: TFunction<'applications'>,
-): string | null {
-  const currency = (application.salaryCurrency ?? '').trim()
-  const min =
-    application.salaryMin != null ? formatSalary(application.salaryMin) : null
-  const max =
-    application.salaryMax != null ? formatSalary(application.salaryMax) : null
-
-  if (!min && !max) return null
-
-  const label =
-    min && max
-      ? t('detail.salaryRange', { currency, min, max })
-      : min
-        ? t('detail.salaryFrom', { currency, min })
-        : t('detail.salaryUpTo', { currency, max: max ?? '' })
-
-  // Collapse the space left behind by an empty currency.
-  return label.replace(/\s{2,}/g, ' ').trim()
 }
 
 /** Props for {@link ApplicationDetailInfo}. */
@@ -134,8 +113,16 @@ export function ApplicationDetailInfo({
   application,
 }: Readonly<ApplicationDetailInfoProps>) {
   const { t } = useTranslation('applications')
+  const { data: userSettings } = useUserSettings()
 
+  const preferredPeriod =
+    userSettings?.defaultSalaryPeriod ?? DEFAULT_SALARY_PERIOD
   const salaryLabel = formatSalaryRange(application, t)
+  const normalizedSalaryLabel = formatNormalizedSalaryRange(
+    application,
+    preferredPeriod,
+    t,
+  )
   const website = application.companyWebsite
   const websiteHref =
     website && /^https?:\/\//.test(website) ? website : undefined
@@ -191,6 +178,7 @@ export function ApplicationDetailInfo({
         icon: <PaymentsOutlinedIcon sx={{ fontSize: 20 }} />,
         label: t('detail.salary'),
         value: salaryLabel,
+        secondaryValue: normalizedSalaryLabel,
       },
     })
   }

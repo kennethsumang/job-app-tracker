@@ -11,7 +11,17 @@
     "currency": "Salapi",
     "selectCurrency": "Pumili ng Salapi",
     "currencyUpdated": "Na-update na ang salapi.",
-    "currencyUpdateFailed": "Nabigong i-update ang salapi."
+    "currencyUpdateFailed": "Nabigong i-update ang salapi.",
+    "salaryPeriod": "Default na dalas ng sahod",
+    "selectSalaryPeriod": "Pumili ng Default na Dalas ng Sahod",
+    "salaryPeriodUpdated": "Na-update na ang default na dalas ng sahod.",
+    "salaryPeriodUpdateFailed": "Nabigong i-update ang default na dalas ng sahod.",
+    "salaryPeriods": {
+      "HOURLY": "Orasan",
+      "DAILY": "Arawan",
+      "MONTHLY": "Buwanan",
+      "ANNUAL": "Taunan"
+    }
   },
   "server": {
     "heading": "Server",

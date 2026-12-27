@@ -1,6 +1,6 @@
 import { createId } from '@paralleldrive/cuid2';
 import { sql } from 'drizzle-orm';
-import { boolean, date, index, integer, jsonb, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { boolean, date, index, integer, jsonb, numeric, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
 
 // ---------------------------------------------------------------------------
 // Users (better-auth core `user` model, mapped to the existing `users` table)
@@ -116,6 +116,8 @@ export const employmentTypeEnum = pgEnum('employment_type', [
 
 export const workplaceTypeEnum = pgEnum('workplace_type', ['REMOTE', 'HYBRID', 'ONSITE']);
 
+export const salaryPeriodEnum = pgEnum('salary_period', ['HOURLY', 'DAILY', 'MONTHLY', 'ANNUAL']);
+
 export const jobApplications = pgTable('job_applications', {
   id: text('id')
     .primaryKey()
@@ -130,9 +132,10 @@ export const jobApplications = pgTable('job_applications', {
   jobLocation: text('job_location'),
   employmentType: employmentTypeEnum('employment_type'),
   workplaceType: workplaceTypeEnum('workplace_type'),
-  salaryMin: integer('salary_min'),
-  salaryMax: integer('salary_max'),
+  salaryMin: numeric('salary_min', { precision: 12, scale: 2, mode: 'number' }),
+  salaryMax: numeric('salary_max', { precision: 12, scale: 2, mode: 'number' }),
   salaryCurrency: text('salary_currency'),
+  salaryPeriod: salaryPeriodEnum('salary_period'),
   lastContactedAt: timestamp('last_contacted_at'),
   offerDeadline: timestamp('offer_deadline'),
   recruiterName: text('recruiter_name'),
@@ -202,6 +205,7 @@ export const settings = pgTable('settings', {
     .references(() => users.id, { onDelete: 'cascade' }),
   language: text('language').notNull().default('en'),
   defaultCurrency: text('default_currency').notNull().default('PHP'),
+  defaultSalaryPeriod: salaryPeriodEnum('default_salary_period').notNull().default('MONTHLY'),
   emailNotifications: boolean('email_notifications').notNull().default(true),
 });
 

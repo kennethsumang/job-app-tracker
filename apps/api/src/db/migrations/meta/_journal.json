@@ -64,6 +64,13 @@
       "when": 1798350062117,
       "tag": "0008_create_resume_templates",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798391681589,
+      "tag": "0009_add_salary_period_and_numeric_salary",
+      "breakpoints": true
     }
   ]
 }

@@ -12,16 +12,20 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useUserSettings } from '@/features/app/features/settings/hooks/use-user-settings'
 import {
   COMMON_CURRENCIES,
   DEFAULT_CURRENCY,
+  DEFAULT_SALARY_PERIOD,
   EMPLOYMENT_TYPES,
+  SALARY_PERIODS,
   WORKPLACE_TYPES,
 } from '../constants'
 import type {
   CreateApplicationPayload,
   EmploymentType,
   JobApplication,
+  SalaryPeriod,
   WorkplaceType,
 } from '../services/applications.service'
 import { ApplicationFormValidator } from '../validators/application-form.validator'
@@ -44,10 +48,15 @@ interface FormValues {
   salaryMin: string
   salaryMax: string
   currency: string
+  salaryPeriod: SalaryPeriod | ''
   notes: string
 }
 
-function getInitialFormValues(existing?: JobApplication): FormValues {
+function getInitialFormValues(
+  existing?: JobApplication,
+  defaultCurrency?: string,
+  defaultSalaryPeriod?: SalaryPeriod,
+): FormValues {
   return {
     companyName: existing?.companyName ?? '',
     positionTitle: existing?.positionTitle ?? '',
@@ -57,7 +66,10 @@ function getInitialFormValues(existing?: JobApplication): FormValues {
     website: existing?.companyWebsite ?? '',
     salaryMin: existing?.salaryMin != null ? String(existing.salaryMin) : '',
     salaryMax: existing?.salaryMax != null ? String(existing.salaryMax) : '',
-    currency: existing?.salaryCurrency ?? DEFAULT_CURRENCY,
+    currency: existing?.salaryCurrency ?? defaultCurrency ?? DEFAULT_CURRENCY,
+    salaryPeriod:
+      existing?.salaryPeriod ??
+      (existing ? '' : (defaultSalaryPeriod ?? DEFAULT_SALARY_PERIOD)),
     notes: existing?.notes ?? '',
   }
 }
@@ -71,6 +83,8 @@ function buildApplicationPayload(
   values: FormValues,
   existing?: JobApplication,
 ): CreateApplicationPayload {
+  const hasSalary = Boolean(values.salaryMin.trim() || values.salaryMax.trim())
+
   return {
     companyName: values.companyName.trim(),
     positionTitle: values.positionTitle.trim(),
@@ -79,9 +93,11 @@ function buildApplicationPayload(
     workplaceType: values.workplaceType || undefined,
     jobLocation: toOptionalTrimmed(values.location),
     companyWebsite: toOptionalTrimmed(values.website),
-    salaryMin: values.salaryMin ? Number(values.salaryMin) : undefined,
-    salaryMax: values.salaryMax ? Number(values.salaryMax) : undefined,
+    salaryMin: values.salaryMin.trim() ? Number(values.salaryMin) : undefined,
+    salaryMax: values.salaryMax.trim() ? Number(values.salaryMax) : undefined,
     salaryCurrency: toOptionalTrimmed(values.currency),
+    salaryPeriod:
+      hasSalary && values.salaryPeriod ? values.salaryPeriod : undefined,
     notes: toOptionalTrimmed(values.notes),
   }
 }
@@ -116,11 +132,16 @@ export function ApplicationFormDialog({
   onSubmit,
 }: Readonly<ApplicationFormDialogProps>) {
   const { t } = useTranslation('applications')
+  const { data: userSettings } = useUserSettings()
   const titleId = useId()
 
   const isEdit = Boolean(existing)
 
-  const initial = getInitialFormValues(existing)
+  const initial = getInitialFormValues(
+    existing,
+    userSettings?.defaultCurrency,
+    userSettings?.defaultSalaryPeriod,
+  )
 
   // Step 1 — Basics
   const [companyName, setCompanyName] = useState(initial.companyName)
@@ -138,6 +159,9 @@ export function ApplicationFormDialog({
   const [salaryMin, setSalaryMin] = useState(initial.salaryMin)
   const [salaryMax, setSalaryMax] = useState(initial.salaryMax)
   const [currency, setCurrency] = useState(initial.currency)
+  const [salaryPeriod, setSalaryPeriod] = useState<SalaryPeriod | ''>(
+    initial.salaryPeriod,
+  )
   const [notes, setNotes] = useState(initial.notes)
 
   const [step, setStep] = useState(0)
@@ -155,6 +179,7 @@ export function ApplicationFormDialog({
       salaryMin,
       salaryMax,
       currency,
+      salaryPeriod,
       notes,
     }
   }
@@ -365,6 +390,7 @@ export function ApplicationFormDialog({
                 onChange={(event) => setSalaryMin(event.target.value)}
                 error={Boolean(errors.salaryMin)}
                 helperText={errors.salaryMin ?? ' '}
+                slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                 fullWidth
               />
               <TextField
@@ -374,18 +400,37 @@ export function ApplicationFormDialog({
                 onChange={(event) => setSalaryMax(event.target.value)}
                 error={Boolean(errors.salaryMax)}
                 helperText={errors.salaryMax ?? ' '}
+                slotProps={{ htmlInput: { min: 0, step: 'any' } }}
                 fullWidth
               />
+            </Box>
+            <Box sx={{ display: 'flex', gap: 2 }}>
               <TextField
                 select
                 label={t('form.fields.currency')}
                 value={currency}
                 onChange={(event) => setCurrency(event.target.value)}
-                sx={{ minWidth: 110 }}
+                fullWidth
               >
                 {COMMON_CURRENCIES.map((code) => (
                   <MenuItem key={code} value={code}>
                     {code}
+                  </MenuItem>
+                ))}
+              </TextField>
+              <TextField
+                select
+                label={t('form.fields.salaryPeriod')}
+                value={salaryPeriod}
+                onChange={(event) =>
+                  setSalaryPeriod(event.target.value as SalaryPeriod | '')
+                }
+                fullWidth
+              >
+                <MenuItem value="">{t('form.fields.none')}</MenuItem>
+                {SALARY_PERIODS.map((period) => (
+                  <MenuItem key={period} value={period}>
+                    {t(`salaryPeriods.${period}`)}
                   </MenuItem>
                 ))}
               </TextField>

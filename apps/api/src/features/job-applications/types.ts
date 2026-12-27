@@ -21,6 +21,9 @@ export type EmploymentType = 'FULL_TIME' | 'PART_TIME' | 'CONTRACT' | 'INTERNSHI
 /** Union of all valid workplace types */
 export type WorkplaceType = 'REMOTE' | 'HYBRID' | 'ONSITE';
 
+/** Union of all valid salary periods */
+export type SalaryPeriod = 'HOURLY' | 'DAILY' | 'MONTHLY' | 'ANNUAL';
+
 /** Union of all valid interview types */
 export type InterviewType = 'SCREENING' | 'PHONE' | 'TECHNICAL' | 'FINAL' | 'HR' | 'OTHER';
 
@@ -44,6 +47,7 @@ export interface JobApplication {
   salaryMin: number | null;
   salaryMax: number | null;
   salaryCurrency: string | null;
+  salaryPeriod: SalaryPeriod | null;
   status: ApplicationStatus;
   lastContactedAt: Date | null;
   offerDeadline: Date | null;

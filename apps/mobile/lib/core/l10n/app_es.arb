@@ -589,5 +589,21 @@
   "settingsDangerZoneDeleteFailed": "No se pudo enviar el correo de confirmación de eliminación.",
   "settingsDangerZoneReauthRequired": "Por tu seguridad, confirma que eres tú iniciando sesión con Google de nuevo. Volverás aquí para completar la solicitud.",
   "settingsDangerZoneReauthenticate": "Verificar con Google",
-  "settingsDangerZoneReauthFailed": "No se pudo iniciar la verificación con Google. Inténtalo de nuevo."
+  "settingsDangerZoneReauthFailed": "No se pudo iniciar la verificación con Google. Inténtalo de nuevo.",
+  "salaryPeriodHourly": "Por hora",
+  "salaryPeriodDaily": "Diario",
+  "salaryPeriodMonthly": "Mensual",
+  "salaryPeriodAnnual": "Anual",
+  "salaryPeriodShortHourly": "/ h",
+  "salaryPeriodShortDaily": "/ día",
+  "salaryPeriodShortMonthly": "/ mes",
+  "salaryPeriodShortAnnual": "/ año",
+  "applicationFormSalaryPeriod": "Período salarial",
+  "applicationFormErrorSalaryDecimals": "Usa hasta 2 decimales.",
+  "applicationDetailSalaryNormalized": "≈ {range}",
+  "settingsSalaryPeriod": "Período salarial predeterminado",
+  "settingsSelectSalaryPeriod": "Seleccionar período salarial predeterminado",
+  "settingsSalaryPeriodUpdated": "Período salarial predeterminado actualizado.",
+  "settingsSalaryPeriodUpdateFailed": "No se pudo actualizar el período salarial predeterminado.",
+  "settingsSalaryPeriodLoadFailed": "No se pudo cargar el período salarial. Toca para reintentar."
 }

@@ -31,6 +31,7 @@ function buildApplication(
     salaryMin: null,
     salaryMax: null,
     salaryCurrency: null,
+    salaryPeriod: null,
     status: 'APPLIED',
     appliedAt: null,
     lastContactedAt: null,

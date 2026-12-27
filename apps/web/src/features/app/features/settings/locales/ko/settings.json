@@ -11,7 +11,17 @@
     "currency": "통화",
     "selectCurrency": "통화 선택",
     "currencyUpdated": "통화가 업데이트되었습니다.",
-    "currencyUpdateFailed": "통화 업데이트에 실패했습니다."
+    "currencyUpdateFailed": "통화 업데이트에 실패했습니다.",
+    "salaryPeriod": "기본 급여 기준",
+    "selectSalaryPeriod": "기본 급여 기준 선택",
+    "salaryPeriodUpdated": "기본 급여 기준이 업데이트되었습니다.",
+    "salaryPeriodUpdateFailed": "기본 급여 기준 업데이트에 실패했습니다.",
+    "salaryPeriods": {
+      "HOURLY": "시급",
+      "DAILY": "일급",
+      "MONTHLY": "월급",
+      "ANNUAL": "연봉"
+    }
   },
   "server": {
     "heading": "서버",

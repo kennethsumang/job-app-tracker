@@ -14,17 +14,20 @@ class EditApplicationSheet extends StatefulWidget {
     super.key,
     required this.existing,
     required this.defaultCurrency,
+    this.defaultSalaryPeriod = kDefaultSalaryPeriod,
     required this.onSubmit,
   });
 
   final JobApplication existing;
   final String defaultCurrency;
+  final SalaryPeriod defaultSalaryPeriod;
   final Future<void> Function(UpdateApplicationRequest payload) onSubmit;
 
   static Future<bool?> show(
     BuildContext context, {
     required JobApplication existing,
     required String defaultCurrency,
+    SalaryPeriod defaultSalaryPeriod = kDefaultSalaryPeriod,
     required Future<void> Function(UpdateApplicationRequest payload) onSubmit,
   }) {
     return showModalBottomSheet<bool>(
@@ -35,6 +38,7 @@ class EditApplicationSheet extends StatefulWidget {
       builder: (_) => EditApplicationSheet(
         existing: existing,
         defaultCurrency: defaultCurrency,
+        defaultSalaryPeriod: defaultSalaryPeriod,
         onSubmit: onSubmit,
       ),
     );
@@ -58,6 +62,7 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
   late EmploymentType? _employmentType;
   late WorkplaceType? _workplaceType;
   late String _currency;
+  late SalaryPeriod? _salaryPeriod;
   late List<String> _currencyOptions;
 
   int _step = 0;
@@ -78,16 +83,21 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
       text: existing.companyWebsite ?? '',
     );
     _salaryMinController = TextEditingController(
-      text: existing.salaryMin?.toString() ?? '',
+      text: _formatEditableSalary(existing.salaryMin),
     );
     _salaryMaxController = TextEditingController(
-      text: existing.salaryMax?.toString() ?? '',
+      text: _formatEditableSalary(existing.salaryMax),
     );
     _notesController = TextEditingController(text: existing.notes ?? '');
 
     _employmentType = existing.employmentType;
     _workplaceType = existing.workplaceType;
     _currency = existing.salaryCurrency ?? widget.defaultCurrency;
+    final hasExistingSalary =
+        existing.salaryMin != null || existing.salaryMax != null;
+    _salaryPeriod =
+        existing.salaryPeriod ??
+        (hasExistingSalary ? null : widget.defaultSalaryPeriod);
 
     final currencies = <String>{...kCommonCurrencies, _currency};
     _currencyOptions = currencies.toList()..sort();
@@ -167,6 +177,14 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
       _isSubmitting = true;
     });
 
+    final parsedSalaryMin = ApplicationFormValidator.tryParseSalary(
+      _salaryMinController.text,
+    );
+    final parsedSalaryMax = ApplicationFormValidator.tryParseSalary(
+      _salaryMaxController.text,
+    );
+    final hasSalary = parsedSalaryMin != null || parsedSalaryMax != null;
+
     final payload = UpdateApplicationRequest(
       companyName: _companyController.text.trim(),
       positionTitle: _positionController.text.trim(),
@@ -175,13 +193,10 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
       workplaceType: _workplaceType,
       jobLocation: _optionalTrimmed(_locationController.text),
       companyWebsite: _optionalTrimmed(_websiteController.text),
-      salaryMin: ApplicationFormValidator.tryParseSalary(
-        _salaryMinController.text,
-      ),
-      salaryMax: ApplicationFormValidator.tryParseSalary(
-        _salaryMaxController.text,
-      ),
+      salaryMin: parsedSalaryMin,
+      salaryMax: parsedSalaryMax,
       salaryCurrency: _optionalTrimmed(_currency),
+      salaryPeriod: hasSalary ? _salaryPeriod : null,
       notes: _optionalTrimmed(_notesController.text),
     );
 
@@ -215,6 +230,11 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
   String? _optionalTrimmed(String raw) {
     final trimmed = raw.trim();
     return trimmed.isEmpty ? null : trimmed;
+  }
+
+  static String _formatEditableSalary(double? value) {
+    if (value == null) return '';
+    return value % 1 == 0 ? value.toStringAsFixed(0) : value.toString();
   }
 
   @override
@@ -450,8 +470,12 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
               child: TextField(
                 controller: _salaryMinController,
                 enabled: !_isSubmitting,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                ],
                 decoration: InputDecoration(
                   labelText: l10n.applicationFormSalaryMin,
                   errorText: _fieldErrors['salaryMin'],
@@ -463,8 +487,12 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
               child: TextField(
                 controller: _salaryMaxController,
                 enabled: !_isSubmitting,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+                ],
                 decoration: InputDecoration(
                   labelText: l10n.applicationFormSalaryMax,
                   errorText: _fieldErrors['salaryMax'],
@@ -474,21 +502,54 @@ class _EditApplicationSheetState extends State<EditApplicationSheet> {
           ],
         ),
         const SizedBox(height: 14),
-        DropdownButtonFormField<String>(
-          initialValue: _currency,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.applicationFormCurrency),
-          items: [
-            for (final code in _currencyOptions)
-              DropdownMenuItem<String>(value: code, child: Text(code)),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                initialValue: _currency,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.applicationFormCurrency,
+                ),
+                items: [
+                  for (final code in _currencyOptions)
+                    DropdownMenuItem<String>(value: code, child: Text(code)),
+                ],
+                onChanged: _isSubmitting
+                    ? null
+                    : (value) {
+                        if (value != null) {
+                          setState(() => _currency = value);
+                        }
+                      },
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: DropdownButtonFormField<SalaryPeriod?>(
+                initialValue: _salaryPeriod,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: l10n.applicationFormSalaryPeriod,
+                ),
+                items: [
+                  DropdownMenuItem<SalaryPeriod?>(
+                    value: null,
+                    child: Text(l10n.applicationFormNone),
+                  ),
+                  for (final period in SalaryPeriod.values)
+                    DropdownMenuItem<SalaryPeriod?>(
+                      value: period,
+                      child: Text(period.localizedLabel(l10n)),
+                    ),
+                ],
+                onChanged: _isSubmitting
+                    ? null
+                    : (value) => setState(() => _salaryPeriod = value),
+              ),
+            ),
           ],
-          onChanged: _isSubmitting
-              ? null
-              : (value) {
-                  if (value != null) {
-                    setState(() => _currency = value);
-                  }
-                },
         ),
         const SizedBox(height: 14),
         TextField(

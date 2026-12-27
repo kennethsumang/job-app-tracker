@@ -38,6 +38,18 @@
     "HYBRID": "Hybrid",
     "ONSITE": "On-site"
   },
+  "salaryPeriods": {
+    "HOURLY": "Hourly",
+    "DAILY": "Daily",
+    "MONTHLY": "Monthly",
+    "ANNUAL": "Annual"
+  },
+  "salaryPeriodsShort": {
+    "HOURLY": "/ hr",
+    "DAILY": "/ day",
+    "MONTHLY": "/ mo",
+    "ANNUAL": "/ yr"
+  },
   "card": {
     "view": "View details for {{company}}",
     "appliedOn": "Applied {{date}}",
@@ -83,6 +95,7 @@
       "salaryMin": "Salary min",
       "salaryMax": "Salary max",
       "currency": "Currency",
+      "salaryPeriod": "Salary period",
       "notes": "Notes"
     },
     "actions": {
@@ -146,6 +159,7 @@
     "salaryRange": "{{currency}} {{min}} – {{max}}",
     "salaryFrom": "{{currency}} {{min}}+",
     "salaryUpTo": "{{currency}} up to {{max}}",
+    "salaryNormalized": "≈ {{range}}",
     "notes": "Notes",
     "edit": "Edit application",
     "delete": "Delete application",

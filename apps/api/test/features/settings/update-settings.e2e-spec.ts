@@ -27,6 +27,7 @@ describe('PATCH /settings', () => {
       .set({
         language: 'en',
         defaultCurrency: 'PHP',
+        defaultSalaryPeriod: 'MONTHLY',
         emailNotifications: true,
       })
       .where(eq(settings.userId, userId));
@@ -63,6 +64,19 @@ describe('PATCH /settings', () => {
       });
   });
 
+  it('should return 200 and update the default salary period', () => {
+    return request(app.getHttpServer())
+      .patch('/settings')
+      .set('Cookie', cookie)
+      .send({ defaultSalaryPeriod: 'ANNUAL' })
+      .expect(200)
+      .expect((res) => {
+        expect(res.body.data.defaultSalaryPeriod).toBe('ANNUAL');
+        expect(res.body.data.defaultCurrency).toBe('EUR');
+        expect(res.body.meta).toHaveProperty('timestamp');
+      });
+  });
+
   it('should return 200 and update all settings at once', () => {
     return request(app.getHttpServer())
       .patch('/settings')
@@ -70,12 +84,14 @@ describe('PATCH /settings', () => {
       .send({
         language: 'ja',
         defaultCurrency: 'JPY',
+        defaultSalaryPeriod: 'HOURLY',
         emailNotifications: false,
       })
       .expect(200)
       .expect((res) => {
         expect(res.body.data.language).toBe('ja');
         expect(res.body.data.defaultCurrency).toBe('JPY');
+        expect(res.body.data.defaultSalaryPeriod).toBe('HOURLY');
         expect(res.body.data.emailNotifications).toBe(false);
       });
   });

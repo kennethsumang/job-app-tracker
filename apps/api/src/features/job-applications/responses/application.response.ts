@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import type { ApplicationStatus, EmploymentType, WorkplaceType } from '../types';
+import type { ApplicationStatus, EmploymentType, SalaryPeriod, WorkplaceType } from '../types';
 
 const APPLICATION_STATUSES: ApplicationStatus[] = [
   'DRAFT',
@@ -24,6 +24,8 @@ const EMPLOYMENT_TYPES: EmploymentType[] = [
 ];
 
 const WORKPLACE_TYPES: WorkplaceType[] = ['REMOTE', 'HYBRID', 'ONSITE'];
+
+const SALARY_PERIODS: SalaryPeriod[] = ['HOURLY', 'DAILY', 'MONTHLY', 'ANNUAL'];
 
 /**
  * Swagger documentation model for a job application response.
@@ -62,6 +64,9 @@ export class ApplicationResponse {
 
   @ApiProperty({ nullable: true, description: '3-char ISO currency code', example: 'USD' })
   salaryCurrency!: string | null;
+
+  @ApiProperty({ nullable: true, enum: SALARY_PERIODS, example: 'MONTHLY' })
+  salaryPeriod!: SalaryPeriod | null;
 
   @ApiProperty({ enum: APPLICATION_STATUSES, example: 'APPLIED' })
   status!: ApplicationStatus;

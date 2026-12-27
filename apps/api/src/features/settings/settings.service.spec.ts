@@ -44,6 +44,7 @@ describe('SettingsService', () => {
       const dbSettings: UserSettings = {
         language: 'fr',
         defaultCurrency: 'USD',
+        defaultSalaryPeriod: 'ANNUAL',
         emailNotifications: false,
       };
 
@@ -56,10 +57,11 @@ describe('SettingsService', () => {
 
   describe('updateSettings', () => {
     it('should update settings and return the updated values', async () => {
-      const dto = { language: 'de', defaultCurrency: 'EUR' };
+      const dto = { language: 'de', defaultCurrency: 'EUR', defaultSalaryPeriod: 'MONTHLY' as const };
       const updatedSettings: UserSettings = {
         language: 'de',
         defaultCurrency: 'EUR',
+        defaultSalaryPeriod: 'MONTHLY',
         emailNotifications: true,
       };
 
@@ -75,6 +77,7 @@ describe('SettingsService', () => {
       const updatedSettings: UserSettings = {
         language: 'en',
         defaultCurrency: 'PHP',
+        defaultSalaryPeriod: 'MONTHLY',
         emailNotifications: false,
       };
 

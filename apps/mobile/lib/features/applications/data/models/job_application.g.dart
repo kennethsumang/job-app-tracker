@@ -22,9 +22,13 @@ _JobApplication _$JobApplicationFromJson(Map<String, dynamic> json) =>
         _$WorkplaceTypeEnumMap,
         json['workplaceType'],
       ),
-      salaryMin: (json['salaryMin'] as num?)?.toInt(),
-      salaryMax: (json['salaryMax'] as num?)?.toInt(),
+      salaryMin: (json['salaryMin'] as num?)?.toDouble(),
+      salaryMax: (json['salaryMax'] as num?)?.toDouble(),
       salaryCurrency: json['salaryCurrency'] as String?,
+      salaryPeriod: $enumDecodeNullable(
+        _$SalaryPeriodEnumMap,
+        json['salaryPeriod'],
+      ),
       status: $enumDecode(_$ApplicationStatusEnumMap, json['status']),
       appliedAt: json['appliedAt'] == null
           ? null
@@ -65,6 +69,7 @@ Map<String, dynamic> _$JobApplicationToJson(_JobApplication instance) =>
       'salaryMin': instance.salaryMin,
       'salaryMax': instance.salaryMax,
       'salaryCurrency': instance.salaryCurrency,
+      'salaryPeriod': _$SalaryPeriodEnumMap[instance.salaryPeriod],
       'status': _$ApplicationStatusEnumMap[instance.status]!,
       'appliedAt': instance.appliedAt?.toIso8601String(),
       'lastContactedAt': instance.lastContactedAt?.toIso8601String(),
@@ -95,6 +100,13 @@ const _$WorkplaceTypeEnumMap = {
   WorkplaceType.remote: 'REMOTE',
   WorkplaceType.hybrid: 'HYBRID',
   WorkplaceType.onsite: 'ONSITE',
+};
+
+const _$SalaryPeriodEnumMap = {
+  SalaryPeriod.hourly: 'HOURLY',
+  SalaryPeriod.daily: 'DAILY',
+  SalaryPeriod.monthly: 'MONTHLY',
+  SalaryPeriod.annual: 'ANNUAL',
 };
 
 const _$ApplicationStatusEnumMap = {
@@ -141,9 +153,13 @@ _CreateApplicationRequest _$CreateApplicationRequestFromJson(
   ),
   jobLocation: json['jobLocation'] as String?,
   companyWebsite: json['companyWebsite'] as String?,
-  salaryMin: (json['salaryMin'] as num?)?.toInt(),
-  salaryMax: (json['salaryMax'] as num?)?.toInt(),
+  salaryMin: (json['salaryMin'] as num?)?.toDouble(),
+  salaryMax: (json['salaryMax'] as num?)?.toDouble(),
   salaryCurrency: json['salaryCurrency'] as String?,
+  salaryPeriod: $enumDecodeNullable(
+    _$SalaryPeriodEnumMap,
+    json['salaryPeriod'],
+  ),
   notes: json['notes'] as String?,
 );
 
@@ -160,6 +176,7 @@ Map<String, dynamic> _$CreateApplicationRequestToJson(
   'salaryMin': ?instance.salaryMin,
   'salaryMax': ?instance.salaryMax,
   'salaryCurrency': ?instance.salaryCurrency,
+  'salaryPeriod': ?_$SalaryPeriodEnumMap[instance.salaryPeriod],
   'notes': ?instance.notes,
 };
 
@@ -179,9 +196,13 @@ _UpdateApplicationRequest _$UpdateApplicationRequestFromJson(
   ),
   jobLocation: json['jobLocation'] as String?,
   companyWebsite: json['companyWebsite'] as String?,
-  salaryMin: (json['salaryMin'] as num?)?.toInt(),
-  salaryMax: (json['salaryMax'] as num?)?.toInt(),
+  salaryMin: (json['salaryMin'] as num?)?.toDouble(),
+  salaryMax: (json['salaryMax'] as num?)?.toDouble(),
   salaryCurrency: json['salaryCurrency'] as String?,
+  salaryPeriod: $enumDecodeNullable(
+    _$SalaryPeriodEnumMap,
+    json['salaryPeriod'],
+  ),
   notes: json['notes'] as String?,
 );
 
@@ -198,6 +219,7 @@ Map<String, dynamic> _$UpdateApplicationRequestToJson(
   'salaryMin': ?instance.salaryMin,
   'salaryMax': ?instance.salaryMax,
   'salaryCurrency': ?instance.salaryCurrency,
+  'salaryPeriod': ?_$SalaryPeriodEnumMap[instance.salaryPeriod],
   'notes': ?instance.notes,
 };
 

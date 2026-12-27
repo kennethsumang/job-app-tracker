@@ -38,6 +38,18 @@
     "HYBRID": "Híbrido",
     "ONSITE": "Presencial"
   },
+  "salaryPeriods": {
+    "HOURLY": "Por hora",
+    "DAILY": "Diario",
+    "MONTHLY": "Mensual",
+    "ANNUAL": "Anual"
+  },
+  "salaryPeriodsShort": {
+    "HOURLY": "/ h",
+    "DAILY": "/ día",
+    "MONTHLY": "/ mes",
+    "ANNUAL": "/ año"
+  },
   "card": {
     "view": "Ver detalles de {{company}}",
     "appliedOn": "Enviada el {{date}}",
@@ -83,6 +95,7 @@
       "salaryMin": "Salario mínimo",
       "salaryMax": "Salario máximo",
       "currency": "Moneda",
+      "salaryPeriod": "Período salarial",
       "notes": "Notas"
     },
     "actions": {
@@ -146,6 +159,7 @@
     "salaryRange": "{{currency}} {{min}} – {{max}}",
     "salaryFrom": "{{currency}} {{min}}+",
     "salaryUpTo": "{{currency}} hasta {{max}}",
+    "salaryNormalized": "≈ {{range}}",
     "notes": "Notas",
     "edit": "Editar aplicación",
     "delete": "Eliminar aplicación",

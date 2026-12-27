@@ -11,7 +11,17 @@
     "currency": "通貨",
     "selectCurrency": "通貨を選択",
     "currencyUpdated": "通貨を更新しました。",
-    "currencyUpdateFailed": "通貨の更新に失敗しました。"
+    "currencyUpdateFailed": "通貨の更新に失敗しました。",
+    "salaryPeriod": "デフォルトの給与形態",
+    "selectSalaryPeriod": "デフォルトの給与形態を選択",
+    "salaryPeriodUpdated": "デフォルトの給与形態を更新しました。",
+    "salaryPeriodUpdateFailed": "デフォルトの給与形態の更新に失敗しました。",
+    "salaryPeriods": {
+      "HOURLY": "時給",
+      "DAILY": "日給",
+      "MONTHLY": "月給",
+      "ANNUAL": "年俸"
+    }
   },
   "server": {
     "heading": "サーバー",

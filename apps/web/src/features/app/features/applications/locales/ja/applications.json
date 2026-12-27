@@ -38,6 +38,18 @@
     "HYBRID": "ハイブリッド",
     "ONSITE": "出社"
   },
+  "salaryPeriods": {
+    "HOURLY": "時給",
+    "DAILY": "日給",
+    "MONTHLY": "月給",
+    "ANNUAL": "年俸"
+  },
+  "salaryPeriodsShort": {
+    "HOURLY": "/ 時間",
+    "DAILY": "/ 日",
+    "MONTHLY": "/ 月",
+    "ANNUAL": "/ 年"
+  },
   "card": {
     "view": "{{company}} の詳細を表示",
     "appliedOn": "応募日: {{date}}",
@@ -83,6 +95,7 @@
       "salaryMin": "最低給与",
       "salaryMax": "最高給与",
       "currency": "通貨",
+      "salaryPeriod": "給与形態",
       "notes": "メモ"
     },
     "actions": {
@@ -146,6 +159,7 @@
     "salaryRange": "{{currency}} {{min}} – {{max}}",
     "salaryFrom": "{{currency}} {{min}}+",
     "salaryUpTo": "{{currency}} 最大 {{max}}",
+    "salaryNormalized": "≈ {{range}}",
     "notes": "メモ",
     "edit": "応募を編集",
     "delete": "応募を削除",

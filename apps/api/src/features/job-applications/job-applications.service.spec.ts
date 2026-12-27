@@ -28,6 +28,7 @@ function makeMockApplication(overrides: Partial<JobApplication> = {}): JobApplic
     salaryMin: 80000,
     salaryMax: 120000,
     salaryCurrency: 'USD',
+    salaryPeriod: 'ANNUAL',
     status: 'APPLIED',
     lastContactedAt: null,
     offerDeadline: null,

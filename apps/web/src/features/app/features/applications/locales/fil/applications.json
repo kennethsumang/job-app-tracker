@@ -38,6 +38,18 @@
     "HYBRID": "Hybrid",
     "ONSITE": "On-site"
   },
+  "salaryPeriods": {
+    "HOURLY": "Orasan",
+    "DAILY": "Arawan",
+    "MONTHLY": "Buwanan",
+    "ANNUAL": "Taunan"
+  },
+  "salaryPeriodsShort": {
+    "HOURLY": "/ oras",
+    "DAILY": "/ araw",
+    "MONTHLY": "/ buwan",
+    "ANNUAL": "/ taon"
+  },
   "card": {
     "view": "Tingnan ang mga detalye para sa {{company}}",
     "appliedOn": "Nag-apply noong {{date}}",
@@ -83,6 +95,7 @@
       "salaryMin": "Pinakamababang sahod",
       "salaryMax": "Pinakamataas na sahod",
       "currency": "Salapi",
+      "salaryPeriod": "Dalas ng sahod",
       "notes": "Mga Tala"
     },
     "actions": {
@@ -146,6 +159,7 @@
     "salaryRange": "{{currency}} {{min}} – {{max}}",
     "salaryFrom": "{{currency}} {{min}}+",
     "salaryUpTo": "{{currency}} hanggang {{max}}",
+    "salaryNormalized": "≈ {{range}}",
     "notes": "Mga Tala",
     "edit": "I-edit ang aplikasyon",
     "delete": "Burahin ang aplikasyon",

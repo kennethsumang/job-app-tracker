@@ -11,7 +11,17 @@
     "currency": "Moneda",
     "selectCurrency": "Seleccionar moneda",
     "currencyUpdated": "Moneda actualizada.",
-    "currencyUpdateFailed": "No se pudo actualizar la moneda."
+    "currencyUpdateFailed": "No se pudo actualizar la moneda.",
+    "salaryPeriod": "Período salarial predeterminado",
+    "selectSalaryPeriod": "Seleccionar período salarial predeterminado",
+    "salaryPeriodUpdated": "Período salarial predeterminado actualizado.",
+    "salaryPeriodUpdateFailed": "No se pudo actualizar el período salarial predeterminado.",
+    "salaryPeriods": {
+      "HOURLY": "Por hora",
+      "DAILY": "Diario",
+      "MONTHLY": "Mensual",
+      "ANNUAL": "Anual"
+    }
   },
   "server": {
     "heading": "Servidor",

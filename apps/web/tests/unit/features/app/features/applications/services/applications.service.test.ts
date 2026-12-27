@@ -31,6 +31,7 @@ const mockApplication: JobApplication = {
   salaryMin: 80000,
   salaryMax: 120000,
   salaryCurrency: 'USD',
+  salaryPeriod: 'ANNUAL',
   status: 'APPLIED',
   appliedAt: '2026-01-02T00:00:00.000Z',
   lastContactedAt: null,

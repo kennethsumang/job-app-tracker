@@ -17,19 +17,37 @@ export interface ApplicationFormInput {
   salaryMin: string
   salaryMax: string
   currency: string
+  salaryPeriod: string
   notes: string
 }
 
 const WEBSITE_REGEX = /^https?:\/\/.+/
+const MAX_SALARY = 9_999_999_999.99
+const TWO_DECIMALS_REGEX = /^\d+(\.\d{1,2})?$/
 
 const salaryField = z
   .string()
-  .refine((value) => value.trim() === '' || !Number.isNaN(Number(value)), {
-    message: 'Must be a number.',
-  })
-  .refine((value) => value.trim() === '' || Number(value) >= 0, {
+  .refine(
+    (value) => value.trim() === '' || !Number.isNaN(Number(value.trim())),
+    {
+      message: 'Must be a number.',
+    },
+  )
+  .refine((value) => value.trim() === '' || Number(value.trim()) >= 0, {
     message: 'Salary must be non-negative.',
   })
+  .refine(
+    (value) => value.trim() === '' || Number(value.trim()) <= MAX_SALARY,
+    {
+      message: 'Salary is too large.',
+    },
+  )
+  .refine(
+    (value) => value.trim() === '' || TWO_DECIMALS_REGEX.test(value.trim()),
+    {
+      message: 'Use up to 2 decimal places.',
+    },
+  )
 
 /**
  * Validates the create/edit application form: required company and position,
@@ -56,6 +74,7 @@ export class ApplicationFormValidator extends BaseValidator<ApplicationFormInput
       salaryMin: salaryField,
       salaryMax: salaryField,
       currency: z.string(),
+      salaryPeriod: z.string(),
       notes: z.string(),
     })
     .refine(

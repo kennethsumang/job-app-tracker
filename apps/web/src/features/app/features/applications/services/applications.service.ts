@@ -32,6 +32,9 @@ export type EmploymentType =
 /** Workplace arrangements accepted by the API. */
 export type WorkplaceType = 'REMOTE' | 'HYBRID' | 'ONSITE'
 
+/** Salary periods accepted by the API. */
+export type SalaryPeriod = 'HOURLY' | 'DAILY' | 'MONTHLY' | 'ANNUAL'
+
 /** A job application as returned by the API (dates are ISO strings). */
 export interface JobApplication {
   id: string
@@ -45,6 +48,7 @@ export interface JobApplication {
   salaryMin: number | null
   salaryMax: number | null
   salaryCurrency: string | null
+  salaryPeriod: SalaryPeriod | null
   status: JobApplicationStatus
   appliedAt?: string | null
   lastContactedAt: string | null
@@ -104,6 +108,7 @@ export interface CreateApplicationPayload {
   salaryMin?: number
   salaryMax?: number
   salaryCurrency?: string
+  salaryPeriod?: SalaryPeriod
   notes?: string
 }
 

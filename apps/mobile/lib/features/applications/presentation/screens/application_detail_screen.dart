@@ -8,6 +8,7 @@ import 'package:mobile/core/utils/safe_url_launcher.dart';
 import 'package:mobile/core/utils/timezone_utils.dart';
 import 'package:mobile/features/applications/application/application_detail_notifier.dart';
 import 'package:mobile/features/applications/application/application_error_humanizer.dart';
+import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/applications/data/models/job_application.dart';
 import 'package:mobile/features/applications/presentation/widgets/application_detail_header_card.dart';
 import 'package:mobile/features/applications/presentation/widgets/application_detail_info_card.dart';
@@ -20,6 +21,7 @@ import 'package:mobile/features/applications/presentation/widgets/status_change_
 import 'package:mobile/features/applications/presentation/widgets/status_change_timeline.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/interviews/application/interviews_providers.dart';
+import 'package:mobile/features/settings/application/settings_notifier.dart';
 
 /// Detail screen for a single job application (`/app/applications/:id`),
 /// mirroring `ApplicationDetailPage.tsx` in the React web application.
@@ -90,14 +92,20 @@ class _ApplicationDetailScreenState
   Future<void> _handleEdit(JobApplication application) async {
     final l10n = context.l10n;
     final authState = ref.read(authNotifierProvider);
-    final defaultCurrency = authState is AuthAuthenticated
-        ? authState.user.defaultCurrency
-        : 'USD';
+    final userSettings = ref.read(settingsProvider).settings;
+    final defaultCurrency =
+        userSettings?.defaultCurrency ??
+        (authState is AuthAuthenticated
+            ? authState.user.defaultCurrency
+            : 'USD');
+    final defaultSalaryPeriod =
+        userSettings?.defaultSalaryPeriod ?? kDefaultSalaryPeriod;
 
     final updated = await EditApplicationSheet.show(
       context,
       existing: application,
       defaultCurrency: defaultCurrency,
+      defaultSalaryPeriod: defaultSalaryPeriod,
       onSubmit: (payload) async {
         await ref
             .read(applicationDetailProvider(widget.applicationId).notifier)
@@ -388,6 +396,9 @@ class _ApplicationDetailScreenState
               application: application,
               deviceTimezone: deviceTimezone,
               onOpenWebsite: _handleOpenWebsite,
+              preferredSalaryPeriod:
+                  ref.watch(settingsProvider).settings?.defaultSalaryPeriod ??
+                  kDefaultSalaryPeriod,
             ),
             if (application.notes != null &&
                 application.notes!.trim().isNotEmpty) ...[

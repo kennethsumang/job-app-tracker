@@ -38,6 +38,18 @@
     "HYBRID": "하이브리드",
     "ONSITE": "출근"
   },
+  "salaryPeriods": {
+    "HOURLY": "시급",
+    "DAILY": "일급",
+    "MONTHLY": "월급",
+    "ANNUAL": "연봉"
+  },
+  "salaryPeriodsShort": {
+    "HOURLY": "/ 시간",
+    "DAILY": "/ 일",
+    "MONTHLY": "/ 월",
+    "ANNUAL": "/ 년"
+  },
   "card": {
     "view": "{{company}} 상세 정보 보기",
     "appliedOn": "지원일: {{date}}",
@@ -83,6 +95,7 @@
       "salaryMin": "최소 연봉",
       "salaryMax": "최대 연봉",
       "currency": "통화",
+      "salaryPeriod": "급여 기준",
       "notes": "메모"
     },
     "actions": {
@@ -146,6 +159,7 @@
     "salaryRange": "{{currency}} {{min}} – {{max}}",
     "salaryFrom": "{{currency}} {{min}}+",
     "salaryUpTo": "{{currency}} 최대 {{max}}",
+    "salaryNormalized": "≈ {{range}}",
     "notes": "메모",
     "edit": "지원서 수정",
     "delete": "지원서 삭제",

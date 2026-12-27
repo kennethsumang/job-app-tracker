@@ -7,8 +7,11 @@ const int kDefaultPageSize = 20;
 /// Maximum length accepted by the API's `ListApplicationsQueryDto.search`.
 const int kMaxSearchLength = 200;
 
-/// Maximum 32-bit signed integer accepted by the API's salary DTOs.
-const int kMaxSalaryValue = 2147483647;
+/// Maximum salary accepted by the API's `numeric(12, 2)` columns.
+const double kMaxSalaryValue = 9999999999.99;
+
+/// Default salary period used when no user preference has been loaded yet.
+const SalaryPeriod kDefaultSalaryPeriod = SalaryPeriod.monthly;
 
 /// Common ISO-4217 currency codes supported by the API.
 const List<String> kCommonCurrencies = [
@@ -136,6 +139,50 @@ enum WorkplaceType {
       WorkplaceType.remote => l10n.workplaceRemote,
       WorkplaceType.hybrid => l10n.workplaceHybrid,
       WorkplaceType.onsite => l10n.workplaceOnsite,
+    };
+  }
+}
+
+/// Salary periods accepted by the backend API in display order.
+@JsonEnum(fieldRename: FieldRename.screamingSnake)
+enum SalaryPeriod {
+  hourly('HOURLY', 2080),
+  daily('DAILY', 260),
+  monthly('MONTHLY', 12),
+  annual('ANNUAL', 1);
+
+  const SalaryPeriod(this.apiValue, this.annualMultiplier);
+
+  final String apiValue;
+
+  /// Multiplier converting one unit of this period to an annual equivalent.
+  final int annualMultiplier;
+
+  static final Map<String, SalaryPeriod> _byApiValue = {
+    for (final period in SalaryPeriod.values) period.apiValue: period,
+  };
+
+  /// Parses a raw API value (case-insensitive), returning `null` for unknown
+  /// values.
+  static SalaryPeriod? tryParse(String raw) {
+    return _byApiValue[raw.trim().toUpperCase()];
+  }
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      SalaryPeriod.hourly => l10n.salaryPeriodHourly,
+      SalaryPeriod.daily => l10n.salaryPeriodDaily,
+      SalaryPeriod.monthly => l10n.salaryPeriodMonthly,
+      SalaryPeriod.annual => l10n.salaryPeriodAnnual,
+    };
+  }
+
+  String localizedShortLabel(AppLocalizations l10n) {
+    return switch (this) {
+      SalaryPeriod.hourly => l10n.salaryPeriodShortHourly,
+      SalaryPeriod.daily => l10n.salaryPeriodShortDaily,
+      SalaryPeriod.monthly => l10n.salaryPeriodShortMonthly,
+      SalaryPeriod.annual => l10n.salaryPeriodShortAnnual,
     };
   }
 }

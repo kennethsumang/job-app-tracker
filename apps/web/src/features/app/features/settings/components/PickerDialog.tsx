@@ -10,7 +10,7 @@ import List from '@mui/material/List'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemText from '@mui/material/ListItemText'
 import TextField from '@mui/material/TextField'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 /** Props for {@link PickerDialog}. */
@@ -29,11 +29,13 @@ interface PickerDialogProps {
   onSelect: (value: string) => void
   /** Optional: override the display text for each option value. */
   getOptionLabel?: (value: string) => string
+  /** Whether to show a search input above the list (defaults to true). */
+  searchable?: boolean
 }
 
 /**
- * Generic single-select dialog with a search field, used for choosing from a
- * fixed set of options (e.g. currencies).
+ * Generic single-select dialog with an optional search field, used for
+ * choosing from a fixed set of options (e.g. currencies or salary periods).
  */
 export function PickerDialog({
   open,
@@ -43,15 +45,19 @@ export function PickerDialog({
   onClose,
   onSelect,
   getOptionLabel,
+  searchable = true,
 }: Readonly<PickerDialogProps>) {
   const { t } = useTranslation('settings')
+  const titleId = useId()
   const [search, setSearch] = useState('')
 
   const getLabel = getOptionLabel ?? ((value: string) => value)
 
-  const filtered = options.filter((option) =>
-    getLabel(option).toLowerCase().includes(search.toLowerCase()),
-  )
+  const filtered = searchable
+    ? options.filter((option) =>
+        getLabel(option).toLowerCase().includes(search.toLowerCase()),
+      )
+    : options
 
   function handleSelect(value: string) {
     onSelect(value)
@@ -64,37 +70,52 @@ export function PickerDialog({
   }
 
   return (
-    <Dialog open={open} onClose={handleClose} fullWidth maxWidth="xs">
-      <DialogTitle>{title}</DialogTitle>
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      fullWidth
+      maxWidth="xs"
+      aria-labelledby={titleId}
+    >
+      <DialogTitle id={titleId}>{title}</DialogTitle>
       <DialogContent sx={{ pb: 0 }}>
-        <TextField
-          fullWidth
-          size="small"
-          placeholder={t('picker.searchPlaceholder')}
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          sx={{ mb: 1 }}
-          slotProps={{
-            input: {
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon fontSize="small" />
-                </InputAdornment>
-              ),
-            },
-            htmlInput: { 'aria-label': t('picker.searchAriaLabel') },
-          }}
-        />
-        <List disablePadding sx={{ maxHeight: 320, overflowY: 'auto' }}>
+        {searchable && (
+          <TextField
+            fullWidth
+            size="small"
+            placeholder={t('picker.searchPlaceholder')}
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            sx={{ mb: 1 }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon fontSize="small" aria-hidden="true" />
+                  </InputAdornment>
+                ),
+              },
+              htmlInput: { 'aria-label': t('picker.searchAriaLabel') },
+            }}
+          />
+        )}
+        <List
+          disablePadding
+          role="listbox"
+          aria-labelledby={titleId}
+          sx={{ maxHeight: 320, overflowY: 'auto' }}
+        >
           {filtered.map((option) => (
             <ListItemButton
               key={option}
+              role="option"
+              aria-selected={option === selected}
               selected={option === selected}
               onClick={() => handleSelect(option)}
             >
               <ListItemText primary={getLabel(option)} />
               {option === selected && (
-                <CheckIcon fontSize="small" color="primary" />
+                <CheckIcon fontSize="small" color="primary" aria-hidden="true" />
               )}
             </ListItemButton>
           ))}

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/l10n/l10n_extension.dart';
 import 'package:mobile/core/utils/date_formatter.dart';
 import 'package:mobile/core/utils/safe_url_launcher.dart';
+import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/applications/data/models/job_application.dart';
 import 'package:mobile/features/applications/data/utils/salary_formatter.dart';
 
@@ -16,11 +17,13 @@ class ApplicationDetailInfoCard extends StatelessWidget {
     required this.application,
     required this.deviceTimezone,
     required this.onOpenWebsite,
+    this.preferredSalaryPeriod = kDefaultSalaryPeriod,
   });
 
   final JobApplication application;
   final String deviceTimezone;
   final ValueChanged<Uri> onOpenWebsite;
+  final SalaryPeriod preferredSalaryPeriod;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +33,11 @@ class ApplicationDetailInfoCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
 
     final salaryLabel = SalaryFormatter.formatRange(application, l10n);
+    final normalizedSalaryLabel = SalaryFormatter.formatNormalizedRange(
+      application,
+      preferredSalaryPeriod,
+      l10n,
+    );
     final website = application.companyWebsite?.trim();
     final websiteUri = SafeUrlLauncher.tryParseExternalHttpUri(website);
 
@@ -73,6 +81,7 @@ class ApplicationDetailInfoCard extends StatelessWidget {
           icon: Icons.payments_outlined,
           label: l10n.applicationDetailSalary,
           value: salaryLabel,
+          secondaryValue: normalizedSalaryLabel,
         ),
     ];
 
@@ -106,12 +115,14 @@ class _DetailRowData {
     required this.icon,
     required this.label,
     required this.value,
+    this.secondaryValue,
     this.externalUri,
   });
 
   final IconData icon;
   final String label;
   final String value;
+  final String? secondaryValue;
   final Uri? externalUri;
 }
 
@@ -168,6 +179,28 @@ class _DetailRow extends StatelessWidget {
               ),
             ),
           ),
+        );
+      }
+
+      final secondary = data.secondaryValue;
+      if (secondary != null) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              data.value,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: colorScheme.onSurface,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              secondary,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         );
       }
 

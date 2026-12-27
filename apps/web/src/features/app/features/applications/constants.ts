@@ -1,6 +1,7 @@
 import type {
   EmploymentType,
   JobApplicationStatus,
+  SalaryPeriod,
   WorkplaceType,
 } from './services/applications.service'
 
@@ -34,6 +35,17 @@ export const WORKPLACE_TYPES: readonly WorkplaceType[] = [
   'HYBRID',
   'ONSITE',
 ]
+
+/** Every salary period accepted by the API, in display order. */
+export const SALARY_PERIODS: readonly SalaryPeriod[] = [
+  'HOURLY',
+  'DAILY',
+  'MONTHLY',
+  'ANNUAL',
+]
+
+/** Salary period used when the user has not chosen a preference yet. */
+export const DEFAULT_SALARY_PERIOD: SalaryPeriod = 'MONTHLY'
 
 /** MUI `Chip` colours available to {@link STATUS_CHIP_COLORS}. */
 type ChipColor =
@@ -72,20 +84,26 @@ export const DEFAULT_CURRENCY = 'USD'
 
 /** Currencies offered by the application form. */
 export const COMMON_CURRENCIES: readonly string[] = [
-  'USD',
+  'AUD',
+  'BRL',
+  'CAD',
+  'CHF',
+  'CNY',
+  'DKK',
   'EUR',
   'GBP',
-  'CAD',
-  'AUD',
-  'CHF',
-  'SEK',
-  'JPY',
+  'HKD',
   'INR',
-  'BRL',
+  'JPY',
+  'KRW',
   'MXN',
-  'ZAR',
-  'SGD',
+  'NOK',
   'NZD',
+  'PHP',
+  'SEK',
+  'SGD',
+  'USD',
+  'ZAR',
 ]
 
 /**

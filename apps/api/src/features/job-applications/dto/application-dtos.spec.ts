@@ -4,7 +4,7 @@ import { validate } from 'class-validator';
 import { CreateApplicationDto } from './create-application.dto';
 import { UpdateApplicationDto } from './update-application.dto';
 
-const MAX_INT32 = 2_147_483_647;
+const MAX_SALARY = 9_999_999_999.99;
 
 async function validateCreate(plain: Record<string, unknown>) {
   const dto = plainToInstance(CreateApplicationDto, plain);
@@ -23,17 +23,49 @@ describe('CreateApplicationDto', () => {
   };
 
   describe('salary validation', () => {
-    it('should accept valid salaryMin, salaryMax, and ISO 4217 salaryCurrency', async () => {
+    it('should accept valid salaryMin, salaryMax, salaryCurrency, and salaryPeriod', async () => {
       const { errors } = await validateCreate({
         ...basePayload,
         salaryMin: 80_000,
         salaryMax: 120_000,
         salaryCurrency: 'USD',
+        salaryPeriod: 'ANNUAL',
       });
       expect(errors).toHaveLength(0);
     });
 
-    it('should accept boundary values (0 and MAX_INT32) and equal salaryMin === salaryMax', async () => {
+    it('should accept decimal salary values up to 2 decimal places for hourly/daily rates', async () => {
+      const { errors } = await validateCreate({
+        ...basePayload,
+        salaryMin: 22.5,
+        salaryMax: 35.75,
+        salaryCurrency: 'USD',
+        salaryPeriod: 'HOURLY',
+      });
+      expect(errors).toHaveLength(0);
+    });
+
+    it('should reject salary values with more than 2 decimal places', async () => {
+      const { errors } = await validateCreate({
+        ...basePayload,
+        salaryMin: 22.555,
+      });
+      expect(errors).toHaveLength(1);
+      expect(errors[0].property).toBe('salaryMin');
+      expect(errors[0].constraints).toHaveProperty('isNumber');
+    });
+
+    it('should reject invalid salaryPeriod values', async () => {
+      const { errors } = await validateCreate({
+        ...basePayload,
+        salaryPeriod: 'BIWEEKLY',
+      });
+      expect(errors).toHaveLength(1);
+      expect(errors[0].property).toBe('salaryPeriod');
+      expect(errors[0].constraints).toHaveProperty('isEnum');
+    });
+
+    it('should accept boundary values (0 and MAX_SALARY) and equal salaryMin === salaryMax', async () => {
       const { errors: zeroErrors } = await validateCreate({
         ...basePayload,
         salaryMin: 0,
@@ -43,8 +75,8 @@ describe('CreateApplicationDto', () => {
 
       const { errors: maxErrors } = await validateCreate({
         ...basePayload,
-        salaryMin: MAX_INT32,
-        salaryMax: MAX_INT32,
+        salaryMin: MAX_SALARY,
+        salaryMax: MAX_SALARY,
       });
       expect(maxErrors).toHaveLength(0);
     });
@@ -57,20 +89,20 @@ describe('CreateApplicationDto', () => {
       expect(maxOnly).toHaveLength(0);
     });
 
-    it('should reject salaryMin above 2,147,483,647 (32-bit int overflow)', async () => {
+    it('should reject salaryMin above MAX_SALARY (numeric(12,2) overflow)', async () => {
       const { errors } = await validateCreate({
         ...basePayload,
-        salaryMin: MAX_INT32 + 1,
+        salaryMin: MAX_SALARY + 1,
       });
       expect(errors).toHaveLength(1);
       expect(errors[0].property).toBe('salaryMin');
       expect(errors[0].constraints).toHaveProperty('max');
     });
 
-    it('should reject salaryMax above 2,147,483,647 (32-bit int overflow)', async () => {
+    it('should reject salaryMax above MAX_SALARY (numeric(12,2) overflow)', async () => {
       const { errors } = await validateCreate({
         ...basePayload,
-        salaryMax: MAX_INT32 + 1,
+        salaryMax: MAX_SALARY + 1,
       });
       expect(errors).toHaveLength(1);
       expect(errors[0].property).toBe('salaryMax');
@@ -110,22 +142,30 @@ describe('CreateApplicationDto', () => {
 
 describe('UpdateApplicationDto', () => {
   describe('salary validation', () => {
-    it('should accept valid salary bounds and ISO 4217 currency', async () => {
+    it('should accept valid salary bounds, currency, and salaryPeriod', async () => {
       const { errors } = await validateUpdate({
         salaryMin: 50_000,
         salaryMax: 90_000,
         salaryCurrency: 'PHP',
+        salaryPeriod: 'MONTHLY',
       });
       expect(errors).toHaveLength(0);
     });
 
-    it('should reject salaryMin or salaryMax exceeding MAX_INT32', async () => {
-      const { errors: minOverflow } = await validateUpdate({ salaryMin: MAX_INT32 + 1 });
+    it('should reject invalid salaryPeriod on update', async () => {
+      const { errors } = await validateUpdate({ salaryPeriod: 'WEEKLY' });
+      expect(errors).toHaveLength(1);
+      expect(errors[0].property).toBe('salaryPeriod');
+      expect(errors[0].constraints).toHaveProperty('isEnum');
+    });
+
+    it('should reject salaryMin or salaryMax exceeding MAX_SALARY', async () => {
+      const { errors: minOverflow } = await validateUpdate({ salaryMin: MAX_SALARY + 1 });
       expect(minOverflow).toHaveLength(1);
       expect(minOverflow[0].property).toBe('salaryMin');
       expect(minOverflow[0].constraints).toHaveProperty('max');
 
-      const { errors: maxOverflow } = await validateUpdate({ salaryMax: MAX_INT32 + 1 });
+      const { errors: maxOverflow } = await validateUpdate({ salaryMax: MAX_SALARY + 1 });
       expect(maxOverflow).toHaveLength(1);
       expect(maxOverflow[0].property).toBe('salaryMax');
       expect(maxOverflow[0].constraints).toHaveProperty('max');

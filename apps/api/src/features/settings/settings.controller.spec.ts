@@ -13,6 +13,7 @@ describe('SettingsController', () => {
   const mockSettings: UserSettings = {
     language: 'en',
     defaultCurrency: 'PHP',
+    defaultSalaryPeriod: 'MONTHLY',
     emailNotifications: true,
   };
 
