@@ -6,14 +6,27 @@ import { RESUME_PAGE_MARGIN_PX } from '../constants/pageSizes'
 const PAGE_GAP_PX = 20
 const HEADING_TAGS = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6'])
 
-function getBlockLineHeightPx(block: HTMLElement): number {
+function getBlockLineHeightPx(
+  block: HTMLElement,
+  lineHeightCache: Map<string, number>,
+): number {
+  const canCache = !block.style.fontSize && !block.style.lineHeight
+  if (canCache) {
+    const cached = lineHeightCache.get(block.tagName)
+    if (cached !== undefined) return cached
+  }
+
   const computed = window.getComputedStyle(block)
   const parsedLineHeight = Number.parseFloat(computed.lineHeight)
-  if (Number.isFinite(parsedLineHeight) && parsedLineHeight > 0) {
-    return parsedLineHeight
+  const lineHeight =
+    Number.isFinite(parsedLineHeight) && parsedLineHeight > 0
+      ? parsedLineHeight
+      : (Number.parseFloat(computed.fontSize) || 14.67) * 1.5
+
+  if (canCache) {
+    lineHeightCache.set(block.tagName, lineHeight)
   }
-  const fontSize = Number.parseFloat(computed.fontSize) || 14.67
-  return fontSize * 1.5
+  return lineHeight
 }
 
 /**
@@ -25,10 +38,11 @@ function shouldKeepBlockTogether(
   block: HTMLElement,
   blockHeight: number,
   printableHeight: number,
+  lineHeightCache: Map<string, number>,
 ): boolean {
   if (blockHeight > printableHeight) return false
   if (HEADING_TAGS.has(block.tagName)) return true
-  const lineHeight = getBlockLineHeightPx(block)
+  const lineHeight = getBlockLineHeightPx(block, lineHeightCache)
   return blockHeight <= lineHeight * 2.5
 }
 
@@ -60,13 +74,111 @@ function collectPaginatableBlocks(rootEl: HTMLElement): HTMLElement[] {
   return blocks
 }
 
-function applyPageSpacer(block: HTMLElement, extraMargin: number): void {
-  if (extraMargin <= 0) return
+interface PendingSpacer {
+  block: HTMLElement
+  marginTopPx: number
+}
+
+interface PaginationPlan {
+  pendingSpacers: PendingSpacer[]
+  totalPages: number
+}
+
+function computeExtraSpacerMargin(
+  block: HTMLElement,
+  blockTop: number,
+  nextPageIndex: number,
+  pageStride: number,
+): { extraMargin: number; spacer: PendingSpacer | null } {
+  const nextPrintableTop = nextPageIndex * pageStride + RESUME_PAGE_MARGIN_PX
+  const extraMargin = nextPrintableTop - blockTop
+  if (extraMargin <= 0) {
+    return { extraMargin: 0, spacer: null }
+  }
   const computedTop = Number.parseFloat(
     window.getComputedStyle(block).marginTop || '0',
   )
-  block.style.marginTop = `${computedTop + extraMargin}px`
-  block.dataset.resumePageSpacer = 'true'
+  return {
+    extraMargin,
+    spacer: { block, marginTopPx: computedTop + extraMargin },
+  }
+}
+
+/**
+ * Read phase: measures all blocks without mutating the DOM to avoid layout thrashing.
+ */
+function computePaginationPlan(
+  blocks: HTMLElement[],
+  sheetTop: number,
+  pageHeightPx: number,
+  printableHeight: number,
+): PaginationPlan {
+  const pageStride = pageHeightPx + PAGE_GAP_PX
+  const lineHeightCache = new Map<string, number>()
+  const pendingSpacers: PendingSpacer[] = []
+
+  let currentPageIndex = 0
+  let maxPageIndex = 0
+  let hasBlockOnCurrentPage = false
+  let cumulativeOffset = 0
+
+  for (const block of blocks) {
+    const rect = block.getBoundingClientRect()
+    const blockTop = rect.top - sheetTop + cumulativeOffset
+    const blockBottom = rect.bottom - sheetTop + cumulativeOffset
+
+    const blockStartPage = Math.max(
+      currentPageIndex,
+      Math.floor(Math.max(0, blockTop) / pageStride),
+    )
+    if (blockStartPage > currentPageIndex) {
+      currentPageIndex = blockStartPage
+      hasBlockOnCurrentPage = false
+    }
+
+    const printableBottom =
+      currentPageIndex * pageStride + pageHeightPx - RESUME_PAGE_MARGIN_PX
+    const shouldPushToNextPage =
+      hasBlockOnCurrentPage &&
+      blockBottom > printableBottom + 1 &&
+      shouldKeepBlockTogether(
+        block,
+        rect.height,
+        printableHeight,
+        lineHeightCache,
+      )
+
+    if (shouldPushToNextPage) {
+      const nextPageIndex = currentPageIndex + 1
+      const { extraMargin, spacer } = computeExtraSpacerMargin(
+        block,
+        blockTop,
+        nextPageIndex,
+        pageStride,
+      )
+      if (spacer) {
+        pendingSpacers.push(spacer)
+        cumulativeOffset += extraMargin
+      }
+      currentPageIndex = nextPageIndex
+      maxPageIndex = Math.max(maxPageIndex, nextPageIndex)
+      hasBlockOnCurrentPage = true
+      continue
+    }
+
+    const endPageIndex = Math.max(
+      currentPageIndex,
+      Math.floor(Math.max(0, blockBottom - 1) / pageStride),
+    )
+    currentPageIndex = endPageIndex
+    maxPageIndex = Math.max(maxPageIndex, endPageIndex)
+    hasBlockOnCurrentPage = true
+  }
+
+  return {
+    pendingSpacers,
+    totalPages: Math.max(1, maxPageIndex + 1),
+  }
 }
 
 interface PaginationPluginProps {
@@ -103,63 +215,25 @@ export function PaginationPlugin({
 
     const blocks = collectPaginatableBlocks(rootEl)
     const sheetTop = sheetEl.getBoundingClientRect().top
-    const pageStride = pageHeightPx + PAGE_GAP_PX
+    const { pendingSpacers, totalPages } = computePaginationPlan(
+      blocks,
+      sheetTop,
+      pageHeightPx,
+      printableHeight,
+    )
 
-    let currentPageIndex = 0
-    let maxPageIndex = 0
-    let hasBlockOnCurrentPage = false
-
-    for (const block of blocks) {
-      const rect = block.getBoundingClientRect()
-      const blockTop = rect.top - sheetTop
-      const blockBottom = rect.bottom - sheetTop
-      const blockHeight = rect.height
-
-      const blockStartPage = Math.max(
-        currentPageIndex,
-        Math.floor(Math.max(0, blockTop) / pageStride),
-      )
-      if (blockStartPage > currentPageIndex) {
-        currentPageIndex = blockStartPage
-        hasBlockOnCurrentPage = false
-      }
-
-      const printableBottom =
-        currentPageIndex * pageStride + pageHeightPx - RESUME_PAGE_MARGIN_PX
-
-      const keepTogether = shouldKeepBlockTogether(
-        block,
-        blockHeight,
-        printableHeight,
-      )
-      if (
-        hasBlockOnCurrentPage &&
-        keepTogether &&
-        blockBottom > printableBottom + 1
-      ) {
-        const nextPageIndex = currentPageIndex + 1
-        const nextPrintableTop =
-          nextPageIndex * pageStride + RESUME_PAGE_MARGIN_PX
-        applyPageSpacer(block, nextPrintableTop - blockTop)
-        currentPageIndex = nextPageIndex
-        maxPageIndex = Math.max(maxPageIndex, nextPageIndex)
-        hasBlockOnCurrentPage = true
-        continue
-      }
-
-      const endPageIndex = Math.max(
-        currentPageIndex,
-        Math.floor(Math.max(0, blockBottom - 1) / pageStride),
-      )
-      currentPageIndex = endPageIndex
-      maxPageIndex = Math.max(maxPageIndex, endPageIndex)
-      hasBlockOnCurrentPage = true
+    // Write phase: apply all spacer margins and sheet height in a single batch.
+    for (const { block, marginTopPx } of pendingSpacers) {
+      block.style.marginTop = `${marginTopPx}px`
+      block.dataset.resumePageSpacer = 'true'
     }
 
-    const totalPages = Math.max(1, maxPageIndex + 1)
     const totalHeightPx =
       totalPages * pageHeightPx + (totalPages - 1) * PAGE_GAP_PX
-    sheetEl.style.minHeight = `${totalHeightPx}px`
+    const nextMinHeight = `${totalHeightPx}px`
+    if (sheetEl.style.minHeight !== nextMinHeight) {
+      sheetEl.style.minHeight = nextMinHeight
+    }
     setPageCount(totalPages)
   }, [editor, pageHeightPx, sheetRef])
 
@@ -172,9 +246,14 @@ export function PaginationPlugin({
 
     scheduleLayout()
 
-    const unregisterUpdate = editor.registerUpdateListener(() => {
-      scheduleLayout()
-    })
+    const unregisterUpdate = editor.registerUpdateListener(
+      ({ dirtyElements, dirtyLeaves }) => {
+        if (dirtyElements.size === 0 && dirtyLeaves.size === 0) {
+          return
+        }
+        scheduleLayout()
+      },
+    )
 
     const rootEl = editor.getRootElement()
     let observer: ResizeObserver | undefined

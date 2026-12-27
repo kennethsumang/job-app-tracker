@@ -34,11 +34,10 @@ import {
   FORMAT_ELEMENT_COMMAND,
   FORMAT_TEXT_COMMAND,
   REDO_COMMAND,
-  SELECTION_CHANGE_COMMAND,
   type SerializedEditorState,
   UNDO_COMMAND,
 } from 'lexical'
-import { useCallback, useEffect, useState } from 'react'
+import { memo, useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   RESUME_PAGE_SIZE_OPTIONS,
@@ -148,7 +147,7 @@ interface ResumeEditorToolbarProps {
 /**
  * Minimal formatting toolbar for the Lexical resume editor.
  */
-export function ResumeEditorToolbar({
+export const ResumeEditorToolbar = memo(function ResumeEditorToolbar({
   pageSize,
   onPageSizeChange,
   onPreview,
@@ -163,10 +162,23 @@ export function ResumeEditorToolbar({
     const selectionState = readSelectionFormatState()
     if (!selectionState) return
 
-    setState((prev) => ({
-      ...prev,
-      ...selectionState,
-    }))
+    setState((prev) => {
+      if (
+        prev.isBold === selectionState.isBold &&
+        prev.isItalic === selectionState.isItalic &&
+        prev.isUnderline === selectionState.isUnderline &&
+        prev.isStrikethrough === selectionState.isStrikethrough &&
+        prev.blockType === selectionState.blockType &&
+        prev.fontSize === selectionState.fontSize &&
+        prev.alignment === selectionState.alignment
+      ) {
+        return prev
+      }
+      return {
+        ...prev,
+        ...selectionState,
+      }
+    })
   }, [])
 
   useEffect(() => {
@@ -179,18 +191,12 @@ export function ResumeEditorToolbar({
         syncToolbar()
       })
     })
-    const unsubSelection = editor.registerCommand(
-      SELECTION_CHANGE_COMMAND,
-      () => {
-        syncToolbar()
-        return false
-      },
-      COMMAND_PRIORITY_CRITICAL,
-    )
     const unsubUndo = editor.registerCommand(
       CAN_UNDO_COMMAND,
       (payload) => {
-        setState((prev) => ({ ...prev, canUndo: payload }))
+        setState((prev) =>
+          prev.canUndo === payload ? prev : { ...prev, canUndo: payload },
+        )
         return false
       },
       COMMAND_PRIORITY_CRITICAL,
@@ -198,7 +204,9 @@ export function ResumeEditorToolbar({
     const unsubRedo = editor.registerCommand(
       CAN_REDO_COMMAND,
       (payload) => {
-        setState((prev) => ({ ...prev, canRedo: payload }))
+        setState((prev) =>
+          prev.canRedo === payload ? prev : { ...prev, canRedo: payload },
+        )
         return false
       },
       COMMAND_PRIORITY_CRITICAL,
@@ -206,7 +214,6 @@ export function ResumeEditorToolbar({
 
     return () => {
       unsubUpdate()
-      unsubSelection()
       unsubUndo()
       unsubRedo()
     }
@@ -494,4 +501,4 @@ export function ResumeEditorToolbar({
       />
     </Box>
   )
-}
+})

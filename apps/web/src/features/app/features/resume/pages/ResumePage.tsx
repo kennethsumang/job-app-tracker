@@ -5,7 +5,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import Snackbar from '@mui/material/Snackbar'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useFullApplicantProfile } from '@/features/app/features/applicant-profile'
 import {
@@ -52,33 +52,36 @@ export function ResumePage() {
   const [templateError, setTemplateError] = useState<string | null>(null)
   const [snackbarMessage, setSnackbarMessage] = useState<string | null>(null)
 
-  async function handleSelectTemplate(templateId: string) {
-    setTemplateError(null)
+  const handleSelectTemplate = useCallback(
+    async (templateId: string) => {
+      setTemplateError(null)
 
-    if (!templateId) {
-      setSelectedTemplateId('')
-      setTemplateName('')
-      setPageSize(DEFAULT_RESUME_PAGE_SIZE)
-      editorRef.current?.clear()
-      return
-    }
+      if (!templateId) {
+        setSelectedTemplateId('')
+        setTemplateName('')
+        setPageSize(DEFAULT_RESUME_PAGE_SIZE)
+        editorRef.current?.clear()
+        return
+      }
 
-    setIsLoadingTemplate(true)
-    try {
-      const loaded = await resumeTemplatesService.getTemplate(templateId)
-      setSelectedTemplateId(loaded.id)
-      setTemplateName(loaded.name)
-      setPageSize(loaded.pageSize)
-      editorRef.current?.loadJson(JSON.stringify(loaded.content))
-      setSnackbarMessage(t('templates.loaded'))
-    } catch {
-      setTemplateError(t('templates.loadError'))
-    } finally {
-      setIsLoadingTemplate(false)
-    }
-  }
+      setIsLoadingTemplate(true)
+      try {
+        const loaded = await resumeTemplatesService.getTemplate(templateId)
+        setSelectedTemplateId(loaded.id)
+        setTemplateName(loaded.name)
+        setPageSize(loaded.pageSize)
+        editorRef.current?.loadJson(JSON.stringify(loaded.content))
+        setSnackbarMessage(t('templates.loaded'))
+      } catch {
+        setTemplateError(t('templates.loadError'))
+      } finally {
+        setIsLoadingTemplate(false)
+      }
+    },
+    [t],
+  )
 
-  async function handleSaveTemplate() {
+  const handleSaveTemplate = useCallback(async () => {
     const trimmedName = templateName.trim()
     const content = editorRef.current?.getJson()
     if (!trimmedName || !content) return
@@ -111,9 +114,16 @@ export function ResumePage() {
         error instanceof Error ? error.message : t('templates.saveError'),
       )
     }
-  }
+  }, [
+    createTemplate,
+    pageSize,
+    selectedTemplateId,
+    t,
+    templateName,
+    updateTemplate,
+  ])
 
-  async function handleSaveAsNewTemplate() {
+  const handleSaveAsNewTemplate = useCallback(async () => {
     const trimmedName = templateName.trim()
     const content = editorRef.current?.getJson()
     if (!trimmedName || !content) return
@@ -133,9 +143,9 @@ export function ResumePage() {
         error instanceof Error ? error.message : t('templates.saveError'),
       )
     }
-  }
+  }, [createTemplate, pageSize, t, templateName])
 
-  async function handleDeleteTemplate() {
+  const handleDeleteTemplate = useCallback(async () => {
     if (!selectedTemplateId) return
 
     setTemplateError(null)
@@ -151,7 +161,31 @@ export function ResumePage() {
         error instanceof Error ? error.message : t('templates.deleteError'),
       )
     }
-  }
+  }, [deleteTemplate, selectedTemplateId, t])
+
+  const handleSelectTemplateTrigger = useCallback(
+    (id: string) => {
+      void handleSelectTemplate(id)
+    },
+    [handleSelectTemplate],
+  )
+
+  const handleTemplateNameChange = useCallback((value: string) => {
+    setTemplateName(value)
+    setTemplateError((prev) => (prev ? null : prev))
+  }, [])
+
+  const handleSaveTrigger = useCallback(() => {
+    void handleSaveTemplate()
+  }, [handleSaveTemplate])
+
+  const handleSaveAsNewTrigger = useCallback(() => {
+    void handleSaveAsNewTemplate()
+  }, [handleSaveAsNewTemplate])
+
+  const handleDeleteTrigger = useCallback(() => {
+    void handleDeleteTemplate()
+  }, [handleDeleteTemplate])
 
   if (isPending) {
     return (
@@ -217,14 +251,11 @@ export function ResumePage() {
           isSaving={createTemplate.isPending || updateTemplate.isPending}
           isDeleting={deleteTemplate.isPending}
           errorMessage={templateError}
-          onSelectTemplate={(id) => void handleSelectTemplate(id)}
-          onTemplateNameChange={(value) => {
-            setTemplateName(value)
-            if (templateError) setTemplateError(null)
-          }}
-          onSave={() => void handleSaveTemplate()}
-          onSaveAsNew={() => void handleSaveAsNewTemplate()}
-          onDelete={() => void handleDeleteTemplate()}
+          onSelectTemplate={handleSelectTemplateTrigger}
+          onTemplateNameChange={handleTemplateNameChange}
+          onSave={handleSaveTrigger}
+          onSaveAsNew={handleSaveAsNewTrigger}
+          onDelete={handleDeleteTrigger}
         />
 
         <ResumeEditor

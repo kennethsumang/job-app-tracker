@@ -20,7 +20,9 @@ import {
   type SerializedEditorState,
 } from 'lexical'
 import {
+  memo,
   type Ref,
+  useCallback,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -158,7 +160,7 @@ function EditorHandlePlugin({ editorRef }: Readonly<EditorHandlePluginProps>) {
 /**
  * Minimalist Lexical rich-text editor with basic formatting and JSON serialization.
  */
-export function ResumeEditor({
+export const ResumeEditor = memo(function ResumeEditor({
   ref,
   applicantProfile,
   pageSize: controlledPageSize,
@@ -171,10 +173,13 @@ export function ResumeEditor({
   )
   const pageSize = controlledPageSize ?? internalPageSize
   const pageConfig = RESUME_PAGE_SIZES[pageSize]
-  const handlePageSizeChange = (nextSize: ResumePageSize) => {
-    setInternalPageSize(nextSize)
-    onPageSizeChange?.(nextSize)
-  }
+  const handlePageSizeChange = useCallback(
+    (nextSize: ResumePageSize) => {
+      setInternalPageSize(nextSize)
+      onPageSizeChange?.(nextSize)
+    },
+    [onPageSizeChange],
+  )
   const [previewState, setPreviewState] =
     useState<SerializedEditorState | null>(null)
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false)
@@ -189,38 +194,55 @@ export function ResumeEditor({
     }
   }, [])
 
-  function handleChange(editorState: EditorState) {
-    onJsonChange?.(JSON.stringify(editorState.toJSON(), null, 2))
-  }
+  const handleChange = useCallback(
+    (editorState: EditorState) => {
+      onJsonChange?.(JSON.stringify(editorState.toJSON(), null, 2))
+    },
+    [onJsonChange],
+  )
 
-  async function handleGeneratePdf(editorStateJson: SerializedEditorState) {
-    setIsGeneratingPdf(true)
-    const viewerWindow = window.open('', '_blank')
-    try {
-      const blob = await generateResumePdfBlob(
-        editorStateJson,
-        applicantProfile,
-        pageSize,
-      )
-      const blobUrl = URL.createObjectURL(blob)
+  const handleGeneratePdf = useCallback(
+    async (editorStateJson: SerializedEditorState) => {
+      setIsGeneratingPdf(true)
+      const viewerWindow = window.open('', '_blank')
+      try {
+        const blob = await generateResumePdfBlob(
+          editorStateJson,
+          applicantProfile,
+          pageSize,
+        )
+        const blobUrl = URL.createObjectURL(blob)
 
-      if (lastPdfUrlRef.current) {
-        URL.revokeObjectURL(lastPdfUrlRef.current)
+        if (lastPdfUrlRef.current) {
+          URL.revokeObjectURL(lastPdfUrlRef.current)
+        }
+        lastPdfUrlRef.current = blobUrl
+
+        if (viewerWindow) {
+          viewerWindow.location.href = blobUrl
+        } else {
+          window.open(blobUrl, '_blank', 'noopener,noreferrer')
+        }
+      } catch (error) {
+        viewerWindow?.close()
+        console.error('Failed to generate resume PDF:', error)
+      } finally {
+        setIsGeneratingPdf(false)
       }
-      lastPdfUrlRef.current = blobUrl
+    },
+    [applicantProfile, pageSize],
+  )
 
-      if (viewerWindow) {
-        viewerWindow.location.href = blobUrl
-      } else {
-        window.open(blobUrl, '_blank', 'noopener,noreferrer')
-      }
-    } catch (error) {
-      viewerWindow?.close()
-      console.error('Failed to generate resume PDF:', error)
-    } finally {
-      setIsGeneratingPdf(false)
-    }
-  }
+  const handleGeneratePdfTrigger = useCallback(
+    (stateJson: SerializedEditorState) => {
+      void handleGeneratePdf(stateJson)
+    },
+    [handleGeneratePdf],
+  )
+
+  const handleClosePreview = useCallback(() => {
+    setPreviewState(null)
+  }, [])
 
   return (
     <>
@@ -243,7 +265,7 @@ export function ResumeEditor({
             pageSize={pageSize}
             onPageSizeChange={handlePageSizeChange}
             onPreview={setPreviewState}
-            onGeneratePdf={(stateJson) => void handleGeneratePdf(stateJson)}
+            onGeneratePdf={handleGeneratePdfTrigger}
             isGeneratingPdf={isGeneratingPdf}
           />
           <Box
@@ -300,7 +322,7 @@ export function ResumeEditor({
 
       <ResumePreviewDialog
         open={previewState !== null}
-        onClose={() => setPreviewState(null)}
+        onClose={handleClosePreview}
         editorStateJson={previewState}
         applicantProfile={applicantProfile}
         pageSize={pageSize}
@@ -308,4 +330,4 @@ export function ResumeEditor({
       />
     </>
   )
-}
+})

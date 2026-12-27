@@ -11,6 +11,7 @@ import Select, { type SelectChangeEvent } from '@mui/material/Select'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Tooltip from '@mui/material/Tooltip'
+import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { ResumeTemplateSummary } from '../types/resume-templates'
 
@@ -33,7 +34,7 @@ interface ResumeTemplatesBarProps {
  * Compact bar above the resume editor for selecting, naming, saving, and
  * deleting saved Lexical resume templates via the API.
  */
-export function ResumeTemplatesBar({
+export const ResumeTemplatesBar = memo(function ResumeTemplatesBar({
   templates,
   selectedTemplateId,
   templateName,
@@ -150,4 +151,4 @@ export function ResumeTemplatesBar({
       </Stack>
     </Paper>
   )
-}
+})
