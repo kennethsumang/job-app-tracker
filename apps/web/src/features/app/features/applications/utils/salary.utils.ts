@@ -117,7 +117,10 @@ export function formatNormalizedSalaryRange(
   preferredPeriod: SalaryPeriod,
   t: TFunction<'applications'>,
 ): string | null {
-  if (!application.salaryPeriod || application.salaryPeriod === preferredPeriod) {
+  if (
+    !application.salaryPeriod ||
+    application.salaryPeriod === preferredPeriod
+  ) {
     return null
   }
 

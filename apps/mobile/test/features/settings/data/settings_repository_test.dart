@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/core/errors/app_exception.dart';
+import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/settings/data/models/user_settings.dart';
 import 'package:mobile/features/settings/data/settings_repository.dart';
 import 'package:mocktail/mocktail.dart';
@@ -14,6 +15,7 @@ void main() {
   const sampleSettingsJson = <String, dynamic>{
     'language': 'en',
     'defaultCurrency': 'PHP',
+    'defaultSalaryPeriod': 'MONTHLY',
     'emailNotifications': true,
   };
 
@@ -112,6 +114,36 @@ void main() {
 
       expect(capturedData, <String, dynamic>{'defaultCurrency': 'EUR'});
       expect(updated.defaultCurrency, 'EUR');
+    });
+
+    test('sends defaultSalaryPeriod to PATCH /api/settings', () async {
+      Object? capturedData;
+      when(
+        () => dio.patch<dynamic>(
+          '/api/settings',
+          data: any(named: 'data'),
+          cancelToken: any(named: 'cancelToken'),
+        ),
+      ).thenAnswer((invocation) async {
+        capturedData = invocation.namedArguments[#data];
+        return Response<dynamic>(
+          requestOptions: RequestOptions(path: '/api/settings'),
+          statusCode: 200,
+          data: <String, dynamic>{
+            'language': 'en',
+            'defaultCurrency': 'PHP',
+            'defaultSalaryPeriod': 'ANNUAL',
+            'emailNotifications': true,
+          },
+        );
+      });
+
+      final updated = await repository.updateSettings(
+        defaultSalaryPeriod: SalaryPeriod.annual,
+      );
+
+      expect(capturedData, <String, dynamic>{'defaultSalaryPeriod': 'ANNUAL'});
+      expect(updated.defaultSalaryPeriod, SalaryPeriod.annual);
     });
   });
 

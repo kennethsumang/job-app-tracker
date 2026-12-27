@@ -216,9 +216,7 @@ describe('refreshTemplateDataFieldLabels', () => {
     expect(refreshedInline[3].text).toBe(
       'AWS Solutions Architect Pro · Issuing Organization',
     )
-    expect(refreshedInline[4].label).toBe(
-      'AWS Solutions Architect Pro · level',
-    )
+    expect(refreshedInline[4].label).toBe('AWS Solutions Architect Pro · level')
     expect(refreshedInline[4].text).toBe('AWS Solutions Architect Pro · level')
 
     expect((refreshedWorkList as SerializedDataListFieldNode).label).toBe(
@@ -277,7 +275,10 @@ describe('refreshTemplateDataFieldLabels', () => {
     const profile = buildProfile()
     const input = wrapInEditorState([
       wrapParagraph([
-        makeDataFieldNode({ source: 'profile', field: 'fullName' }, 'Full Name'),
+        makeDataFieldNode(
+          { source: 'profile', field: 'fullName' },
+          'Full Name',
+        ),
         makeDataFieldNode(
           { source: 'workExperience', recordId: 'work-1', field: 'jobTitle' },
           'New Acme Corp · Job Title',

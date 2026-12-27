@@ -157,7 +157,9 @@ function resolveNode(
 
   if (isSerializedDataListFieldNode(node)) {
     const items = resolveListFieldValues(node.fieldRef, profile)
-    return [createBulletListNode(items.length > 0 ? items : [`[${node.label}]`])]
+    return [
+      createBulletListNode(items.length > 0 ? items : [`[${node.label}]`]),
+    ]
   }
 
   const elementNode = node as SerializedElementLikeNode

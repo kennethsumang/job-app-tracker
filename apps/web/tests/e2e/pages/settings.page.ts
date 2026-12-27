@@ -11,6 +11,7 @@ export class SettingsPage {
   readonly page: Page
   readonly heading: Locator
   readonly currencyButton: Locator
+  readonly salaryPeriodButton: Locator
   readonly deleteAllDataButton: Locator
 
   constructor(page: Page) {
@@ -19,6 +20,9 @@ export class SettingsPage {
     /* ListItemText renders primary + secondary into the button's accessible
      * name, so entries with a description are matched by prefix. */
     this.currencyButton = page.getByRole('button', { name: /^Currency/ })
+    this.salaryPeriodButton = page.getByRole('button', {
+      name: /^Default salary period/,
+    })
     this.deleteAllDataButton = page.getByRole('button', {
       name: /^Delete All Data/,
     })
@@ -42,6 +46,7 @@ export class SettingsPage {
     await expect(this.page).toHaveURL(/\/app\/settings$/)
     await expect(this.heading).toBeVisible()
     await expect(this.currencyButton).toBeVisible()
+    await expect(this.salaryPeriodButton).toBeVisible()
     await expect(this.signOutButton).toBeVisible()
     await expect(this.deleteAllDataButton).toBeVisible()
   }
@@ -54,6 +59,11 @@ export class SettingsPage {
   /** Asserts the currency row shows the given code. */
   async expectCurrency(code: string): Promise<void> {
     await expect(this.currencyButton).toContainText(code)
+  }
+
+  /** Asserts the default salary period row shows the given label. */
+  async expectSalaryPeriod(label: string): Promise<void> {
+    await expect(this.salaryPeriodButton).toContainText(label)
   }
 
   /** Asserts the read-only API Server URL row shows the given URL. */
@@ -73,6 +83,15 @@ export class SettingsPage {
     await this.currencyButton.click()
     const dialog = this.page.getByRole('dialog', { name: 'Select Currency' })
     await dialog.getByRole('button', { name: code, exact: true }).click()
+  }
+
+  /** Opens the default salary period picker and selects a period label. */
+  async selectSalaryPeriod(label: string): Promise<void> {
+    await this.salaryPeriodButton.click()
+    const dialog = this.page.getByRole('dialog', {
+      name: 'Select Default Salary Period',
+    })
+    await dialog.getByRole('button', { name: label, exact: true }).click()
   }
 
   /** Asserts the result snackbar shows the given message. */

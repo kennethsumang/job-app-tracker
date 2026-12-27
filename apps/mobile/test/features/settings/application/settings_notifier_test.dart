@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/core/errors/app_exception.dart';
+import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/auth/data/models/auth_user.dart';
 import 'package:mobile/features/settings/application/settings_notifier.dart';
@@ -135,6 +136,30 @@ void main() {
 
     expect(error, isA<NetworkUnavailableException>());
     expect(container.read(settingsProvider).settings, initialSettings);
+    expect(container.read(settingsProvider).isUpdating, isFalse);
+  });
+
+  test('updateDefaultSalaryPeriod updates state on success', () async {
+    const updatedSettings = UserSettings(
+      language: 'en',
+      defaultCurrency: 'PHP',
+      defaultSalaryPeriod: SalaryPeriod.annual,
+      emailNotifications: true,
+    );
+    when(() => mockRepo.getSettings()).thenAnswer((_) async => initialSettings);
+    when(
+      () => mockRepo.updateSettings(defaultSalaryPeriod: SalaryPeriod.annual),
+    ).thenAnswer((_) async => updatedSettings);
+
+    final container = createContainer(const AuthAuthenticated(sampleUser));
+    await pumpEventQueue();
+
+    final error = await container
+        .read(settingsProvider.notifier)
+        .updateDefaultSalaryPeriod(SalaryPeriod.annual);
+
+    expect(error, isNull);
+    expect(container.read(settingsProvider).settings, updatedSettings);
     expect(container.read(settingsProvider).isUpdating, isFalse);
   });
 

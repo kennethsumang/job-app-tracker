@@ -87,20 +87,32 @@ void main() {
       expect(ApplicationFormValidator.isValidHttpUrl('acme.com'), isFalse);
     });
 
-    test('validates salary integer bounds and min <= max range', () {
+    test('validates salary decimal bounds and min <= max range', () {
       final badFormat = ApplicationFormValidator.validateDetails(
         const ApplicationFormInput(
           companyName: 'Acme',
           positionTitle: 'Eng',
-          salaryMin: '12.5',
+          salaryMin: '12.555',
           salaryMax: '-5',
         ),
       );
       expect(
         badFormat['salaryMin'],
-        ApplicationFormFieldError.salaryInvalidNumber,
+        ApplicationFormFieldError.salaryTooManyDecimals,
       );
       expect(badFormat['salaryMax'], ApplicationFormFieldError.salaryNegative);
+
+      final nonNumeric = ApplicationFormValidator.validateDetails(
+        const ApplicationFormInput(
+          companyName: 'Acme',
+          positionTitle: 'Eng',
+          salaryMin: 'abc',
+        ),
+      );
+      expect(
+        nonNumeric['salaryMin'],
+        ApplicationFormFieldError.salaryInvalidNumber,
+      );
 
       final overflow = ApplicationFormValidator.validateDetails(
         const ApplicationFormInput(
@@ -129,8 +141,8 @@ void main() {
           companyName: 'Acme',
           positionTitle: 'Eng',
           website: 'https://acme.example.com',
-          salaryMin: '80000',
-          salaryMax: '120000',
+          salaryMin: '22.50',
+          salaryMax: '35.75',
         ),
       );
       expect(valid, isEmpty);

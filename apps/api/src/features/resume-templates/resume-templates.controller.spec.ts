@@ -1,11 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import type { UserSession } from '@thallesp/nestjs-better-auth';
 import { ResumeTemplatesController } from './resume-templates.controller';
-import {
-  type ResumeTemplate,
-  ResumeTemplatesService,
-  type ResumeTemplateSummary,
-} from './resume-templates.service';
+import { type ResumeTemplate, type ResumeTemplateSummary, ResumeTemplatesService } from './resume-templates.service';
 
 describe('ResumeTemplatesController', () => {
   let controller: ResumeTemplatesController;

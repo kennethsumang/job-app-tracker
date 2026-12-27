@@ -4,8 +4,8 @@ import { DrizzleService } from '../../db/drizzle.service';
 import {
   MAX_TEMPLATES_PER_USER,
   type ResumeTemplate,
-  ResumeTemplatesService,
   type ResumeTemplateSummary,
+  ResumeTemplatesService,
 } from './resume-templates.service';
 
 describe('ResumeTemplatesService', () => {

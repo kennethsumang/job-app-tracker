@@ -33,6 +33,7 @@ const setup = async (): Promise<void> => {
     DROP TYPE IF EXISTS workplace_type CASCADE;
     DROP TYPE IF EXISTS interview_type CASCADE;
     DROP TYPE IF EXISTS credential_type CASCADE;
+    DROP TYPE IF EXISTS salary_period CASCADE;
 
     CREATE TYPE application_status AS ENUM (
       'DRAFT', 'APPLIED', 'SCREENING', 'INTERVIEW', 'TECHNICAL_INTERVIEW',
@@ -53,6 +54,10 @@ const setup = async (): Promise<void> => {
 
     CREATE TYPE credential_type AS ENUM (
       'CERTIFICATION', 'LICENSE'
+    );
+
+    CREATE TYPE salary_period AS ENUM (
+      'HOURLY', 'DAILY', 'MONTHLY', 'ANNUAL'
     );
 
     CREATE TABLE IF NOT EXISTS users (
@@ -108,6 +113,7 @@ const setup = async (): Promise<void> => {
       user_id TEXT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
       language TEXT NOT NULL DEFAULT 'en',
       default_currency TEXT NOT NULL DEFAULT 'PHP',
+      default_salary_period salary_period NOT NULL DEFAULT 'MONTHLY',
       email_notifications BOOLEAN NOT NULL DEFAULT true
     );
 
@@ -202,9 +208,10 @@ const setup = async (): Promise<void> => {
       job_location TEXT,
       employment_type employment_type,
       workplace_type workplace_type,
-      salary_min INTEGER,
-      salary_max INTEGER,
+      salary_min NUMERIC(12, 2),
+      salary_max NUMERIC(12, 2),
       salary_currency TEXT,
+      salary_period salary_period,
       last_contacted_at TIMESTAMP,
       offer_deadline TIMESTAMP,
       rejected_at TIMESTAMP,

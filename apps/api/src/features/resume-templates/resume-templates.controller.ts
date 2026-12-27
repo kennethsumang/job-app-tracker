@@ -4,11 +4,7 @@ import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { CreateResumeTemplateDto } from './dto/create-resume-template.dto';
 import { UpdateResumeTemplateDto } from './dto/update-resume-template.dto';
 import { ResumeTemplateResponse, ResumeTemplateSummaryResponse } from './responses/resume-template.response';
-import {
-  type ResumeTemplate,
-  ResumeTemplatesService,
-  type ResumeTemplateSummary,
-} from './resume-templates.service';
+import { type ResumeTemplate, type ResumeTemplateSummary, ResumeTemplatesService } from './resume-templates.service';
 
 @ApiTags('Resume Templates')
 @Controller({ version: '1', path: 'resume-templates' })
@@ -43,10 +39,7 @@ export class ResumeTemplatesController {
   @ApiResponse({ status: 201, description: 'Resume template created.', type: ResumeTemplateResponse })
   @ApiResponse({ status: 400, description: 'Validation failed or template limit reached.' })
   @ApiResponse({ status: 401, description: 'Unauthorized.' })
-  async createTemplate(
-    @Session() session: UserSession,
-    @Body() dto: CreateResumeTemplateDto,
-  ): Promise<ResumeTemplate> {
+  async createTemplate(@Session() session: UserSession, @Body() dto: CreateResumeTemplateDto): Promise<ResumeTemplate> {
     return this.resumeTemplatesService.createTemplate(session.user.id, dto);
   }
 

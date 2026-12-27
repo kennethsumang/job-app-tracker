@@ -99,23 +99,21 @@ export function PickerDialog({
             }}
           />
         )}
-        <List
-          disablePadding
-          role="listbox"
-          aria-labelledby={titleId}
-          sx={{ maxHeight: 320, overflowY: 'auto' }}
-        >
+        <List disablePadding sx={{ maxHeight: 320, overflowY: 'auto' }}>
           {filtered.map((option) => (
             <ListItemButton
               key={option}
-              role="option"
-              aria-selected={option === selected}
+              aria-pressed={option === selected}
               selected={option === selected}
               onClick={() => handleSelect(option)}
             >
               <ListItemText primary={getLabel(option)} />
               {option === selected && (
-                <CheckIcon fontSize="small" color="primary" aria-hidden="true" />
+                <CheckIcon
+                  fontSize="small"
+                  color="primary"
+                  aria-hidden="true"
+                />
               )}
             </ListItemButton>
           ))}

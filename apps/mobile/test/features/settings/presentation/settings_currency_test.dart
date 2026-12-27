@@ -5,6 +5,7 @@ import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/l10n/app_localizations.dart';
 import 'package:mobile/core/storage/preferences_provider.dart';
 import 'package:mobile/core/widgets/app_shell_screen.dart';
+import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
 import 'package:mobile/features/auth/data/models/auth_user.dart';
 import 'package:mobile/features/settings/data/models/user_settings.dart';
@@ -158,5 +159,48 @@ void main() {
 
     expect(find.text('PHP'), findsOneWidget);
     verify(() => mockRepo.getSettings()).called(2);
+  });
+
+  testWidgets('opens salary period picker and updates default salary period', (
+    tester,
+  ) async {
+    when(() => mockRepo.getSettings()).thenAnswer(
+      (_) async => const UserSettings(
+        language: 'en',
+        defaultCurrency: 'USD',
+        defaultSalaryPeriod: SalaryPeriod.monthly,
+        emailNotifications: true,
+      ),
+    );
+    when(
+      () => mockRepo.updateSettings(defaultSalaryPeriod: SalaryPeriod.annual),
+    ).thenAnswer(
+      (_) async => const UserSettings(
+        language: 'en',
+        defaultCurrency: 'USD',
+        defaultSalaryPeriod: SalaryPeriod.annual,
+        emailNotifications: true,
+      ),
+    );
+
+    await tester.pumpWidget(buildSubject());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Default salary period'), findsOneWidget);
+    expect(find.text('Monthly'), findsOneWidget);
+
+    await tester.tap(find.text('Default salary period'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Select Default Salary Period'), findsOneWidget);
+
+    await tester.tap(find.text('Annual'));
+    await tester.pumpAndSettle();
+
+    verify(
+      () => mockRepo.updateSettings(defaultSalaryPeriod: SalaryPeriod.annual),
+    ).called(1);
+    expect(find.text('Annual'), findsOneWidget);
+    expect(find.text('Default salary period updated.'), findsOneWidget);
   });
 }
