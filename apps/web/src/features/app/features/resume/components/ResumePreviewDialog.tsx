@@ -19,7 +19,7 @@ import {
   type EditorThemeClasses,
   type SerializedEditorState,
 } from 'lexical'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
 import {
@@ -27,6 +27,7 @@ import {
   type ResumePageSize,
 } from '../constants/pageSizes'
 import { resolveResumeTemplate } from '../lib/template-resolver'
+import { PaginationPlugin } from './PaginationPlugin'
 import styles from './ResumeEditor.module.css'
 
 interface ResumePreviewDialogProps {
@@ -69,6 +70,7 @@ export function ResumePreviewDialog({
 }: Readonly<ResumePreviewDialogProps>) {
   const { t } = useTranslation('resume')
   const pageConfig = RESUME_PAGE_SIZES[pageSize]
+  const previewSheetRef = useRef<HTMLDivElement>(null)
 
   const serializedResolvedState = useMemo(() => {
     if (!open || !editorStateJson) return null
@@ -124,15 +126,16 @@ export function ResumePreviewDialog({
         {serializedResolvedState && (
           <Box sx={{ display: 'flex', justifyContent: 'center' }}>
             <Paper
+              ref={previewSheetRef}
               elevation={2}
               sx={{
+                position: 'relative',
                 width: pageConfig.widthCss,
                 minHeight: pageConfig.minHeightCss,
                 flexShrink: 0,
                 boxSizing: 'border-box',
                 borderRadius: 0.5,
                 bgcolor: 'background.paper',
-                p: '14mm',
               }}
             >
               <LexicalExtensionComposer
@@ -145,6 +148,10 @@ export function ResumePreviewDialog({
                 />
                 <PreviewStateSyncPlugin
                   serializedState={serializedResolvedState}
+                />
+                <PaginationPlugin
+                  sheetRef={previewSheetRef}
+                  pageHeightPx={pageConfig.heightPx}
                 />
               </LexicalExtensionComposer>
             </Paper>

@@ -5,6 +5,7 @@ import { LexicalExtensionComposer } from '@lexical/react/LexicalExtensionCompose
 import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin'
 import { OnChangePlugin } from '@lexical/react/LexicalOnChangePlugin'
 import { RichTextExtension } from '@lexical/rich-text'
+import Box from '@mui/material/Box'
 import Paper from '@mui/material/Paper'
 import {
   $createParagraphNode,
@@ -19,12 +20,14 @@ import { useTranslation } from 'react-i18next'
 import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
 import {
   DEFAULT_RESUME_PAGE_SIZE,
+  RESUME_PAGE_SIZES,
   type ResumePageSize,
 } from '../constants/pageSizes'
 import { DataFieldNode } from '../nodes/DataFieldNode'
 import { DataListFieldNode } from '../nodes/DataListFieldNode'
 import { generateResumePdfBlob } from '../pdf/generateResumePdf'
 import { DataFieldTypeaheadPlugin } from '../plugins/DataFieldTypeaheadPlugin'
+import { PaginationPlugin } from './PaginationPlugin'
 import styles from './ResumeEditor.module.css'
 import { ResumeEditorToolbar } from './ResumeEditorToolbar'
 import { ResumePreviewDialog } from './ResumePreviewDialog'
@@ -49,7 +52,7 @@ interface ResumeEditorProps {
   /** Called when the user changes page size in the toolbar. */
   onPageSizeChange?: (pageSize: ResumePageSize) => void
   /** Called whenever the editor state changes with the formatted JSON string. */
-  onJsonChange: (serializedJson: string) => void
+  onJsonChange?: (serializedJson: string) => void
 }
 
 const editorTheme: EditorThemeClasses = {
@@ -133,6 +136,7 @@ export function ResumeEditor({
     DEFAULT_RESUME_PAGE_SIZE,
   )
   const pageSize = controlledPageSize ?? internalPageSize
+  const pageConfig = RESUME_PAGE_SIZES[pageSize]
   const handlePageSizeChange = (nextSize: ResumePageSize) => {
     setInternalPageSize(nextSize)
     onPageSizeChange?.(nextSize)
@@ -141,6 +145,7 @@ export function ResumeEditor({
     useState<SerializedEditorState | null>(null)
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false)
   const lastPdfUrlRef = useRef<string | null>(null)
+  const sheetRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     return () => {
@@ -151,7 +156,7 @@ export function ResumeEditor({
   }, [])
 
   function handleChange(editorState: EditorState) {
-    onJsonChange(JSON.stringify(editorState.toJSON(), null, 2))
+    onJsonChange?.(JSON.stringify(editorState.toJSON(), null, 2))
   }
 
   async function handleGeneratePdf(editorStateJson: SerializedEditorState) {
@@ -185,7 +190,17 @@ export function ResumeEditor({
 
   return (
     <>
-      <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
+      <Paper
+        variant="outlined"
+        sx={{
+          borderRadius: 2,
+          overflow: 'hidden',
+          flex: 1,
+          minHeight: 0,
+          display: 'flex',
+          flexDirection: 'column',
+        }}
+      >
         <LexicalExtensionComposer
           extension={resumeEditorExtension}
           contentEditable={null}
@@ -197,22 +212,54 @@ export function ResumeEditor({
             onGeneratePdf={(stateJson) => void handleGeneratePdf(stateJson)}
             isGeneratingPdf={isGeneratingPdf}
           />
-          <div className={styles.editorSurface}>
-            <ContentEditable
-              className={styles.contentEditable}
-              aria-label={t('editor.ariaLabel')}
-              aria-placeholder={t('editor.placeholder')}
-              placeholder={
-                <div className={styles.placeholder}>
-                  {t('editor.placeholder')}
-                </div>
-              }
-            />
+          <Box
+            sx={{
+              position: 'relative',
+              flex: 1,
+              minHeight: 0,
+              overflow: 'auto',
+              p: 3,
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'flex-start',
+              bgcolor: 'action.hover',
+            }}
+          >
+            <Box
+              ref={sheetRef}
+              sx={{
+                position: 'relative',
+                flexShrink: 0,
+                boxSizing: 'border-box',
+                width: pageConfig.widthCss,
+                minHeight: pageConfig.minHeightCss,
+                bgcolor: 'background.paper',
+                color: 'text.primary',
+                border: 1,
+                borderColor: 'divider',
+                borderRadius: 0.5,
+              }}
+            >
+              <ContentEditable
+                className={styles.contentEditable}
+                aria-label={t('editor.ariaLabel')}
+                aria-placeholder={t('editor.placeholder')}
+                placeholder={
+                  <div className={styles.placeholder}>
+                    {t('editor.placeholder')}
+                  </div>
+                }
+              />
+              <PaginationPlugin
+                sheetRef={sheetRef}
+                pageHeightPx={pageConfig.heightPx}
+              />
+            </Box>
             <HistoryPlugin />
-            <OnChangePlugin onChange={handleChange} />
+            {onJsonChange && <OnChangePlugin onChange={handleChange} />}
             <DataFieldTypeaheadPlugin applicantProfile={applicantProfile} />
             <EditorHandlePlugin editorRef={ref} />
-          </div>
+          </Box>
         </LexicalExtensionComposer>
       </Paper>
 

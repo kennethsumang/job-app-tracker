@@ -5,7 +5,10 @@ import type {
   SerializedTextNode,
 } from 'lexical'
 import type { ReactNode } from 'react'
-import type { ResumePageSize } from '../constants/pageSizes'
+import {
+  RESUME_PAGE_MARGIN_PT,
+  type ResumePageSize,
+} from '../constants/pageSizes'
 import {
   LEXICAL_FORMAT_BOLD,
   LEXICAL_FORMAT_ITALIC,
@@ -30,9 +33,9 @@ type SerializedElementNode = SerializedLexicalNode & {
 
 const styles = StyleSheet.create({
   page: {
-    paddingTop: 42,
-    paddingBottom: 42,
-    paddingHorizontal: 42,
+    paddingTop: RESUME_PAGE_MARGIN_PT,
+    paddingBottom: RESUME_PAGE_MARGIN_PT,
+    paddingHorizontal: RESUME_PAGE_MARGIN_PT,
     fontFamily: 'Helvetica',
     fontSize: 11,
     lineHeight: 1.5,

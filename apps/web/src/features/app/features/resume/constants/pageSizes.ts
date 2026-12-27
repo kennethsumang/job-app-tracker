@@ -9,9 +9,15 @@ export interface ResumePageSizeConfig {
   widthCss: string
   /** CSS minimum height for 1:1 physical-ratio preview rendering. */
   minHeightCss: string
+  /** Page height in CSS pixels (at 96 DPI) for page-break separator guides. */
+  heightPx: number
 }
 
 export const DEFAULT_RESUME_PAGE_SIZE: ResumePageSize = 'A4'
+
+/** Standard 1-inch margin applied to all sides of every page (editor, preview, and PDF). */
+export const RESUME_PAGE_MARGIN_PT = 72
+export const RESUME_PAGE_MARGIN_PX = 96
 
 export const RESUME_PAGE_SIZES: Record<ResumePageSize, ResumePageSizeConfig> = {
   A4: {
@@ -20,6 +26,7 @@ export const RESUME_PAGE_SIZES: Record<ResumePageSize, ResumePageSizeConfig> = {
     dimensionsLabel: '210 × 297 mm',
     widthCss: '210mm',
     minHeightCss: '297mm',
+    heightPx: Math.round((297 / 25.4) * 96),
   },
   LETTER: {
     id: 'LETTER',
@@ -27,6 +34,7 @@ export const RESUME_PAGE_SIZES: Record<ResumePageSize, ResumePageSizeConfig> = {
     dimensionsLabel: '8.5 × 11 in',
     widthCss: '8.5in',
     minHeightCss: '11in',
+    heightPx: 11 * 96,
   },
   LEGAL: {
     id: 'LEGAL',
@@ -34,6 +42,7 @@ export const RESUME_PAGE_SIZES: Record<ResumePageSize, ResumePageSizeConfig> = {
     dimensionsLabel: '8.5 × 14 in',
     widthCss: '8.5in',
     minHeightCss: '14in',
+    heightPx: 14 * 96,
   },
 }
 
