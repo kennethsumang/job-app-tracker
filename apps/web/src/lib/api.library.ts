@@ -82,6 +82,8 @@ export interface RequestOptions {
   headers?: HeadersInit
   /** Caller cancellation; combined with the client timeout. */
   signal?: AbortSignal
+  /** Overrides the client's default request timeout in milliseconds; `0` disables it. */
+  timeoutMs?: number
 }
 
 /** Options for methods that never send a body. */
@@ -393,7 +395,9 @@ export function createApiClient(config: ApiClientConfig = {}): ApiClient {
       apiVersion = defaultVersion,
       headers,
       signal,
+      timeoutMs: requestTimeoutMs,
     } = options
+    const effectiveTimeoutMs = requestTimeoutMs ?? timeoutMs
 
     const requestHeaders = new Headers(headers)
     // Reserved headers are set after the caller's so the contract can't be
@@ -403,7 +407,7 @@ export function createApiClient(config: ApiClientConfig = {}): ApiClient {
       requestHeaders.set('Accept', 'application/json')
 
     const payload = prepareRequestBody(body, method, requestHeaders)
-    const timeout = withTimeout(signal, timeoutMs)
+    const timeout = withTimeout(signal, effectiveTimeoutMs)
 
     let response: Response
     try {
@@ -415,7 +419,7 @@ export function createApiClient(config: ApiClientConfig = {}): ApiClient {
         signal: timeout.signal,
       })
     } catch (error) {
-      throw normalizeFetchError(error, timeout.signal, timeoutMs)
+      throw normalizeFetchError(error, timeout.signal, effectiveTimeoutMs)
     } finally {
       timeout.cleanup()
     }

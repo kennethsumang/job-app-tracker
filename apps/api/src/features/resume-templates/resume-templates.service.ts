@@ -3,7 +3,9 @@ import { and, count, desc, eq } from 'drizzle-orm';
 import { DrizzleService } from '../../db/drizzle.service';
 import { resumeTemplates, type SerializedResumeTemplateContent } from '../../db/schema';
 import type { CreateResumeTemplateDto, ResumePageSize } from './dto/create-resume-template.dto';
+import type { RateResumeTemplateDto } from './dto/rate-resume-template.dto';
 import type { UpdateResumeTemplateDto } from './dto/update-resume-template.dto';
+import { type ResumeRatingResult, ResumeRatingService } from './resume-rating.service';
 
 export const MAX_TEMPLATES_PER_USER = 25;
 
@@ -34,7 +36,10 @@ const TEMPLATE_FULL_SELECT = {
 
 @Injectable()
 export class ResumeTemplatesService {
-  constructor(private readonly drizzle: DrizzleService) {}
+  constructor(
+    private readonly drizzle: DrizzleService,
+    private readonly resumeRatingService: ResumeRatingService,
+  ) {}
 
   async listTemplates(userId: string): Promise<ResumeTemplateSummary[]> {
     return this.drizzle.db
@@ -120,5 +125,9 @@ export class ResumeTemplatesService {
     if (deleted.length === 0) {
       throw new NotFoundException('Resume template not found');
     }
+  }
+
+  async rateTemplate(dto: RateResumeTemplateDto): Promise<ResumeRatingResult> {
+    return this.resumeRatingService.rateResume(dto.text, dto.title);
   }
 }

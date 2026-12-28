@@ -1,10 +1,15 @@
 import { api } from '@/lib/api.library'
 import type {
   CreateResumeTemplatePayload,
+  RateResumeTemplatePayload,
   ResumeTemplate,
+  ResumeTemplateRating,
   ResumeTemplateSummary,
   UpdateResumeTemplatePayload,
 } from '../types/resume-templates'
+
+/** Allow up to 65 seconds for CPU-backed llama.cpp inference. */
+const RATE_RESUME_TIMEOUT_MS = 65_000
 
 /**
  * ResumeTemplatesService
@@ -38,7 +43,18 @@ class ResumeTemplatesService {
 
   /** Permanently deletes a saved resume template. */
   deleteTemplate(id: string): Promise<void> {
-    return api.delete<void>(`/resume-templates/${id}`)
+    return api.delete<void>(`/resume-templates/${encodeURIComponent(id)}`)
+  }
+
+  /** Rates resolved plain-text resume content from 1.0 to 10.0 via the llama.cpp model. */
+  rateTemplate(
+    payload: RateResumeTemplatePayload,
+    options?: { signal?: AbortSignal },
+  ): Promise<ResumeTemplateRating> {
+    return api.post<ResumeTemplateRating>('/resume-templates/rate', payload, {
+      signal: options?.signal,
+      timeoutMs: RATE_RESUME_TIMEOUT_MS,
+    })
   }
 }
 

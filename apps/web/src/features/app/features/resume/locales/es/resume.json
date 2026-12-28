@@ -58,7 +58,28 @@
     "deleted": "Plantilla eliminada",
     "loadError": "No se pudo cargar la plantilla.",
     "saveError": "No se pudo guardar la plantilla.",
-    "deleteError": "No se pudo eliminar la plantilla."
+    "deleteError": "No se pudo eliminar la plantilla.",
+    "rate": "Calificar",
+    "ratingInProgress": "Calificando…",
+    "rateSaveFirst": "Guarda la plantilla primero para calificarla"
+  },
+  "rating": {
+    "regionLabel": "Calificación del currículum",
+    "title": "Calificación de currículum con IA",
+    "scoreLabel": "Calificación del currículum: {{score}} de 10",
+    "scoreDisplay": "{{score}} / 10",
+    "progressLabel": "Calificación del currículum en curso",
+    "progressMessage": "Analizando tu currículum… Esto puede tardar hasta un minuto.",
+    "cancel": "Cancelar",
+    "cancelled": "Calificación del currículum cancelada.",
+    "dismiss": "Cerrar calificación",
+    "completedAnnouncement": "Currículum calificado con {{score}} de 10.",
+    "emptyError": "Agrega al menos 20 caracteres de texto a tu currículum antes de solicitar una calificación.",
+    "tooLongError": "Tu currículum supera el límite de 25.000 caracteres para la calificación.",
+    "rateLimitError": "Demasiadas solicitudes de calificación. Espera un minuto e inténtalo de nuevo.",
+    "unavailableError": "El servicio de calificación no está disponible en este momento. Inténtalo más tarde.",
+    "timeoutError": "La calificación tardó demasiado y expiró. Inténtalo de nuevo.",
+    "genericError": "No se pudo calificar tu currículum en este momento. Inténtalo de nuevo."
   },
   "json": {
     "title": "JSON serializado",

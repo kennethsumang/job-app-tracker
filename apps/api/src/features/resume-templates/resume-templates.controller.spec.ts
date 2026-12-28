@@ -28,6 +28,7 @@ describe('ResumeTemplatesController', () => {
       createTemplate: jest.fn(),
       updateTemplate: jest.fn(),
       deleteTemplate: jest.fn(),
+      rateTemplate: jest.fn(),
     };
 
     const module: TestingModule = await Test.createTestingModule({
@@ -77,5 +78,17 @@ describe('ResumeTemplatesController', () => {
 
     await expect(controller.deleteTemplate(session, 'tpl-1')).resolves.toBeUndefined();
     expect(service.deleteTemplate).toHaveBeenCalledWith('user-1', 'tpl-1');
+  });
+
+  it('rates resolved resume text', async () => {
+    const dto = {
+      title: 'Full-Stack Resume',
+      text: 'Jane Doe — Senior Software Engineer with 8 years of experience.',
+    };
+    const ratingResult = { rating: 8.4, feedback: 'Well structured resume.' };
+    service.rateTemplate.mockResolvedValueOnce(ratingResult);
+
+    await expect(controller.rateTemplate(dto)).resolves.toEqual(ratingResult);
+    expect(service.rateTemplate).toHaveBeenCalledWith(dto);
   });
 });

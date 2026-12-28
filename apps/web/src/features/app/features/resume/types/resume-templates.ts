@@ -30,3 +30,15 @@ export interface UpdateResumeTemplatePayload {
   pageSize?: ResumePageSize
   content?: SerializedResumeTemplateContent
 }
+
+/** Payload accepted by `POST /v1/resume-templates/rate`. */
+export interface RateResumeTemplatePayload {
+  text: string
+  title?: string
+}
+
+/** Rating response returned by `POST /v1/resume-templates/rate`. */
+export interface ResumeTemplateRating {
+  rating: number
+  feedback: string
+}

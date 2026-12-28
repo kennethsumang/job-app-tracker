@@ -1,6 +1,7 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { DrizzleService } from '../../db/drizzle.service';
+import { ResumeRatingService } from './resume-rating.service';
 import {
   MAX_TEMPLATES_PER_USER,
   type ResumeTemplate,
@@ -52,9 +53,11 @@ describe('ResumeTemplatesService', () => {
   }
 
   let mockDb: ReturnType<typeof makeMockDb>;
+  let mockRatingService: { rateResume: jest.Mock };
 
   beforeEach(async () => {
     mockDb = makeMockDb();
+    mockRatingService = { rateResume: jest.fn() };
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -62,6 +65,10 @@ describe('ResumeTemplatesService', () => {
         {
           provide: DrizzleService,
           useValue: { db: mockDb },
+        },
+        {
+          provide: ResumeRatingService,
+          useValue: mockRatingService,
         },
       ],
     }).compile();
@@ -190,6 +197,22 @@ describe('ResumeTemplatesService', () => {
       mockDb.returning.mockResolvedValueOnce([]);
 
       await expect(service.deleteTemplate('user-1', 'missing')).rejects.toThrow(NotFoundException);
+    });
+  });
+
+  describe('rateTemplate', () => {
+    it('delegates resolved resume text rating to ResumeRatingService', async () => {
+      const expected = { rating: 8.2, feedback: 'Strong experience section.' };
+      const dto = {
+        title: 'Full-Stack Resume',
+        text: 'Jane Doe — Built scalable NestJS and React platforms.',
+      };
+      mockRatingService.rateResume.mockResolvedValueOnce(expected);
+
+      const result = await service.rateTemplate(dto);
+
+      expect(result).toEqual(expected);
+      expect(mockRatingService.rateResume).toHaveBeenCalledWith(dto.text, dto.title);
     });
   });
 });

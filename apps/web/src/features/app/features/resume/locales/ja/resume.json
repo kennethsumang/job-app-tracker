@@ -58,7 +58,28 @@
     "deleted": "テンプレートを削除しました",
     "loadError": "テンプレートの読み込みに失敗しました。",
     "saveError": "テンプレートの保存に失敗しました。",
-    "deleteError": "テンプレートの削除に失敗しました。"
+    "deleteError": "テンプレートの削除に失敗しました。",
+    "rate": "評価",
+    "ratingInProgress": "評価中…",
+    "rateSaveFirst": "評価するには先にテンプレートを保存してください"
+  },
+  "rating": {
+    "regionLabel": "履歴書の評価",
+    "title": "AI 履歴書評価",
+    "scoreLabel": "履歴書の評価: 10点中 {{score}}点",
+    "scoreDisplay": "{{score}} / 10",
+    "progressLabel": "履歴書を評価中",
+    "progressMessage": "履歴書を分析しています… 最大1分ほどかかる場合があります。",
+    "cancel": "キャンセル",
+    "cancelled": "履歴書の評価をキャンセルしました。",
+    "dismiss": "評価を閉じる",
+    "completedAnnouncement": "履歴書は10点中 {{score}}点と評価されました。",
+    "emptyError": "評価をリクエストする前に、履歴書に20文字以上のテキストを入力してください。",
+    "tooLongError": "履歴書が評価の上限である25,000文字を超えています。",
+    "rateLimitError": "評価リクエストが多すぎます。1分ほど待ってから再度お試しください。",
+    "unavailableError": "履歴書評価サービスは現在利用できません。しばらくしてから再度お試しください。",
+    "timeoutError": "評価がタイムアウトしました。もう一度お試しください。",
+    "genericError": "現在履歴書を評価できません。もう一度お試しください。"
   },
   "json": {
     "title": "シリアライズされた JSON",

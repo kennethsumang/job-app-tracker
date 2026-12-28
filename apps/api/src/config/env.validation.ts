@@ -48,6 +48,11 @@ export interface EnvConfig {
   MAIL_USER: string;
   MAIL_PASSWORD: string;
   MAIL_FROM: string;
+
+  /** llama.cpp / OpenAI-compatible LLM server */
+  LLAMA_BASE_URL: string;
+  LLAMA_MODEL_NAME: string;
+  LLAMA_API_KEY: string;
 }
 
 /**
@@ -89,6 +94,15 @@ export function validateEnv(env: Record<string, unknown>): EnvConfig {
     MAIL_USER: stringVar(env, 'MAIL_USER', { fallback: '' }),
     MAIL_PASSWORD: stringVar(env, 'MAIL_PASSWORD', { fallback: '' }),
     MAIL_FROM: stringVar(env, 'MAIL_FROM', { fallback: 'noreply@example.com' }),
+
+    LLAMA_BASE_URL: urlVar(env, 'LLAMA_BASE_URL', {
+      isProduction: false,
+      fallback: 'http://localhost:8080/v1',
+    }),
+    LLAMA_MODEL_NAME: stringVar(env, 'LLAMA_MODEL_NAME', {
+      fallback: 'Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M',
+    }),
+    LLAMA_API_KEY: stringVar(env, 'LLAMA_API_KEY', { fallback: 'not-needed' }),
   };
 
   return config;

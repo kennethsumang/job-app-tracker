@@ -58,7 +58,28 @@
     "deleted": "Natanggal ang template",
     "loadError": "Hindi ma-load ang template.",
     "saveError": "Hindi mai-save ang template.",
-    "deleteError": "Hindi matanggal ang template."
+    "deleteError": "Hindi matanggal ang template.",
+    "rate": "I-rate",
+    "ratingInProgress": "Nire-rate…",
+    "rateSaveFirst": "I-save muna ang template bago ito i-rate"
+  },
+  "rating": {
+    "regionLabel": "Marka ng resume",
+    "title": "AI na Marka ng Resume",
+    "scoreLabel": "Marka ng resume: {{score}} sa 10",
+    "scoreDisplay": "{{score}} / 10",
+    "progressLabel": "Kasalukuyang nire-rate ang resume",
+    "progressMessage": "Sinusuri ang iyong resume… Maaaring tumagal ito nang hanggang isang minuto.",
+    "cancel": "Kanselahin",
+    "cancelled": "Kinansela ang pag-rate ng resume.",
+    "dismiss": "Isara ang marka",
+    "completedAnnouncement": "Nakuha ng resume ang markang {{score}} sa 10.",
+    "emptyError": "Magdagdag ng hindi bababa sa 20 karakter ng teksto sa iyong resume bago magpa-rate.",
+    "tooLongError": "Lumampas ang iyong resume sa 25,000-karakter na limitasyon para sa pag-rate.",
+    "rateLimitError": "Masyadong maraming kahilingan sa pag-rate. Maghintay ng isang minuto at subukan muli.",
+    "unavailableError": "Hindi magagamit sa ngayon ang serbisyo sa pag-rate ng resume. Pakisubukan muli mamaya.",
+    "timeoutError": "Masyadong matagal ang pag-rate at nag-time out. Pakisubukan muli.",
+    "genericError": "Hindi ma-rate ang iyong resume sa ngayon. Pakisubukan muli."
   },
   "json": {
     "title": "Na-serialize na JSON",

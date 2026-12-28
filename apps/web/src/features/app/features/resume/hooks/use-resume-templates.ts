@@ -3,7 +3,9 @@ import { ApiError } from '@/lib/api.library'
 import { resumeTemplatesService } from '../services/resume-templates.service'
 import type {
   CreateResumeTemplatePayload,
+  RateResumeTemplatePayload,
   ResumeTemplate,
+  ResumeTemplateRating,
   ResumeTemplateSummary,
   UpdateResumeTemplatePayload,
 } from '../types/resume-templates'
@@ -69,6 +71,19 @@ export function useDeleteResumeTemplate() {
       queryClient.removeQueries({ queryKey: resumeTemplateKeys.detail(id) })
       void queryClient.invalidateQueries({ queryKey: resumeTemplateKeys.all })
     },
+    throwOnError: false,
+  })
+}
+
+/** Rates resolved plain-text resume content using the llama.cpp model. */
+export function useRateResumeTemplate() {
+  return useMutation<
+    ResumeTemplateRating,
+    Error,
+    { payload: RateResumeTemplatePayload; signal?: AbortSignal }
+  >({
+    mutationFn: ({ payload, signal }) =>
+      resumeTemplatesService.rateTemplate(payload, { signal }),
     throwOnError: false,
   })
 }

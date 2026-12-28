@@ -198,6 +198,63 @@ export function resolveResumeTemplate(
   }
 }
 
+const BLOCK_TEXT_NODES = new Set([
+  'paragraph',
+  'heading',
+  'listitem',
+  'quote',
+  'code',
+  'tablecell',
+  'tablerow',
+])
+
+function collectPlainText(node: unknown, chunks: string[]): void {
+  if (typeof node !== 'object' || node === null) return
+
+  const record = node as Record<string, unknown>
+  const type = typeof record.type === 'string' ? record.type : ''
+
+  if (type === 'linebreak') {
+    chunks.push('\n')
+    return
+  }
+
+  if (type === 'listitem') {
+    chunks.push('- ')
+  }
+
+  if (typeof record.text === 'string') {
+    chunks.push(record.text)
+  }
+
+  if (Array.isArray(record.children)) {
+    for (const child of record.children) {
+      collectPlainText(child, chunks)
+    }
+  }
+
+  if (BLOCK_TEXT_NODES.has(type)) {
+    chunks.push('\n')
+  }
+}
+
+/**
+ * Extracts readable plain text from a resolved Lexical editor state
+ * (preserving line breaks and bullet list items).
+ */
+export function extractPlainTextFromLexical(
+  editorStateJson: SerializedEditorState,
+): string {
+  const chunks: string[] = []
+  collectPlainText(editorStateJson.root, chunks)
+
+  return chunks
+    .join('')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
 function refreshNodeLabels(
   node: SerializedLexicalNode,
   profile: FullApplicantProfile,

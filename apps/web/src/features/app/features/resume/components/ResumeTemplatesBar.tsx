@@ -1,3 +1,4 @@
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined'
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined'
 import NoteAddOutlinedIcon from '@mui/icons-material/NoteAddOutlined'
 import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined'
@@ -22,12 +23,14 @@ interface ResumeTemplatesBarProps {
   isLoadingTemplate: boolean
   isSaving: boolean
   isDeleting: boolean
+  isRating: boolean
   errorMessage: string | null
   onSelectTemplate: (templateId: string) => void
   onTemplateNameChange: (name: string) => void
   onSave: () => void
   onSaveAsNew: () => void
   onDelete: () => void
+  onRate: () => void
 }
 
 /**
@@ -41,16 +44,19 @@ export const ResumeTemplatesBar = memo(function ResumeTemplatesBar({
   isLoadingTemplate,
   isSaving,
   isDeleting,
+  isRating,
   errorMessage,
   onSelectTemplate,
   onTemplateNameChange,
   onSave,
   onSaveAsNew,
   onDelete,
+  onRate,
 }: Readonly<ResumeTemplatesBarProps>) {
   const { t } = useTranslation('resume')
-  const isBusy = isLoadingTemplate || isSaving || isDeleting
+  const isBusy = isLoadingTemplate || isSaving || isDeleting || isRating
   const canSave = templateName.trim().length > 0 && !isBusy
+  const canRate = !isBusy
 
   function handleSelectChange(event: SelectChangeEvent<string>) {
     onSelectTemplate(event.target.value)
@@ -101,17 +107,47 @@ export const ResumeTemplatesBar = memo(function ResumeTemplatesBar({
               size="small"
               variant="contained"
               disabled={!canSave}
+              aria-busy={isSaving}
               startIcon={
                 isSaving ? (
-                  <CircularProgress size={14} color="inherit" />
+                  <CircularProgress
+                    size={14}
+                    color="inherit"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <SaveOutlinedIcon fontSize="small" />
+                  <SaveOutlinedIcon fontSize="small" aria-hidden="true" />
                 )
               }
               onClick={onSave}
               sx={{ textTransform: 'none', whiteSpace: 'nowrap' }}
             >
               {selectedTemplateId ? t('templates.update') : t('templates.save')}
+            </Button>
+
+            <Button
+              size="small"
+              variant="outlined"
+              disabled={!canRate}
+              aria-busy={isRating}
+              startIcon={
+                isRating ? (
+                  <CircularProgress
+                    size={14}
+                    color="inherit"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <AutoAwesomeOutlinedIcon
+                    fontSize="small"
+                    aria-hidden="true"
+                  />
+                )
+              }
+              onClick={onRate}
+              sx={{ textTransform: 'none', whiteSpace: 'nowrap' }}
+            >
+              {isRating ? t('templates.ratingInProgress') : t('templates.rate')}
             </Button>
 
             {selectedTemplateId && (
