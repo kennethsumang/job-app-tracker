@@ -77,6 +77,7 @@
     "emptyError": "Add at least 20 characters of text to your resume before requesting a rating.",
     "tooLongError": "Your resume exceeds the 25,000-character limit for rating.",
     "rateLimitError": "Too many rating requests. Please wait a minute and try again.",
+    "disabledError": "AI features are currently disabled.",
     "unavailableError": "The resume rating service is currently unavailable. Please try again later.",
     "timeoutError": "Rating took too long and timed out. Please try again.",
     "genericError": "Unable to rate your resume right now. Please try again."

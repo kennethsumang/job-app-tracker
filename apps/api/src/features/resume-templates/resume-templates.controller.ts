@@ -79,7 +79,7 @@ export class ResumeTemplatesController {
   @Post('rate')
   @HttpCode(HttpStatus.OK)
   @Throttle({ default: { ttl: 60_000, limit: 5 } })
-  @ApiOperation({ summary: 'Rate resolved plain-text resume content from 1.0 to 10.0 using the llama.cpp model' })
+  @ApiOperation({ summary: 'Rate resolved plain-text resume content from 1.0 to 10.0 using the configured AI model' })
   @ApiResponse({ status: 200, description: 'Resume rating returned.', type: RateResumeTemplateResponse })
   @ApiResponse({ status: 400, description: 'Resume text is missing, too short, or exceeds maximum length.' })
   @ApiResponse({ status: 401, description: 'Unauthorized.' })

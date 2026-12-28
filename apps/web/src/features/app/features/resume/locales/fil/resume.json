@@ -77,6 +77,7 @@
     "emptyError": "Magdagdag ng hindi bababa sa 20 karakter ng teksto sa iyong resume bago magpa-rate.",
     "tooLongError": "Lumampas ang iyong resume sa 25,000-karakter na limitasyon para sa pag-rate.",
     "rateLimitError": "Masyadong maraming kahilingan sa pag-rate. Maghintay ng isang minuto at subukan muli.",
+    "disabledError": "Kasalukuyang naka-disable ang mga feature ng AI.",
     "unavailableError": "Hindi magagamit sa ngayon ang serbisyo sa pag-rate ng resume. Pakisubukan muli mamaya.",
     "timeoutError": "Masyadong matagal ang pag-rate at nag-time out. Pakisubukan muli.",
     "genericError": "Hindi ma-rate ang iyong resume sa ngayon. Pakisubukan muli."

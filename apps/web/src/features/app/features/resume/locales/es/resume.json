@@ -77,6 +77,7 @@
     "emptyError": "Agrega al menos 20 caracteres de texto a tu currículum antes de solicitar una calificación.",
     "tooLongError": "Tu currículum supera el límite de 25.000 caracteres para la calificación.",
     "rateLimitError": "Demasiadas solicitudes de calificación. Espera un minuto e inténtalo de nuevo.",
+    "disabledError": "Las funciones de IA están deshabilitadas actualmente.",
     "unavailableError": "El servicio de calificación no está disponible en este momento. Inténtalo más tarde.",
     "timeoutError": "La calificación tardó demasiado y expiró. Inténtalo de nuevo.",
     "genericError": "No se pudo calificar tu currículum en este momento. Inténtalo de nuevo."

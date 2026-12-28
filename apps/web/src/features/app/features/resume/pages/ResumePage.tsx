@@ -40,6 +40,7 @@ type RatingErrorKey =
   | 'rating.emptyError'
   | 'rating.tooLongError'
   | 'rating.rateLimitError'
+  | 'rating.disabledError'
   | 'rating.unavailableError'
   | 'rating.timeoutError'
   | 'rating.genericError'
@@ -61,6 +62,12 @@ function resolveRatingErrorKey(error: unknown): RatingErrorKey {
   }
   if (error.status === 400) return 'rating.emptyError'
   if (error.status === 429) return 'rating.rateLimitError'
+  if (
+    error.status === 503 &&
+    error.message.toLowerCase().includes('disabled')
+  ) {
+    return 'rating.disabledError'
+  }
   if (error.status === 502 || error.status === 503) {
     return 'rating.unavailableError'
   }
