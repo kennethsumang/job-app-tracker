@@ -4,6 +4,7 @@
   "error": "No se pudieron cargar los ajustes. Intenta actualizar la página.",
   "account": {
     "heading": "Cuenta",
+    "name": "Nombre",
     "email": "Correo electrónico"
   },
   "preferences": {

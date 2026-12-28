@@ -4,6 +4,7 @@
   "error": "설정을 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
   "account": {
     "heading": "계정",
+    "name": "이름",
     "email": "이메일"
   },
   "preferences": {

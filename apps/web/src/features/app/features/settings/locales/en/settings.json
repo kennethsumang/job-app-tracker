@@ -4,6 +4,7 @@
   "error": "Failed to load settings. Please try refreshing the page.",
   "account": {
     "heading": "Account",
+    "name": "Name",
     "email": "Email"
   },
   "preferences": {

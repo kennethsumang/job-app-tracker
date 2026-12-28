@@ -4,6 +4,7 @@
   "error": "Nabigong i-load ang mga setting. Pakisubukang i-refresh ang pahina.",
   "account": {
     "heading": "Account",
+    "name": "Pangalan",
     "email": "Email"
   },
   "preferences": {
