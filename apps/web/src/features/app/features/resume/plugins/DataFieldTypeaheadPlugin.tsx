@@ -2,6 +2,7 @@ import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext
 import {
   LexicalTypeaheadMenuPlugin,
   MenuOption,
+  SCROLL_TYPEAHEAD_OPTION_INTO_VIEW_COMMAND,
   useBasicTypeaheadTriggerMatch,
 } from '@lexical/react/LexicalTypeaheadMenuPlugin'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
@@ -12,8 +13,13 @@ import MenuItem from '@mui/material/MenuItem'
 import MenuList from '@mui/material/MenuList'
 import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
-import { $createParagraphNode, $createTextNode, type TextNode } from 'lexical'
-import { useCallback, useMemo, useState } from 'react'
+import {
+  $createParagraphNode,
+  $createTextNode,
+  COMMAND_PRIORITY_HIGH,
+  type TextNode,
+} from 'lexical'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
 import {
@@ -78,10 +84,61 @@ export function DataFieldTypeaheadPlugin({
   const [editor] = useLexicalComposerContext()
   const [queryString, setQueryString] = useState<string | null>(null)
   const [groupStack, setGroupStack] = useState<DataFieldMenuGroup[]>([])
+  const menuPaperRef = useRef<HTMLDivElement | null>(null)
 
   const checkForTriggerMatch = useBasicTypeaheadTriggerMatch('#', {
     minLength: 0,
   })
+
+  const handleClose = useCallback(() => {
+    setGroupStack([])
+  }, [])
+
+  // Prevent scroll events inside the dropdown Paper from reaching Lexical's
+  // document-level capture scroll listener, which otherwise mistakes internal
+  // menu scrolling for the editor scrolling out of view and closes the menu.
+  useEffect(() => {
+    const handleWindowScrollCapture = (event: Event) => {
+      const menuEl = menuPaperRef.current
+      if (!menuEl || !(event.target instanceof Node)) return
+      if (event.target === menuEl || menuEl.contains(event.target)) {
+        event.stopPropagation()
+      }
+    }
+
+    window.addEventListener('scroll', handleWindowScrollCapture, {
+      capture: true,
+    })
+    return () => {
+      window.removeEventListener('scroll', handleWindowScrollCapture, {
+        capture: true,
+      })
+    }
+  }, [])
+
+  // Keep arrow-key scrolling confined to the dropdown Paper via scrollTop
+  // instead of Lexical's native scrollIntoView, which can nudge outer containers.
+  useEffect(() => {
+    return editor.registerCommand(
+      SCROLL_TYPEAHEAD_OPTION_INTO_VIEW_COMMAND,
+      ({ option }) => {
+        const menuEl = menuPaperRef.current
+        const itemEl = option.ref?.current
+        if (!menuEl || !itemEl) return false
+
+        const menuRect = menuEl.getBoundingClientRect()
+        const itemRect = itemEl.getBoundingClientRect()
+
+        if (itemRect.bottom > menuRect.bottom) {
+          menuEl.scrollTop += itemRect.bottom - menuRect.bottom
+        } else if (itemRect.top < menuRect.top) {
+          menuEl.scrollTop -= menuRect.top - itemRect.top
+        }
+        return true
+      },
+      COMMAND_PRIORITY_HIGH,
+    )
+  }, [editor])
 
   const catalog = useMemo(
     () => buildDataFieldCatalog(applicantProfile),
@@ -190,7 +247,7 @@ export function DataFieldTypeaheadPlugin({
   return (
     <LexicalTypeaheadMenuPlugin<DataFieldMenuOption>
       onQueryChange={setQueryString}
-      onClose={() => setGroupStack([])}
+      onClose={handleClose}
       onSelectOption={handleSelectOption}
       triggerFn={checkForTriggerMatch}
       options={options}
@@ -204,6 +261,7 @@ export function DataFieldTypeaheadPlugin({
 
         return createPortal(
           <Paper
+            ref={menuPaperRef}
             elevation={4}
             sx={{
               minWidth: 260,
