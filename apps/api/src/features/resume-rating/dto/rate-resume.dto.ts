@@ -6,7 +6,7 @@ export const MIN_RESUME_RATING_TEXT_LENGTH = 20;
 export const MAX_RESUME_RATING_TEXT_LENGTH = 25_000;
 export const MAX_RESUME_RATING_TITLE_LENGTH = 120;
 
-export class RateResumeTemplateDto {
+export class RateResumeDto {
   @ApiProperty({
     description: 'Resolved plain-text resume content (with applicant profile fields already substituted)',
     minLength: MIN_RESUME_RATING_TEXT_LENGTH,

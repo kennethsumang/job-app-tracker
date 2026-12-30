@@ -1,16 +1,9 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Patch, Post } from '@nestjs/common';
 import { ApiHeader, ApiOperation, ApiParam, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { Throttle } from '@nestjs/throttler';
 import { Session, type UserSession } from '@thallesp/nestjs-better-auth';
 import { CreateResumeTemplateDto } from './dto/create-resume-template.dto';
-import { RateResumeTemplateDto } from './dto/rate-resume-template.dto';
 import { UpdateResumeTemplateDto } from './dto/update-resume-template.dto';
-import {
-  RateResumeTemplateResponse,
-  ResumeTemplateResponse,
-  ResumeTemplateSummaryResponse,
-} from './responses/resume-template.response';
-import type { ResumeRatingResult } from './resume-rating.service';
+import { ResumeTemplateResponse, ResumeTemplateSummaryResponse } from './responses/resume-template.response';
 import { type ResumeTemplate, type ResumeTemplateSummary, ResumeTemplatesService } from './resume-templates.service';
 
 @ApiTags('Resume Templates')
@@ -74,19 +67,5 @@ export class ResumeTemplatesController {
   @ApiResponse({ status: 404, description: 'Resume template not found.' })
   async deleteTemplate(@Session() session: UserSession, @Param('id') id: string): Promise<void> {
     return this.resumeTemplatesService.deleteTemplate(session.user.id, id);
-  }
-
-  @Post('rate')
-  @HttpCode(HttpStatus.OK)
-  @Throttle({ default: { ttl: 60_000, limit: 5 } })
-  @ApiOperation({ summary: 'Rate resolved plain-text resume content from 1.0 to 10.0 using the configured AI model' })
-  @ApiResponse({ status: 200, description: 'Resume rating returned.', type: RateResumeTemplateResponse })
-  @ApiResponse({ status: 400, description: 'Resume text is missing, too short, or exceeds maximum length.' })
-  @ApiResponse({ status: 401, description: 'Unauthorized.' })
-  @ApiResponse({ status: 429, description: 'Too many resume rating requests.' })
-  @ApiResponse({ status: 502, description: 'LLM returned an invalid response.' })
-  @ApiResponse({ status: 503, description: 'LLM service is currently unavailable.' })
-  async rateTemplate(@Body() dto: RateResumeTemplateDto): Promise<ResumeRatingResult> {
-    return this.resumeTemplatesService.rateTemplate(dto);
   }
 }

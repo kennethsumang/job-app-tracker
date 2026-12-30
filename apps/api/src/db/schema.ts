@@ -383,3 +383,41 @@ export const resumeTemplates = pgTable(
   },
   (table) => [index('resume_templates_user_updated_idx').on(table.userId, table.updatedAt)],
 );
+
+// ---------------------------------------------------------------------------
+// AI API usage logs
+// ---------------------------------------------------------------------------
+
+export const aiUsageStatusEnum = pgEnum('ai_usage_status', ['SUCCESS', 'ERROR']);
+
+export const aiUsageLogs = pgTable(
+  'ai_usage_logs',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    feature: text('feature').notNull(),
+    provider: text('provider').notNull(),
+    model: text('model').notNull(),
+    responseId: text('response_id'),
+    status: aiUsageStatusEnum('status').notNull().default('SUCCESS'),
+    finishReason: text('finish_reason'),
+    inputTokens: integer('input_tokens').notNull().default(0),
+    outputTokens: integer('output_tokens').notNull().default(0),
+    totalTokens: integer('total_tokens').notNull().default(0),
+    cacheHitTokens: integer('cache_hit_tokens'),
+    cacheMissTokens: integer('cache_miss_tokens'),
+    reasoningTokens: integer('reasoning_tokens'),
+    durationMs: integer('duration_ms').notNull().default(0),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [
+    index('ai_usage_logs_user_created_idx').on(table.userId, table.createdAt),
+    index('ai_usage_logs_provider_model_idx').on(table.provider, table.model),
+  ],
+);

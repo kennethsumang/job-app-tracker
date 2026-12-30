@@ -71,6 +71,13 @@
       "when": 1798391681589,
       "tag": "0009_add_salary_period_and_numeric_salary",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798609339583,
+      "tag": "0010_create_ai_usage_logs",
+      "breakpoints": true
     }
   ]
 }

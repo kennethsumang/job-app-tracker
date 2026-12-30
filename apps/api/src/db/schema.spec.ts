@@ -1,6 +1,7 @@
 import { getTableConfig } from 'drizzle-orm/pg-core';
 import {
   account,
+  aiUsageLogs,
   applicantCredentials,
   applicantEducations,
   applicantProfiles,
@@ -217,5 +218,60 @@ describe('db schema: resume_templates', () => {
   it('creates the composite index on (user_id, updated_at)', () => {
     const names = config.indexes.map((idx) => idx.config.name);
     expect(names).toContain('resume_templates_user_updated_idx');
+  });
+});
+
+describe('db schema: ai_usage_logs', () => {
+  const config = getTableConfig(aiUsageLogs);
+
+  it('defines all expected columns with proper nullability and defaults', () => {
+    const byName = new Map(config.columns.map((column) => [column.name, column]));
+
+    for (const requiredCol of [
+      'id',
+      'user_id',
+      'feature',
+      'provider',
+      'model',
+      'status',
+      'input_tokens',
+      'output_tokens',
+      'total_tokens',
+      'duration_ms',
+      'created_at',
+    ]) {
+      expect(byName.get(requiredCol)?.notNull).toBe(true);
+    }
+
+    for (const nullableCol of [
+      'response_id',
+      'finish_reason',
+      'cache_hit_tokens',
+      'cache_miss_tokens',
+      'reasoning_tokens',
+    ]) {
+      expect(byName.get(nullableCol)).toBeDefined();
+      expect(byName.get(nullableCol)?.notNull).toBe(false);
+    }
+
+    expect(byName.get('status')?.default).toBe('SUCCESS');
+    expect(byName.get('input_tokens')?.default).toBe(0);
+    expect(byName.get('output_tokens')?.default).toBe(0);
+    expect(byName.get('total_tokens')?.default).toBe(0);
+    expect(byName.get('duration_ms')?.default).toBe(0);
+  });
+
+  it('cascades deletion when the owning user is deleted', () => {
+    const userFk = config.foreignKeys.find((fk) => fk.reference().columns.some((c) => c.name === 'user_id'));
+
+    expect(userFk).toBeDefined();
+    expect(userFk?.onDelete).toBe('cascade');
+    expect(userFk?.reference().foreignColumns.map((c) => c.name)).toEqual(['id']);
+  });
+
+  it('creates indexes on (user_id, created_at) and (provider, model)', () => {
+    const names = config.indexes.map((idx) => idx.config.name);
+    expect(names).toContain('ai_usage_logs_user_created_idx');
+    expect(names).toContain('ai_usage_logs_provider_model_idx');
   });
 });
