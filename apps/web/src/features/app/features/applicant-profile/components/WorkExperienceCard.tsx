@@ -781,6 +781,7 @@ export function WorkExperienceCard({
               disabled={disabled}
               multiline
               minRows={3}
+              maxRows={8}
               size="small"
               fullWidth
               slotProps={{

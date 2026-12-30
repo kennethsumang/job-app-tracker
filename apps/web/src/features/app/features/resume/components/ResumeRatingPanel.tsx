@@ -1,6 +1,7 @@
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined'
 import CloseIcon from '@mui/icons-material/Close'
 import Alert from '@mui/material/Alert'
+import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
 import IconButton from '@mui/material/IconButton'
@@ -107,13 +108,17 @@ export const ResumeRatingPanel = memo(function ResumeRatingPanel({
       component="section"
       variant="outlined"
       aria-label={t('rating.regionLabel')}
-      sx={{ borderRadius: 2, p: 2 }}
+      sx={{ borderRadius: 2, p: 2, flexShrink: 0 }}
     >
       <Stack spacing={1}>
         <Stack
           direction="row"
           spacing={1.5}
-          sx={{ alignItems: 'center', justifyContent: 'space-between' }}
+          sx={{
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexShrink: 0,
+          }}
         >
           <Stack
             direction="row"
@@ -149,7 +154,17 @@ export const ResumeRatingPanel = memo(function ResumeRatingPanel({
           </IconButton>
         </Stack>
 
-        <SafeMarkdown content={ratingResult.feedback} />
+        <Box
+          tabIndex={0}
+          aria-label={t('rating.title')}
+          sx={{
+            maxHeight: { xs: 180, sm: 220 },
+            overflowY: 'auto',
+            pr: 0.5,
+          }}
+        >
+          <SafeMarkdown content={ratingResult.feedback} />
+        </Box>
       </Stack>
     </Paper>
   )

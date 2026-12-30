@@ -155,6 +155,7 @@ export function ApplicantProfileBasicSection({
           disabled={disabled}
           multiline
           minRows={4}
+          maxRows={10}
           fullWidth
           slotProps={{
             htmlInput: { maxLength: APPLICANT_PROFILE_LIMITS.summaryMax },
