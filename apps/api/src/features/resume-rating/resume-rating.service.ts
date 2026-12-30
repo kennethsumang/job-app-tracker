@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { BadGatewayException, BadRequestException, Injectable } from '@nestjs/common';
 import { AiService } from '../../ai/ai.service';
 import { MAX_RESUME_RATING_TEXT_LENGTH, MIN_RESUME_RATING_TEXT_LENGTH } from './dto/rate-resume.dto';
+import { redactResumePii } from './pii-redaction';
 import { RESUME_RATING_SYSTEM_PROMPT } from './prompts/resume-rating.prompt';
 import { SECURITY_SYSTEM_PROMPT } from './prompts/security.prompt';
 
@@ -125,8 +126,8 @@ export class ResumeRatingService {
       throw new BadRequestException(`Resume text must be at most ${MAX_RESUME_RATING_TEXT_LENGTH} characters`);
     }
 
-    const sanitizedText = sanitizeUntrustedPromptInput(resumeText);
-    const sanitizedTitle = title ? sanitizeUntrustedPromptInput(title.trim()) : undefined;
+    const sanitizedText = redactResumePii(sanitizeUntrustedPromptInput(resumeText));
+    const sanitizedTitle = title ? redactResumePii(sanitizeUntrustedPromptInput(title.trim())) : undefined;
     const delimiter = `resume_data_${randomBytes(6).toString('hex')}`;
     const titleSection = sanitizedTitle ? `Title: ${sanitizedTitle}\n` : '';
     const userMessage =

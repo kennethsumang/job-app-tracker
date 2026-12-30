@@ -181,6 +181,43 @@ function resolveNode(
   return [node]
 }
 
+function redactIfPresent(
+  value: string | null,
+  placeholder: string,
+): string | null {
+  return value && value.trim().length > 0 ? placeholder : value
+}
+
+/**
+ * Returns a copy of `FullApplicantProfile` with structured PII fields
+ * (full name, email, phone, location, profile link URLs, credential IDs/URLs)
+ * replaced by neutral placeholders so personal data is not sent to the AI
+ * rating provider while preserving resume structure and content.
+ */
+export function redactApplicantProfileForRating(
+  profile: FullApplicantProfile,
+): FullApplicantProfile {
+  return {
+    ...profile,
+    fullName: redactIfPresent(profile.fullName, '[REDACTED_NAME]'),
+    email: redactIfPresent(profile.email, '[REDACTED_EMAIL]'),
+    phone: redactIfPresent(profile.phone, '[REDACTED_PHONE]'),
+    location: redactIfPresent(profile.location, '[REDACTED_LOCATION]'),
+    links: profile.links.map((link) => ({
+      ...link,
+      url: link.url.trim().length > 0 ? '[REDACTED_URL]' : link.url,
+    })),
+    credentials: profile.credentials.map((credential) => ({
+      ...credential,
+      credentialId: redactIfPresent(credential.credentialId, '[REDACTED_ID]'),
+      credentialUrl: redactIfPresent(
+        credential.credentialUrl,
+        '[REDACTED_URL]',
+      ),
+    })),
+  }
+}
+
 /**
  * Produces a new serialized Lexical editor state with every `data-field` node
  * substituted with its resolved text (splitting multi-paragraph values into

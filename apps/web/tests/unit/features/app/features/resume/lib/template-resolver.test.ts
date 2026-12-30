@@ -1,6 +1,11 @@
 import type { SerializedEditorState, SerializedLexicalNode } from 'lexical'
 import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
-import { refreshTemplateDataFieldLabels } from '@/features/app/features/resume/lib/template-resolver'
+import {
+  extractPlainTextFromLexical,
+  redactApplicantProfileForRating,
+  refreshTemplateDataFieldLabels,
+  resolveResumeTemplate,
+} from '@/features/app/features/resume/lib/template-resolver'
 import type { SerializedDataFieldNode } from '@/features/app/features/resume/nodes/DataFieldNode'
 import type { SerializedDataListFieldNode } from '@/features/app/features/resume/nodes/DataListFieldNode'
 import type {
@@ -293,5 +298,92 @@ describe('refreshTemplateDataFieldLabels', () => {
     const refreshed = refreshTemplateDataFieldLabels(input, profile)
 
     expect(refreshed).toBe(input)
+  })
+})
+
+describe('redactApplicantProfileForRating', () => {
+  it('replaces populated PII fields with placeholders while preserving resume content', () => {
+    const profile = buildProfile()
+    const redacted = redactApplicantProfileForRating(profile)
+
+    expect(redacted.fullName).toBe('[REDACTED_NAME]')
+    expect(redacted.email).toBe('[REDACTED_EMAIL]')
+    expect(redacted.phone).toBe('[REDACTED_PHONE]')
+    expect(redacted.location).toBe('[REDACTED_LOCATION]')
+    expect(redacted.links).toEqual([{ label: 'GitHub', url: '[REDACTED_URL]' }])
+    expect(redacted.credentials[0].credentialId).toBe('[REDACTED_ID]')
+    expect(redacted.credentials[0].credentialUrl).toBe('[REDACTED_URL]')
+
+    // Non-PII evaluation fields stay intact
+    expect(redacted.headline).toBe('Staff Engineer')
+    expect(redacted.summary).toBe('Builds reliable systems.')
+    expect(redacted.workExperiences).toEqual(profile.workExperiences)
+    expect(redacted.educations).toEqual(profile.educations)
+    expect(redacted.credentials[0].name).toBe('AWS Solutions Architect Pro')
+  })
+
+  it('keeps null or empty PII fields unmasked so missing fields are not misreported as present', () => {
+    const profile = buildProfile({
+      fullName: null,
+      email: '   ',
+      phone: null,
+      location: null,
+      links: [{ label: 'Portfolio', url: '' }],
+      credentials: [
+        {
+          ...buildProfile().credentials[0],
+          credentialId: null,
+          credentialUrl: null,
+        },
+      ],
+    })
+
+    const redacted = redactApplicantProfileForRating(profile)
+
+    expect(redacted.fullName).toBeNull()
+    expect(redacted.email).toBe('   ')
+    expect(redacted.phone).toBeNull()
+    expect(redacted.location).toBeNull()
+    expect(redacted.links[0].url).toBe('')
+    expect(redacted.credentials[0].credentialId).toBeNull()
+    expect(redacted.credentials[0].credentialUrl).toBeNull()
+  })
+
+  it('resolves a template using redacted profile placeholders without leaking raw PII', () => {
+    const profile = buildProfile()
+    const template = wrapInEditorState([
+      wrapParagraph([
+        makeDataFieldNode(
+          { source: 'profile', field: 'fullName' },
+          'Full Name',
+        ),
+        makeDataFieldNode({ source: 'profile', field: 'email' }, 'Email'),
+        makeDataFieldNode({ source: 'profile', field: 'phone' }, 'Phone'),
+        makeDataFieldNode(
+          { source: 'profileLink', label: 'GitHub', prop: 'url' },
+          'GitHub · URL',
+        ),
+        makeDataFieldNode(
+          { source: 'workExperience', recordId: 'work-1', field: 'jobTitle' },
+          'New Acme Corp · Job Title',
+        ),
+      ]),
+    ])
+
+    const resolved = resolveResumeTemplate(
+      template,
+      redactApplicantProfileForRating(profile),
+    )
+    const plainText = extractPlainTextFromLexical(resolved)
+
+    expect(plainText).toContain('[REDACTED_NAME]')
+    expect(plainText).toContain('[REDACTED_EMAIL]')
+    expect(plainText).toContain('[REDACTED_PHONE]')
+    expect(plainText).toContain('[REDACTED_URL]')
+    expect(plainText).toContain('Principal Engineer')
+    expect(plainText).not.toContain('Ada Lovelace')
+    expect(plainText).not.toContain('ada@example.com')
+    expect(plainText).not.toContain('555-0100')
+    expect(plainText).not.toContain('https://github.com/ada')
   })
 })

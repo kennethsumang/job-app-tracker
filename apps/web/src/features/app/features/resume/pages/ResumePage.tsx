@@ -28,6 +28,7 @@ import {
 } from '../hooks/use-resume-templates'
 import {
   extractPlainTextFromLexical,
+  redactApplicantProfileForRating,
   resolveResumeTemplate,
 } from '../lib/template-resolver'
 import { resumeTemplatesService } from '../services/resume-templates.service'
@@ -240,7 +241,8 @@ export function ResumePage() {
     const editorJson = editorRef.current?.getJson()
     if (!editorJson || !applicantProfile) return
 
-    const resolvedState = resolveResumeTemplate(editorJson, applicantProfile)
+    const redactedProfile = redactApplicantProfileForRating(applicantProfile)
+    const resolvedState = resolveResumeTemplate(editorJson, redactedProfile)
     const resumeText = extractPlainTextFromLexical(resolvedState)
     const validationErrorKey = validateResumeRatingText(resumeText)
 
