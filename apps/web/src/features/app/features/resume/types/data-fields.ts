@@ -65,11 +65,14 @@ export type InlineDataFieldRef =
       field: CredentialInlineField
       metadataKey?: string
     }
+  | { source: 'skills'; scope: 'all' }
+  | { source: 'skills'; scope: 'category'; category: string | null }
 
 /** Structured reference to a block-level bullet list data field (`string[]`). */
 export type ListDataFieldRef =
   | { source: 'workExperience'; recordId: string; field: 'highlights' }
   | { source: 'education'; recordId: string; field: 'highlights' }
+  | { source: 'skills'; field: 'byCategory' | 'all' }
 
 /** Union of all inline and block-list data field references. */
 export type DataFieldRef = InlineDataFieldRef | ListDataFieldRef

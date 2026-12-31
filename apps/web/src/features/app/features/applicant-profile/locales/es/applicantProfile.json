@@ -7,7 +7,62 @@
     "profile": "Perfil",
     "workExperiences": "Experiencia laboral",
     "educations": "Educación",
-    "credentials": "Credenciales"
+    "credentials": "Credenciales",
+    "skills": "Habilidades"
+  },
+  "skills": {
+    "heading": "Habilidades",
+    "subtitle": "Añade habilidades de las sugerencias o escribe las tuyas propias, agrúpalas por categoría y ordénalas. Los cambios se guardan juntos.",
+    "loading": "Cargando habilidades…",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir habilidad",
+    "addCustomOption": "Añadir \"{{name}}\"",
+    "quickAddHint": "Elige una sugerencia o escribe cualquier habilidad personalizada. Separa varias habilidades con comas para añadirlas a la vez.",
+    "empty": "Aún no hay habilidades. Empieza a escribir arriba para elegir sugerencias o añadir habilidades personalizadas.",
+    "untitledEntry": "Habilidad sin nombre",
+    "uncategorized": "Sin categoría",
+    "limitReached": "Se alcanzó el máximo de {{max}} habilidades.",
+    "fields": {
+      "name": "Habilidad",
+      "namePlaceholder": "TypeScript, React, Gestión de proyectos…",
+      "category": "Categoría (opcional)",
+      "categoryPlaceholder": "Lenguajes, Herramientas, Habilidades blandas…",
+      "proficiency": "Nivel (opcional)"
+    },
+    "proficiencies": {
+      "NONE": "Ninguno",
+      "BEGINNER": "Principiante",
+      "INTERMEDIATE": "Intermedio",
+      "ADVANCED": "Avanzado",
+      "EXPERT": "Experto"
+    },
+    "draftNotices": {
+      "alreadyAdded": "Esa habilidad ya está en tu lista.",
+      "duplicatesSkipped": "Se omitieron {{count}} habilidad(es) duplicada(s).",
+      "tooLong": "Se omitieron habilidades que superan los {{max}} caracteres.",
+      "limitReached": "Se alcanzó el máximo de {{max}} habilidades."
+    },
+    "actions": {
+      "moveUpAria": "Subir {{entry}}",
+      "moveDownAria": "Bajar {{entry}}",
+      "editAria": "Editar {{entry}}",
+      "doneEditing": "Terminar edición",
+      "doneEditingAria": "Terminar de editar {{entry}}",
+      "removeAria": "Eliminar {{entry}}"
+    },
+    "feedback": {
+      "saved": "Habilidades guardadas."
+    },
+    "errors": {
+      "loadGeneric": "No se pudieron cargar tus habilidades. Inténtalo de nuevo.",
+      "loadNetwork": "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
+      "loadUnauthorized": "Tu sesión ha expirado. Inicia sesión de nuevo.",
+      "validationSummary": "Corrige los errores resaltados antes de guardar.",
+      "saveGeneric": "No se pudieron guardar tus habilidades. Inténtalo de nuevo.",
+      "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+      "saveUnauthorized": "Tu sesión ha expirado. Inicia sesión de nuevo antes de guardar.",
+      "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+    }
   },
   "credentials": {
     "heading": "Certificaciones y licencias",

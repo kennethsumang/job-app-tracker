@@ -7,12 +7,14 @@ import {
   applicantCredentials,
   applicantEducations,
   applicantProfiles,
+  applicantSkills,
   applicantWorkExperiences,
 } from '../../db/schema';
-import { CREDENTIAL_SELECT, EDUCATION_SELECT, WORK_EXPERIENCE_SELECT } from './applicant-profile.selects';
+import { CREDENTIAL_SELECT, EDUCATION_SELECT, SKILL_SELECT, WORK_EXPERIENCE_SELECT } from './applicant-profile.selects';
 import type { ApplicantCredential } from './credentials/credentials.service';
 import type { UpdateApplicantProfileDto } from './dto/update-applicant-profile.dto';
 import type { ApplicantEducation } from './educations/educations.service';
+import type { ApplicantSkill } from './skills/skills.service';
 import type { ApplicantWorkExperience } from './work-experiences/work-experiences.service';
 
 export interface ApplicantProfile {
@@ -33,6 +35,7 @@ export interface FullApplicantProfile extends ApplicantProfile {
   workExperiences: ApplicantWorkExperience[];
   educations: ApplicantEducation[];
   credentials: ApplicantCredential[];
+  skills: ApplicantSkill[];
 }
 
 const PROFILE_SELECT = {
@@ -84,7 +87,7 @@ export class ApplicantProfilesService {
   async getFullProfile(userId: string): Promise<FullApplicantProfile> {
     const profile = await this.getProfile(userId);
 
-    const [workExperiences, educations, credentials] = await Promise.all([
+    const [workExperiences, educations, credentials, skills] = await Promise.all([
       this.drizzle.db
         .select(WORK_EXPERIENCE_SELECT)
         .from(applicantWorkExperiences)
@@ -112,6 +115,11 @@ export class ApplicantProfilesService {
           desc(applicantCredentials.issuedAt),
           desc(applicantCredentials.createdAt),
         ),
+      this.drizzle.db
+        .select(SKILL_SELECT)
+        .from(applicantSkills)
+        .where(eq(applicantSkills.profileId, profile.id))
+        .orderBy(asc(applicantSkills.sortOrder), asc(applicantSkills.createdAt)),
     ]);
 
     return {
@@ -119,6 +127,7 @@ export class ApplicantProfilesService {
       workExperiences,
       educations,
       credentials,
+      skills,
     };
   }
 

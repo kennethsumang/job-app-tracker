@@ -22,6 +22,7 @@ import {
 import type {
   ApplicantCredential,
   ApplicantEducation,
+  ApplicantSkill,
   ApplicantWorkExperience,
   FullApplicantProfile,
 } from '@/features/app/features/applicant-profile'
@@ -440,6 +441,107 @@ function buildCredentialGroup(entry: ApplicantCredential): DataFieldMenuGroup {
   }
 }
 
+function buildSkillsGroup(skills: readonly ApplicantSkill[]): DataFieldMenuGroup {
+  const items: DataFieldCatalogItem[] = [
+    {
+      id: 'skills.all.inline',
+      kind: 'inline',
+      ref: { source: 'skills', scope: 'all' },
+      shortLabel: `All Skills (${skills.length})`,
+      chipLabel: 'All Skills',
+      hint: 'skills.all',
+      searchText: 'skills all comma inline'.toLowerCase(),
+    },
+    {
+      id: 'skills.byCategory.list',
+      kind: 'list',
+      ref: { source: 'skills', field: 'byCategory' },
+      shortLabel: 'Skills by Category',
+      chipLabel: 'Skills · By Category',
+      hint: 'list',
+      searchText: 'skills category grouped bullets list'.toLowerCase(),
+    },
+    {
+      id: 'skills.all.list',
+      kind: 'list',
+      ref: { source: 'skills', field: 'all' },
+      shortLabel: `All Skills (${skills.length})`,
+      chipLabel: 'Skills · All',
+      hint: 'list',
+      searchText: 'skills all bullets list'.toLowerCase(),
+    },
+  ]
+
+  const categoryCounts = new Map<string, { label: string; count: number }>()
+  let uncategorizedCount = 0
+
+  for (const skill of skills) {
+    const trimmed = skill.category?.trim() ?? ''
+    if (!trimmed) {
+      uncategorizedCount += 1
+      continue
+    }
+    const key = trimmed.toLowerCase()
+    const existing = categoryCounts.get(key)
+    if (existing) {
+      existing.count += 1
+    } else {
+      categoryCounts.set(key, { label: trimmed, count: 1 })
+    }
+  }
+
+  for (const { label, count } of categoryCounts.values()) {
+    items.push({
+      id: `skills.category.${label.toLowerCase()}`,
+      kind: 'inline',
+      ref: { source: 'skills', scope: 'category', category: label },
+      shortLabel: `${label} (${count})`,
+      chipLabel: `Skills · ${label}`,
+      hint: 'skills.cat',
+      searchText: `skills category ${label}`.toLowerCase(),
+    })
+  }
+
+  if (uncategorizedCount > 0) {
+    items.push({
+      id: 'skills.category.uncategorized',
+      kind: 'inline',
+      ref: { source: 'skills', scope: 'category', category: null },
+      shortLabel: `Uncategorized (${uncategorizedCount})`,
+      chipLabel: 'Skills · Uncategorized',
+      hint: 'skills.cat',
+      searchText: 'skills category uncategorized other'.toLowerCase(),
+    })
+  }
+
+  return {
+    id: 'group.skills',
+    label: 'Skills',
+    subtitle: `${skills.length}`,
+    items,
+  }
+}
+
+function appendSubgroupCollection(
+  groups: DataFieldMenuGroup[],
+  allItems: DataFieldCatalogItem[],
+  id: string,
+  label: string,
+  subgroups: DataFieldMenuGroup[],
+): void {
+  if (subgroups.length === 0) return
+  groups.push({
+    id,
+    label,
+    subtitle: `${subgroups.length}`,
+    items: [],
+    subgroups,
+  })
+  for (const subgroup of subgroups) {
+    allItems.push(...subgroup.items)
+  }
+}
+
 /**
  * Builds the drill-down `#` typeahead catalog and flat search index
  * from the user's `FullApplicantProfile`.
@@ -533,46 +635,34 @@ export function buildDataFieldCatalog(
     }
   }
 
-  if (profile.workExperiences.length > 0) {
-    const subgroups = profile.workExperiences.map(buildWorkExperienceGroup)
-    groups.push({
-      id: 'group.workExperiences',
-      label: 'Work Experience',
-      subtitle: `${subgroups.length}`,
-      items: [],
-      subgroups,
-    })
-    for (const subgroup of subgroups) {
-      allItems.push(...subgroup.items)
-    }
-  }
+  appendSubgroupCollection(
+    groups,
+    allItems,
+    'group.workExperiences',
+    'Work Experience',
+    profile.workExperiences.map(buildWorkExperienceGroup),
+  )
 
-  if (profile.educations.length > 0) {
-    const subgroups = profile.educations.map(buildEducationGroup)
-    groups.push({
-      id: 'group.educations',
-      label: 'Education',
-      subtitle: `${subgroups.length}`,
-      items: [],
-      subgroups,
-    })
-    for (const subgroup of subgroups) {
-      allItems.push(...subgroup.items)
-    }
-  }
+  appendSubgroupCollection(
+    groups,
+    allItems,
+    'group.educations',
+    'Education',
+    profile.educations.map(buildEducationGroup),
+  )
 
-  if (profile.credentials.length > 0) {
-    const subgroups = profile.credentials.map(buildCredentialGroup)
-    groups.push({
-      id: 'group.credentials',
-      label: 'Credentials',
-      subtitle: `${subgroups.length}`,
-      items: [],
-      subgroups,
-    })
-    for (const subgroup of subgroups) {
-      allItems.push(...subgroup.items)
-    }
+  appendSubgroupCollection(
+    groups,
+    allItems,
+    'group.credentials',
+    'Credentials',
+    profile.credentials.map(buildCredentialGroup),
+  )
+
+  if (profile.skills.length > 0) {
+    const skillsGroup = buildSkillsGroup(profile.skills)
+    groups.push(skillsGroup)
+    allItems.push(...skillsGroup.items)
   }
 
   return { profileItems, groups, allItems }

@@ -7,7 +7,62 @@
     "profile": "プロフィール",
     "workExperiences": "職務経歴",
     "educations": "学歴",
-    "credentials": "資格・免許"
+    "credentials": "資格・免許",
+    "skills": "スキル"
+  },
+  "skills": {
+    "heading": "スキル",
+    "subtitle": "候補から選択するか独自のスキルを入力し、カテゴリー分けや並び替えができます。変更はまとめて保存されます。",
+    "loading": "スキルを読み込み中…",
+    "count": "{{count}} / {{max}}",
+    "add": "スキルを追加",
+    "addCustomOption": "「{{name}}」を追加",
+    "quickAddHint": "候補から選ぶか任意のスキルを入力してください。カンマ区切りで複数まとめて追加できます。",
+    "empty": "スキルがまだ登録されていません。上の入力欄から候補を選ぶか独自のスキルを追加してください。",
+    "untitledEntry": "無題のスキル",
+    "uncategorized": "未分類",
+    "limitReached": "スキルの登録上限（{{max}}件）に達しました。",
+    "fields": {
+      "name": "スキル",
+      "namePlaceholder": "TypeScript, React, プロジェクト管理…",
+      "category": "カテゴリー（任意）",
+      "categoryPlaceholder": "Languages, Tools, Soft Skills…",
+      "proficiency": "熟練度（任意）"
+    },
+    "proficiencies": {
+      "NONE": "なし",
+      "BEGINNER": "初級",
+      "INTERMEDIATE": "中級",
+      "ADVANCED": "上級",
+      "EXPERT": "エキスパート"
+    },
+    "draftNotices": {
+      "alreadyAdded": "そのスキルはすでに追加されています。",
+      "duplicatesSkipped": "重複するスキルを{{count}}件スキップしました。",
+      "tooLong": "{{max}}文字を超えるスキルをスキップしました。",
+      "limitReached": "スキルの登録上限（{{max}}件）に達しました。"
+    },
+    "actions": {
+      "moveUpAria": "{{entry}}を上に移動",
+      "moveDownAria": "{{entry}}を下に移動",
+      "editAria": "{{entry}}を編集",
+      "doneEditing": "編集を完了",
+      "doneEditingAria": "{{entry}}の編集を完了",
+      "removeAria": "{{entry}}を削除"
+    },
+    "feedback": {
+      "saved": "スキルを保存しました。"
+    },
+    "errors": {
+      "loadGeneric": "スキルを読み込めませんでした。もう一度お試しください。",
+      "loadNetwork": "サーバーに接続できませんでした。接続を確認して再試行してください。",
+      "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+      "validationSummary": "保存する前に強調表示された入力エラーを修正してください。",
+      "saveGeneric": "スキルを保存できませんでした。もう一度お試しください。",
+      "saveNetwork": "保存中にネットワークエラーが発生しました。変更は保持されていますので再度お試しください。",
+      "saveUnauthorized": "セッションの有効期限が切れました。保存する前に再度サインインしてください。",
+      "tooManyRequests": "リクエストが多すぎます。しばらくしてからもう一度お試しください。"
+    }
   },
   "credentials": {
     "heading": "資格・免許",

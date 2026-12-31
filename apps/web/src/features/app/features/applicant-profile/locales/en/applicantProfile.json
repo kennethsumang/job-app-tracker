@@ -7,7 +7,62 @@
     "profile": "Profile",
     "workExperiences": "Work Experience",
     "educations": "Education",
-    "credentials": "Credentials"
+    "credentials": "Credentials",
+    "skills": "Skills"
+  },
+  "skills": {
+    "heading": "Skills",
+    "subtitle": "Add skills from suggestions or enter your own custom skills, group them by category, and order them. Changes are saved together.",
+    "loading": "Loading skills…",
+    "count": "{{count}} / {{max}}",
+    "add": "Add skill",
+    "addCustomOption": "Add \"{{name}}\"",
+    "quickAddHint": "Pick a suggestion or type any custom skill. Separate multiple skills with commas to add them at once.",
+    "empty": "No skills added yet. Start typing above to pick from suggestions or add your own custom skills.",
+    "untitledEntry": "Untitled skill",
+    "uncategorized": "Uncategorized",
+    "limitReached": "Maximum of {{max}} skills reached.",
+    "fields": {
+      "name": "Skill",
+      "namePlaceholder": "TypeScript, React, Project Management…",
+      "category": "Category (optional)",
+      "categoryPlaceholder": "Languages, Tools, Soft Skills…",
+      "proficiency": "Proficiency (optional)"
+    },
+    "proficiencies": {
+      "NONE": "None",
+      "BEGINNER": "Beginner",
+      "INTERMEDIATE": "Intermediate",
+      "ADVANCED": "Advanced",
+      "EXPERT": "Expert"
+    },
+    "draftNotices": {
+      "alreadyAdded": "That skill is already in your list.",
+      "duplicatesSkipped": "Skipped {{count}} duplicate skill(s).",
+      "tooLong": "Skipped skill(s) exceeding {{max}} characters.",
+      "limitReached": "Reached the maximum of {{max}} skills."
+    },
+    "actions": {
+      "moveUpAria": "Move {{entry}} up",
+      "moveDownAria": "Move {{entry}} down",
+      "editAria": "Edit {{entry}}",
+      "doneEditing": "Done editing",
+      "doneEditingAria": "Finish editing {{entry}}",
+      "removeAria": "Remove {{entry}}"
+    },
+    "feedback": {
+      "saved": "Skills saved."
+    },
+    "errors": {
+      "loadGeneric": "Could not load your skills. Please try again.",
+      "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+      "loadUnauthorized": "Your session has expired. Please sign in again.",
+      "validationSummary": "Please fix the highlighted validation errors before saving.",
+      "saveGeneric": "Could not save your skills. Please try again.",
+      "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+      "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    }
   },
   "credentials": {
     "heading": "Certifications & Licenses",

@@ -60,6 +60,7 @@ describe('ApplicantProfileService', () => {
         workExperiences: [],
         educations: [],
         credentials: [],
+        skills: [],
       }
       mockGet.mockResolvedValue(mockFullProfile)
 

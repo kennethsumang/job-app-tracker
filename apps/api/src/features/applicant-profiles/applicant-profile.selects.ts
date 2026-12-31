@@ -1,4 +1,9 @@
-import { applicantCredentials, applicantEducations, applicantWorkExperiences } from '../../db/schema';
+import {
+  applicantCredentials,
+  applicantEducations,
+  applicantSkills,
+  applicantWorkExperiences,
+} from '../../db/schema';
 
 export const WORK_EXPERIENCE_SELECT = {
   id: applicantWorkExperiences.id,
@@ -48,4 +53,14 @@ export const CREDENTIAL_SELECT = {
   metadata: applicantCredentials.metadata,
   createdAt: applicantCredentials.createdAt,
   updatedAt: applicantCredentials.updatedAt,
+} as const;
+
+export const SKILL_SELECT = {
+  id: applicantSkills.id,
+  name: applicantSkills.name,
+  category: applicantSkills.category,
+  proficiency: applicantSkills.proficiency,
+  sortOrder: applicantSkills.sortOrder,
+  createdAt: applicantSkills.createdAt,
+  updatedAt: applicantSkills.updatedAt,
 } as const;

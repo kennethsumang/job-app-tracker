@@ -2,6 +2,7 @@ import dayjs from 'dayjs'
 import type {
   ApplicantCredential,
   ApplicantEducation,
+  ApplicantSkill,
   ApplicantWorkExperience,
   FullApplicantProfile,
 } from '@/features/app/features/applicant-profile'
@@ -128,6 +129,68 @@ function resolveCredentialField(
   }
 }
 
+function resolveSkillsInlineValue(
+  ref: Extract<InlineDataFieldRef, { source: 'skills' }>,
+  skills: readonly ApplicantSkill[],
+): string | undefined {
+  const matching =
+    ref.scope === 'all'
+      ? skills
+      : skills.filter((skill) => {
+          const skillCategory = skill.category?.trim() ?? ''
+          if (ref.category === null || ref.category.trim().length === 0) {
+            return skillCategory.length === 0
+          }
+          return normalizeLabel(skillCategory) === normalizeLabel(ref.category)
+        })
+
+  const names = matching
+    .map((skill) => skill.name.trim())
+    .filter((name) => name.length > 0)
+
+  return names.length > 0 ? names.join(', ') : undefined
+}
+
+function resolveSkillsByCategoryList(
+  skills: readonly ApplicantSkill[],
+): string[] {
+  const groups = new Map<string, { label: string; names: string[] }>()
+  const uncategorized: string[] = []
+
+  for (const skill of skills) {
+    const name = skill.name.trim()
+    if (!name) continue
+
+    const category = skill.category?.trim() ?? ''
+    if (!category) {
+      uncategorized.push(name)
+      continue
+    }
+
+    const key = normalizeLabel(category)
+    const existing = groups.get(key)
+    if (existing) {
+      existing.names.push(name)
+    } else {
+      groups.set(key, { label: category, names: [name] })
+    }
+  }
+
+  const lines = Array.from(groups.values()).map(
+    ({ label, names }) => `${label}: ${names.join(', ')}`,
+  )
+
+  if (uncategorized.length > 0) {
+    lines.push(
+      lines.length > 0
+        ? `Other: ${uncategorized.join(', ')}`
+        : uncategorized.join(', '),
+    )
+  }
+
+  return lines
+}
+
 function resolveRawInlineValue(
   ref: InlineDataFieldRef,
   profile: FullApplicantProfile,
@@ -166,6 +229,8 @@ function resolveRawInlineValue(
       if (!entry) return undefined
       return resolveCredentialField(entry, ref.field, ref.metadataKey)
     }
+    case 'skills':
+      return resolveSkillsInlineValue(ref, profile.skills)
   }
 }
 
@@ -203,6 +268,15 @@ export function resolveListFieldValues(
   if (ref.source === 'education') {
     const entry = profile.educations.find((item) => item.id === ref.recordId)
     return (entry?.highlights ?? []).filter((item) => item.trim().length > 0)
+  }
+
+  if (ref.source === 'skills') {
+    if (ref.field === 'byCategory') {
+      return resolveSkillsByCategoryList(profile.skills)
+    }
+    return profile.skills
+      .map((skill) => skill.name.trim())
+      .filter((name) => name.length > 0)
   }
 
   return []

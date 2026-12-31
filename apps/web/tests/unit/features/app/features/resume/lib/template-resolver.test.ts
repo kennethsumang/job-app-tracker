@@ -1,5 +1,6 @@
 import type { SerializedEditorState, SerializedLexicalNode } from 'lexical'
 import type { FullApplicantProfile } from '@/features/app/features/applicant-profile'
+import { resolveDataFieldLabel } from '@/features/app/features/resume/lib/data-field-labels'
 import {
   extractPlainTextFromLexical,
   redactApplicantProfileForRating,
@@ -81,6 +82,7 @@ function buildProfile(
         updatedAt: '2026-01-01T00:00:00.000Z',
       },
     ],
+    skills: [],
     ...overrides,
   }
 }
@@ -385,5 +387,129 @@ describe('redactApplicantProfileForRating', () => {
     expect(plainText).not.toContain('ada@example.com')
     expect(plainText).not.toContain('555-0100')
     expect(plainText).not.toContain('https://github.com/ada')
+  })
+})
+
+describe('skills data fields in resume templates', () => {
+  const skillsProfile = buildProfile({
+    skills: [
+      {
+        id: 'skill-1',
+        name: 'TypeScript',
+        category: 'Languages',
+        proficiency: 'EXPERT',
+        sortOrder: 0,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+      },
+      {
+        id: 'skill-2',
+        name: 'Python',
+        category: 'Languages',
+        proficiency: 'ADVANCED',
+        sortOrder: 1,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+      },
+      {
+        id: 'skill-3',
+        name: 'React',
+        category: 'Frameworks & Libraries',
+        proficiency: 'EXPERT',
+        sortOrder: 2,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+      },
+      {
+        id: 'skill-4',
+        name: 'Custom Internal Tool',
+        category: null,
+        proficiency: null,
+        sortOrder: 3,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+      },
+    ],
+  })
+
+  it('resolves inline all-skills, category, and uncategorized skill fields', () => {
+    const template = wrapInEditorState([
+      wrapParagraph([
+        makeDataFieldNode({ source: 'skills', scope: 'all' }, 'All Skills'),
+      ]),
+      wrapParagraph([
+        makeDataFieldNode(
+          { source: 'skills', scope: 'category', category: 'languages' },
+          'Skills · Languages',
+        ),
+      ]),
+      wrapParagraph([
+        makeDataFieldNode(
+          { source: 'skills', scope: 'category', category: null },
+          'Skills · Uncategorized',
+        ),
+      ]),
+      wrapParagraph([
+        makeDataFieldNode(
+          { source: 'skills', scope: 'category', category: 'Missing' },
+          'Skills · Missing',
+        ),
+      ]),
+    ])
+
+    const resolved = resolveResumeTemplate(template, skillsProfile)
+    const plainText = extractPlainTextFromLexical(resolved)
+
+    expect(plainText).toContain('TypeScript, Python, React, Custom Internal Tool')
+    expect(plainText).toContain('TypeScript, Python')
+    expect(plainText).toContain('Custom Internal Tool')
+    expect(plainText).toContain('[Skills · Missing]')
+  })
+
+  it('resolves block-level byCategory and all skills list fields', () => {
+    const template = wrapInEditorState([
+      makeDataListFieldNode(
+        { source: 'skills', field: 'byCategory' },
+        'Skills · By Category',
+      ),
+      makeDataListFieldNode(
+        { source: 'skills', field: 'all' },
+        'Skills · All',
+      ),
+    ])
+
+    const resolved = resolveResumeTemplate(template, skillsProfile)
+    const plainText = extractPlainTextFromLexical(resolved)
+
+    expect(plainText).toContain('Languages: TypeScript, Python')
+    expect(plainText).toContain('Frameworks & Libraries: React')
+    expect(plainText).toContain('Other: Custom Internal Tool')
+  })
+
+  it('computes human-readable chip labels for skills data fields', () => {
+    expect(
+      resolveDataFieldLabel({ source: 'skills', scope: 'all' }, skillsProfile),
+    ).toBe('All Skills')
+    expect(
+      resolveDataFieldLabel(
+        { source: 'skills', scope: 'category', category: 'Languages' },
+        skillsProfile,
+      ),
+    ).toBe('Skills · Languages')
+    expect(
+      resolveDataFieldLabel(
+        { source: 'skills', scope: 'category', category: null },
+        skillsProfile,
+      ),
+    ).toBe('Skills · Uncategorized')
+    expect(
+      resolveDataFieldLabel(
+        { source: 'skills', field: 'byCategory' },
+        skillsProfile,
+      ),
+    ).toBe('Skills · By Category')
+    expect(
+      resolveDataFieldLabel({ source: 'skills', field: 'all' }, skillsProfile),
+    ).toBe('Skills · All')
   })
 })

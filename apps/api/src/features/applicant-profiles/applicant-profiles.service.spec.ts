@@ -136,17 +136,30 @@ describe('ApplicantProfilesService', () => {
           updatedAt: now,
         },
       ];
+      const skills = [
+        {
+          id: 'skill-1',
+          name: 'TypeScript',
+          category: 'Languages',
+          proficiency: 'ADVANCED' as const,
+          sortOrder: 0,
+          createdAt: now,
+          updatedAt: now,
+        },
+      ];
 
-      // 1st where() is from getProfile(), next 3 are chained into orderBy()
+      // 1st where() is from getProfile(), next 4 are chained into orderBy()
       mockDb.where
         .mockResolvedValueOnce([emptyProfile])
+        .mockReturnValueOnce(mockDb)
         .mockReturnValueOnce(mockDb)
         .mockReturnValueOnce(mockDb)
         .mockReturnValueOnce(mockDb);
       mockDb.orderBy
         .mockResolvedValueOnce(workExperiences)
         .mockResolvedValueOnce(educations)
-        .mockResolvedValueOnce(credentials);
+        .mockResolvedValueOnce(credentials)
+        .mockResolvedValueOnce(skills);
 
       const result = await service.getFullProfile('user-1');
 
@@ -155,8 +168,9 @@ describe('ApplicantProfilesService', () => {
         workExperiences,
         educations,
         credentials,
+        skills,
       });
-      expect(mockDb.orderBy).toHaveBeenCalledTimes(3);
+      expect(mockDb.orderBy).toHaveBeenCalledTimes(4);
     });
   });
 

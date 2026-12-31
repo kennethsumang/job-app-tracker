@@ -1,4 +1,5 @@
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined'
+import PsychologyOutlinedIcon from '@mui/icons-material/PsychologyOutlined'
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined'
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined'
 import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded'
@@ -14,6 +15,7 @@ import { useSearchParams } from 'react-router'
 import { CredentialsTabPanel } from '@/features/app/features/applicant-profile/components/CredentialsTabPanel'
 import { EducationsTabPanel } from '@/features/app/features/applicant-profile/components/EducationsTabPanel'
 import { ProfileTabPanel } from '@/features/app/features/applicant-profile/components/ProfileTabPanel'
+import { SkillsTabPanel } from '@/features/app/features/applicant-profile/components/SkillsTabPanel'
 import { UnsavedChangesDialog } from '@/features/app/features/applicant-profile/components/UnsavedChangesDialog'
 import { WorkExperiencesTabPanel } from '@/features/app/features/applicant-profile/components/WorkExperiencesTabPanel'
 import type { ApplicantProfileTab } from '@/features/app/features/applicant-profile/types'
@@ -30,6 +32,7 @@ const VALID_TABS = new Set<string>([
   'work-experiences',
   'educations',
   'credentials',
+  'skills',
 ])
 
 function parseTabParam(raw: string | null): ApplicantProfileTab {
@@ -149,6 +152,14 @@ export function ApplicantProfilePage() {
             iconPosition="start"
             aria-controls="applicant-tabpanel-credentials"
           />
+          <Tab
+            id="applicant-tab-skills"
+            value="skills"
+            label={t('tabs.skills')}
+            icon={<PsychologyOutlinedIcon fontSize="small" />}
+            iconPosition="start"
+            aria-controls="applicant-tabpanel-skills"
+          />
         </Tabs>
       </Box>
 
@@ -202,6 +213,20 @@ export function ApplicantProfilePage() {
       >
         {activeTab === 'credentials' ? (
           <CredentialsTabPanel
+            onDirtyChange={handleDirtyChange}
+            onFeedback={handleFeedback}
+          />
+        ) : null}
+      </Box>
+
+      <Box
+        role="tabpanel"
+        id="applicant-tabpanel-skills"
+        aria-labelledby="applicant-tab-skills"
+        hidden={activeTab !== 'skills'}
+      >
+        {activeTab === 'skills' ? (
+          <SkillsTabPanel
             onDirtyChange={handleDirtyChange}
             onFeedback={handleFeedback}
           />

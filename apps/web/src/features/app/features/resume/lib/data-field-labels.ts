@@ -195,5 +195,18 @@ export function resolveDataFieldLabel(
 
     case 'credential':
       return resolveCredentialLabel(ref, profile, lookup)
+
+    case 'skills':
+      if ('field' in ref) {
+        return ref.field === 'byCategory'
+          ? 'Skills · By Category'
+          : 'Skills · All'
+      }
+      if (ref.scope === 'all') {
+        return 'All Skills'
+      }
+      return ref.category?.trim()
+        ? `Skills · ${ref.category.trim()}`
+        : 'Skills · Uncategorized'
   }
 }

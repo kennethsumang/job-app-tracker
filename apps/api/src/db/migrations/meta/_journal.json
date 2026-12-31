@@ -78,6 +78,13 @@
       "when": 1798609339583,
       "tag": "0010_create_ai_usage_logs",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798684313640,
+      "tag": "0011_create_applicant_skills",
+      "breakpoints": true
     }
   ]
 }

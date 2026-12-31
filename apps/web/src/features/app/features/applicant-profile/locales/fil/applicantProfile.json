@@ -7,7 +7,62 @@
     "profile": "Profile",
     "workExperiences": "Karanasan sa Trabaho",
     "educations": "Edukasyon",
-    "credentials": "Mga Kredensyal"
+    "credentials": "Mga Kredensyal",
+    "skills": "Mga Kasanayan"
+  },
+  "skills": {
+    "heading": "Mga Kasanayan",
+    "subtitle": "Magdagdag ng mga kasanayan mula sa mga mungkahi o mag-type ng sarili mong kasanayan, igrupo ayon sa kategorya, at ayusin ang pagkakasunod-sunod. Sabay-sabay na ise-save ang mga pagbabago.",
+    "loading": "Naglo-load ng mga kasanayan…",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng kasanayan",
+    "addCustomOption": "Idagdag ang \"{{name}}\"",
+    "quickAddHint": "Pumili mula sa mungkahi o mag-type ng anumang custom na kasanayan. Gumamit ng kuwit upang magdagdag ng marami nang sabay-sabay.",
+    "empty": "Wala pang nakalagay na kasanayan. Mag-type sa itaas upang pumili ng mungkahi o magdagdag ng sarili mong kasanayan.",
+    "untitledEntry": "Walang pangalang kasanayan",
+    "uncategorized": "Walang kategorya",
+    "limitReached": "Naabot na ang maximum na {{max}} kasanayan.",
+    "fields": {
+      "name": "Kasanayan",
+      "namePlaceholder": "TypeScript, React, Project Management…",
+      "category": "Kategorya (opsyonal)",
+      "categoryPlaceholder": "Languages, Tools, Soft Skills…",
+      "proficiency": "Antas ng kahusayan (opsyonal)"
+    },
+    "proficiencies": {
+      "NONE": "Wala",
+      "BEGINNER": "Baguhan",
+      "INTERMEDIATE": "Katamtaman",
+      "ADVANCED": "Mahusay",
+      "EXPERT": "Eksperto"
+    },
+    "draftNotices": {
+      "alreadyAdded": "Nasa listahan mo na ang kasanayang iyon.",
+      "duplicatesSkipped": "Nilaktawan ang {{count}} dobleng kasanayan.",
+      "tooLong": "Nilaktawan ang kasanayang lumampas sa {{max}} karakter.",
+      "limitReached": "Naabot na ang maximum na {{max}} kasanayan."
+    },
+    "actions": {
+      "moveUpAria": "Ilipat pataas ang {{entry}}",
+      "moveDownAria": "Ilipat pababa ang {{entry}}",
+      "editAria": "I-edit ang {{entry}}",
+      "doneEditing": "Tapos nang mag-edit",
+      "doneEditingAria": "Tapusin ang pag-edit sa {{entry}}",
+      "removeAria": "Alisin ang {{entry}}"
+    },
+    "feedback": {
+      "saved": "Nai-save ang mga kasanayan."
+    },
+    "errors": {
+      "loadGeneric": "Hindi ma-load ang iyong mga kasanayan. Pakisubukan muli.",
+      "loadNetwork": "Hindi makakonekta sa server. Suriin ang iyong internet at subukan muli.",
+      "loadUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli.",
+      "validationSummary": "Pakitama ang mga nakitang error bago mag-save.",
+      "saveGeneric": "Hindi mai-save ang iyong mga kasanayan. Pakisubukan muli.",
+      "saveNetwork": "May error sa network habang nagse-save. Narito pa rin ang iyong mga pagbabago—pakisubukan muli.",
+      "saveUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli bago mag-save.",
+      "tooManyRequests": "Masyadong maraming kahilingan. Maghintay ng sandali at subukan muli."
+    }
   },
   "credentials": {
     "heading": "Mga Sertipikasyon at Lisensya",

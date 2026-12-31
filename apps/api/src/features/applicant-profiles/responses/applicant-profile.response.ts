@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { CredentialResponse } from '../credentials/responses/credential.response';
 import { EducationResponse } from '../educations/responses/education.response';
+import { SkillResponse } from '../skills/responses/skill.response';
 import { WorkExperienceResponse } from '../work-experiences/responses/work-experience.response';
 
 export class ApplicantProfileLinkResponse {
@@ -67,7 +68,7 @@ export class ApplicantProfileResponse {
 
 /**
  * Swagger documentation model for the full applicant profile response including
- * work experiences, educations, and credentials.
+ * work experiences, educations, credentials, and skills.
  */
 export class FullApplicantProfileResponse extends ApplicantProfileResponse {
   @ApiProperty({ type: [WorkExperienceResponse], description: 'Ordered work experience entries' })
@@ -78,4 +79,7 @@ export class FullApplicantProfileResponse extends ApplicantProfileResponse {
 
   @ApiProperty({ type: [CredentialResponse], description: 'Ordered certification and license entries' })
   credentials!: CredentialResponse[];
+
+  @ApiProperty({ type: [SkillResponse], description: 'Ordered skill entries' })
+  skills!: SkillResponse[];
 }

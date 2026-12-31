@@ -1,6 +1,18 @@
 import { createId } from '@paralleldrive/cuid2';
 import { sql } from 'drizzle-orm';
-import { boolean, date, index, integer, jsonb, numeric, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  date,
+  index,
+  integer,
+  jsonb,
+  numeric,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from 'drizzle-orm/pg-core';
 
 // ---------------------------------------------------------------------------
 // Users (better-auth core `user` model, mapped to the existing `users` table)
@@ -355,6 +367,35 @@ export const applicantCredentials = pgTable(
   (table) => [
     index('applicant_cred_profile_type_sort_idx').on(table.profileId, table.type, table.sortOrder),
     index('applicant_cred_expires_at_idx').on(table.expiresAt).where(sql`${table.expiresAt} is not null`),
+  ],
+);
+
+export const skillProficiencyEnum = pgEnum('skill_proficiency', ['BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'EXPERT']);
+
+export const applicantSkills = pgTable(
+  'applicant_skills',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => applicantProfiles.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    category: text('category'),
+    proficiency: skillProficiencyEnum('proficiency'),
+    sortOrder: integer('sort_order').notNull().default(0),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [
+    index('applicant_skills_profile_sort_idx').on(table.profileId, table.sortOrder),
+    index('applicant_skills_profile_category_sort_idx').on(table.profileId, table.category, table.sortOrder),
+    uniqueIndex('applicant_skills_profile_lower_name_uidx').on(table.profileId, sql`lower(${table.name})`),
   ],
 );
 

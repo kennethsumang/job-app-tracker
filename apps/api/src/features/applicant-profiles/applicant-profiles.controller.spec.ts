@@ -30,6 +30,7 @@ describe('ApplicantProfilesController', () => {
     workExperiences: [],
     educations: [],
     credentials: [],
+    skills: [],
   };
 
   const emptyProfile: ApplicantProfile = {

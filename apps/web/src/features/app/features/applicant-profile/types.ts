@@ -11,6 +11,7 @@ export type ApplicantProfileTab =
   | 'work-experiences'
   | 'educations'
   | 'credentials'
+  | 'skills'
 
 /** An external link associated with an applicant profile. */
 export interface ApplicantProfileLink {
@@ -275,6 +276,53 @@ export interface CredentialsFormInput {
   items: FormCredentialRow[]
 }
 
+/** Supported skill proficiency levels matching the API `skill_proficiency` enum. */
+export type SkillProficiency =
+  | 'BEGINNER'
+  | 'INTERMEDIATE'
+  | 'ADVANCED'
+  | 'EXPERT'
+
+/** A single skill entry returned by the API. */
+export interface ApplicantSkill {
+  id: string
+  name: string
+  category: string | null
+  proficiency: SkillProficiency | null
+  sortOrder: number
+  createdAt: string
+  updatedAt: string
+}
+
+/** Item payload accepted inside `PUT /applicant-profiles/me/skills`. */
+export interface SyncSkillItemPayload {
+  id?: string
+  name: string
+  category?: string | null
+  proficiency?: SkillProficiency | null
+  sortOrder?: number
+}
+
+/** Atomic sync payload accepted by `PUT /applicant-profiles/me/skills`. */
+export interface SyncSkillsPayload {
+  items: SyncSkillItemPayload[]
+}
+
+/** Client-side editable row for a skill entry with a stable React key. */
+export interface FormSkillRow {
+  _key: string
+  /** Preserved server ID for existing rows; undefined for newly added rows. */
+  id?: string
+  name: string
+  category: string
+  proficiency: SkillProficiency | ''
+}
+
+/** Raw form state for editing the skills collection. */
+export interface SkillsFormInput {
+  items: FormSkillRow[]
+}
+
 /**
  * Composite applicant profile including all related collections
  * returned by `GET /applicant-profiles/me/full`.
@@ -283,4 +331,5 @@ export interface FullApplicantProfile extends ApplicantProfile {
   workExperiences: ApplicantWorkExperience[]
   educations: ApplicantEducation[]
   credentials: ApplicantCredential[]
+  skills: ApplicantSkill[]
 }
