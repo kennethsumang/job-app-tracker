@@ -7,6 +7,7 @@ import {
   applicantProfiles,
   applicantSkills,
   applicantWorkExperiences,
+  jobApplications,
   resumeTemplates,
 } from './schema';
 
@@ -27,6 +28,17 @@ describe('db schema: account', () => {
     const names = config.indexes.map((index) => index.config.name);
 
     expect(names).not.toContain('account_issuer_account_id_unique');
+  });
+});
+
+describe('db schema: job_applications', () => {
+  const config = getTableConfig(jobApplications);
+
+  it('defines nullable job_description column', () => {
+    const jobDescription = config.columns.find((column) => column.name === 'job_description');
+
+    expect(jobDescription).toBeDefined();
+    expect(jobDescription?.notNull).toBe(false);
   });
 });
 

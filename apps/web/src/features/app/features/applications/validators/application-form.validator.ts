@@ -18,7 +18,6 @@ export interface ApplicationFormInput {
   salaryMax: string
   currency: string
   salaryPeriod: string
-  notes: string
 }
 
 const WEBSITE_REGEX = /^https?:\/\/.+/
@@ -75,7 +74,6 @@ export class ApplicationFormValidator extends BaseValidator<ApplicationFormInput
       salaryMax: salaryField,
       currency: z.string(),
       salaryPeriod: z.string(),
-      notes: z.string(),
     })
     .refine(
       (data) => {

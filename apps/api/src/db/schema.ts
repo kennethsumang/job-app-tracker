@@ -154,6 +154,7 @@ export const jobApplications = pgTable('job_applications', {
   recruiterEmail: text('recruiter_email'),
   recruiterPhone: text('recruiter_phone'),
   jobPostingUrl: text('job_posting_url'),
+  jobDescription: text('job_description'),
   coverLetterUrl: text('cover_letter'),
   source: text('source'),
   notes: text('notes'),

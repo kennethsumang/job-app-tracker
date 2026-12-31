@@ -95,8 +95,7 @@
       "salaryMin": "Salary min",
       "salaryMax": "Salary max",
       "currency": "Currency",
-      "salaryPeriod": "Salary period",
-      "notes": "Notes"
+      "salaryPeriod": "Salary period"
     },
     "actions": {
       "back": "Back",
@@ -137,7 +136,15 @@
     "interviewUpdated": "Interview updated.",
     "interviewUpdateFailed": "Failed to update the interview.",
     "interviewDeleted": "Interview removed.",
-    "interviewDeleteFailed": "Failed to delete the interview."
+    "interviewDeleteFailed": "Failed to delete the interview.",
+    "jobDescriptionUpdated": "Job description saved.",
+    "jobDescriptionUpdateFailed": "Failed to save job description.",
+    "noteCreated": "Note added.",
+    "noteCreateFailed": "Failed to add note.",
+    "noteUpdated": "Note updated.",
+    "noteUpdateFailed": "Failed to update note.",
+    "noteDeleted": "Note deleted.",
+    "noteDeleteFailed": "Failed to delete note."
   },
   "fab": {
     "label": "Add application",
@@ -202,6 +209,44 @@
       "cancel": "Cancel",
       "create": "Add interview",
       "save": "Save changes"
+    }
+  },
+  "jobDescription": {
+    "title": "Job description",
+    "add": "Add",
+    "edit": "Edit",
+    "addJobDescription": "Add job description",
+    "empty": "No job description added yet",
+    "fieldLabel": "Job description",
+    "placeholder": "Paste the job posting, responsibilities, requirements, or role details…",
+    "charCount": "{{count}} / {{max}} characters",
+    "tooLong": "Job description must be at most {{max}} characters.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "showMore": "Show more",
+    "showLess": "Show less"
+  },
+  "notes": {
+    "title": "Notes",
+    "add": "Add",
+    "addNote": "Add note",
+    "loading": "Loading notes",
+    "loadError": "Could not load notes.",
+    "empty": "No notes yet",
+    "fieldLabel": "New note",
+    "editFieldLabel": "Edit note",
+    "placeholder": "Add a personal note, referral info, or follow-up reminder…",
+    "charCount": "{{count}} / {{max}} characters",
+    "edit": "Edit note",
+    "editLabel": "Edit note",
+    "delete": "Delete note",
+    "deleteLabel": "Delete note",
+    "confirmDelete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "errors": {
+      "required": "Note cannot be empty.",
+      "tooLong": "Note must be at most {{max}} characters."
     }
   },
   "statusDialog": {

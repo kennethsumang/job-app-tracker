@@ -41,6 +41,7 @@ const mockApplication: JobApplication = {
   recruiterEmail: null,
   recruiterPhone: null,
   jobPostingUrl: null,
+  jobDescription: null,
   coverLetterUrl: null,
   source: null,
   notes: null,
@@ -225,6 +226,62 @@ describe('ApplicationsService', () => {
 
       // Assert
       expect(mockDelete).toHaveBeenCalledWith('/applications/app-1/permanent')
+    })
+  })
+
+  describe('notes', () => {
+    const mockNote = {
+      id: 'note-1',
+      applicationId: 'app-1',
+      content: 'Referred by a colleague',
+      createdAt: '2026-01-01T00:00:00.000Z',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    }
+
+    it('fetches notes for an application', async () => {
+      mockGet.mockResolvedValue([mockNote])
+
+      const result = await service.fetchNotes('app-1')
+
+      expect(mockGet).toHaveBeenCalledWith('/applications/app-1/notes')
+      expect(result).toEqual([mockNote])
+    })
+
+    it('creates a note for an application', async () => {
+      mockPost.mockResolvedValue(mockNote)
+
+      const result = await service.createNote('app-1', {
+        content: 'Referred by a colleague',
+      })
+
+      expect(mockPost).toHaveBeenCalledWith('/applications/app-1/notes', {
+        content: 'Referred by a colleague',
+      })
+      expect(result).toEqual(mockNote)
+    })
+
+    it('updates a note for an application', async () => {
+      mockPatch.mockResolvedValue({ ...mockNote, content: 'Updated note' })
+
+      const result = await service.updateNote('app-1', 'note-1', {
+        content: 'Updated note',
+      })
+
+      expect(mockPatch).toHaveBeenCalledWith(
+        '/applications/app-1/notes/note-1',
+        { content: 'Updated note' },
+      )
+      expect(result.content).toBe('Updated note')
+    })
+
+    it('deletes a note for an application', async () => {
+      mockDelete.mockResolvedValue(undefined)
+
+      await service.deleteNote('app-1', 'note-1')
+
+      expect(mockDelete).toHaveBeenCalledWith(
+        '/applications/app-1/notes/note-1',
+      )
     })
   })
 })

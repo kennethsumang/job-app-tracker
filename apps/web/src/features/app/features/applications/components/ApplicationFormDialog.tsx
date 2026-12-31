@@ -49,7 +49,6 @@ interface FormValues {
   salaryMax: string
   currency: string
   salaryPeriod: SalaryPeriod | ''
-  notes: string
 }
 
 function getInitialFormValues(
@@ -70,7 +69,6 @@ function getInitialFormValues(
     salaryPeriod:
       existing?.salaryPeriod ??
       (existing ? '' : (defaultSalaryPeriod ?? DEFAULT_SALARY_PERIOD)),
-    notes: existing?.notes ?? '',
   }
 }
 
@@ -98,7 +96,6 @@ function buildApplicationPayload(
     salaryCurrency: toOptionalTrimmed(values.currency),
     salaryPeriod:
       hasSalary && values.salaryPeriod ? values.salaryPeriod : undefined,
-    notes: toOptionalTrimmed(values.notes),
   }
 }
 
@@ -118,9 +115,8 @@ interface ApplicationFormDialogProps {
  * Two-step create/edit dialog for a job application.
  *
  * Step 1 collects the required basics (company, position) plus the
- * classification, step 2 the optional details (location, website, salary,
- * notes). Submitting validates both steps against
- * {@link ApplicationFormValidator}.
+ * classification, step 2 the optional details (location, website, salary).
+ * Submitting validates both steps against {@link ApplicationFormValidator}.
  *
  * The form state is initialised from `existing` when the component mounts, so
  * the caller must remount it (via `key`) for every dialog opening.
@@ -162,7 +158,6 @@ export function ApplicationFormDialog({
   const [salaryPeriod, setSalaryPeriod] = useState<SalaryPeriod | ''>(
     initial.salaryPeriod,
   )
-  const [notes, setNotes] = useState(initial.notes)
 
   const [step, setStep] = useState(0)
   const [errors, setErrors] = useState<FormErrors>({})
@@ -180,7 +175,6 @@ export function ApplicationFormDialog({
       salaryMax,
       currency,
       salaryPeriod,
-      notes,
     }
   }
 
@@ -435,14 +429,6 @@ export function ApplicationFormDialog({
                 ))}
               </TextField>
             </Box>
-            <TextField
-              label={t('form.fields.notes')}
-              multiline
-              rows={3}
-              value={notes}
-              onChange={(event) => setNotes(event.target.value)}
-              fullWidth
-            />
           </Box>
         )}
       </DialogContent>

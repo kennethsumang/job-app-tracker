@@ -95,8 +95,7 @@
       "salaryMin": "Pinakamababang sahod",
       "salaryMax": "Pinakamataas na sahod",
       "currency": "Salapi",
-      "salaryPeriod": "Dalas ng sahod",
-      "notes": "Mga Tala"
+      "salaryPeriod": "Dalas ng sahod"
     },
     "actions": {
       "back": "Bumalik",
@@ -137,7 +136,15 @@
     "interviewUpdated": "Na-update na ang panayam.",
     "interviewUpdateFailed": "Nabigong i-update ang panayam.",
     "interviewDeleted": "Naalis na ang panayam.",
-    "interviewDeleteFailed": "Nabigong burahin ang panayam."
+    "interviewDeleteFailed": "Nabigong burahin ang panayam.",
+    "jobDescriptionUpdated": "Na-save na ang paglalarawan ng trabaho.",
+    "jobDescriptionUpdateFailed": "Nabigong i-save ang paglalarawan ng trabaho.",
+    "noteCreated": "Naidagdag na ang tala.",
+    "noteCreateFailed": "Nabigong idagdag ang tala.",
+    "noteUpdated": "Na-update na ang tala.",
+    "noteUpdateFailed": "Nabigong i-update ang tala.",
+    "noteDeleted": "Nabura na ang tala.",
+    "noteDeleteFailed": "Nabigong burahin ang tala."
   },
   "fab": {
     "label": "Magdagdag ng aplikasyon",
@@ -202,6 +209,44 @@
       "cancel": "Kanselahin",
       "create": "Magdagdag ng panayam",
       "save": "I-save ang mga pagbabago"
+    }
+  },
+  "jobDescription": {
+    "title": "Paglalarawan ng trabaho",
+    "add": "Magdagdag",
+    "edit": "I-edit",
+    "addJobDescription": "Magdagdag ng paglalarawan ng trabaho",
+    "empty": "Wala pang nailalagay na paglalarawan ng trabaho",
+    "fieldLabel": "Paglalarawan ng trabaho",
+    "placeholder": "I-paste ang job posting, mga responsibilidad, kinakailangan, o detalye ng posisyon…",
+    "charCount": "{{count}} / {{max}} karakter",
+    "tooLong": "Hanggang {{max}} karakter lamang ang paglalarawan ng trabaho.",
+    "cancel": "Kanselahin",
+    "save": "I-save",
+    "showMore": "Ipakita nang higit pa",
+    "showLess": "Ipakita nang mas kaunti"
+  },
+  "notes": {
+    "title": "Mga Tala",
+    "add": "Magdagdag",
+    "addNote": "Magdagdag ng tala",
+    "loading": "Naglo-load ng mga tala",
+    "loadError": "Hindi ma-load ang mga tala.",
+    "empty": "Wala pang mga tala",
+    "fieldLabel": "Bagong tala",
+    "editFieldLabel": "I-edit ang tala",
+    "placeholder": "Magdagdag ng personal na tala, referral, o paalala…",
+    "charCount": "{{count}} / {{max}} karakter",
+    "edit": "I-edit ang tala",
+    "editLabel": "I-edit ang tala",
+    "delete": "Burahin ang tala",
+    "deleteLabel": "Burahin ang tala",
+    "confirmDelete": "Burahin",
+    "cancel": "Kanselahin",
+    "save": "I-save",
+    "errors": {
+      "required": "Hindi maaaring walang laman ang tala.",
+      "tooLong": "Hanggang {{max}} karakter lamang ang tala."
     }
   },
   "statusDialog": {

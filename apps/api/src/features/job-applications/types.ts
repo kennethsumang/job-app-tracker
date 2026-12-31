@@ -57,6 +57,7 @@ export interface JobApplication {
   recruiterEmail: string | null;
   recruiterPhone: string | null;
   jobPostingUrl: string | null;
+  jobDescription: string | null;
   coverLetterUrl: string | null;
   source: string | null;
   notes: string | null;

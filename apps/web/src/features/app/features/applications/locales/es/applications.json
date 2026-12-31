@@ -95,8 +95,7 @@
       "salaryMin": "Salario mínimo",
       "salaryMax": "Salario máximo",
       "currency": "Moneda",
-      "salaryPeriod": "Período salarial",
-      "notes": "Notas"
+      "salaryPeriod": "Período salarial"
     },
     "actions": {
       "back": "Atrás",
@@ -137,7 +136,15 @@
     "interviewUpdated": "Entrevista actualizada.",
     "interviewUpdateFailed": "No se pudo actualizar la entrevista.",
     "interviewDeleted": "Entrevista eliminada.",
-    "interviewDeleteFailed": "No se pudo eliminar la entrevista."
+    "interviewDeleteFailed": "No se pudo eliminar la entrevista.",
+    "jobDescriptionUpdated": "Descripción del puesto guardada.",
+    "jobDescriptionUpdateFailed": "No se pudo guardar la descripción del puesto.",
+    "noteCreated": "Nota añadida.",
+    "noteCreateFailed": "No se pudo añadir la nota.",
+    "noteUpdated": "Nota actualizada.",
+    "noteUpdateFailed": "No se pudo actualizar la nota.",
+    "noteDeleted": "Nota eliminada.",
+    "noteDeleteFailed": "No se pudo eliminar la nota."
   },
   "fab": {
     "label": "Añadir aplicación",
@@ -202,6 +209,44 @@
       "cancel": "Cancelar",
       "create": "Añadir entrevista",
       "save": "Guardar cambios"
+    }
+  },
+  "jobDescription": {
+    "title": "Descripción del puesto",
+    "add": "Añadir",
+    "edit": "Editar",
+    "addJobDescription": "Añadir descripción del puesto",
+    "empty": "Todavía no se ha añadido una descripción del puesto",
+    "fieldLabel": "Descripción del puesto",
+    "placeholder": "Pega la oferta de trabajo, responsabilidades, requisitos o detalles del puesto…",
+    "charCount": "{{count}} / {{max}} caracteres",
+    "tooLong": "La descripción del puesto debe tener como máximo {{max}} caracteres.",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "showMore": "Ver más",
+    "showLess": "Ver menos"
+  },
+  "notes": {
+    "title": "Notas",
+    "add": "Añadir",
+    "addNote": "Añadir nota",
+    "loading": "Cargando notas",
+    "loadError": "No se pudieron cargar las notas.",
+    "empty": "Todavía no hay notas",
+    "fieldLabel": "Nueva nota",
+    "editFieldLabel": "Editar nota",
+    "placeholder": "Añade una nota personal, información de referencia o recordatorio…",
+    "charCount": "{{count}} / {{max}} caracteres",
+    "edit": "Editar nota",
+    "editLabel": "Editar nota",
+    "delete": "Eliminar nota",
+    "deleteLabel": "Eliminar nota",
+    "confirmDelete": "Eliminar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "errors": {
+      "required": "La nota no puede estar vacía.",
+      "tooLong": "La nota debe tener como máximo {{max}} caracteres."
     }
   },
   "statusDialog": {

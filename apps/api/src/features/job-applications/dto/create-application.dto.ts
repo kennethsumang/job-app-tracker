@@ -7,6 +7,7 @@ import {
   IsString,
   IsUrl,
   Max,
+  MaxLength,
   Min,
   MinLength,
 } from 'class-validator';
@@ -14,6 +15,7 @@ import { IsLessThanOrEqualTo } from '../../../common/validators/is-less-than-or-
 import type { ApplicationStatus, EmploymentType, SalaryPeriod, WorkplaceType } from '../types';
 
 const MAX_SALARY = 9_999_999_999.99;
+const MAX_JOB_DESCRIPTION_LENGTH = 25_000;
 
 const APPLICATION_STATUSES: ApplicationStatus[] = [
   'DRAFT',
@@ -103,6 +105,15 @@ export class CreateApplicationDto {
   @IsOptional()
   @IsEnum(SALARY_PERIODS)
   salaryPeriod?: SalaryPeriod;
+
+  @ApiPropertyOptional({
+    example: 'We are looking for a software engineer to build scalable web applications.',
+    maxLength: MAX_JOB_DESCRIPTION_LENGTH,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(MAX_JOB_DESCRIPTION_LENGTH)
+  jobDescription?: string;
 
   @ApiPropertyOptional({ example: 'Excited about this role' })
   @IsOptional()

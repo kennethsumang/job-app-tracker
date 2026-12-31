@@ -58,6 +58,7 @@ export interface JobApplication {
   recruiterEmail: string | null
   recruiterPhone: string | null
   jobPostingUrl: string | null
+  jobDescription: string | null
   coverLetterUrl: string | null
   source: string | null
   notes: string | null
@@ -73,6 +74,25 @@ export interface JobApplicationStatusChangelog {
   oldStatus: JobApplicationStatus
   newStatus: JobApplicationStatus
   createdAt: string
+}
+
+/** A personal note attached to a job application. */
+export interface ApplicationNote {
+  id: string
+  applicationId: string
+  content: string
+  createdAt: string
+  updatedAt: string
+}
+
+/** Payload accepted by `POST /applications/:id/notes`. */
+export interface CreateNotePayload {
+  content: string
+}
+
+/** Payload accepted by `PATCH /applications/:id/notes/:noteId`. */
+export interface UpdateNotePayload {
+  content: string
 }
 
 /** Paginated response returned by `GET /applications`. */
@@ -109,11 +129,17 @@ export interface CreateApplicationPayload {
   salaryMax?: number
   salaryCurrency?: string
   salaryPeriod?: SalaryPeriod
+  jobDescription?: string
   notes?: string
 }
 
 /** Payload accepted by `PATCH /applications/:id`. */
-export type UpdateApplicationPayload = Partial<CreateApplicationPayload>
+export type UpdateApplicationPayload = Omit<
+  Partial<CreateApplicationPayload>,
+  'jobDescription'
+> & {
+  jobDescription?: string | null
+}
 
 /** Payload accepted by `PATCH /applications/:id/status`. */
 export interface UpdateApplicationStatusPayload {
@@ -251,6 +277,59 @@ class ApplicationsService {
    */
   async permanentDeleteApplication(id: string): Promise<void> {
     await api.delete<void>(`/applications/${id}/permanent`)
+  }
+
+  /**
+   * Lists personal notes for a job application (newest first).
+   * @param   {string} applicationId - The application ID.
+   * @returns {Promise<ApplicationNote[]>}
+   */
+  fetchNotes(applicationId: string): Promise<ApplicationNote[]> {
+    return api.get<ApplicationNote[]>(`/applications/${applicationId}/notes`)
+  }
+
+  /**
+   * Creates a personal note on a job application.
+   * @param   {string} applicationId - The application ID.
+   * @param   {CreateNotePayload} payload - Note content.
+   * @returns {Promise<ApplicationNote>}
+   */
+  createNote(
+    applicationId: string,
+    payload: CreateNotePayload,
+  ): Promise<ApplicationNote> {
+    return api.post<ApplicationNote>(
+      `/applications/${applicationId}/notes`,
+      payload,
+    )
+  }
+
+  /**
+   * Updates a personal note on a job application.
+   * @param   {string} applicationId - The application ID.
+   * @param   {string} noteId - The note ID.
+   * @param   {UpdateNotePayload} payload - Updated note content.
+   * @returns {Promise<ApplicationNote>}
+   */
+  updateNote(
+    applicationId: string,
+    noteId: string,
+    payload: UpdateNotePayload,
+  ): Promise<ApplicationNote> {
+    return api.patch<ApplicationNote>(
+      `/applications/${applicationId}/notes/${noteId}`,
+      payload,
+    )
+  }
+
+  /**
+   * Permanently deletes a personal note from a job application.
+   * @param   {string} applicationId - The application ID.
+   * @param   {string} noteId - The note ID.
+   * @returns {Promise<void>}
+   */
+  async deleteNote(applicationId: string, noteId: string): Promise<void> {
+    await api.delete<void>(`/applications/${applicationId}/notes/${noteId}`)
   }
 }
 

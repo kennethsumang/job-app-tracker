@@ -20,6 +20,7 @@ import { ApplicationDetailNotes } from '../components/ApplicationDetailNotes'
 import { ApplicationFormDialog } from '../components/ApplicationFormDialog'
 import { DeleteConfirmationDialog } from '../components/DeleteConfirmationDialog'
 import { InterviewsSection } from '../components/InterviewsSection'
+import { JobDescriptionSection } from '../components/JobDescriptionSection'
 import { StatusChangeDialog } from '../components/StatusChangeDialog'
 import { StatusChangeTimeline } from '../components/StatusChangeTimeline'
 import { useApplication } from '../hooks/use-application-detail'
@@ -301,14 +302,23 @@ export function ApplicationDetailPage() {
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
           <ApplicationDetailHeader application={application} />
           <ApplicationDetailInfo application={application} />
-          {application.notes?.trim() && (
-            <ApplicationDetailNotes notes={application.notes} />
-          )}
           {isDeleted && (
             <Typography variant="body2" sx={{ color: 'warning.main' }}>
               {t('detail.deletedBanner')}
             </Typography>
           )}
+          <JobDescriptionSection
+            applicationId={application.id}
+            jobDescription={application.jobDescription}
+            canEdit={!isDeleted}
+            onSnackbar={setSnackbar}
+          />
+          <ApplicationDetailNotes
+            applicationId={application.id}
+            legacyNotes={application.notes}
+            canEdit={!isDeleted}
+            onSnackbar={setSnackbar}
+          />
           <InterviewsSection
             applicationId={application.id}
             canEdit={!isDeleted}

@@ -138,6 +138,26 @@ describe('CreateApplicationDto', () => {
       expect(numericCode[0].constraints).toHaveProperty('isISO4217CurrencyCode');
     });
   });
+
+  describe('jobDescription validation', () => {
+    it('should accept a valid jobDescription string', async () => {
+      const { errors } = await validateCreate({
+        ...basePayload,
+        jobDescription: 'Build and maintain TypeScript services.',
+      });
+      expect(errors).toHaveLength(0);
+    });
+
+    it('should reject a jobDescription exceeding 25,000 characters', async () => {
+      const { errors } = await validateCreate({
+        ...basePayload,
+        jobDescription: 'a'.repeat(25_001),
+      });
+      expect(errors).toHaveLength(1);
+      expect(errors[0].property).toBe('jobDescription');
+      expect(errors[0].constraints).toHaveProperty('maxLength');
+    });
+  });
 });
 
 describe('UpdateApplicationDto', () => {
@@ -186,6 +206,29 @@ describe('UpdateApplicationDto', () => {
       expect(errors).toHaveLength(1);
       expect(errors[0].property).toBe('salaryCurrency');
       expect(errors[0].constraints).toHaveProperty('isISO4217CurrencyCode');
+    });
+  });
+
+  describe('jobDescription validation', () => {
+    it('should accept a valid jobDescription string or null to clear it', async () => {
+      const { errors: stringErrors } = await validateUpdate({
+        jobDescription: 'Responsibilities include API design and code reviews.',
+      });
+      expect(stringErrors).toHaveLength(0);
+
+      const { errors: nullErrors } = await validateUpdate({
+        jobDescription: null,
+      });
+      expect(nullErrors).toHaveLength(0);
+    });
+
+    it('should reject a jobDescription exceeding 25,000 characters', async () => {
+      const { errors } = await validateUpdate({
+        jobDescription: 'a'.repeat(25_001),
+      });
+      expect(errors).toHaveLength(1);
+      expect(errors[0].property).toBe('jobDescription');
+      expect(errors[0].constraints).toHaveProperty('maxLength');
     });
   });
 });

@@ -105,6 +105,9 @@ export class ApplicationResponse {
   @ApiProperty({ nullable: true, example: 'https://acme.example.com/careers/123' })
   jobPostingUrl!: string | null;
 
+  @ApiProperty({ nullable: true, example: 'We are looking for a software engineer to build scalable web applications.' })
+  jobDescription!: string | null;
+
   @ApiProperty({ nullable: true, example: 'https://drive.example.com/cover-letter.pdf' })
   coverLetterUrl!: string | null;
 

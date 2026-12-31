@@ -95,8 +95,7 @@
       "salaryMin": "最低給与",
       "salaryMax": "最高給与",
       "currency": "通貨",
-      "salaryPeriod": "給与形態",
-      "notes": "メモ"
+      "salaryPeriod": "給与形態"
     },
     "actions": {
       "back": "戻る",
@@ -137,7 +136,15 @@
     "interviewUpdated": "面接を更新しました。",
     "interviewUpdateFailed": "面接の更新に失敗しました。",
     "interviewDeleted": "面接を削除しました。",
-    "interviewDeleteFailed": "面接の削除に失敗しました。"
+    "interviewDeleteFailed": "面接の削除に失敗しました。",
+    "jobDescriptionUpdated": "求人内容を保存しました。",
+    "jobDescriptionUpdateFailed": "求人内容の保存に失敗しました。",
+    "noteCreated": "メモを追加しました。",
+    "noteCreateFailed": "メモの追加に失敗しました。",
+    "noteUpdated": "メモを更新しました。",
+    "noteUpdateFailed": "メモの更新に失敗しました。",
+    "noteDeleted": "メモを削除しました。",
+    "noteDeleteFailed": "メモの削除に失敗しました。"
   },
   "fab": {
     "label": "応募を追加",
@@ -202,6 +209,44 @@
       "cancel": "キャンセル",
       "create": "面接を追加",
       "save": "変更を保存"
+    }
+  },
+  "jobDescription": {
+    "title": "求人内容",
+    "add": "追加",
+    "edit": "編集",
+    "addJobDescription": "求人内容を追加",
+    "empty": "求人内容はまだ登録されていません",
+    "fieldLabel": "求人内容",
+    "placeholder": "求人票、業務内容、応募要件などの詳細を貼り付けてください…",
+    "charCount": "{{count}} / {{max}} 文字",
+    "tooLong": "求人内容は{{max}}文字以内で入力してください。",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "showMore": "もっと見る",
+    "showLess": "折りたたむ"
+  },
+  "notes": {
+    "title": "メモ",
+    "add": "追加",
+    "addNote": "メモを追加",
+    "loading": "メモを読み込み中",
+    "loadError": "メモを読み込めませんでした。",
+    "empty": "メモはまだありません",
+    "fieldLabel": "新しいメモ",
+    "editFieldLabel": "メモを編集",
+    "placeholder": "個人的なメモ、紹介者情報、リマインダーなどを入力…",
+    "charCount": "{{count}} / {{max}} 文字",
+    "edit": "メモを編集",
+    "editLabel": "メモを編集",
+    "delete": "メモを削除",
+    "deleteLabel": "メモを削除",
+    "confirmDelete": "削除",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "errors": {
+      "required": "メモを入力してください。",
+      "tooLong": "メモは{{max}}文字以内で入力してください。"
     }
   },
   "statusDialog": {

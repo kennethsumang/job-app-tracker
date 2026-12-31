@@ -95,8 +95,7 @@
       "salaryMin": "최소 연봉",
       "salaryMax": "최대 연봉",
       "currency": "통화",
-      "salaryPeriod": "급여 기준",
-      "notes": "메모"
+      "salaryPeriod": "급여 기준"
     },
     "actions": {
       "back": "이전",
@@ -137,7 +136,15 @@
     "interviewUpdated": "면접이 수정되었습니다.",
     "interviewUpdateFailed": "면접 수정에 실패했습니다.",
     "interviewDeleted": "면접이 삭제되었습니다.",
-    "interviewDeleteFailed": "면접 삭제에 실패했습니다."
+    "interviewDeleteFailed": "면접 삭제에 실패했습니다.",
+    "jobDescriptionUpdated": "직무 설명이 저장되었습니다.",
+    "jobDescriptionUpdateFailed": "직무 설명 저장에 실패했습니다.",
+    "noteCreated": "메모가 추가되었습니다.",
+    "noteCreateFailed": "메모 추가에 실패했습니다.",
+    "noteUpdated": "메모가 수정되었습니다.",
+    "noteUpdateFailed": "메모 수정에 실패했습니다.",
+    "noteDeleted": "메모가 삭제되었습니다.",
+    "noteDeleteFailed": "메모 삭제에 실패했습니다."
   },
   "fab": {
     "label": "지원서 추가",
@@ -202,6 +209,44 @@
       "cancel": "취소",
       "create": "면접 추가",
       "save": "변경 사항 저장"
+    }
+  },
+  "jobDescription": {
+    "title": "직무 설명",
+    "add": "추가",
+    "edit": "수정",
+    "addJobDescription": "직무 설명 추가",
+    "empty": "아직 등록된 직무 설명이 없습니다",
+    "fieldLabel": "직무 설명",
+    "placeholder": "채용 공고, 주요 업무, 자격 요건 등의 세부 정보를 붙여넣으세요…",
+    "charCount": "{{count}} / {{max}}자",
+    "tooLong": "직무 설명은 최대 {{max}}자까지 입력할 수 있습니다.",
+    "cancel": "취소",
+    "save": "저장",
+    "showMore": "더 보기",
+    "showLess": "접기"
+  },
+  "notes": {
+    "title": "메모",
+    "add": "추가",
+    "addNote": "메모 추가",
+    "loading": "메모 불러오는 중",
+    "loadError": "메모를 불러올 수 없습니다.",
+    "empty": "아직 메모가 없습니다",
+    "fieldLabel": "새 메모",
+    "editFieldLabel": "메모 수정",
+    "placeholder": "개인 메모, 추천인 정보, 팔로업 알림 등을 입력하세요…",
+    "charCount": "{{count}} / {{max}}자",
+    "edit": "메모 수정",
+    "editLabel": "메모 수정",
+    "delete": "메모 삭제",
+    "deleteLabel": "메모 삭제",
+    "confirmDelete": "삭제",
+    "cancel": "취소",
+    "save": "저장",
+    "errors": {
+      "required": "메모 내용을 입력해 주세요.",
+      "tooLong": "메모는 최대 {{max}}자까지 입력할 수 있습니다."
     }
   },
   "statusDialog": {

@@ -14,7 +14,6 @@ const validInput: ApplicationFormInput = {
   salaryMax: '120000',
   currency: 'USD',
   salaryPeriod: 'ANNUAL',
-  notes: 'Referred by a friend.',
 }
 
 describe('ApplicationFormValidator', () => {
@@ -48,7 +47,6 @@ describe('ApplicationFormValidator', () => {
       salaryMax: '',
       currency: '',
       salaryPeriod: '',
-      notes: '',
     }
 
     // Act
