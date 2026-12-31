@@ -1,17 +1,22 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { MailerService } from '@nestjs-modules/mailer';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
+import { AiModule } from './ai/ai.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { createAuth } from './auth/better-auth';
 import { validateEnv } from './config/env.validation';
 import { DrizzleModule } from './db/drizzle.module';
 import { DrizzleService } from './db/drizzle.service';
+import { ApplicantProfilesModule } from './features/applicant-profiles/applicant-profiles.module';
 import { ApplicationNotesModule } from './features/job-applications/application-notes/application-notes.module';
 import { JobApplicationsModule } from './features/job-applications/job-applications.module';
+import { ResumeRatingModule } from './features/resume-rating/resume-rating.module';
+import { ResumeTemplatesModule } from './features/resume-templates/resume-templates.module';
 import { SettingsModule } from './features/settings/settings.module';
 import { UsersModule } from './features/users/users.module';
 import { MailerModule } from './mailer/mailer.module';
@@ -31,6 +36,7 @@ export function getThrottlerTracker(req: Record<string, unknown>): string {
       envFilePath: '.env',
       validate: validateEnv,
     }),
+    EventEmitterModule.forRoot(),
     ThrottlerModule.forRoot({
       throttlers: [
         {
@@ -45,6 +51,7 @@ export function getThrottlerTracker(req: Record<string, unknown>): string {
     }),
     DrizzleModule,
     MailerModule,
+    AiModule,
     AuthModule.forRootAsync({
       inject: [ConfigService, DrizzleService, MailerService],
       useFactory: (config: ConfigService, drizzle: DrizzleService, mailer: MailerService) => ({
@@ -65,6 +72,9 @@ export function getThrottlerTracker(req: Record<string, unknown>): string {
     JobApplicationsModule,
     SettingsModule,
     ApplicationNotesModule,
+    ApplicantProfilesModule,
+    ResumeTemplatesModule,
+    ResumeRatingModule,
   ],
   controllers: [AppController],
   providers: [

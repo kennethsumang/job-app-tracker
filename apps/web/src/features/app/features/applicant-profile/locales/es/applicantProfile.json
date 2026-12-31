@@ -1,0 +1,368 @@
+{
+  "title": "Perfil de candidato",
+  "subtitle": "Mantén actualizados tus datos principales de currículum y contacto.",
+  "loading": "Cargando perfil de candidato…",
+  "tabs": {
+    "ariaLabel": "Secciones del perfil de candidato",
+    "profile": "Perfil",
+    "workExperiences": "Experiencia laboral",
+    "educations": "Educación",
+    "credentials": "Credenciales",
+    "skills": "Habilidades"
+  },
+  "skills": {
+    "heading": "Habilidades",
+    "subtitle": "Añade habilidades de las sugerencias o escribe las tuyas propias, agrúpalas por categoría y ordénalas. Los cambios se guardan juntos.",
+    "loading": "Cargando habilidades…",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir habilidad",
+    "addCustomOption": "Añadir \"{{name}}\"",
+    "quickAddHint": "Elige una sugerencia o escribe cualquier habilidad personalizada. Separa varias habilidades con comas para añadirlas a la vez.",
+    "empty": "Aún no hay habilidades. Empieza a escribir arriba para elegir sugerencias o añadir habilidades personalizadas.",
+    "untitledEntry": "Habilidad sin nombre",
+    "uncategorized": "Sin categoría",
+    "limitReached": "Se alcanzó el máximo de {{max}} habilidades.",
+    "fields": {
+      "name": "Habilidad",
+      "namePlaceholder": "TypeScript, React, Gestión de proyectos…",
+      "category": "Categoría (opcional)",
+      "categoryPlaceholder": "Lenguajes, Herramientas, Habilidades blandas…",
+      "proficiency": "Nivel (opcional)"
+    },
+    "proficiencies": {
+      "NONE": "Ninguno",
+      "BEGINNER": "Principiante",
+      "INTERMEDIATE": "Intermedio",
+      "ADVANCED": "Avanzado",
+      "EXPERT": "Experto"
+    },
+    "draftNotices": {
+      "alreadyAdded": "Esa habilidad ya está en tu lista.",
+      "duplicatesSkipped": "Se omitieron {{count}} habilidad(es) duplicada(s).",
+      "tooLong": "Se omitieron habilidades que superan los {{max}} caracteres.",
+      "limitReached": "Se alcanzó el máximo de {{max}} habilidades."
+    },
+    "actions": {
+      "moveUpAria": "Subir {{entry}}",
+      "moveDownAria": "Bajar {{entry}}",
+      "editAria": "Editar {{entry}}",
+      "doneEditing": "Terminar edición",
+      "doneEditingAria": "Terminar de editar {{entry}}",
+      "removeAria": "Eliminar {{entry}}"
+    },
+    "feedback": {
+      "saved": "Habilidades guardadas."
+    },
+    "errors": {
+      "loadGeneric": "No se pudieron cargar tus habilidades. Inténtalo de nuevo.",
+      "loadNetwork": "No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
+      "loadUnauthorized": "Tu sesión ha expirado. Inicia sesión de nuevo.",
+      "validationSummary": "Corrige los errores resaltados antes de guardar.",
+      "saveGeneric": "No se pudieron guardar tus habilidades. Inténtalo de nuevo.",
+      "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+      "saveUnauthorized": "Tu sesión ha expirado. Inicia sesión de nuevo antes de guardar.",
+      "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+    }
+  },
+  "credentials": {
+    "heading": "Certificaciones y licencias",
+    "subtitle": "Añade, edita y ordena tus certificaciones y licencias profesionales. Los cambios se guardan juntos.",
+    "loading": "Cargando credenciales…",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir credencial",
+    "empty": "Aún no hay certificaciones ni licencias. Añade tus credenciales profesionales y enlaces de verificación.",
+    "emptyCta": "Añadir tu primera credencial",
+    "untitledEntry": "Credencial sin título",
+    "noExpiration": "Sin vencimiento",
+    "issuedPrefix": "Emitido {{date}}",
+    "expiresPrefix": "Vence {{date}}",
+    "limitReached": "Se alcanzó el máximo de {{max}} credenciales.",
+    "types": {
+      "CERTIFICATION": "Certificación",
+      "LICENSE": "Licencia"
+    },
+    "fields": {
+      "type": "Tipo",
+      "name": "Nombre de la credencial",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "Entidad emisora",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "ID de credencial / licencia",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "URL de verificación",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "Fecha de emisión",
+      "expiresAt": "Fecha de vencimiento",
+      "doesNotExpire": "Esta credencial no caduca"
+    },
+    "metadata": {
+      "heading": "Detalles adicionales",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir detalle",
+      "empty": "Sin detalles adicionales. Opcionalmente añade metadatos como jurisdicción o ciclo de renovación.",
+      "key": "Etiqueta",
+      "keyPlaceholder": "Jurisdicción",
+      "value": "Valor",
+      "valuePlaceholder": "España",
+      "removeAria": "Eliminar detalle {{index}} de {{entry}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} detalles adicionales."
+    },
+    "actions": {
+      "moveUpAria": "Subir {{entry}}",
+      "moveDownAria": "Bajar {{entry}}",
+      "expandAria": "Expandir detalles de {{entry}}",
+      "collapseAria": "Contraer detalles de {{entry}}",
+      "removeAria": "Eliminar {{entry}}",
+      "openUrlAria": "Abrir enlace de verificación de {{entry}} en una nueva pestaña"
+    },
+    "feedback": {
+      "saved": "Credenciales guardadas."
+    },
+    "errors": {
+      "loadGeneric": "No se pudieron cargar tus credenciales. Inténtalo de nuevo.",
+      "loadNetwork": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+      "loadUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+      "validationSummary": "Corrige los errores de validación resaltados antes de guardar.",
+      "saveGeneric": "No se pudieron guardar tus credenciales. Inténtalo de nuevo.",
+      "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+      "saveUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión antes de guardar.",
+      "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+    }
+  },
+  "educations": {
+    "heading": "Educación",
+    "subtitle": "Añade, edita y ordena tu formación académica. Los cambios se guardan juntos.",
+    "loading": "Cargando educación…",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir educación",
+    "empty": "Aún no hay educación añadida. Añade tus centros, programas y logros académicos.",
+    "emptyCta": "Añadir tu primera formación",
+    "untitledEntry": "Formación sin título",
+    "present": "Actualidad",
+    "limitReached": "Se alcanzó el máximo de {{max}} registros de educación.",
+    "fields": {
+      "institution": "Institución",
+      "institutionPlaceholder": "Universidad Complutense",
+      "program": "Título y área de estudio",
+      "programPlaceholder": "Grado en Ingeniería Informática",
+      "location": "Ubicación",
+      "locationPlaceholder": "Madrid, España",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha de finalización",
+      "isCurrent": "Estudio aquí actualmente",
+      "achievements": "Logros y honores",
+      "achievementsPlaceholder": "Matrícula de Honor, Sobresaliente",
+      "achievementsCounter": "{{count}} / {{max}} caracteres"
+    },
+    "highlights": {
+      "heading": "Destacados y asignaturas",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir destacado",
+      "empty": "Aún no hay destacados. Añade tesis, asignaturas relevantes o actividades.",
+      "label": "Destacado {{index}}",
+      "placeholder": "Tesis sobre algoritmos distribuidos",
+      "removeAria": "Eliminar destacado {{index}} de {{entry}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} destacados."
+    },
+    "metadata": {
+      "heading": "Detalles adicionales",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir detalle",
+      "empty": "Sin detalles adicionales. Opcionalmente añade metadatos como tutor o beca.",
+      "key": "Etiqueta",
+      "keyPlaceholder": "Tutor de tesis",
+      "value": "Valor",
+      "valuePlaceholder": "Dra. María Santos",
+      "removeAria": "Eliminar detalle {{index}} de {{entry}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} detalles adicionales."
+    },
+    "actions": {
+      "moveUpAria": "Subir {{entry}}",
+      "moveDownAria": "Bajar {{entry}}",
+      "expandAria": "Expandir detalles de {{entry}}",
+      "collapseAria": "Contraer detalles de {{entry}}",
+      "removeAria": "Eliminar {{entry}}"
+    },
+    "feedback": {
+      "saved": "Educación guardada."
+    },
+    "errors": {
+      "loadGeneric": "No se pudo cargar tu educación. Inténtalo de nuevo.",
+      "loadNetwork": "No se puede conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+      "loadUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+      "validationSummary": "Corrige los errores de validación resaltados antes de guardar.",
+      "saveGeneric": "No se pudo guardar tu educación. Inténtalo de nuevo.",
+      "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+      "saveUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión antes de guardar.",
+      "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+    }
+  },
+  "unsavedChanges": {
+    "title": "¿Descartar los cambios sin guardar?",
+    "body": "Tienes cambios sin guardar en esta pestaña. Si cambias de pestaña ahora, tus cambios se perderán.",
+    "stay": "Permanecer en esta pestaña",
+    "discard": "Descartar cambios"
+  },
+  "workExperiences": {
+    "heading": "Experiencia laboral",
+    "subtitle": "Añade, edita y ordena tus puestos. Los cambios se guardan juntos.",
+    "loading": "Cargando experiencia laboral…",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir experiencia",
+    "empty": "Aún no has añadido experiencia laboral. Añade tus puestos, logros y trayectoria profesional.",
+    "emptyCta": "Añade tu primer puesto",
+    "untitledRole": "Puesto sin título",
+    "present": "Actualidad",
+    "limitReached": "Se alcanzó el máximo de {{max}} experiencias laborales.",
+    "fields": {
+      "jobTitle": "Puesto",
+      "jobTitlePlaceholder": "Ingeniera de Software Senior",
+      "companyName": "Empresa",
+      "companyNamePlaceholder": "Acme Corp",
+      "employmentType": "Tipo de empleo",
+      "workplaceType": "Modalidad de trabajo",
+      "noneOption": "Sin especificar",
+      "location": "Ubicación",
+      "locationPlaceholder": "Manila, Filipinas",
+      "startDate": "Fecha de inicio",
+      "endDate": "Fecha de fin",
+      "isCurrent": "Trabajo aquí actualmente",
+      "summary": "Resumen del puesto",
+      "summaryPlaceholder": "Breve descripción de tus responsabilidades, alcance e impacto.",
+      "summaryCounter": "{{count}} / {{max}} caracteres"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Tiempo completo",
+      "PART_TIME": "Medio tiempo",
+      "CONTRACT": "Contrato",
+      "INTERNSHIP": "Prácticas",
+      "TEMPORARY": "Temporal",
+      "FREELANCE": "Freelance"
+    },
+    "workplaceTypes": {
+      "REMOTE": "Remoto",
+      "HYBRID": "Híbrido",
+      "ONSITE": "Presencial"
+    },
+    "highlights": {
+      "heading": "Logros destacados",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir logro",
+      "empty": "Aún no hay logros. Añade resultados medibles o responsabilidades clave.",
+      "label": "Logro {{index}}",
+      "placeholder": "Reduje la latencia p95 de la API en un 40 %",
+      "removeAria": "Eliminar logro {{index}} de {{role}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} logros."
+    },
+    "metadata": {
+      "heading": "Detalles adicionales",
+      "count": "{{count}} / {{max}}",
+      "add": "Añadir detalle",
+      "empty": "Sin detalles adicionales. Opcionalmente añade metadatos como stack tecnológico o tamaño del equipo.",
+      "key": "Nombre del detalle",
+      "keyPlaceholder": "Stack tecnológico",
+      "value": "Valor",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "Eliminar detalle {{index}} de {{role}}",
+      "limitReached": "Se alcanzó el máximo de {{max}} detalles adicionales."
+    },
+    "actions": {
+      "moveUpAria": "Subir {{role}}",
+      "moveDownAria": "Bajar {{role}}",
+      "expandAria": "Expandir detalles de {{role}}",
+      "collapseAria": "Contraer detalles de {{role}}",
+      "removeAria": "Eliminar {{role}}"
+    },
+    "feedback": {
+      "saved": "Experiencia laboral guardada."
+    },
+    "errors": {
+      "loadGeneric": "No se pudo cargar tu experiencia laboral. Inténtalo de nuevo.",
+      "loadNetwork": "No se puede conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.",
+      "loadUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+      "validationSummary": "Corrige los errores de validación resaltados antes de guardar.",
+      "saveGeneric": "No se pudo guardar tu experiencia laboral. Inténtalo de nuevo.",
+      "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+      "saveUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión antes de guardar.",
+      "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo."
+    }
+  },
+  "actions": {
+    "save": "Guardar cambios",
+    "saving": "Guardando…",
+    "discard": "Descartar cambios",
+    "retry": "Reintentar",
+    "edit": "Editar",
+    "done": "Listo"
+  },
+  "basic": {
+    "heading": "Información personal y de contacto",
+    "fullName": "Nombre completo",
+    "fullNamePlaceholder": "Jane Doe",
+    "headline": "Titular profesional",
+    "headlinePlaceholder": "Ingeniera Full-Stack Senior",
+    "email": "Correo de contacto",
+    "emailPlaceholder": "jane.doe@example.com",
+    "phone": "Número de teléfono",
+    "phonePlaceholder": "+63 917 123 4567",
+    "location": "Ubicación",
+    "locationPlaceholder": "Manila, Filipinas",
+    "summary": "Resumen profesional",
+    "summaryPlaceholder": "Breve descripción de tu experiencia, fortalezas y objetivos profesionales.",
+    "summaryCounter": "{{count}} / {{max}} caracteres"
+  },
+  "links": {
+    "heading": "Enlaces",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir enlace",
+    "empty": "Aún no hay enlaces. Añade tu LinkedIn, GitHub, portafolio o sitio web personal.",
+    "label": "Etiqueta",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/janedoe",
+    "type": "Tipo (opcional)",
+    "typePlaceholder": "linkedin",
+    "removeAria": "Eliminar enlace {{index}}",
+    "openExternalAria": "Abrir {{label}} en una nueva pestaña",
+    "limitReached": "Se alcanzó el máximo de {{max}} enlaces."
+  },
+  "customFields": {
+    "heading": "Detalles adicionales",
+    "count": "{{count}} / {{max}}",
+    "add": "Añadir campo",
+    "empty": "Aún no hay campos adicionales. Añade datos como permiso de trabajo, preaviso o disponibilidad.",
+    "label": "Nombre del campo",
+    "labelPlaceholder": "Permiso de trabajo",
+    "value": "Valor",
+    "valuePlaceholder": "Autorizada para trabajar",
+    "removeAria": "Eliminar campo {{index}}",
+    "limitReached": "Se alcanzó el máximo de {{max}} campos adicionales."
+  },
+  "dangerZone": {
+    "heading": "Restablecer perfil",
+    "description": "Borra todos los campos, enlaces y detalles adicionales guardados en tu perfil de candidato.",
+    "resetButton": "Restablecer perfil",
+    "confirmTitle": "¿Restablecer el perfil de candidato?",
+    "confirmBody": "Esto borrará permanentemente todos los campos, enlaces y detalles adicionales de tu perfil de candidato.",
+    "confirmWarning": "Esta acción no se puede deshacer.",
+    "cancel": "Cancelar",
+    "confirm": "Sí, restablecer perfil",
+    "resetting": "Restableciendo…"
+  },
+  "feedback": {
+    "saved": "Perfil de candidato guardado.",
+    "resetSuccess": "Perfil de candidato restablecido a valores vacíos."
+  },
+  "errors": {
+    "loadGeneric": "No se pudo cargar tu perfil de candidato. Inténtalo de nuevo.",
+    "loadNetwork": "No se puede conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo.",
+    "loadUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+    "validationSummary": "Corrige los errores de validación resaltados antes de guardar.",
+    "saveGeneric": "No se pudo guardar tu perfil de candidato. Inténtalo de nuevo.",
+    "saveNetwork": "Error de red al guardar. Tus cambios siguen en esta página; inténtalo de nuevo.",
+    "saveUnauthorized": "Tu sesión ha expirado. Vuelve a iniciar sesión antes de guardar.",
+    "tooManyRequests": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
+    "resetGeneric": "No se pudo restablecer tu perfil de candidato. Inténtalo de nuevo.",
+    "resetNetwork": "Error de red al restablecer tu perfil. Revisa tu conexión e inténtalo de nuevo."
+  }
+}

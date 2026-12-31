@@ -21,6 +21,9 @@ import {
 const languageLabels: Record<SupportedLanguage, string> = {
   en: 'English (US)',
   es: 'Español',
+  fil: 'Filipino',
+  ja: '日本語',
+  ko: '한국어',
 }
 
 /**

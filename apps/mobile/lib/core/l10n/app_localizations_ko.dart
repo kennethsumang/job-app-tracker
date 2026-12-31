@@ -1031,4 +1031,55 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsDangerZoneReauthFailed =>
       'Google 인증을 시작할 수 없습니다. 다시 시도해 주세요.';
+
+  @override
+  String get salaryPeriodHourly => '시급';
+
+  @override
+  String get salaryPeriodDaily => '일급';
+
+  @override
+  String get salaryPeriodMonthly => '월급';
+
+  @override
+  String get salaryPeriodAnnual => '연봉';
+
+  @override
+  String get salaryPeriodShortHourly => '/ 시간';
+
+  @override
+  String get salaryPeriodShortDaily => '/ 일';
+
+  @override
+  String get salaryPeriodShortMonthly => '/ 월';
+
+  @override
+  String get salaryPeriodShortAnnual => '/ 년';
+
+  @override
+  String get applicationFormSalaryPeriod => '급여 기준';
+
+  @override
+  String get applicationFormErrorSalaryDecimals => '소수점 둘째 자리까지 입력하세요.';
+
+  @override
+  String applicationDetailSalaryNormalized(String range) {
+    return '≈ $range';
+  }
+
+  @override
+  String get settingsSalaryPeriod => '기본 급여 기준';
+
+  @override
+  String get settingsSelectSalaryPeriod => '기본 급여 기준 선택';
+
+  @override
+  String get settingsSalaryPeriodUpdated => '기본 급여 기준이 업데이트되었습니다.';
+
+  @override
+  String get settingsSalaryPeriodUpdateFailed => '기본 급여 기준 업데이트에 실패했습니다.';
+
+  @override
+  String get settingsSalaryPeriodLoadFailed =>
+      '기본 급여 기준을 불러오지 못했습니다. 탭하여 다시 시도하세요.';
 }

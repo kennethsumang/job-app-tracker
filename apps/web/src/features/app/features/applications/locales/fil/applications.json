@@ -1,0 +1,266 @@
+{
+  "title": "Mga Aplikasyon",
+  "search": {
+    "placeholder": "Maghanap ng kumpanya o posisyon…",
+    "ariaLabel": "Maghanap ng mga aplikasyon",
+    "clear": "I-clear ang paghahanap"
+  },
+  "filters": {
+    "title": "Mga Filter",
+    "open": "Buksan ang mga filter",
+    "status": "Status",
+    "includeDeleted": "Isama ang mga naburang aplikasyon",
+    "apply": "Ilapat ang mga filter",
+    "clearAll": "I-clear lahat ng filter"
+  },
+  "statuses": {
+    "DRAFT": "Draft",
+    "APPLIED": "Nag-apply",
+    "SCREENING": "Screening",
+    "INTERVIEW": "Panayam",
+    "TECHNICAL_INTERVIEW": "Teknikal na panayam",
+    "FINAL_INTERVIEW": "Final na panayam",
+    "OFFER": "Alok",
+    "ACCEPTED": "Tinanggap",
+    "REJECTED": "Tinanggihan",
+    "WITHDRAWN": "Binawi"
+  },
+  "employmentTypes": {
+    "FULL_TIME": "Full-time",
+    "PART_TIME": "Part-time",
+    "CONTRACT": "Kontrata",
+    "INTERNSHIP": "Internship",
+    "TEMPORARY": "Pansamantala",
+    "FREELANCE": "Freelance"
+  },
+  "workplaceTypes": {
+    "REMOTE": "Remote",
+    "HYBRID": "Hybrid",
+    "ONSITE": "On-site"
+  },
+  "salaryPeriods": {
+    "HOURLY": "Orasan",
+    "DAILY": "Arawan",
+    "MONTHLY": "Buwanan",
+    "ANNUAL": "Taunan"
+  },
+  "salaryPeriodsShort": {
+    "HOURLY": "/ oras",
+    "DAILY": "/ araw",
+    "MONTHLY": "/ buwan",
+    "ANNUAL": "/ taon"
+  },
+  "card": {
+    "view": "Tingnan ang mga detalye para sa {{company}}",
+    "appliedOn": "Nag-apply noong {{date}}",
+    "createdOn": "Ginawa noong {{date}}",
+    "deletedOn": "Binura noong {{date}}",
+    "edit": "I-edit ang aplikasyon",
+    "delete": "Burahin ang aplikasyon",
+    "restore": "Ibalik ang aplikasyon",
+    "permanentDelete": "Permanenteng burahin ang aplikasyon"
+  },
+  "list": {
+    "loading": "Naglo-load ng mga aplikasyon",
+    "error": "Nabigong i-load ang mga aplikasyon.",
+    "retry": "Subukang muli",
+    "empty": "Wala pang mga aplikasyon.",
+    "emptyDeleted": "Walang nakitang mga naburang aplikasyon.",
+    "emptyHint": "I-click ang button na + upang idagdag ang iyong unang aplikasyon.",
+    "pagination": "Mga pahina ng aplikasyon"
+  },
+  "form": {
+    "createTitle": "Bagong Aplikasyon",
+    "editTitle": "I-edit ang Aplikasyon",
+    "steps": {
+      "basics": "Pangunahing Impormasyon",
+      "details": "Mga Detalye"
+    },
+    "stepHints": {
+      "basics": "Hakbang 1 — Pangunahing Impormasyon",
+      "details": "Hakbang 2 — Mga Detalye"
+    },
+    "fields": {
+      "companyName": "Pangalan ng kumpanya",
+      "companyNamePlaceholder": "hal. Google",
+      "positionTitle": "Titulo ng posisyon",
+      "positionTitlePlaceholder": "hal. Software Engineer",
+      "employmentType": "Uri ng trabaho",
+      "workplaceType": "Lugar ng trabaho",
+      "none": "Wala",
+      "location": "Lokasyon",
+      "locationPlaceholder": "Lungsod, Bansa",
+      "website": "Website ng kumpanya",
+      "websitePlaceholder": "https://example.com",
+      "salaryMin": "Pinakamababang sahod",
+      "salaryMax": "Pinakamataas na sahod",
+      "currency": "Salapi",
+      "salaryPeriod": "Dalas ng sahod"
+    },
+    "actions": {
+      "back": "Bumalik",
+      "cancel": "Kanselahin",
+      "next": "Susunod",
+      "save": "I-save",
+      "create": "Gawin"
+    },
+    "errors": {
+      "companyName": "Kinakailangan ang pangalan ng kumpanya.",
+      "positionTitle": "Kinakailangan ang titulo ng posisyon."
+    }
+  },
+  "deleteDialog": {
+    "title": "Burahin ang aplikasyon?",
+    "permanentTitle": "Permanenteng burahin ang aplikasyon?",
+    "body": "Sigurado ka bang gusto mong burahin ang aplikasyon para sa \"{{company}}\"? Maaari mo itong ibalik sa ibang pagkakataon.",
+    "permanentBody": "Permanenteng aalisin nito ang aplikasyon para sa \"{{company}}\". Hindi na maibabalik ang aksyong ito.",
+    "cancel": "Kanselahin",
+    "confirm": "Burahin",
+    "permanentConfirm": "Burahin nang tuluyan"
+  },
+  "messages": {
+    "created": "Nagawa na ang aplikasyon.",
+    "createFailed": "Nabigong gawin ang aplikasyon.",
+    "updated": "Na-update na ang aplikasyon.",
+    "updateFailed": "Nabigong i-update ang aplikasyon.",
+    "deleted": "Nabura na ang aplikasyon.",
+    "deleteFailed": "Nabigong burahin ang aplikasyon.",
+    "restored": "Naibalik na ang aplikasyon.",
+    "restoreFailed": "Nabigong ibalik ang aplikasyon.",
+    "permanentlyDeleted": "Permanenteng nabura ang aplikasyon.",
+    "permanentDeleteFailed": "Nabigong permanenteng burahin ang aplikasyon.",
+    "statusUpdated": "Na-update na ang status.",
+    "statusUpdateFailed": "Nabigong i-update ang status.",
+    "interviewCreated": "Naidagdag na ang panayam.",
+    "interviewCreateFailed": "Nabigong idagdag ang panayam.",
+    "interviewUpdated": "Na-update na ang panayam.",
+    "interviewUpdateFailed": "Nabigong i-update ang panayam.",
+    "interviewDeleted": "Naalis na ang panayam.",
+    "interviewDeleteFailed": "Nabigong burahin ang panayam.",
+    "jobDescriptionUpdated": "Na-save na ang paglalarawan ng trabaho.",
+    "jobDescriptionUpdateFailed": "Nabigong i-save ang paglalarawan ng trabaho.",
+    "noteCreated": "Naidagdag na ang tala.",
+    "noteCreateFailed": "Nabigong idagdag ang tala.",
+    "noteUpdated": "Na-update na ang tala.",
+    "noteUpdateFailed": "Nabigong i-update ang tala.",
+    "noteDeleted": "Nabura na ang tala.",
+    "noteDeleteFailed": "Nabigong burahin ang tala."
+  },
+  "fab": {
+    "label": "Magdagdag ng aplikasyon",
+    "tooltip": "Magdagdag ng aplikasyon"
+  },
+  "detail": {
+    "title": "Mga detalye ng aplikasyon",
+    "back": "Bumalik sa mga aplikasyon",
+    "loading": "Naglo-load ng aplikasyon",
+    "loadError": "Nabigong i-load ang aplikasyon.",
+    "loadErrorHint": "Suriin ang iyong koneksyon at subukang muli.",
+    "retry": "Subukang muli",
+    "deletedBanner": "Nabura ang aplikasyong ito. Ibalik ito upang patuloy na masubaybayan.",
+    "applied": "Nag-apply",
+    "created": "Ginawa",
+    "location": "Lokasyon",
+    "website": "Website",
+    "salary": "Sahod",
+    "salaryRange": "{{currency}} {{min}} – {{max}}",
+    "salaryFrom": "{{currency}} {{min}}+",
+    "salaryUpTo": "{{currency}} hanggang {{max}}",
+    "salaryNormalized": "≈ {{range}}",
+    "notes": "Mga Tala",
+    "edit": "I-edit ang aplikasyon",
+    "delete": "Burahin ang aplikasyon",
+    "restore": "Ibalik ang aplikasyon",
+    "permanentDelete": "Burahin nang tuluyan",
+    "changeStatus": "Baguhin ang status"
+  },
+  "interviews": {
+    "title": "Mga Panayam",
+    "add": "Magdagdag",
+    "addInterview": "Magdagdag ng panayam",
+    "cardCaption": "Panayam",
+    "loading": "Naglo-load ng mga panayam",
+    "loadError": "Hindi ma-load ang mga panayam.",
+    "empty": "Wala pang mga panayam",
+    "edit": "I-edit ang panayam",
+    "editLabel": "I-edit ang {{type}} na panayam",
+    "delete": "Burahin ang panayam",
+    "deleteLabel": "Burahin ang {{type}} na panayam",
+    "scheduledAt": "{{date}} ({{timezone}})",
+    "types": {
+      "SCREENING": "Screening",
+      "PHONE": "Telepono",
+      "TECHNICAL": "Teknikal",
+      "FINAL": "Final round",
+      "HR": "HR",
+      "OTHER": "Iba pa"
+    },
+    "form": {
+      "createTitle": "Magdagdag ng Panayam",
+      "editTitle": "I-edit ang Panayam",
+      "type": "Uri ng panayam",
+      "scheduledAt": "Nakatakdang petsa at oras",
+      "timezone": "Timezone",
+      "location": "Lokasyon",
+      "locationPlaceholder": "hal. Google Meet, Teams, On-site",
+      "notes": "Mga Tala",
+      "notesPlaceholder": "Mga tala sa paghahanda…",
+      "scheduledAtRequired": "Kinakailangan ang nakatakdang petsa at oras.",
+      "cancel": "Kanselahin",
+      "create": "Magdagdag ng panayam",
+      "save": "I-save ang mga pagbabago"
+    }
+  },
+  "jobDescription": {
+    "title": "Paglalarawan ng trabaho",
+    "add": "Magdagdag",
+    "edit": "I-edit",
+    "addJobDescription": "Magdagdag ng paglalarawan ng trabaho",
+    "empty": "Wala pang nailalagay na paglalarawan ng trabaho",
+    "fieldLabel": "Paglalarawan ng trabaho",
+    "placeholder": "I-paste ang job posting, mga responsibilidad, kinakailangan, o detalye ng posisyon…",
+    "charCount": "{{count}} / {{max}} karakter",
+    "tooLong": "Hanggang {{max}} karakter lamang ang paglalarawan ng trabaho.",
+    "cancel": "Kanselahin",
+    "save": "I-save",
+    "showMore": "Ipakita nang higit pa",
+    "showLess": "Ipakita nang mas kaunti"
+  },
+  "notes": {
+    "title": "Mga Tala",
+    "add": "Magdagdag",
+    "addNote": "Magdagdag ng tala",
+    "loading": "Naglo-load ng mga tala",
+    "loadError": "Hindi ma-load ang mga tala.",
+    "empty": "Wala pang mga tala",
+    "fieldLabel": "Bagong tala",
+    "editFieldLabel": "I-edit ang tala",
+    "placeholder": "Magdagdag ng personal na tala, referral, o paalala…",
+    "charCount": "{{count}} / {{max}} karakter",
+    "edit": "I-edit ang tala",
+    "editLabel": "I-edit ang tala",
+    "delete": "Burahin ang tala",
+    "deleteLabel": "Burahin ang tala",
+    "confirmDelete": "Burahin",
+    "cancel": "Kanselahin",
+    "save": "I-save",
+    "errors": {
+      "required": "Hindi maaaring walang laman ang tala.",
+      "tooLong": "Hanggang {{max}} karakter lamang ang tala."
+    }
+  },
+  "statusDialog": {
+    "title": "Baguhin ang status",
+    "newStatus": "Bagong status",
+    "changedOn": "Binago noong",
+    "changedOnRequired": "Kinakailangan ang petsa ng pagbabago.",
+    "cancel": "Kanselahin",
+    "save": "I-save"
+  },
+  "statusHistory": {
+    "title": "Kasaysayan ng status",
+    "loading": "Naglo-load ng kasaysayan ng status",
+    "loadError": "Hindi ma-load ang kasaysayan ng status.",
+    "empty": "Wala pang naitalang pagbabago sa status."
+  }
+}

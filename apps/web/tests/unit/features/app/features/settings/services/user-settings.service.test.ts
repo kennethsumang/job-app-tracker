@@ -20,6 +20,7 @@ const mockDelete = api.delete as jest.Mock
 const mockSettings: UserSettings = {
   language: 'en',
   defaultCurrency: 'USD',
+  defaultSalaryPeriod: 'MONTHLY',
   emailNotifications: true,
 }
 
@@ -51,6 +52,24 @@ describe('UserSettingsService', () => {
 
       expect(mockPatch).toHaveBeenCalledWith('/settings', payload)
       expect(result).toEqual({ ...mockSettings, defaultCurrency: 'EUR' })
+    })
+
+    it('patches the default salary period', async () => {
+      const payload: UpdateUserSettingsPayload = {
+        defaultSalaryPeriod: 'ANNUAL',
+      }
+      mockPatch.mockResolvedValue({
+        ...mockSettings,
+        defaultSalaryPeriod: 'ANNUAL',
+      })
+
+      const result = await service.updateSettings(payload)
+
+      expect(mockPatch).toHaveBeenCalledWith('/settings', payload)
+      expect(result).toEqual({
+        ...mockSettings,
+        defaultSalaryPeriod: 'ANNUAL',
+      })
     })
   })
 

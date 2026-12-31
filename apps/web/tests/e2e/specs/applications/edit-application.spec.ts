@@ -50,7 +50,6 @@ test.describe('Applications list · Edit Application', () => {
     await applicationFormDialog.next()
     await applicationFormDialog.fillDetails({
       website: 'https://acme.example.com',
-      notes: 'Follow up soon',
     })
     await applicationFormDialog.save()
 
@@ -67,7 +66,6 @@ test.describe('Applications list · Edit Application', () => {
         positionTitle: 'Senior Frontend Engineer',
         status: 'APPLIED',
         companyWebsite: 'https://acme.example.com',
-        notes: 'Follow up soon',
       },
     })
 

@@ -4,6 +4,7 @@
   "error": "Failed to load settings. Please try refreshing the page.",
   "account": {
     "heading": "Account",
+    "name": "Name",
     "email": "Email"
   },
   "preferences": {
@@ -11,7 +12,17 @@
     "currency": "Currency",
     "selectCurrency": "Select Currency",
     "currencyUpdated": "Currency updated.",
-    "currencyUpdateFailed": "Failed to update currency."
+    "currencyUpdateFailed": "Failed to update currency.",
+    "salaryPeriod": "Default salary period",
+    "selectSalaryPeriod": "Select Default Salary Period",
+    "salaryPeriodUpdated": "Default salary period updated.",
+    "salaryPeriodUpdateFailed": "Failed to update default salary period.",
+    "salaryPeriods": {
+      "HOURLY": "Hourly",
+      "DAILY": "Daily",
+      "MONTHLY": "Monthly",
+      "ANNUAL": "Annual"
+    }
   },
   "server": {
     "heading": "Server",

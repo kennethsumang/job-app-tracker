@@ -29,6 +29,69 @@
       "when": 1794492825647,
       "tag": "0003_relax_account_issuer",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798201207684,
+      "tag": "0004_create_applicant_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798252136205,
+      "tag": "0005_create_applicant_work_experiences",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798273784520,
+      "tag": "0006_create_applicant_educations",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798275930541,
+      "tag": "0007_create_applicant_credentials",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798350062117,
+      "tag": "0008_create_resume_templates",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798391681589,
+      "tag": "0009_add_salary_period_and_numeric_salary",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798609339583,
+      "tag": "0010_create_ai_usage_logs",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1798684313640,
+      "tag": "0011_create_applicant_skills",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798686578248,
+      "tag": "0012_add_job_description",
+      "breakpoints": true
     }
   ]
 }

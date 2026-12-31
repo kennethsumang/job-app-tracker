@@ -63,6 +63,23 @@ test.describe('Settings', () => {
     })
   })
 
+  test('updates the default salary period', async ({
+    settingsApi,
+    settingsPage,
+  }) => {
+    // Act
+    await settingsPage.goto()
+    await settingsPage.expectSalaryPeriod('Monthly')
+    await settingsPage.selectSalaryPeriod('Annual')
+
+    // Assert — the result snackbar and the refreshed salary period row
+    await settingsPage.expectSnackbar('Default salary period updated.')
+    await settingsPage.expectSalaryPeriod('Annual')
+    expect(settingsApi.updateRequests).toContainEqual({
+      defaultSalaryPeriod: 'ANNUAL',
+    })
+  })
+
   test('signs out from the session section', async ({ settingsPage }) => {
     // Act
     await settingsPage.goto()

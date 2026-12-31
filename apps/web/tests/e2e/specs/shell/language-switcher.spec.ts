@@ -49,4 +49,57 @@ test.describe('Language switcher', () => {
       sidebar.getByRole('button', { name: 'Cerrar sesión' }),
     ).toBeVisible()
   })
+
+  for (const locale of [
+    {
+      code: 'fil',
+      optionLabel: 'Filipino',
+      comboboxName: 'Wika',
+      applicationsNav: 'Mga Aplikasyon',
+      signOutLabel: 'Mag-sign Out',
+    },
+    {
+      code: 'ja',
+      optionLabel: '日本語',
+      comboboxName: '言語',
+      applicationsNav: '応募一覧',
+      signOutLabel: 'サインアウト',
+    },
+    {
+      code: 'ko',
+      optionLabel: '한국어',
+      comboboxName: '언어',
+      applicationsNav: '지원서',
+      signOutLabel: '로그아웃',
+    },
+  ]) {
+    test(`switches to ${locale.optionLabel} (${locale.code}) and translates the shell`, async ({
+      dashboardPage,
+      page,
+    }) => {
+      await dashboardPage.goto()
+      const languageSelect = page.getByRole('combobox', { name: 'Language' })
+
+      await languageSelect.click()
+      await page.getByRole('option', { name: locale.optionLabel }).click()
+
+      await expect(
+        page.getByRole('combobox', { name: locale.comboboxName }),
+      ).toContainText(locale.optionLabel)
+      await expect(page.locator('html')).toHaveAttribute('lang', locale.code)
+      await expect
+        .poll(() =>
+          page.evaluate(() => localStorage.getItem('job-app-tracker.language')),
+        )
+        .toBe(locale.code)
+
+      const sidebar = page.locator('.MuiDrawer-paper')
+      await expect(
+        sidebar.getByRole('button', { name: locale.applicationsNav }),
+      ).toBeVisible()
+      await expect(
+        sidebar.getByRole('button', { name: locale.signOutLabel }),
+      ).toBeVisible()
+    })
+  }
 })

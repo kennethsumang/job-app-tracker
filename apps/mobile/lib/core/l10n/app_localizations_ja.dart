@@ -1031,4 +1031,55 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsDangerZoneReauthFailed =>
       'Google認証を開始できませんでした。もう一度お試しください。';
+
+  @override
+  String get salaryPeriodHourly => '時給';
+
+  @override
+  String get salaryPeriodDaily => '日給';
+
+  @override
+  String get salaryPeriodMonthly => '月給';
+
+  @override
+  String get salaryPeriodAnnual => '年俸';
+
+  @override
+  String get salaryPeriodShortHourly => '/ 時間';
+
+  @override
+  String get salaryPeriodShortDaily => '/ 日';
+
+  @override
+  String get salaryPeriodShortMonthly => '/ 月';
+
+  @override
+  String get salaryPeriodShortAnnual => '/ 年';
+
+  @override
+  String get applicationFormSalaryPeriod => '給与形態';
+
+  @override
+  String get applicationFormErrorSalaryDecimals => '小数点以下2桁まで入力してください。';
+
+  @override
+  String applicationDetailSalaryNormalized(String range) {
+    return '≈ $range';
+  }
+
+  @override
+  String get settingsSalaryPeriod => 'デフォルトの給与形態';
+
+  @override
+  String get settingsSelectSalaryPeriod => 'デフォルトの給与形態を選択';
+
+  @override
+  String get settingsSalaryPeriodUpdated => 'デフォルトの給与形態を更新しました。';
+
+  @override
+  String get settingsSalaryPeriodUpdateFailed => 'デフォルトの給与形態の更新に失敗しました。';
+
+  @override
+  String get settingsSalaryPeriodLoadFailed =>
+      '給与形態を読み込めませんでした。タップして再試行してください。';
 }

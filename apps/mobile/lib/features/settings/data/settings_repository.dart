@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/core/network/dio_provider.dart';
+import 'package:mobile/features/applications/data/models/application_enums.dart';
 import 'package:mobile/features/settings/data/models/user_settings.dart';
 
 /// HTTP repository for the `/api/settings` endpoints.
@@ -30,12 +31,14 @@ class SettingsRepository {
   Future<UserSettings> updateSettings({
     String? language,
     String? defaultCurrency,
+    SalaryPeriod? defaultSalaryPeriod,
     bool? emailNotifications,
     CancelToken? cancelToken,
   }) async {
     final payload = <String, dynamic>{
       'language': ?language,
       'defaultCurrency': ?defaultCurrency,
+      'defaultSalaryPeriod': ?defaultSalaryPeriod?.apiValue,
       'emailNotifications': ?emailNotifications,
     };
 

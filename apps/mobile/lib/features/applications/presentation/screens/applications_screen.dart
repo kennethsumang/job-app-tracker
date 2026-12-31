@@ -15,6 +15,7 @@ import 'package:mobile/features/applications/presentation/widgets/create_applica
 import 'package:mobile/features/applications/presentation/widgets/delete_application_dialog.dart';
 import 'package:mobile/features/applications/presentation/widgets/edit_application_sheet.dart';
 import 'package:mobile/features/auth/application/auth_notifier.dart';
+import 'package:mobile/features/settings/application/settings_notifier.dart';
 
 /// Main job applications list screen mirroring
 /// `apps/web/src/features/app/features/applications/pages/ApplicationsPage.tsx`.
@@ -111,14 +112,20 @@ class _ApplicationsScreenState extends ConsumerState<ApplicationsScreen> {
   Future<void> _handleEdit(JobApplication application) async {
     final l10n = context.l10n;
     final authState = ref.read(authNotifierProvider);
-    final defaultCurrency = authState is AuthAuthenticated
-        ? authState.user.defaultCurrency
-        : 'USD';
+    final userSettings = ref.read(settingsProvider).settings;
+    final defaultCurrency =
+        userSettings?.defaultCurrency ??
+        (authState is AuthAuthenticated
+            ? authState.user.defaultCurrency
+            : 'USD');
+    final defaultSalaryPeriod =
+        userSettings?.defaultSalaryPeriod ?? kDefaultSalaryPeriod;
 
     final updated = await EditApplicationSheet.show(
       context,
       existing: application,
       defaultCurrency: defaultCurrency,
+      defaultSalaryPeriod: defaultSalaryPeriod,
       onSubmit: (payload) async {
         await ref
             .read(applicationsListProvider.notifier)

@@ -589,5 +589,21 @@
   "settingsDangerZoneDeleteFailed": "アカウント削除の確認メールの送信に失敗しました。",
   "settingsDangerZoneReauthRequired": "セキュリティのため、もう一度Googleでサインインして本人確認を行ってください。確認後、この画面に戻ってリクエストを完了できます。",
   "settingsDangerZoneReauthenticate": "Googleで確認",
-  "settingsDangerZoneReauthFailed": "Google認証を開始できませんでした。もう一度お試しください。"
+  "settingsDangerZoneReauthFailed": "Google認証を開始できませんでした。もう一度お試しください。",
+  "salaryPeriodHourly": "時給",
+  "salaryPeriodDaily": "日給",
+  "salaryPeriodMonthly": "月給",
+  "salaryPeriodAnnual": "年俸",
+  "salaryPeriodShortHourly": "/ 時間",
+  "salaryPeriodShortDaily": "/ 日",
+  "salaryPeriodShortMonthly": "/ 月",
+  "salaryPeriodShortAnnual": "/ 年",
+  "applicationFormSalaryPeriod": "給与形態",
+  "applicationFormErrorSalaryDecimals": "小数点以下2桁まで入力してください。",
+  "applicationDetailSalaryNormalized": "≈ {range}",
+  "settingsSalaryPeriod": "デフォルトの給与形態",
+  "settingsSelectSalaryPeriod": "デフォルトの給与形態を選択",
+  "settingsSalaryPeriodUpdated": "デフォルトの給与形態を更新しました。",
+  "settingsSalaryPeriodUpdateFailed": "デフォルトの給与形態の更新に失敗しました。",
+  "settingsSalaryPeriodLoadFailed": "給与形態を読み込めませんでした。タップして再試行してください。"
 }

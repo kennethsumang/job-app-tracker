@@ -1,5 +1,18 @@
 import { createId } from '@paralleldrive/cuid2';
-import { boolean, integer, pgEnum, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import {
+  boolean,
+  date,
+  index,
+  integer,
+  jsonb,
+  numeric,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from 'drizzle-orm/pg-core';
 
 // ---------------------------------------------------------------------------
 // Users (better-auth core `user` model, mapped to the existing `users` table)
@@ -115,6 +128,8 @@ export const employmentTypeEnum = pgEnum('employment_type', [
 
 export const workplaceTypeEnum = pgEnum('workplace_type', ['REMOTE', 'HYBRID', 'ONSITE']);
 
+export const salaryPeriodEnum = pgEnum('salary_period', ['HOURLY', 'DAILY', 'MONTHLY', 'ANNUAL']);
+
 export const jobApplications = pgTable('job_applications', {
   id: text('id')
     .primaryKey()
@@ -129,15 +144,17 @@ export const jobApplications = pgTable('job_applications', {
   jobLocation: text('job_location'),
   employmentType: employmentTypeEnum('employment_type'),
   workplaceType: workplaceTypeEnum('workplace_type'),
-  salaryMin: integer('salary_min'),
-  salaryMax: integer('salary_max'),
+  salaryMin: numeric('salary_min', { precision: 12, scale: 2, mode: 'number' }),
+  salaryMax: numeric('salary_max', { precision: 12, scale: 2, mode: 'number' }),
   salaryCurrency: text('salary_currency'),
+  salaryPeriod: salaryPeriodEnum('salary_period'),
   lastContactedAt: timestamp('last_contacted_at'),
   offerDeadline: timestamp('offer_deadline'),
   recruiterName: text('recruiter_name'),
   recruiterEmail: text('recruiter_email'),
   recruiterPhone: text('recruiter_phone'),
   jobPostingUrl: text('job_posting_url'),
+  jobDescription: text('job_description'),
   coverLetterUrl: text('cover_letter'),
   source: text('source'),
   notes: text('notes'),
@@ -201,6 +218,7 @@ export const settings = pgTable('settings', {
     .references(() => users.id, { onDelete: 'cascade' }),
   language: text('language').notNull().default('en'),
   defaultCurrency: text('default_currency').notNull().default('PHP'),
+  defaultSalaryPeriod: salaryPeriodEnum('default_salary_period').notNull().default('MONTHLY'),
   emailNotifications: boolean('email_notifications').notNull().default(true),
 });
 
@@ -219,3 +237,229 @@ export const applicationNotes = pgTable('application_notes', {
     .notNull()
     .$defaultFn(() => new Date()),
 });
+
+// ---------------------------------------------------------------------------
+// Applicant profiles
+// ---------------------------------------------------------------------------
+
+export interface ApplicantProfileLink {
+  label: string;
+  url: string;
+  type?: string;
+}
+
+export interface ApplicantProfileCustomField {
+  label: string;
+  value: string;
+}
+
+export const applicantProfiles = pgTable('applicant_profiles', {
+  id: text('id')
+    .primaryKey()
+    .$defaultFn(() => createId()),
+  userId: text('user_id')
+    .notNull()
+    .unique()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  fullName: text('full_name'),
+  headline: text('headline'),
+  summary: text('summary'),
+  email: text('email'),
+  phone: text('phone'),
+  location: text('location'),
+  links: jsonb('links').$type<ApplicantProfileLink[]>().notNull().default([]),
+  customFields: jsonb('custom_fields').$type<ApplicantProfileCustomField[]>().notNull().default([]),
+  createdAt: timestamp('created_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+  updatedAt: timestamp('updated_at')
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+export const applicantWorkExperiences = pgTable(
+  'applicant_work_experiences',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => applicantProfiles.id, { onDelete: 'cascade' }),
+    companyName: text('company_name').notNull(),
+    jobTitle: text('job_title').notNull(),
+    employmentType: employmentTypeEnum('employment_type'),
+    workplaceType: workplaceTypeEnum('workplace_type'),
+    location: text('location'),
+    startDate: date('start_date').notNull(),
+    endDate: date('end_date'),
+    isCurrent: boolean('is_current').notNull().default(false),
+    summary: text('summary'),
+    highlights: jsonb('highlights').$type<string[]>().notNull().default([]),
+    sortOrder: integer('sort_order').notNull().default(0),
+    metadata: jsonb('metadata').$type<Record<string, string>>().notNull().default({}),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [index('applicant_work_exp_profile_sort_idx').on(table.profileId, table.sortOrder, table.startDate)],
+);
+
+export const applicantEducations = pgTable(
+  'applicant_educations',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => applicantProfiles.id, { onDelete: 'cascade' }),
+    institution: text('institution').notNull(),
+    program: text('program'),
+    location: text('location'),
+    startDate: date('start_date'),
+    endDate: date('end_date'),
+    isCurrent: boolean('is_current').notNull().default(false),
+    achievements: text('achievements'),
+    highlights: jsonb('highlights').$type<string[]>().notNull().default([]),
+    sortOrder: integer('sort_order').notNull().default(0),
+    metadata: jsonb('metadata').$type<Record<string, string>>().notNull().default({}),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [index('applicant_edu_profile_sort_idx').on(table.profileId, table.sortOrder, table.startDate)],
+);
+
+export const credentialTypeEnum = pgEnum('credential_type', ['CERTIFICATION', 'LICENSE']);
+
+export const applicantCredentials = pgTable(
+  'applicant_credentials',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => applicantProfiles.id, { onDelete: 'cascade' }),
+    type: credentialTypeEnum('type').notNull(),
+    name: text('name').notNull(),
+    issuingOrganization: text('issuing_organization').notNull(),
+    credentialId: text('credential_id'),
+    credentialUrl: text('credential_url'),
+    issuedAt: date('issued_at'),
+    expiresAt: date('expires_at'),
+    doesNotExpire: boolean('does_not_expire').notNull().default(false),
+    sortOrder: integer('sort_order').notNull().default(0),
+    metadata: jsonb('metadata').$type<Record<string, string>>().notNull().default({}),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [
+    index('applicant_cred_profile_type_sort_idx').on(table.profileId, table.type, table.sortOrder),
+    index('applicant_cred_expires_at_idx').on(table.expiresAt).where(sql`${table.expiresAt} is not null`),
+  ],
+);
+
+export const skillProficiencyEnum = pgEnum('skill_proficiency', ['BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'EXPERT']);
+
+export const applicantSkills = pgTable(
+  'applicant_skills',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    profileId: text('profile_id')
+      .notNull()
+      .references(() => applicantProfiles.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    category: text('category'),
+    proficiency: skillProficiencyEnum('proficiency'),
+    sortOrder: integer('sort_order').notNull().default(0),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [
+    index('applicant_skills_profile_sort_idx').on(table.profileId, table.sortOrder),
+    index('applicant_skills_profile_category_sort_idx').on(table.profileId, table.category, table.sortOrder),
+    uniqueIndex('applicant_skills_profile_lower_name_uidx').on(table.profileId, sql`lower(${table.name})`),
+  ],
+);
+
+export const resumePageSizeEnum = pgEnum('resume_page_size', ['A4', 'LETTER', 'LEGAL']);
+
+export type SerializedResumeTemplateContent = Record<string, unknown>;
+
+export const resumeTemplates = pgTable(
+  'resume_templates',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    pageSize: resumePageSizeEnum('page_size').notNull().default('A4'),
+    content: jsonb('content').$type<SerializedResumeTemplateContent>().notNull(),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+    updatedAt: timestamp('updated_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [index('resume_templates_user_updated_idx').on(table.userId, table.updatedAt)],
+);
+
+// ---------------------------------------------------------------------------
+// AI API usage logs
+// ---------------------------------------------------------------------------
+
+export const aiUsageStatusEnum = pgEnum('ai_usage_status', ['SUCCESS', 'ERROR']);
+
+export const aiUsageLogs = pgTable(
+  'ai_usage_logs',
+  {
+    id: text('id')
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    feature: text('feature').notNull(),
+    provider: text('provider').notNull(),
+    model: text('model').notNull(),
+    responseId: text('response_id'),
+    status: aiUsageStatusEnum('status').notNull().default('SUCCESS'),
+    finishReason: text('finish_reason'),
+    inputTokens: integer('input_tokens').notNull().default(0),
+    outputTokens: integer('output_tokens').notNull().default(0),
+    totalTokens: integer('total_tokens').notNull().default(0),
+    cacheHitTokens: integer('cache_hit_tokens'),
+    cacheMissTokens: integer('cache_miss_tokens'),
+    reasoningTokens: integer('reasoning_tokens'),
+    durationMs: integer('duration_ms').notNull().default(0),
+    createdAt: timestamp('created_at')
+      .notNull()
+      .$defaultFn(() => new Date()),
+  },
+  (table) => [
+    index('ai_usage_logs_user_created_idx').on(table.userId, table.createdAt),
+    index('ai_usage_logs_provider_model_idx').on(table.provider, table.model),
+  ],
+);

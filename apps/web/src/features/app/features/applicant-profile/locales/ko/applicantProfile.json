@@ -1,0 +1,368 @@
+{
+  "title": "지원자 프로필",
+  "subtitle": "핵심 이력서 및 연락처 정보를 최신 상태로 유지하세요.",
+  "loading": "지원자 프로필 불러오는 중…",
+  "tabs": {
+    "ariaLabel": "지원자 프로필 섹션",
+    "profile": "프로필",
+    "workExperiences": "경력 사항",
+    "educations": "학력",
+    "credentials": "자격증 및 면허",
+    "skills": "스킬"
+  },
+  "skills": {
+    "heading": "스킬",
+    "subtitle": "추천 목록에서 선택하거나 직접 스킬을 입력하고, 카테고리별로 정리 및 정렬하세요. 변경 사항은 함께 저장됩니다.",
+    "loading": "스킬 불러오는 중…",
+    "count": "{{count}} / {{max}}",
+    "add": "스킬 추가",
+    "addCustomOption": "\"{{name}}\" 추가",
+    "quickAddHint": "추천 항목을 선택하거나 직접 스킬을 입력하세요. 쉼표로 구분하면 여러 스킬을 한 번에 추가할 수 있습니다.",
+    "empty": "아직 등록된 스킬이 없습니다. 위 입력창에서 추천 항목을 선택하거나 직접 스킬을 추가해 보세요.",
+    "untitledEntry": "이름 없는 스킬",
+    "uncategorized": "미분류",
+    "limitReached": "최대 {{max}}개의 스킬에 도달했습니다.",
+    "fields": {
+      "name": "스킬",
+      "namePlaceholder": "TypeScript, React, 프로젝트 관리…",
+      "category": "카테고리 (선택)",
+      "categoryPlaceholder": "Languages, Tools, Soft Skills…",
+      "proficiency": "숙련도 (선택)"
+    },
+    "proficiencies": {
+      "NONE": "없음",
+      "BEGINNER": "초급",
+      "INTERMEDIATE": "중급",
+      "ADVANCED": "고급",
+      "EXPERT": "전문가"
+    },
+    "draftNotices": {
+      "alreadyAdded": "이미 목록에 있는 스킬입니다.",
+      "duplicatesSkipped": "중복된 스킬 {{count}}개를 건너뛰었습니다.",
+      "tooLong": "{{max}}자를 초과하는 스킬을 건너뛰었습니다.",
+      "limitReached": "최대 {{max}}개의 스킬에 도달했습니다."
+    },
+    "actions": {
+      "moveUpAria": "{{entry}} 위로 이동",
+      "moveDownAria": "{{entry}} 아래로 이동",
+      "editAria": "{{entry}} 수정",
+      "doneEditing": "수정 완료",
+      "doneEditingAria": "{{entry}} 수정 완료",
+      "removeAria": "{{entry}} 삭제"
+    },
+    "feedback": {
+      "saved": "스킬이 저장되었습니다."
+    },
+    "errors": {
+      "loadGeneric": "스킬을 불러올 수 없습니다. 다시 시도해 주세요.",
+      "loadNetwork": "서버에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
+      "loadUnauthorized": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+      "validationSummary": "저장하기 전에 표시된 입력 오류를 수정해 주세요.",
+      "saveGeneric": "스킬을 저장할 수 없습니다. 다시 시도해 주세요.",
+      "saveNetwork": "저장 중 네트워크 오류가 발생했습니다. 변경 사항은 유지되어 있으니 다시 시도해 주세요.",
+      "saveUnauthorized": "세션이 만료되었습니다. 저장하기 전에 다시 로그인해 주세요.",
+      "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+    }
+  },
+  "credentials": {
+    "heading": "자격증 및 면허",
+    "subtitle": "자격증과 전문 면허를 추가, 수정 및 정렬하세요. 변경 사항은 함께 저장됩니다.",
+    "loading": "자격증 및 면허 불러오는 중…",
+    "count": "{{count}} / {{max}}",
+    "add": "자격증 추가",
+    "empty": "아직 등록된 자격증이나 면허가 없습니다. 보유한 자격증과 확인 링크를 추가해 보세요.",
+    "emptyCta": "첫 자격증 추가",
+    "untitledEntry": "제목 없는 자격증",
+    "noExpiration": "만료 없음",
+    "issuedPrefix": "발급 {{date}}",
+    "expiresPrefix": "만료 {{date}}",
+    "limitReached": "최대 {{max}}개의 자격증 및 면허만 등록할 수 있습니다.",
+    "types": {
+      "CERTIFICATION": "자격증",
+      "LICENSE": "면허"
+    },
+    "fields": {
+      "type": "유형",
+      "name": "자격증 / 면허명",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "발급 기관",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "자격 / 면허 번호",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "확인 URL",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "발급일",
+      "expiresAt": "만료일",
+      "doesNotExpire": "유효기간 만료 없음"
+    },
+    "metadata": {
+      "heading": "추가 정보",
+      "count": "{{count}} / {{max}}",
+      "add": "정보 추가",
+      "empty": "추가 정보가 없습니다. 관할 지역 같은 정보를 선택적으로 추가할 수 있습니다.",
+      "key": "항목 이름",
+      "keyPlaceholder": "관할 지역",
+      "value": "값",
+      "valuePlaceholder": "대한민국",
+      "removeAria": "{{entry}}의 추가 정보 {{index}} 삭제",
+      "limitReached": "최대 {{max}}개의 추가 정보만 등록할 수 있습니다."
+    },
+    "actions": {
+      "moveUpAria": "{{entry}} 위로 이동",
+      "moveDownAria": "{{entry}} 아래로 이동",
+      "expandAria": "{{entry}} 상세 펼치기",
+      "collapseAria": "{{entry}} 상세 접기",
+      "removeAria": "{{entry}} 삭제",
+      "openUrlAria": "새 탭에서 {{entry}} 확인 링크 열기"
+    },
+    "feedback": {
+      "saved": "자격증 및 면허가 저장되었습니다."
+    },
+    "errors": {
+      "loadGeneric": "자격증 및 면허를 불러올 수 없습니다. 다시 시도해 주세요.",
+      "loadNetwork": "서버에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
+      "loadUnauthorized": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+      "validationSummary": "저장하기 전에 표시된 입력 오류를 수정해 주세요.",
+      "saveGeneric": "자격증 및 면허를 저장할 수 없습니다. 다시 시도해 주세요.",
+      "saveNetwork": "저장 중 네트워크 오류가 발생했습니다. 입력한 내용은 유지되니 다시 시도해 주세요.",
+      "saveUnauthorized": "세션이 만료되었습니다. 저장하기 전에 다시 로그인해 주세요.",
+      "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+    }
+  },
+  "educations": {
+    "heading": "학력",
+    "subtitle": "학력 정보를 추가, 수정 및 정렬하세요. 변경 사항은 함께 저장됩니다.",
+    "loading": "학력 불러오는 중…",
+    "count": "{{count}} / {{max}}",
+    "add": "학력 추가",
+    "empty": "아직 등록된 학력이 없습니다. 학교, 전공 및 학업 성취를 추가해 보세요.",
+    "emptyCta": "첫 학력 추가",
+    "untitledEntry": "제목 없는 학력",
+    "present": "재학 중",
+    "limitReached": "최대 {{max}}개의 학력만 등록할 수 있습니다.",
+    "fields": {
+      "institution": "학교 / 교육 기관",
+      "institutionPlaceholder": "서울대학교",
+      "program": "학위 및 전공",
+      "programPlaceholder": "컴퓨터공학 학사",
+      "location": "위치",
+      "locationPlaceholder": "서울, 대한민국",
+      "startDate": "입학일",
+      "endDate": "졸업일",
+      "isCurrent": "현재 재학 중",
+      "achievements": "수상 및 성취",
+      "achievementsPlaceholder": "우등 졸업, 성적 우수 장학금",
+      "achievementsCounter": "{{count}} / {{max}}자"
+    },
+    "highlights": {
+      "heading": "주요 활동 및 수강 과목",
+      "count": "{{count}} / {{max}}",
+      "add": "항목 추가",
+      "empty": "아직 항목이 없습니다. 논문 주제, 관련 과목 또는 동아리 활동을 추가해 보세요.",
+      "label": "항목 {{index}}",
+      "placeholder": "분산 시스템 관련 졸업 논문",
+      "removeAria": "{{entry}}의 항목 {{index}} 삭제",
+      "limitReached": "최대 {{max}}개까지 추가할 수 있습니다."
+    },
+    "metadata": {
+      "heading": "추가 정보",
+      "count": "{{count}} / {{max}}",
+      "add": "정보 추가",
+      "empty": "추가 정보가 없습니다. 지도교수나 장학금 같은 정보를 선택적으로 추가할 수 있습니다.",
+      "key": "항목 이름",
+      "keyPlaceholder": "지도교수",
+      "value": "값",
+      "valuePlaceholder": "김교수",
+      "removeAria": "{{entry}}의 추가 정보 {{index}} 삭제",
+      "limitReached": "최대 {{max}}개의 추가 정보만 등록할 수 있습니다."
+    },
+    "actions": {
+      "moveUpAria": "{{entry}} 위로 이동",
+      "moveDownAria": "{{entry}} 아래로 이동",
+      "expandAria": "{{entry}} 상세 펼치기",
+      "collapseAria": "{{entry}} 상세 접기",
+      "removeAria": "{{entry}} 삭제"
+    },
+    "feedback": {
+      "saved": "학력이 저장되었습니다."
+    },
+    "errors": {
+      "loadGeneric": "학력을 불러올 수 없습니다. 다시 시도해 주세요.",
+      "loadNetwork": "서버에 연결할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도해 주세요.",
+      "loadUnauthorized": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+      "validationSummary": "저장하기 전에 표시된 입력 오류를 수정해 주세요.",
+      "saveGeneric": "학력을 저장할 수 없습니다. 다시 시도해 주세요.",
+      "saveNetwork": "저장 중 네트워크 오류가 발생했습니다. 입력한 내용은 유지되니 다시 시도해 주세요.",
+      "saveUnauthorized": "세션이 만료되었습니다. 저장하기 전에 다시 로그인해 주세요.",
+      "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+    }
+  },
+  "unsavedChanges": {
+    "title": "저장하지 않은 변경 사항을 취소할까요?",
+    "body": "이 탭에 저장하지 않은 변경 사항이 있습니다. 지금 탭을 전환하면 변경 사항이 사라집니다.",
+    "stay": "이 탭에 머무르기",
+    "discard": "변경 사항 취소"
+  },
+  "workExperiences": {
+    "heading": "경력 사항",
+    "subtitle": "경력을 추가, 수정하고 순서를 조정하세요. 변경 사항은 한 번에 저장됩니다.",
+    "loading": "경력 사항 불러오는 중…",
+    "count": "{{count}} / {{max}}",
+    "add": "경력 추가",
+    "empty": "아직 등록된 경력이 없습니다. 직무, 주요 성과 및 경력 이력을 추가해 보세요.",
+    "emptyCta": "첫 경력 추가하기",
+    "untitledRole": "제목 없는 경력",
+    "present": "재직 중",
+    "limitReached": "최대 {{max}}개의 경력에 도달했습니다.",
+    "fields": {
+      "jobTitle": "직무 / 직책",
+      "jobTitlePlaceholder": "시니어 소프트웨어 엔지니어",
+      "companyName": "회사명",
+      "companyNamePlaceholder": "Acme Corp",
+      "employmentType": "고용 형태",
+      "workplaceType": "근무 형태",
+      "noneOption": "선택 안 함",
+      "location": "근무지",
+      "locationPlaceholder": "서울, 대한민국",
+      "startDate": "시작일",
+      "endDate": "종료일",
+      "isCurrent": "현재 재직 중",
+      "summary": "역할 요약",
+      "summaryPlaceholder": "담당 업무, 범위 및 성과를 간략히 작성해 주세요.",
+      "summaryCounter": "{{count}} / {{max}}자"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "정규직",
+      "PART_TIME": "파트타임",
+      "CONTRACT": "계약직",
+      "INTERNSHIP": "인턴십",
+      "TEMPORARY": "임시직",
+      "FREELANCE": "프리랜서"
+    },
+    "workplaceTypes": {
+      "REMOTE": "원격",
+      "HYBRID": "하이브리드",
+      "ONSITE": "출근"
+    },
+    "highlights": {
+      "heading": "주요 성과",
+      "count": "{{count}} / {{max}}",
+      "add": "성과 추가",
+      "empty": "아직 주요 성과가 없습니다. 측정 가능한 결과나 핵심 업무를 추가하세요.",
+      "label": "성과 {{index}}",
+      "placeholder": "핵심 엔드포인트 p95 API 지연 시간 40% 단축",
+      "removeAria": "{{role}}에서 성과 {{index}} 삭제",
+      "limitReached": "최대 {{max}}개의 성과에 도달했습니다."
+    },
+    "metadata": {
+      "heading": "추가 정보",
+      "count": "{{count}} / {{max}}",
+      "add": "항목 추가",
+      "empty": "추가 정보가 없습니다. 기술 스택이나 팀 규모 등을 선택적으로 입력할 수 있습니다.",
+      "key": "항목 이름",
+      "keyPlaceholder": "기술 스택",
+      "value": "값",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "{{role}}에서 추가 정보 {{index}} 삭제",
+      "limitReached": "최대 {{max}}개의 추가 항목에 도달했습니다."
+    },
+    "actions": {
+      "moveUpAria": "{{role}} 위로 이동",
+      "moveDownAria": "{{role}} 아래로 이동",
+      "expandAria": "{{role}} 상세 펼치기",
+      "collapseAria": "{{role}} 상세 접기",
+      "removeAria": "{{role}} 삭제"
+    },
+    "feedback": {
+      "saved": "경력 사항이 저장되었습니다."
+    },
+    "errors": {
+      "loadGeneric": "경력 사항을 불러올 수 없습니다. 다시 시도해 주세요.",
+      "loadNetwork": "서버에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+      "loadUnauthorized": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+      "validationSummary": "저장하기 전에 강조 표시된 입력 오류를 수정해 주세요.",
+      "saveGeneric": "경력 사항을 저장할 수 없습니다. 다시 시도해 주세요.",
+      "saveNetwork": "저장하는 중 네트워크 오류가 발생했습니다. 변경 사항은 이 페이지에 남아 있으니 다시 시도해 주세요.",
+      "saveUnauthorized": "세션이 만료되었습니다. 저장하기 전에 다시 로그인해 주세요.",
+      "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+    }
+  },
+  "actions": {
+    "save": "변경 사항 저장",
+    "saving": "저장 중…",
+    "discard": "변경 사항 취소",
+    "retry": "다시 시도",
+    "edit": "편집",
+    "done": "완료"
+  },
+  "basic": {
+    "heading": "개인 및 연락처 정보",
+    "fullName": "이름",
+    "fullNamePlaceholder": "홍길동",
+    "headline": "한 줄 소개",
+    "headlinePlaceholder": "시니어 풀스택 엔지니어",
+    "email": "연락처 이메일",
+    "emailPlaceholder": "gildong.hong@example.com",
+    "phone": "전화번호",
+    "phonePlaceholder": "+82 10-1234-5678",
+    "location": "위치",
+    "locationPlaceholder": "서울, 대한민국",
+    "summary": "경력 요약",
+    "summaryPlaceholder": "경력, 강점 및 커리어 목표를 간략히 소개해 주세요.",
+    "summaryCounter": "{{count}} / {{max}}자"
+  },
+  "links": {
+    "heading": "링크",
+    "count": "{{count}} / {{max}}",
+    "add": "링크 추가",
+    "empty": "아직 추가된 링크가 없습니다. LinkedIn, GitHub, 포트폴리오 또는 개인 웹사이트를 추가하세요.",
+    "label": "라벨",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/gildonghong",
+    "type": "유형 (선택)",
+    "typePlaceholder": "linkedin",
+    "removeAria": "링크 {{index}} 삭제",
+    "openExternalAria": "새 탭에서 {{label}} 열기",
+    "limitReached": "최대 {{max}}개의 링크에 도달했습니다."
+  },
+  "customFields": {
+    "heading": "추가 정보",
+    "count": "{{count}} / {{max}}",
+    "add": "항목 추가",
+    "empty": "아직 추가 항목이 없습니다. 취업 비자, 퇴사 통보 기간 또는 입사 가능일 등을 추가해 보세요.",
+    "label": "항목 이름",
+    "labelPlaceholder": "취업 자격",
+    "value": "값",
+    "valuePlaceholder": "대한민국 취업 가능",
+    "removeAria": "항목 {{index}} 삭제",
+    "limitReached": "최대 {{max}}개의 추가 항목에 도달했습니다."
+  },
+  "dangerZone": {
+    "heading": "프로필 초기화",
+    "description": "저장된 지원자 프로필의 모든 항목, 링크 및 추가 정보를 빈 기본값으로 초기화합니다.",
+    "resetButton": "프로필 초기화",
+    "confirmTitle": "지원자 프로필을 초기화하시겠습니까?",
+    "confirmBody": "지원자 프로필의 모든 항목, 링크 및 추가 정보가 영구적으로 삭제됩니다.",
+    "confirmWarning": "이 작업은 되돌릴 수 없습니다.",
+    "cancel": "취소",
+    "confirm": "예, 프로필 초기화",
+    "resetting": "초기화 중…"
+  },
+  "feedback": {
+    "saved": "지원자 프로필이 저장되었습니다.",
+    "resetSuccess": "지원자 프로필이 기본값으로 초기화되었습니다."
+  },
+  "errors": {
+    "loadGeneric": "지원자 프로필을 불러올 수 없습니다. 다시 시도해 주세요.",
+    "loadNetwork": "서버에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.",
+    "loadUnauthorized": "세션이 만료되었습니다. 다시 로그인해 주세요.",
+    "validationSummary": "저장하기 전에 강조 표시된 입력 오류를 수정해 주세요.",
+    "saveGeneric": "지원자 프로필을 저장할 수 없습니다. 다시 시도해 주세요.",
+    "saveNetwork": "저장하는 중 네트워크 오류가 발생했습니다. 변경 사항은 이 페이지에 남아 있으니 다시 시도해 주세요.",
+    "saveUnauthorized": "세션이 만료되었습니다. 저장하기 전에 다시 로그인해 주세요.",
+    "tooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    "resetGeneric": "지원자 프로필을 초기화할 수 없습니다. 다시 시도해 주세요.",
+    "resetNetwork": "프로필을 초기화하는 중 네트워크 오류가 발생했습니다. 연결을 확인하고 다시 시도해 주세요."
+  }
+}

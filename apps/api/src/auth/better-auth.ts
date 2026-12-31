@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MailerService } from '@nestjs-modules/mailer';
 import { createId } from '@paralleldrive/cuid2';
@@ -14,6 +15,7 @@ export interface CreateAuthDeps {
 }
 
 const DELETE_ACCOUNT_TOKEN_EXPIRES_IN_SECONDS = 60 * 60; // 1 hour
+const authLogger = new Logger('BetterAuth');
 
 /**
  * Builds the better-auth instance with the application's database, mailer and
@@ -111,18 +113,34 @@ export function createAuth({ config, db, mailer }: CreateAuthDeps) {
     databaseHooks: {
       user: {
         create: {
-          // Seed default user settings on first sign-in (replaces the old
-          // EventEmitter UserCreatedListener).
+          // Seed default user settings and an empty applicant profile on first
+          // sign-in (replaces the old EventEmitter UserCreatedListener).
           after: async (user) => {
-            await db
-              .insert(schema.settings)
-              .values({
-                userId: user.id,
-                language: 'en',
-                defaultCurrency: (user as { defaultCurrency?: string }).defaultCurrency ?? 'PHP',
-                emailNotifications: true,
-              })
-              .onConflictDoNothing();
+            try {
+              await db.transaction(async (tx) => {
+                await tx
+                  .insert(schema.settings)
+                  .values({
+                    userId: user.id,
+                    language: 'en',
+                    defaultCurrency: (user as { defaultCurrency?: string }).defaultCurrency ?? 'PHP',
+                    emailNotifications: true,
+                  })
+                  .onConflictDoNothing();
+
+                await tx
+                  .insert(schema.applicantProfiles)
+                  .values({
+                    userId: user.id,
+                  })
+                  .onConflictDoNothing();
+              });
+            } catch (error) {
+              authLogger.error(
+                'Failed to seed default settings and applicant profile on user creation',
+                error instanceof Error ? error.stack : String(error),
+              );
+            }
           },
         },
       },

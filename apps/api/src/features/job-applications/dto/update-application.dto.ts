@@ -1,19 +1,21 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsEnum,
-  IsInt,
   IsISO4217CurrencyCode,
+  IsNumber,
   IsOptional,
   IsString,
   IsUrl,
   Max,
+  MaxLength,
   Min,
   MinLength,
 } from 'class-validator';
 import { IsLessThanOrEqualTo } from '../../../common/validators/is-less-than-or-equal-to.validator';
-import type { ApplicationStatus, EmploymentType, WorkplaceType } from '../types';
+import type { ApplicationStatus, EmploymentType, SalaryPeriod, WorkplaceType } from '../types';
 
-const MAX_INT32 = 2_147_483_647;
+const MAX_SALARY = 9_999_999_999.99;
+const MAX_JOB_DESCRIPTION_LENGTH = 25_000;
 
 const APPLICATION_STATUSES: ApplicationStatus[] = [
   'DRAFT',
@@ -38,6 +40,8 @@ const EMPLOYMENT_TYPES: EmploymentType[] = [
 ];
 
 const WORKPLACE_TYPES: WorkplaceType[] = ['REMOTE', 'HYBRID', 'ONSITE'];
+
+const SALARY_PERIODS: SalaryPeriod[] = ['HOURLY', 'DAILY', 'MONTHLY', 'ANNUAL'];
 
 export class UpdateApplicationDto {
   @ApiPropertyOptional({ example: 'Acme Corp', minLength: 1 })
@@ -78,19 +82,19 @@ export class UpdateApplicationDto {
   @IsUrl()
   companyWebsite?: string;
 
-  @ApiPropertyOptional({ example: 80000, minimum: 0, maximum: MAX_INT32 })
+  @ApiPropertyOptional({ example: 80000, minimum: 0, maximum: MAX_SALARY })
   @IsOptional()
-  @IsInt()
+  @IsNumber({ maxDecimalPlaces: 2, allowNaN: false, allowInfinity: false })
   @Min(0)
-  @Max(MAX_INT32)
+  @Max(MAX_SALARY)
   @IsLessThanOrEqualTo('salaryMax')
   salaryMin?: number;
 
-  @ApiPropertyOptional({ example: 120000, minimum: 0, maximum: MAX_INT32 })
+  @ApiPropertyOptional({ example: 120000, minimum: 0, maximum: MAX_SALARY })
   @IsOptional()
-  @IsInt()
+  @IsNumber({ maxDecimalPlaces: 2, allowNaN: false, allowInfinity: false })
   @Min(0)
-  @Max(MAX_INT32)
+  @Max(MAX_SALARY)
   salaryMax?: number;
 
   @ApiPropertyOptional({ example: 'USD', description: '3-char ISO 4217 currency code' })
@@ -98,6 +102,21 @@ export class UpdateApplicationDto {
   @IsString()
   @IsISO4217CurrencyCode()
   salaryCurrency?: string;
+
+  @ApiPropertyOptional({ enum: SALARY_PERIODS, example: 'MONTHLY' })
+  @IsOptional()
+  @IsEnum(SALARY_PERIODS)
+  salaryPeriod?: SalaryPeriod;
+
+  @ApiPropertyOptional({
+    nullable: true,
+    example: 'We are looking for a software engineer to build scalable web applications.',
+    maxLength: MAX_JOB_DESCRIPTION_LENGTH,
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(MAX_JOB_DESCRIPTION_LENGTH)
+  jobDescription?: string | null;
 
   @ApiPropertyOptional({ example: 'Updated notes' })
   @IsOptional()

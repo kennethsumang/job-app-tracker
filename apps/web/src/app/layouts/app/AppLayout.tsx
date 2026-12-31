@@ -1,6 +1,8 @@
 import CalendarTodayOutlinedIcon from '@mui/icons-material/CalendarTodayOutlined'
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined'
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined'
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined'
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined'
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
 import WorkOutlineRoundedIcon from '@mui/icons-material/WorkOutlineRounded'
 import AppBar from '@mui/material/AppBar'
@@ -41,6 +43,16 @@ const NAV_ITEMS = [
     labelKey: 'navigation.calendar',
     path: '/app/calendar',
     icon: <CalendarTodayOutlinedIcon />,
+  },
+  {
+    labelKey: 'navigation.profile',
+    path: '/app/profile',
+    icon: <PersonOutlineOutlinedIcon />,
+  },
+  {
+    labelKey: 'navigation.resume',
+    path: '/app/resume',
+    icon: <DescriptionOutlinedIcon />,
   },
   {
     labelKey: 'navigation.settings',

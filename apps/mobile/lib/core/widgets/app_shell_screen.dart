@@ -11,6 +11,7 @@ import 'package:mobile/features/calendar/application/calendar_notifier.dart';
 import 'package:mobile/features/dashboard/application/dashboard_notifier.dart';
 import 'package:mobile/features/settings/application/settings_notifier.dart';
 import 'package:mobile/features/settings/presentation/widgets/currency_picker_dialog.dart';
+import 'package:mobile/features/settings/presentation/widgets/salary_period_picker_dialog.dart';
 import 'package:mobile/features/settings/presentation/widgets/settings_danger_zone_section.dart';
 
 /// Authenticated 4-tab application shell mirroring mobile
@@ -135,6 +136,32 @@ class _SettingsPlaceholderTabState
     }
   }
 
+  Future<void> _handleSalaryPeriodTap(SettingsState settingsState) async {
+    if (settingsState.isLoading || settingsState.isUpdating) return;
+    if (settingsState.settings == null && settingsState.loadError != null) {
+      await ref.read(settingsProvider.notifier).loadSettings();
+      return;
+    }
+
+    final currentPeriod = settingsState.settings?.defaultSalaryPeriod;
+    final selected = await SalaryPeriodPickerDialog.show(
+      context,
+      selectedPeriod: currentPeriod,
+    );
+    if (!mounted || selected == null || selected == currentPeriod) return;
+
+    final l10n = context.l10n;
+    final error = await ref
+        .read(settingsProvider.notifier)
+        .updateDefaultSalaryPeriod(selected);
+    if (!mounted) return;
+    if (error == null) {
+      _showSnackBar(l10n.settingsSalaryPeriodUpdated);
+    } else {
+      _showSnackBar(l10n.settingsSalaryPeriodUpdateFailed, isError: true);
+    }
+  }
+
   Future<void> _handleSignOut() async {
     if (_signingOut) return;
     setState(() => _signingOut = true);
@@ -187,32 +214,81 @@ class _SettingsPlaceholderTabState
         const SizedBox(height: 16),
         Card(
           clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            enabled: !isBusy,
-            leading: const Icon(Icons.attach_money_rounded),
-            title: Text(l10n.settingsCurrency),
-            subtitle: Text(
-              hasLoadErrorWithoutData
-                  ? l10n.settingsCurrencyLoadFailed
-                  : settingsState.settings?.defaultCurrency ?? '—',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: hasLoadErrorWithoutData
-                    ? colorScheme.error
-                    : colorScheme.onSurfaceVariant,
-              ),
-            ),
-            trailing: isBusy
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Icon(
-                    hasLoadErrorWithoutData
-                        ? Icons.refresh_rounded
-                        : Icons.chevron_right_rounded,
+          child: Column(
+            children: [
+              ListTile(
+                enabled: !isBusy,
+                leading: const ExcludeSemantics(
+                  child: Icon(Icons.attach_money_rounded),
+                ),
+                title: Text(l10n.settingsCurrency),
+                subtitle: Text(
+                  hasLoadErrorWithoutData
+                      ? l10n.settingsCurrencyLoadFailed
+                      : settingsState.settings?.defaultCurrency ?? '—',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: hasLoadErrorWithoutData
+                        ? colorScheme.error
+                        : colorScheme.onSurfaceVariant,
                   ),
-            onTap: isBusy ? null : () => _handleCurrencyTap(settingsState),
+                ),
+                trailing: isBusy
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : ExcludeSemantics(
+                        child: Icon(
+                          hasLoadErrorWithoutData
+                              ? Icons.refresh_rounded
+                              : Icons.chevron_right_rounded,
+                        ),
+                      ),
+                onTap: isBusy ? null : () => _handleCurrencyTap(settingsState),
+              ),
+              Divider(
+                height: 1,
+                indent: 16,
+                endIndent: 16,
+                color: colorScheme.outlineVariant,
+              ),
+              ListTile(
+                enabled: !isBusy,
+                leading: const ExcludeSemantics(
+                  child: Icon(Icons.schedule_outlined),
+                ),
+                title: Text(l10n.settingsSalaryPeriod),
+                subtitle: Text(
+                  hasLoadErrorWithoutData
+                      ? l10n.settingsSalaryPeriodLoadFailed
+                      : settingsState.settings?.defaultSalaryPeriod
+                                .localizedLabel(l10n) ??
+                            '—',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: hasLoadErrorWithoutData
+                        ? colorScheme.error
+                        : colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                trailing: isBusy
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : ExcludeSemantics(
+                        child: Icon(
+                          hasLoadErrorWithoutData
+                              ? Icons.refresh_rounded
+                              : Icons.chevron_right_rounded,
+                        ),
+                      ),
+                onTap: isBusy
+                    ? null
+                    : () => _handleSalaryPeriodTap(settingsState),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 16),

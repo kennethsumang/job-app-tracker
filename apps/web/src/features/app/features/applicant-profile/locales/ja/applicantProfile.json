@@ -1,0 +1,368 @@
+{
+  "title": "応募者プロフィール",
+  "subtitle": "基本の履歴書情報と連絡先を最新の状態に保ちましょう。",
+  "loading": "応募者プロフィールを読み込み中…",
+  "tabs": {
+    "ariaLabel": "応募者プロフィールのセクション",
+    "profile": "プロフィール",
+    "workExperiences": "職務経歴",
+    "educations": "学歴",
+    "credentials": "資格・免許",
+    "skills": "スキル"
+  },
+  "skills": {
+    "heading": "スキル",
+    "subtitle": "候補から選択するか独自のスキルを入力し、カテゴリー分けや並び替えができます。変更はまとめて保存されます。",
+    "loading": "スキルを読み込み中…",
+    "count": "{{count}} / {{max}}",
+    "add": "スキルを追加",
+    "addCustomOption": "「{{name}}」を追加",
+    "quickAddHint": "候補から選ぶか任意のスキルを入力してください。カンマ区切りで複数まとめて追加できます。",
+    "empty": "スキルがまだ登録されていません。上の入力欄から候補を選ぶか独自のスキルを追加してください。",
+    "untitledEntry": "無題のスキル",
+    "uncategorized": "未分類",
+    "limitReached": "スキルの登録上限（{{max}}件）に達しました。",
+    "fields": {
+      "name": "スキル",
+      "namePlaceholder": "TypeScript, React, プロジェクト管理…",
+      "category": "カテゴリー（任意）",
+      "categoryPlaceholder": "Languages, Tools, Soft Skills…",
+      "proficiency": "熟練度（任意）"
+    },
+    "proficiencies": {
+      "NONE": "なし",
+      "BEGINNER": "初級",
+      "INTERMEDIATE": "中級",
+      "ADVANCED": "上級",
+      "EXPERT": "エキスパート"
+    },
+    "draftNotices": {
+      "alreadyAdded": "そのスキルはすでに追加されています。",
+      "duplicatesSkipped": "重複するスキルを{{count}}件スキップしました。",
+      "tooLong": "{{max}}文字を超えるスキルをスキップしました。",
+      "limitReached": "スキルの登録上限（{{max}}件）に達しました。"
+    },
+    "actions": {
+      "moveUpAria": "{{entry}}を上に移動",
+      "moveDownAria": "{{entry}}を下に移動",
+      "editAria": "{{entry}}を編集",
+      "doneEditing": "編集を完了",
+      "doneEditingAria": "{{entry}}の編集を完了",
+      "removeAria": "{{entry}}を削除"
+    },
+    "feedback": {
+      "saved": "スキルを保存しました。"
+    },
+    "errors": {
+      "loadGeneric": "スキルを読み込めませんでした。もう一度お試しください。",
+      "loadNetwork": "サーバーに接続できませんでした。接続を確認して再試行してください。",
+      "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+      "validationSummary": "保存する前に強調表示された入力エラーを修正してください。",
+      "saveGeneric": "スキルを保存できませんでした。もう一度お試しください。",
+      "saveNetwork": "保存中にネットワークエラーが発生しました。変更は保持されていますので再度お試しください。",
+      "saveUnauthorized": "セッションの有効期限が切れました。保存する前に再度サインインしてください。",
+      "tooManyRequests": "リクエストが多すぎます。しばらくしてからもう一度お試しください。"
+    }
+  },
+  "credentials": {
+    "heading": "資格・免許",
+    "subtitle": "資格や専門免許を追加・編集・並び替えできます。変更はまとめて保存されます。",
+    "loading": "資格・免許を読み込み中…",
+    "count": "{{count}} / {{max}}",
+    "add": "資格を追加",
+    "empty": "資格・免許がまだ登録されていません。取得済みの資格や確認用URLを追加してください。",
+    "emptyCta": "最初の資格を追加",
+    "untitledEntry": "無題の資格",
+    "noExpiration": "有効期限なし",
+    "issuedPrefix": "取得 {{date}}",
+    "expiresPrefix": "有効期限 {{date}}",
+    "limitReached": "資格・免許は最大 {{max}} 件まで登録できます。",
+    "types": {
+      "CERTIFICATION": "認定資格",
+      "LICENSE": "免許"
+    },
+    "fields": {
+      "type": "種別",
+      "name": "資格・免許名",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "発行機関",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "認定番号・免許番号",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "確認用URL",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "取得日",
+      "expiresAt": "有効期限",
+      "doesNotExpire": "有効期限なし"
+    },
+    "metadata": {
+      "heading": "追加の詳細",
+      "count": "{{count}} / {{max}}",
+      "add": "詳細を追加",
+      "empty": "追加の詳細はありません。管轄地域などを任意で追加できます。",
+      "key": "項目名",
+      "keyPlaceholder": "管轄地域",
+      "value": "値",
+      "valuePlaceholder": "日本",
+      "removeAria": "{{entry}} の詳細 {{index}} を削除",
+      "limitReached": "追加の詳細は最大 {{max}} 件までです。"
+    },
+    "actions": {
+      "moveUpAria": "{{entry}} を上へ移動",
+      "moveDownAria": "{{entry}} を下へ移動",
+      "expandAria": "{{entry}} の詳細を開く",
+      "collapseAria": "{{entry}} の詳細を閉じる",
+      "removeAria": "{{entry}} を削除",
+      "openUrlAria": "{{entry}} の確認リンクを新しいタブで開く"
+    },
+    "feedback": {
+      "saved": "資格・免許を保存しました。"
+    },
+    "errors": {
+      "loadGeneric": "資格・免許を読み込めませんでした。もう一度お試しください。",
+      "loadNetwork": "サーバーに接続できません。インターネット接続を確認してください。",
+      "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+      "validationSummary": "保存する前にエラー項目を修正してください。",
+      "saveGeneric": "資格・免許を保存できませんでした。もう一度お試しください。",
+      "saveNetwork": "保存中にネットワークエラーが発生しました。入力内容は保持されていますので再度お試しください。",
+      "saveUnauthorized": "セッションの有効期限が切れました。再度サインインしてから保存してください。",
+      "tooManyRequests": "リクエストが多すぎます。しばらくしてからもう一度お試しください。"
+    }
+  },
+  "educations": {
+    "heading": "学歴",
+    "subtitle": "学歴を追加・編集・並び替えできます。変更はまとめて保存されます。",
+    "loading": "学歴を読み込み中…",
+    "count": "{{count}} / {{max}}",
+    "add": "学歴を追加",
+    "empty": "学歴がまだ登録されていません。学校名や専攻、実績を追加してください。",
+    "emptyCta": "最初の学歴を追加",
+    "untitledEntry": "無題の学歴",
+    "present": "在学中",
+    "limitReached": "学歴は最大 {{max}} 件まで登録できます。",
+    "fields": {
+      "institution": "学校・教育機関",
+      "institutionPlaceholder": "東京大学",
+      "program": "学位・専攻",
+      "programPlaceholder": "情報科学 学士",
+      "location": "所在地",
+      "locationPlaceholder": "東京都",
+      "startDate": "入学日",
+      "endDate": "卒業日",
+      "isCurrent": "現在在学中",
+      "achievements": "実績・表彰",
+      "achievementsPlaceholder": "優等卒業、成績優秀者表彰",
+      "achievementsCounter": "{{count}} / {{max}} 文字"
+    },
+    "highlights": {
+      "heading": "ハイライト・履修内容",
+      "count": "{{count}} / {{max}}",
+      "add": "ハイライトを追加",
+      "empty": "ハイライトはまだありません。卒業論文や主な履修科目などを追加できます。",
+      "label": "ハイライト {{index}}",
+      "placeholder": "分散システムに関する卒業論文",
+      "removeAria": "{{entry}} のハイライト {{index}} を削除",
+      "limitReached": "ハイライトは最大 {{max}} 件までです。"
+    },
+    "metadata": {
+      "heading": "追加の詳細",
+      "count": "{{count}} / {{max}}",
+      "add": "詳細を追加",
+      "empty": "追加の詳細はありません。指導教員や奨学金などを任意で追加できます。",
+      "key": "項目名",
+      "keyPlaceholder": "指導教員",
+      "value": "値",
+      "valuePlaceholder": "佐藤 博士",
+      "removeAria": "{{entry}} の詳細 {{index}} を削除",
+      "limitReached": "追加の詳細は最大 {{max}} 件までです。"
+    },
+    "actions": {
+      "moveUpAria": "{{entry}} を上へ移動",
+      "moveDownAria": "{{entry}} を下へ移動",
+      "expandAria": "{{entry}} の詳細を開く",
+      "collapseAria": "{{entry}} の詳細を閉じる",
+      "removeAria": "{{entry}} を削除"
+    },
+    "feedback": {
+      "saved": "学歴を保存しました。"
+    },
+    "errors": {
+      "loadGeneric": "学歴を読み込めませんでした。もう一度お試しください。",
+      "loadNetwork": "サーバーに接続できません。インターネット接続を確認してください。",
+      "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+      "validationSummary": "保存する前にエラー項目を修正してください。",
+      "saveGeneric": "学歴を保存できませんでした。もう一度お試しください。",
+      "saveNetwork": "保存中にネットワークエラーが発生しました。入力内容は保持されていますので再度お試しください。",
+      "saveUnauthorized": "セッションの有効期限が切れました。再度サインインしてから保存してください。",
+      "tooManyRequests": "リクエストが多すぎます。しばらくしてからもう一度お試しください。"
+    }
+  },
+  "unsavedChanges": {
+    "title": "未保存の変更を破棄しますか？",
+    "body": "このタブに未保存の変更があります。このままタブを切り替えると、変更内容は失われます。",
+    "stay": "このタブにとどまる",
+    "discard": "変更を破棄"
+  },
+  "workExperiences": {
+    "heading": "職務経歴",
+    "subtitle": "職歴の追加・編集・並び替えができます。変更はまとめて保存されます。",
+    "loading": "職務経歴を読み込み中…",
+    "count": "{{count}} / {{max}}",
+    "add": "職歴を追加",
+    "empty": "職務経歴はまだ登録されていません。役職、実績、キャリアの履歴を追加しましょう。",
+    "emptyCta": "最初の職歴を追加",
+    "untitledRole": "無題の職歴",
+    "present": "現在",
+    "limitReached": "職務経歴の上限（{{max}} 件）に達しました。",
+    "fields": {
+      "jobTitle": "役職・職種",
+      "jobTitlePlaceholder": "シニアソフトウェアエンジニア",
+      "companyName": "会社名",
+      "companyNamePlaceholder": "株式会社サンプル",
+      "employmentType": "雇用形態",
+      "workplaceType": "勤務形態",
+      "noneOption": "指定なし",
+      "location": "勤務地",
+      "locationPlaceholder": "東京都、日本",
+      "startDate": "開始日",
+      "endDate": "終了日",
+      "isCurrent": "現在在職中",
+      "summary": "業務概要",
+      "summaryPlaceholder": "担当業務、役割、成果の概要を入力してください。",
+      "summaryCounter": "{{count}} / {{max}} 文字"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "正社員",
+      "PART_TIME": "パート・アルバイト",
+      "CONTRACT": "契約社員",
+      "INTERNSHIP": "インターンシップ",
+      "TEMPORARY": "派遣社員",
+      "FREELANCE": "フリーランス"
+    },
+    "workplaceTypes": {
+      "REMOTE": "リモート",
+      "HYBRID": "ハイブリッド",
+      "ONSITE": "出社"
+    },
+    "highlights": {
+      "heading": "主な実績・ハイライト",
+      "count": "{{count}} / {{max}}",
+      "add": "実績を追加",
+      "empty": "実績はまだありません。定量的な成果や主な担当業務を追加してください。",
+      "label": "実績 {{index}}",
+      "placeholder": "主要エンドポイントの p95 レイテンシを 40% 削減",
+      "removeAria": "{{role}} の実績 {{index}} を削除",
+      "limitReached": "実績の上限（{{max}} 件）に達しました。"
+    },
+    "metadata": {
+      "heading": "追加情報",
+      "count": "{{count}} / {{max}}",
+      "add": "項目を追加",
+      "empty": "追加情報はありません。技術スタックやチーム規模などを任意で追加できます。",
+      "key": "項目名",
+      "keyPlaceholder": "技術スタック",
+      "value": "値",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "{{role}} の追加情報 {{index}} を削除",
+      "limitReached": "追加情報の上限（{{max}} 件）に達しました。"
+    },
+    "actions": {
+      "moveUpAria": "{{role}} を上に移動",
+      "moveDownAria": "{{role}} を下に移動",
+      "expandAria": "{{role}} の詳細を展開",
+      "collapseAria": "{{role}} の詳細を折りたたむ",
+      "removeAria": "{{role}} を削除"
+    },
+    "feedback": {
+      "saved": "職務経歴を保存しました。"
+    },
+    "errors": {
+      "loadGeneric": "職務経歴を読み込めませんでした。もう一度お試しください。",
+      "loadNetwork": "サーバーに接続できません。インターネット接続を確認してもう一度お試しください。",
+      "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+      "validationSummary": "保存する前に、強調表示された入力エラーを修正してください。",
+      "saveGeneric": "職務経歴を保存できませんでした。もう一度お試しください。",
+      "saveNetwork": "保存中にネットワークエラーが発生しました。変更内容はこのページに残っていますので、もう一度お試しください。",
+      "saveUnauthorized": "セッションの有効期限が切れました。保存する前に再度サインインしてください。",
+      "tooManyRequests": "リクエストが多すぎます。しばらく待ってからもう一度お試しください。"
+    }
+  },
+  "actions": {
+    "save": "変更を保存",
+    "saving": "保存中…",
+    "discard": "変更を破棄",
+    "retry": "再試行",
+    "edit": "編集",
+    "done": "完了"
+  },
+  "basic": {
+    "heading": "基本情報・連絡先",
+    "fullName": "氏名",
+    "fullNamePlaceholder": "山田 太郎",
+    "headline": "ヘッドライン",
+    "headlinePlaceholder": "シニアフルスタックエンジニア",
+    "email": "連絡先メールアドレス",
+    "emailPlaceholder": "taro.yamada@example.com",
+    "phone": "電話番号",
+    "phonePlaceholder": "+81 90-1234-5678",
+    "location": "居住地",
+    "locationPlaceholder": "東京都、日本",
+    "summary": "職務要約",
+    "summaryPlaceholder": "これまでの経験、強み、キャリア目標の概要を入力してください。",
+    "summaryCounter": "{{count}} / {{max}} 文字"
+  },
+  "links": {
+    "heading": "リンク",
+    "count": "{{count}} / {{max}}",
+    "add": "リンクを追加",
+    "empty": "リンクはまだ追加されていません。LinkedIn、GitHub、ポートフォリオ、個人ウェブサイトなどを追加できます。",
+    "label": "ラベル",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/taroyamada",
+    "type": "種類（任意）",
+    "typePlaceholder": "linkedin",
+    "removeAria": "リンク {{index}} を削除",
+    "openExternalAria": "{{label}} を新しいタブで開く",
+    "limitReached": "リンクの上限（{{max}} 件）に達しました。"
+  },
+  "customFields": {
+    "heading": "追加情報",
+    "count": "{{count}} / {{max}}",
+    "add": "項目を追加",
+    "empty": "追加項目はまだありません。就労資格、退職予告期間、入社可能時期などを追加できます。",
+    "label": "項目名",
+    "labelPlaceholder": "就労資格",
+    "value": "値",
+    "valuePlaceholder": "日本での就労資格あり",
+    "removeAria": "項目 {{index}} を削除",
+    "limitReached": "追加項目の上限（{{max}} 件）に達しました。"
+  },
+  "dangerZone": {
+    "heading": "プロフィールをリセット",
+    "description": "保存されている応募者プロフィールのすべての項目、リンク、追加情報を空の初期状態に戻します。",
+    "resetButton": "プロフィールをリセット",
+    "confirmTitle": "応募者プロフィールをリセットしますか？",
+    "confirmBody": "応募者プロフィールのすべての項目、リンク、追加情報が完全にクリアされます。",
+    "confirmWarning": "この操作は元に戻せません。",
+    "cancel": "キャンセル",
+    "confirm": "はい、リセットする",
+    "resetting": "リセット中…"
+  },
+  "feedback": {
+    "saved": "応募者プロフィールを保存しました。",
+    "resetSuccess": "応募者プロフィールを初期状態にリセットしました。"
+  },
+  "errors": {
+    "loadGeneric": "応募者プロフィールを読み込めませんでした。もう一度お試しください。",
+    "loadNetwork": "サーバーに接続できません。インターネット接続を確認してもう一度お試しください。",
+    "loadUnauthorized": "セッションの有効期限が切れました。再度サインインしてください。",
+    "validationSummary": "保存する前に、強調表示された入力エラーを修正してください。",
+    "saveGeneric": "応募者プロフィールを保存できませんでした。もう一度お試しください。",
+    "saveNetwork": "保存中にネットワークエラーが発生しました。変更内容はこのページに残っていますので、もう一度お試しください。",
+    "saveUnauthorized": "セッションの有効期限が切れました。保存する前に再度サインインしてください。",
+    "tooManyRequests": "リクエストが多すぎます。しばらく待ってからもう一度お試しください。",
+    "resetGeneric": "応募者プロフィールをリセットできませんでした。もう一度お試しください。",
+    "resetNetwork": "プロフィールのリセット中にネットワークエラーが発生しました。接続を確認してもう一度お試しください。"
+  }
+}

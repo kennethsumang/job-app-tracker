@@ -589,5 +589,21 @@
   "settingsDangerZoneDeleteFailed": "계정 삭제 확인 이메일을 보내지 못했습니다.",
   "settingsDangerZoneReauthRequired": "보안을 위해 Google로 다시 로그인하여 본인임을 확인해 주세요. 확인 후 이 화면으로 돌아와 요청을 완료할 수 있습니다.",
   "settingsDangerZoneReauthenticate": "Google로 확인",
-  "settingsDangerZoneReauthFailed": "Google 인증을 시작할 수 없습니다. 다시 시도해 주세요."
+  "settingsDangerZoneReauthFailed": "Google 인증을 시작할 수 없습니다. 다시 시도해 주세요.",
+  "salaryPeriodHourly": "시급",
+  "salaryPeriodDaily": "일급",
+  "salaryPeriodMonthly": "월급",
+  "salaryPeriodAnnual": "연봉",
+  "salaryPeriodShortHourly": "/ 시간",
+  "salaryPeriodShortDaily": "/ 일",
+  "salaryPeriodShortMonthly": "/ 월",
+  "salaryPeriodShortAnnual": "/ 년",
+  "applicationFormSalaryPeriod": "급여 기준",
+  "applicationFormErrorSalaryDecimals": "소수점 둘째 자리까지 입력하세요.",
+  "applicationDetailSalaryNormalized": "≈ {range}",
+  "settingsSalaryPeriod": "기본 급여 기준",
+  "settingsSelectSalaryPeriod": "기본 급여 기준 선택",
+  "settingsSalaryPeriodUpdated": "기본 급여 기준이 업데이트되었습니다.",
+  "settingsSalaryPeriodUpdateFailed": "기본 급여 기준 업데이트에 실패했습니다.",
+  "settingsSalaryPeriodLoadFailed": "기본 급여 기준을 불러오지 못했습니다. 탭하여 다시 시도하세요."
 }

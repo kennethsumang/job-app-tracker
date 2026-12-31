@@ -26,6 +26,7 @@ enum ApplicationFormFieldError {
   invalidWebsite,
   salaryInvalidNumber,
   salaryNegative,
+  salaryTooManyDecimals,
   salaryExceedsMax,
   salaryRangeInvalid;
 
@@ -41,6 +42,8 @@ enum ApplicationFormFieldError {
         l10n.applicationFormErrorSalaryNumber,
       ApplicationFormFieldError.salaryNegative =>
         l10n.applicationFormErrorSalaryNegative,
+      ApplicationFormFieldError.salaryTooManyDecimals =>
+        l10n.applicationFormErrorSalaryDecimals,
       ApplicationFormFieldError.salaryExceedsMax =>
         l10n.applicationFormErrorSalaryMaxValue,
       ApplicationFormFieldError.salaryRangeInvalid =>
@@ -51,7 +54,8 @@ enum ApplicationFormFieldError {
 
 /// Pure validator for Create / Edit job application forms.
 abstract final class ApplicationFormValidator {
-  static final RegExp _intPattern = RegExp(r'^-?\d+$');
+  static final RegExp _numberPattern = RegExp(r'^-?\d+(\.\d+)?$');
+  static final RegExp _twoDecimalsPattern = RegExp(r'^\d+(\.\d{1,2})?$');
 
   /// Validates Step 1 (Basics): required company name and position title.
   static Map<String, ApplicationFormFieldError> validateBasics(
@@ -109,27 +113,28 @@ abstract final class ApplicationFormValidator {
     return (scheme == 'http' || scheme == 'https') && uri.host.isNotEmpty;
   }
 
-  static int? tryParseSalary(String raw) {
+  static double? tryParseSalary(String raw) {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) return null;
-    if (!_intPattern.hasMatch(trimmed)) return null;
-    return int.tryParse(trimmed);
+    if (!_twoDecimalsPattern.hasMatch(trimmed)) return null;
+    return double.tryParse(trimmed);
   }
 
   static ApplicationFormFieldError? _validateSalary(String raw) {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) return null;
-    if (!_intPattern.hasMatch(trimmed)) {
+    if (!_numberPattern.hasMatch(trimmed)) {
       return ApplicationFormFieldError.salaryInvalidNumber;
     }
-    final parsed = int.tryParse(trimmed);
-    if (parsed == null) {
-      return trimmed.startsWith('-')
-          ? ApplicationFormFieldError.salaryNegative
-          : ApplicationFormFieldError.salaryExceedsMax;
+    final parsed = double.tryParse(trimmed);
+    if (parsed == null || parsed.isNaN || parsed.isInfinite) {
+      return ApplicationFormFieldError.salaryInvalidNumber;
     }
     if (parsed < 0) {
       return ApplicationFormFieldError.salaryNegative;
+    }
+    if (!_twoDecimalsPattern.hasMatch(trimmed)) {
+      return ApplicationFormFieldError.salaryTooManyDecimals;
     }
     if (parsed > kMaxSalaryValue) {
       return ApplicationFormFieldError.salaryExceedsMax;

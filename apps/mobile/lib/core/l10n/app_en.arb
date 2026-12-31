@@ -589,5 +589,28 @@
   "settingsDangerZoneDeleteFailed": "Failed to send account deletion confirmation email.",
   "settingsDangerZoneReauthRequired": "For your security, please confirm it's you by signing in with Google again. You will return here to finish the request.",
   "settingsDangerZoneReauthenticate": "Verify with Google",
-  "settingsDangerZoneReauthFailed": "Could not start Google verification. Please try again."
+  "settingsDangerZoneReauthFailed": "Could not start Google verification. Please try again.",
+  "salaryPeriodHourly": "Hourly",
+  "salaryPeriodDaily": "Daily",
+  "salaryPeriodMonthly": "Monthly",
+  "salaryPeriodAnnual": "Annual",
+  "salaryPeriodShortHourly": "/ hr",
+  "salaryPeriodShortDaily": "/ day",
+  "salaryPeriodShortMonthly": "/ mo",
+  "salaryPeriodShortAnnual": "/ yr",
+  "applicationFormSalaryPeriod": "Salary period",
+  "applicationFormErrorSalaryDecimals": "Use up to 2 decimal places.",
+  "applicationDetailSalaryNormalized": "≈ {range}",
+  "@applicationDetailSalaryNormalized": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSalaryPeriod": "Default salary period",
+  "settingsSelectSalaryPeriod": "Select Default Salary Period",
+  "settingsSalaryPeriodUpdated": "Default salary period updated.",
+  "settingsSalaryPeriodUpdateFailed": "Failed to update default salary period.",
+  "settingsSalaryPeriodLoadFailed": "Failed to load default salary period. Tap to retry."
 }

@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$JobApplication {
 
- String get id; String get userId; String get companyName; String? get companyWebsite; String get positionTitle; String? get jobLocation; EmploymentType? get employmentType; WorkplaceType? get workplaceType; int? get salaryMin; int? get salaryMax; String? get salaryCurrency; ApplicationStatus get status; DateTime? get appliedAt; DateTime? get lastContactedAt; DateTime? get offerDeadline; DateTime? get rejectedAt; String? get recruiterName; String? get recruiterEmail; String? get recruiterPhone; String? get jobPostingUrl; String? get coverLetterUrl; String? get source; String? get notes; DateTime get createdAt; DateTime get updatedAt; DateTime? get deletedAt;
+ String get id; String get userId; String get companyName; String? get companyWebsite; String get positionTitle; String? get jobLocation; EmploymentType? get employmentType; WorkplaceType? get workplaceType; double? get salaryMin; double? get salaryMax; String? get salaryCurrency; SalaryPeriod? get salaryPeriod; ApplicationStatus get status; DateTime? get appliedAt; DateTime? get lastContactedAt; DateTime? get offerDeadline; DateTime? get rejectedAt; String? get recruiterName; String? get recruiterEmail; String? get recruiterPhone; String? get jobPostingUrl; String? get coverLetterUrl; String? get source; String? get notes; DateTime get createdAt; DateTime get updatedAt; DateTime? get deletedAt;
 /// Create a copy of JobApplication
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $JobApplicationCopyWith<JobApplication> get copyWith => _$JobApplicationCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as JobApplication;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is JobApplication&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.companyName, _this.companyName) || other.companyName == _this.companyName)&&(identical(other.companyWebsite, _this.companyWebsite) || other.companyWebsite == _this.companyWebsite)&&(identical(other.positionTitle, _this.positionTitle) || other.positionTitle == _this.positionTitle)&&(identical(other.jobLocation, _this.jobLocation) || other.jobLocation == _this.jobLocation)&&(identical(other.employmentType, _this.employmentType) || other.employmentType == _this.employmentType)&&(identical(other.workplaceType, _this.workplaceType) || other.workplaceType == _this.workplaceType)&&(identical(other.salaryMin, _this.salaryMin) || other.salaryMin == _this.salaryMin)&&(identical(other.salaryMax, _this.salaryMax) || other.salaryMax == _this.salaryMax)&&(identical(other.salaryCurrency, _this.salaryCurrency) || other.salaryCurrency == _this.salaryCurrency)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.appliedAt, _this.appliedAt) || other.appliedAt == _this.appliedAt)&&(identical(other.lastContactedAt, _this.lastContactedAt) || other.lastContactedAt == _this.lastContactedAt)&&(identical(other.offerDeadline, _this.offerDeadline) || other.offerDeadline == _this.offerDeadline)&&(identical(other.rejectedAt, _this.rejectedAt) || other.rejectedAt == _this.rejectedAt)&&(identical(other.recruiterName, _this.recruiterName) || other.recruiterName == _this.recruiterName)&&(identical(other.recruiterEmail, _this.recruiterEmail) || other.recruiterEmail == _this.recruiterEmail)&&(identical(other.recruiterPhone, _this.recruiterPhone) || other.recruiterPhone == _this.recruiterPhone)&&(identical(other.jobPostingUrl, _this.jobPostingUrl) || other.jobPostingUrl == _this.jobPostingUrl)&&(identical(other.coverLetterUrl, _this.coverLetterUrl) || other.coverLetterUrl == _this.coverLetterUrl)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.deletedAt, _this.deletedAt) || other.deletedAt == _this.deletedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is JobApplication&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.companyName, _this.companyName) || other.companyName == _this.companyName)&&(identical(other.companyWebsite, _this.companyWebsite) || other.companyWebsite == _this.companyWebsite)&&(identical(other.positionTitle, _this.positionTitle) || other.positionTitle == _this.positionTitle)&&(identical(other.jobLocation, _this.jobLocation) || other.jobLocation == _this.jobLocation)&&(identical(other.employmentType, _this.employmentType) || other.employmentType == _this.employmentType)&&(identical(other.workplaceType, _this.workplaceType) || other.workplaceType == _this.workplaceType)&&(identical(other.salaryMin, _this.salaryMin) || other.salaryMin == _this.salaryMin)&&(identical(other.salaryMax, _this.salaryMax) || other.salaryMax == _this.salaryMax)&&(identical(other.salaryCurrency, _this.salaryCurrency) || other.salaryCurrency == _this.salaryCurrency)&&(identical(other.salaryPeriod, _this.salaryPeriod) || other.salaryPeriod == _this.salaryPeriod)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.appliedAt, _this.appliedAt) || other.appliedAt == _this.appliedAt)&&(identical(other.lastContactedAt, _this.lastContactedAt) || other.lastContactedAt == _this.lastContactedAt)&&(identical(other.offerDeadline, _this.offerDeadline) || other.offerDeadline == _this.offerDeadline)&&(identical(other.rejectedAt, _this.rejectedAt) || other.rejectedAt == _this.rejectedAt)&&(identical(other.recruiterName, _this.recruiterName) || other.recruiterName == _this.recruiterName)&&(identical(other.recruiterEmail, _this.recruiterEmail) || other.recruiterEmail == _this.recruiterEmail)&&(identical(other.recruiterPhone, _this.recruiterPhone) || other.recruiterPhone == _this.recruiterPhone)&&(identical(other.jobPostingUrl, _this.jobPostingUrl) || other.jobPostingUrl == _this.jobPostingUrl)&&(identical(other.coverLetterUrl, _this.coverLetterUrl) || other.coverLetterUrl == _this.coverLetterUrl)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.deletedAt, _this.deletedAt) || other.deletedAt == _this.deletedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as JobApplication;
-  return Object.hashAll([runtimeType,_this.id,_this.userId,_this.companyName,_this.companyWebsite,_this.positionTitle,_this.jobLocation,_this.employmentType,_this.workplaceType,_this.salaryMin,_this.salaryMax,_this.salaryCurrency,_this.status,_this.appliedAt,_this.lastContactedAt,_this.offerDeadline,_this.rejectedAt,_this.recruiterName,_this.recruiterEmail,_this.recruiterPhone,_this.jobPostingUrl,_this.coverLetterUrl,_this.source,_this.notes,_this.createdAt,_this.updatedAt,_this.deletedAt]);
+  return Object.hashAll([runtimeType,_this.id,_this.userId,_this.companyName,_this.companyWebsite,_this.positionTitle,_this.jobLocation,_this.employmentType,_this.workplaceType,_this.salaryMin,_this.salaryMax,_this.salaryCurrency,_this.salaryPeriod,_this.status,_this.appliedAt,_this.lastContactedAt,_this.offerDeadline,_this.rejectedAt,_this.recruiterName,_this.recruiterEmail,_this.recruiterPhone,_this.jobPostingUrl,_this.coverLetterUrl,_this.source,_this.notes,_this.createdAt,_this.updatedAt,_this.deletedAt]);
 }
 
 @override
 String toString() {
   final _this = this as JobApplication;
-  return 'JobApplication(id: ${_this.id}, userId: ${_this.userId}, companyName: ${_this.companyName}, companyWebsite: ${_this.companyWebsite}, positionTitle: ${_this.positionTitle}, jobLocation: ${_this.jobLocation}, employmentType: ${_this.employmentType}, workplaceType: ${_this.workplaceType}, salaryMin: ${_this.salaryMin}, salaryMax: ${_this.salaryMax}, salaryCurrency: ${_this.salaryCurrency}, status: ${_this.status}, appliedAt: ${_this.appliedAt}, lastContactedAt: ${_this.lastContactedAt}, offerDeadline: ${_this.offerDeadline}, rejectedAt: ${_this.rejectedAt}, recruiterName: ${_this.recruiterName}, recruiterEmail: ${_this.recruiterEmail}, recruiterPhone: ${_this.recruiterPhone}, jobPostingUrl: ${_this.jobPostingUrl}, coverLetterUrl: ${_this.coverLetterUrl}, source: ${_this.source}, notes: ${_this.notes}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, deletedAt: ${_this.deletedAt})';
+  return 'JobApplication(id: ${_this.id}, userId: ${_this.userId}, companyName: ${_this.companyName}, companyWebsite: ${_this.companyWebsite}, positionTitle: ${_this.positionTitle}, jobLocation: ${_this.jobLocation}, employmentType: ${_this.employmentType}, workplaceType: ${_this.workplaceType}, salaryMin: ${_this.salaryMin}, salaryMax: ${_this.salaryMax}, salaryCurrency: ${_this.salaryCurrency}, salaryPeriod: ${_this.salaryPeriod}, status: ${_this.status}, appliedAt: ${_this.appliedAt}, lastContactedAt: ${_this.lastContactedAt}, offerDeadline: ${_this.offerDeadline}, rejectedAt: ${_this.rejectedAt}, recruiterName: ${_this.recruiterName}, recruiterEmail: ${_this.recruiterEmail}, recruiterPhone: ${_this.recruiterPhone}, jobPostingUrl: ${_this.jobPostingUrl}, coverLetterUrl: ${_this.coverLetterUrl}, source: ${_this.source}, notes: ${_this.notes}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, deletedAt: ${_this.deletedAt})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $JobApplicationCopyWith<$Res>  {
   factory $JobApplicationCopyWith(JobApplication value, $Res Function(JobApplication) _then) = _$JobApplicationCopyWithImpl;
 @useResult
 $Res call({
- String id, String userId, String companyName, String? companyWebsite, String positionTitle, String? jobLocation, EmploymentType? employmentType, WorkplaceType? workplaceType, int? salaryMin, int? salaryMax, String? salaryCurrency, ApplicationStatus status, DateTime? appliedAt, DateTime? lastContactedAt, DateTime? offerDeadline, DateTime? rejectedAt, String? recruiterName, String? recruiterEmail, String? recruiterPhone, String? jobPostingUrl, String? coverLetterUrl, String? source, String? notes, DateTime createdAt, DateTime updatedAt, DateTime? deletedAt
+ String id, String userId, String companyName, String? companyWebsite, String positionTitle, String? jobLocation, EmploymentType? employmentType, WorkplaceType? workplaceType, double? salaryMin, double? salaryMax, String? salaryCurrency, SalaryPeriod? salaryPeriod, ApplicationStatus status, DateTime? appliedAt, DateTime? lastContactedAt, DateTime? offerDeadline, DateTime? rejectedAt, String? recruiterName, String? recruiterEmail, String? recruiterPhone, String? jobPostingUrl, String? coverLetterUrl, String? source, String? notes, DateTime createdAt, DateTime updatedAt, DateTime? deletedAt
 });
 
 
@@ -71,7 +71,7 @@ class _$JobApplicationCopyWithImpl<$Res>
 
 /// Create a copy of JobApplication
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? companyName = null,Object? companyWebsite = freezed,Object? positionTitle = null,Object? jobLocation = freezed,Object? employmentType = freezed,Object? workplaceType = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? status = null,Object? appliedAt = freezed,Object? lastContactedAt = freezed,Object? offerDeadline = freezed,Object? rejectedAt = freezed,Object? recruiterName = freezed,Object? recruiterEmail = freezed,Object? recruiterPhone = freezed,Object? jobPostingUrl = freezed,Object? coverLetterUrl = freezed,Object? source = freezed,Object? notes = freezed,Object? createdAt = null,Object? updatedAt = null,Object? deletedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? userId = null,Object? companyName = null,Object? companyWebsite = freezed,Object? positionTitle = null,Object? jobLocation = freezed,Object? employmentType = freezed,Object? workplaceType = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? salaryPeriod = freezed,Object? status = null,Object? appliedAt = freezed,Object? lastContactedAt = freezed,Object? offerDeadline = freezed,Object? rejectedAt = freezed,Object? recruiterName = freezed,Object? recruiterEmail = freezed,Object? recruiterPhone = freezed,Object? jobPostingUrl = freezed,Object? coverLetterUrl = freezed,Object? source = freezed,Object? notes = freezed,Object? createdAt = null,Object? updatedAt = null,Object? deletedAt = freezed,}) {
   return _then(JobApplication(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -82,9 +82,10 @@ as String,jobLocation: freezed == jobLocation ? _self.jobLocation : jobLocation 
 as String?,employmentType: freezed == employmentType ? _self.employmentType : employmentType // ignore: cast_nullable_to_non_nullable
 as EmploymentType?,workplaceType: freezed == workplaceType ? _self.workplaceType : workplaceType // ignore: cast_nullable_to_non_nullable
 as WorkplaceType?,salaryMin: freezed == salaryMin ? _self.salaryMin : salaryMin // ignore: cast_nullable_to_non_nullable
-as int?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
-as int?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
-as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as double?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
+as double?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
+as String?,salaryPeriod: freezed == salaryPeriod ? _self.salaryPeriod : salaryPeriod // ignore: cast_nullable_to_non_nullable
+as SalaryPeriod?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApplicationStatus,appliedAt: freezed == appliedAt ? _self.appliedAt : appliedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,lastContactedAt: freezed == lastContactedAt ? _self.lastContactedAt : lastContactedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,offerDeadline: freezed == offerDeadline ? _self.offerDeadline : offerDeadline // ignore: cast_nullable_to_non_nullable
@@ -184,10 +185,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String userId,  String companyName,  String? companyWebsite,  String positionTitle,  String? jobLocation,  EmploymentType? employmentType,  WorkplaceType? workplaceType,  int? salaryMin,  int? salaryMax,  String? salaryCurrency,  ApplicationStatus status,  DateTime? appliedAt,  DateTime? lastContactedAt,  DateTime? offerDeadline,  DateTime? rejectedAt,  String? recruiterName,  String? recruiterEmail,  String? recruiterPhone,  String? jobPostingUrl,  String? coverLetterUrl,  String? source,  String? notes,  DateTime createdAt,  DateTime updatedAt,  DateTime? deletedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String userId,  String companyName,  String? companyWebsite,  String positionTitle,  String? jobLocation,  EmploymentType? employmentType,  WorkplaceType? workplaceType,  double? salaryMin,  double? salaryMax,  String? salaryCurrency,  SalaryPeriod? salaryPeriod,  ApplicationStatus status,  DateTime? appliedAt,  DateTime? lastContactedAt,  DateTime? offerDeadline,  DateTime? rejectedAt,  String? recruiterName,  String? recruiterEmail,  String? recruiterPhone,  String? jobPostingUrl,  String? coverLetterUrl,  String? source,  String? notes,  DateTime createdAt,  DateTime updatedAt,  DateTime? deletedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _JobApplication() when $default != null:
-return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_that.positionTitle,_that.jobLocation,_that.employmentType,_that.workplaceType,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.status,_that.appliedAt,_that.lastContactedAt,_that.offerDeadline,_that.rejectedAt,_that.recruiterName,_that.recruiterEmail,_that.recruiterPhone,_that.jobPostingUrl,_that.coverLetterUrl,_that.source,_that.notes,_that.createdAt,_that.updatedAt,_that.deletedAt);case _:
+return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_that.positionTitle,_that.jobLocation,_that.employmentType,_that.workplaceType,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.status,_that.appliedAt,_that.lastContactedAt,_that.offerDeadline,_that.rejectedAt,_that.recruiterName,_that.recruiterEmail,_that.recruiterPhone,_that.jobPostingUrl,_that.coverLetterUrl,_that.source,_that.notes,_that.createdAt,_that.updatedAt,_that.deletedAt);case _:
   return orElse();
 
 }
@@ -205,10 +206,10 @@ return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String userId,  String companyName,  String? companyWebsite,  String positionTitle,  String? jobLocation,  EmploymentType? employmentType,  WorkplaceType? workplaceType,  int? salaryMin,  int? salaryMax,  String? salaryCurrency,  ApplicationStatus status,  DateTime? appliedAt,  DateTime? lastContactedAt,  DateTime? offerDeadline,  DateTime? rejectedAt,  String? recruiterName,  String? recruiterEmail,  String? recruiterPhone,  String? jobPostingUrl,  String? coverLetterUrl,  String? source,  String? notes,  DateTime createdAt,  DateTime updatedAt,  DateTime? deletedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String userId,  String companyName,  String? companyWebsite,  String positionTitle,  String? jobLocation,  EmploymentType? employmentType,  WorkplaceType? workplaceType,  double? salaryMin,  double? salaryMax,  String? salaryCurrency,  SalaryPeriod? salaryPeriod,  ApplicationStatus status,  DateTime? appliedAt,  DateTime? lastContactedAt,  DateTime? offerDeadline,  DateTime? rejectedAt,  String? recruiterName,  String? recruiterEmail,  String? recruiterPhone,  String? jobPostingUrl,  String? coverLetterUrl,  String? source,  String? notes,  DateTime createdAt,  DateTime updatedAt,  DateTime? deletedAt)  $default,) {final _that = this;
 switch (_that) {
 case _JobApplication():
-return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_that.positionTitle,_that.jobLocation,_that.employmentType,_that.workplaceType,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.status,_that.appliedAt,_that.lastContactedAt,_that.offerDeadline,_that.rejectedAt,_that.recruiterName,_that.recruiterEmail,_that.recruiterPhone,_that.jobPostingUrl,_that.coverLetterUrl,_that.source,_that.notes,_that.createdAt,_that.updatedAt,_that.deletedAt);case _:
+return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_that.positionTitle,_that.jobLocation,_that.employmentType,_that.workplaceType,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.status,_that.appliedAt,_that.lastContactedAt,_that.offerDeadline,_that.rejectedAt,_that.recruiterName,_that.recruiterEmail,_that.recruiterPhone,_that.jobPostingUrl,_that.coverLetterUrl,_that.source,_that.notes,_that.createdAt,_that.updatedAt,_that.deletedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -225,10 +226,10 @@ return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String userId,  String companyName,  String? companyWebsite,  String positionTitle,  String? jobLocation,  EmploymentType? employmentType,  WorkplaceType? workplaceType,  int? salaryMin,  int? salaryMax,  String? salaryCurrency,  ApplicationStatus status,  DateTime? appliedAt,  DateTime? lastContactedAt,  DateTime? offerDeadline,  DateTime? rejectedAt,  String? recruiterName,  String? recruiterEmail,  String? recruiterPhone,  String? jobPostingUrl,  String? coverLetterUrl,  String? source,  String? notes,  DateTime createdAt,  DateTime updatedAt,  DateTime? deletedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String userId,  String companyName,  String? companyWebsite,  String positionTitle,  String? jobLocation,  EmploymentType? employmentType,  WorkplaceType? workplaceType,  double? salaryMin,  double? salaryMax,  String? salaryCurrency,  SalaryPeriod? salaryPeriod,  ApplicationStatus status,  DateTime? appliedAt,  DateTime? lastContactedAt,  DateTime? offerDeadline,  DateTime? rejectedAt,  String? recruiterName,  String? recruiterEmail,  String? recruiterPhone,  String? jobPostingUrl,  String? coverLetterUrl,  String? source,  String? notes,  DateTime createdAt,  DateTime updatedAt,  DateTime? deletedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _JobApplication() when $default != null:
-return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_that.positionTitle,_that.jobLocation,_that.employmentType,_that.workplaceType,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.status,_that.appliedAt,_that.lastContactedAt,_that.offerDeadline,_that.rejectedAt,_that.recruiterName,_that.recruiterEmail,_that.recruiterPhone,_that.jobPostingUrl,_that.coverLetterUrl,_that.source,_that.notes,_that.createdAt,_that.updatedAt,_that.deletedAt);case _:
+return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_that.positionTitle,_that.jobLocation,_that.employmentType,_that.workplaceType,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.status,_that.appliedAt,_that.lastContactedAt,_that.offerDeadline,_that.rejectedAt,_that.recruiterName,_that.recruiterEmail,_that.recruiterPhone,_that.jobPostingUrl,_that.coverLetterUrl,_that.source,_that.notes,_that.createdAt,_that.updatedAt,_that.deletedAt);case _:
   return null;
 
 }
@@ -240,7 +241,7 @@ return $default(_that.id,_that.userId,_that.companyName,_that.companyWebsite,_th
 @JsonSerializable()
 
 class _JobApplication extends JobApplication {
-  const _JobApplication({required this.id, required this.userId, required this.companyName, this.companyWebsite, required this.positionTitle, this.jobLocation, this.employmentType, this.workplaceType, this.salaryMin, this.salaryMax, this.salaryCurrency, required this.status, this.appliedAt, this.lastContactedAt, this.offerDeadline, this.rejectedAt, this.recruiterName, this.recruiterEmail, this.recruiterPhone, this.jobPostingUrl, this.coverLetterUrl, this.source, this.notes, required this.createdAt, required this.updatedAt, this.deletedAt}): super._();
+  const _JobApplication({required this.id, required this.userId, required this.companyName, this.companyWebsite, required this.positionTitle, this.jobLocation, this.employmentType, this.workplaceType, this.salaryMin, this.salaryMax, this.salaryCurrency, this.salaryPeriod, required this.status, this.appliedAt, this.lastContactedAt, this.offerDeadline, this.rejectedAt, this.recruiterName, this.recruiterEmail, this.recruiterPhone, this.jobPostingUrl, this.coverLetterUrl, this.source, this.notes, required this.createdAt, required this.updatedAt, this.deletedAt}): super._();
   factory _JobApplication.fromJson(Map<String, dynamic> json) => _$JobApplicationFromJson(json);
 
 @override final  String id;
@@ -251,9 +252,10 @@ class _JobApplication extends JobApplication {
 @override final  String? jobLocation;
 @override final  EmploymentType? employmentType;
 @override final  WorkplaceType? workplaceType;
-@override final  int? salaryMin;
-@override final  int? salaryMax;
+@override final  double? salaryMin;
+@override final  double? salaryMax;
 @override final  String? salaryCurrency;
+@override final  SalaryPeriod? salaryPeriod;
 @override final  ApplicationStatus status;
 @override final  DateTime? appliedAt;
 @override final  DateTime? lastContactedAt;
@@ -283,18 +285,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _JobApplication&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.companyName, companyName) || other.companyName == companyName)&&(identical(other.companyWebsite, companyWebsite) || other.companyWebsite == companyWebsite)&&(identical(other.positionTitle, positionTitle) || other.positionTitle == positionTitle)&&(identical(other.jobLocation, jobLocation) || other.jobLocation == jobLocation)&&(identical(other.employmentType, employmentType) || other.employmentType == employmentType)&&(identical(other.workplaceType, workplaceType) || other.workplaceType == workplaceType)&&(identical(other.salaryMin, salaryMin) || other.salaryMin == salaryMin)&&(identical(other.salaryMax, salaryMax) || other.salaryMax == salaryMax)&&(identical(other.salaryCurrency, salaryCurrency) || other.salaryCurrency == salaryCurrency)&&(identical(other.status, status) || other.status == status)&&(identical(other.appliedAt, appliedAt) || other.appliedAt == appliedAt)&&(identical(other.lastContactedAt, lastContactedAt) || other.lastContactedAt == lastContactedAt)&&(identical(other.offerDeadline, offerDeadline) || other.offerDeadline == offerDeadline)&&(identical(other.rejectedAt, rejectedAt) || other.rejectedAt == rejectedAt)&&(identical(other.recruiterName, recruiterName) || other.recruiterName == recruiterName)&&(identical(other.recruiterEmail, recruiterEmail) || other.recruiterEmail == recruiterEmail)&&(identical(other.recruiterPhone, recruiterPhone) || other.recruiterPhone == recruiterPhone)&&(identical(other.jobPostingUrl, jobPostingUrl) || other.jobPostingUrl == jobPostingUrl)&&(identical(other.coverLetterUrl, coverLetterUrl) || other.coverLetterUrl == coverLetterUrl)&&(identical(other.source, source) || other.source == source)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _JobApplication&&(identical(other.id, id) || other.id == id)&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.companyName, companyName) || other.companyName == companyName)&&(identical(other.companyWebsite, companyWebsite) || other.companyWebsite == companyWebsite)&&(identical(other.positionTitle, positionTitle) || other.positionTitle == positionTitle)&&(identical(other.jobLocation, jobLocation) || other.jobLocation == jobLocation)&&(identical(other.employmentType, employmentType) || other.employmentType == employmentType)&&(identical(other.workplaceType, workplaceType) || other.workplaceType == workplaceType)&&(identical(other.salaryMin, salaryMin) || other.salaryMin == salaryMin)&&(identical(other.salaryMax, salaryMax) || other.salaryMax == salaryMax)&&(identical(other.salaryCurrency, salaryCurrency) || other.salaryCurrency == salaryCurrency)&&(identical(other.salaryPeriod, salaryPeriod) || other.salaryPeriod == salaryPeriod)&&(identical(other.status, status) || other.status == status)&&(identical(other.appliedAt, appliedAt) || other.appliedAt == appliedAt)&&(identical(other.lastContactedAt, lastContactedAt) || other.lastContactedAt == lastContactedAt)&&(identical(other.offerDeadline, offerDeadline) || other.offerDeadline == offerDeadline)&&(identical(other.rejectedAt, rejectedAt) || other.rejectedAt == rejectedAt)&&(identical(other.recruiterName, recruiterName) || other.recruiterName == recruiterName)&&(identical(other.recruiterEmail, recruiterEmail) || other.recruiterEmail == recruiterEmail)&&(identical(other.recruiterPhone, recruiterPhone) || other.recruiterPhone == recruiterPhone)&&(identical(other.jobPostingUrl, jobPostingUrl) || other.jobPostingUrl == jobPostingUrl)&&(identical(other.coverLetterUrl, coverLetterUrl) || other.coverLetterUrl == coverLetterUrl)&&(identical(other.source, source) || other.source == source)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deletedAt, deletedAt) || other.deletedAt == deletedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,userId,companyName,companyWebsite,positionTitle,jobLocation,employmentType,workplaceType,salaryMin,salaryMax,salaryCurrency,status,appliedAt,lastContactedAt,offerDeadline,rejectedAt,recruiterName,recruiterEmail,recruiterPhone,jobPostingUrl,coverLetterUrl,source,notes,createdAt,updatedAt,deletedAt]);
+    return Object.hashAll([runtimeType,id,userId,companyName,companyWebsite,positionTitle,jobLocation,employmentType,workplaceType,salaryMin,salaryMax,salaryCurrency,salaryPeriod,status,appliedAt,lastContactedAt,offerDeadline,rejectedAt,recruiterName,recruiterEmail,recruiterPhone,jobPostingUrl,coverLetterUrl,source,notes,createdAt,updatedAt,deletedAt]);
 }
 
 @override
 String toString() {
-    return 'JobApplication(id: $id, userId: $userId, companyName: $companyName, companyWebsite: $companyWebsite, positionTitle: $positionTitle, jobLocation: $jobLocation, employmentType: $employmentType, workplaceType: $workplaceType, salaryMin: $salaryMin, salaryMax: $salaryMax, salaryCurrency: $salaryCurrency, status: $status, appliedAt: $appliedAt, lastContactedAt: $lastContactedAt, offerDeadline: $offerDeadline, rejectedAt: $rejectedAt, recruiterName: $recruiterName, recruiterEmail: $recruiterEmail, recruiterPhone: $recruiterPhone, jobPostingUrl: $jobPostingUrl, coverLetterUrl: $coverLetterUrl, source: $source, notes: $notes, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt)';
+    return 'JobApplication(id: $id, userId: $userId, companyName: $companyName, companyWebsite: $companyWebsite, positionTitle: $positionTitle, jobLocation: $jobLocation, employmentType: $employmentType, workplaceType: $workplaceType, salaryMin: $salaryMin, salaryMax: $salaryMax, salaryCurrency: $salaryCurrency, salaryPeriod: $salaryPeriod, status: $status, appliedAt: $appliedAt, lastContactedAt: $lastContactedAt, offerDeadline: $offerDeadline, rejectedAt: $rejectedAt, recruiterName: $recruiterName, recruiterEmail: $recruiterEmail, recruiterPhone: $recruiterPhone, jobPostingUrl: $jobPostingUrl, coverLetterUrl: $coverLetterUrl, source: $source, notes: $notes, createdAt: $createdAt, updatedAt: $updatedAt, deletedAt: $deletedAt)';
 }
 
 
@@ -305,7 +307,7 @@ abstract mixin class _$JobApplicationCopyWith<$Res> implements $JobApplicationCo
   factory _$JobApplicationCopyWith(_JobApplication value, $Res Function(_JobApplication) _then) = __$JobApplicationCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String userId, String companyName, String? companyWebsite, String positionTitle, String? jobLocation, EmploymentType? employmentType, WorkplaceType? workplaceType, int? salaryMin, int? salaryMax, String? salaryCurrency, ApplicationStatus status, DateTime? appliedAt, DateTime? lastContactedAt, DateTime? offerDeadline, DateTime? rejectedAt, String? recruiterName, String? recruiterEmail, String? recruiterPhone, String? jobPostingUrl, String? coverLetterUrl, String? source, String? notes, DateTime createdAt, DateTime updatedAt, DateTime? deletedAt
+ String id, String userId, String companyName, String? companyWebsite, String positionTitle, String? jobLocation, EmploymentType? employmentType, WorkplaceType? workplaceType, double? salaryMin, double? salaryMax, String? salaryCurrency, SalaryPeriod? salaryPeriod, ApplicationStatus status, DateTime? appliedAt, DateTime? lastContactedAt, DateTime? offerDeadline, DateTime? rejectedAt, String? recruiterName, String? recruiterEmail, String? recruiterPhone, String? jobPostingUrl, String? coverLetterUrl, String? source, String? notes, DateTime createdAt, DateTime updatedAt, DateTime? deletedAt
 });
 
 
@@ -322,7 +324,7 @@ class __$JobApplicationCopyWithImpl<$Res>
 
 /// Create a copy of JobApplication
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? companyName = null,Object? companyWebsite = freezed,Object? positionTitle = null,Object? jobLocation = freezed,Object? employmentType = freezed,Object? workplaceType = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? status = null,Object? appliedAt = freezed,Object? lastContactedAt = freezed,Object? offerDeadline = freezed,Object? rejectedAt = freezed,Object? recruiterName = freezed,Object? recruiterEmail = freezed,Object? recruiterPhone = freezed,Object? jobPostingUrl = freezed,Object? coverLetterUrl = freezed,Object? source = freezed,Object? notes = freezed,Object? createdAt = null,Object? updatedAt = null,Object? deletedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? userId = null,Object? companyName = null,Object? companyWebsite = freezed,Object? positionTitle = null,Object? jobLocation = freezed,Object? employmentType = freezed,Object? workplaceType = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? salaryPeriod = freezed,Object? status = null,Object? appliedAt = freezed,Object? lastContactedAt = freezed,Object? offerDeadline = freezed,Object? rejectedAt = freezed,Object? recruiterName = freezed,Object? recruiterEmail = freezed,Object? recruiterPhone = freezed,Object? jobPostingUrl = freezed,Object? coverLetterUrl = freezed,Object? source = freezed,Object? notes = freezed,Object? createdAt = null,Object? updatedAt = null,Object? deletedAt = freezed,}) {
   return _then(_JobApplication(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
@@ -333,9 +335,10 @@ as String,jobLocation: freezed == jobLocation ? _self.jobLocation : jobLocation 
 as String?,employmentType: freezed == employmentType ? _self.employmentType : employmentType // ignore: cast_nullable_to_non_nullable
 as EmploymentType?,workplaceType: freezed == workplaceType ? _self.workplaceType : workplaceType // ignore: cast_nullable_to_non_nullable
 as WorkplaceType?,salaryMin: freezed == salaryMin ? _self.salaryMin : salaryMin // ignore: cast_nullable_to_non_nullable
-as int?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
-as int?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
-as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as double?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
+as double?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
+as String?,salaryPeriod: freezed == salaryPeriod ? _self.salaryPeriod : salaryPeriod // ignore: cast_nullable_to_non_nullable
+as SalaryPeriod?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApplicationStatus,appliedAt: freezed == appliedAt ? _self.appliedAt : appliedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,lastContactedAt: freezed == lastContactedAt ? _self.lastContactedAt : lastContactedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,offerDeadline: freezed == offerDeadline ? _self.offerDeadline : offerDeadline // ignore: cast_nullable_to_non_nullable
@@ -916,7 +919,7 @@ as bool,
 /// @nodoc
 mixin _$CreateApplicationRequest {
 
- String get companyName; String get positionTitle; ApplicationStatus get status;@JsonKey(includeIfNull: false) EmploymentType? get employmentType;@JsonKey(includeIfNull: false) WorkplaceType? get workplaceType;@JsonKey(includeIfNull: false) String? get jobLocation;@JsonKey(includeIfNull: false) String? get companyWebsite;@JsonKey(includeIfNull: false) int? get salaryMin;@JsonKey(includeIfNull: false) int? get salaryMax;@JsonKey(includeIfNull: false) String? get salaryCurrency;@JsonKey(includeIfNull: false) String? get notes;
+ String get companyName; String get positionTitle; ApplicationStatus get status;@JsonKey(includeIfNull: false) EmploymentType? get employmentType;@JsonKey(includeIfNull: false) WorkplaceType? get workplaceType;@JsonKey(includeIfNull: false) String? get jobLocation;@JsonKey(includeIfNull: false) String? get companyWebsite;@JsonKey(includeIfNull: false) double? get salaryMin;@JsonKey(includeIfNull: false) double? get salaryMax;@JsonKey(includeIfNull: false) String? get salaryCurrency;@JsonKey(includeIfNull: false) SalaryPeriod? get salaryPeriod;@JsonKey(includeIfNull: false) String? get notes;
 /// Create a copy of CreateApplicationRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -930,20 +933,20 @@ $CreateApplicationRequestCopyWith<CreateApplicationRequest> get copyWith => _$Cr
 @override
 bool operator ==(Object other) {
   final _this = this as CreateApplicationRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateApplicationRequest&&(identical(other.companyName, _this.companyName) || other.companyName == _this.companyName)&&(identical(other.positionTitle, _this.positionTitle) || other.positionTitle == _this.positionTitle)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.employmentType, _this.employmentType) || other.employmentType == _this.employmentType)&&(identical(other.workplaceType, _this.workplaceType) || other.workplaceType == _this.workplaceType)&&(identical(other.jobLocation, _this.jobLocation) || other.jobLocation == _this.jobLocation)&&(identical(other.companyWebsite, _this.companyWebsite) || other.companyWebsite == _this.companyWebsite)&&(identical(other.salaryMin, _this.salaryMin) || other.salaryMin == _this.salaryMin)&&(identical(other.salaryMax, _this.salaryMax) || other.salaryMax == _this.salaryMax)&&(identical(other.salaryCurrency, _this.salaryCurrency) || other.salaryCurrency == _this.salaryCurrency)&&(identical(other.notes, _this.notes) || other.notes == _this.notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateApplicationRequest&&(identical(other.companyName, _this.companyName) || other.companyName == _this.companyName)&&(identical(other.positionTitle, _this.positionTitle) || other.positionTitle == _this.positionTitle)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.employmentType, _this.employmentType) || other.employmentType == _this.employmentType)&&(identical(other.workplaceType, _this.workplaceType) || other.workplaceType == _this.workplaceType)&&(identical(other.jobLocation, _this.jobLocation) || other.jobLocation == _this.jobLocation)&&(identical(other.companyWebsite, _this.companyWebsite) || other.companyWebsite == _this.companyWebsite)&&(identical(other.salaryMin, _this.salaryMin) || other.salaryMin == _this.salaryMin)&&(identical(other.salaryMax, _this.salaryMax) || other.salaryMax == _this.salaryMax)&&(identical(other.salaryCurrency, _this.salaryCurrency) || other.salaryCurrency == _this.salaryCurrency)&&(identical(other.salaryPeriod, _this.salaryPeriod) || other.salaryPeriod == _this.salaryPeriod)&&(identical(other.notes, _this.notes) || other.notes == _this.notes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CreateApplicationRequest;
-  return Object.hash(runtimeType,_this.companyName,_this.positionTitle,_this.status,_this.employmentType,_this.workplaceType,_this.jobLocation,_this.companyWebsite,_this.salaryMin,_this.salaryMax,_this.salaryCurrency,_this.notes);
+  return Object.hash(runtimeType,_this.companyName,_this.positionTitle,_this.status,_this.employmentType,_this.workplaceType,_this.jobLocation,_this.companyWebsite,_this.salaryMin,_this.salaryMax,_this.salaryCurrency,_this.salaryPeriod,_this.notes);
 }
 
 @override
 String toString() {
   final _this = this as CreateApplicationRequest;
-  return 'CreateApplicationRequest(companyName: ${_this.companyName}, positionTitle: ${_this.positionTitle}, status: ${_this.status}, employmentType: ${_this.employmentType}, workplaceType: ${_this.workplaceType}, jobLocation: ${_this.jobLocation}, companyWebsite: ${_this.companyWebsite}, salaryMin: ${_this.salaryMin}, salaryMax: ${_this.salaryMax}, salaryCurrency: ${_this.salaryCurrency}, notes: ${_this.notes})';
+  return 'CreateApplicationRequest(companyName: ${_this.companyName}, positionTitle: ${_this.positionTitle}, status: ${_this.status}, employmentType: ${_this.employmentType}, workplaceType: ${_this.workplaceType}, jobLocation: ${_this.jobLocation}, companyWebsite: ${_this.companyWebsite}, salaryMin: ${_this.salaryMin}, salaryMax: ${_this.salaryMax}, salaryCurrency: ${_this.salaryCurrency}, salaryPeriod: ${_this.salaryPeriod}, notes: ${_this.notes})';
 }
 
 
@@ -954,7 +957,7 @@ abstract mixin class $CreateApplicationRequestCopyWith<$Res>  {
   factory $CreateApplicationRequestCopyWith(CreateApplicationRequest value, $Res Function(CreateApplicationRequest) _then) = _$CreateApplicationRequestCopyWithImpl;
 @useResult
 $Res call({
- String companyName, String positionTitle, ApplicationStatus status,@JsonKey(includeIfNull: false) EmploymentType? employmentType,@JsonKey(includeIfNull: false) WorkplaceType? workplaceType,@JsonKey(includeIfNull: false) String? jobLocation,@JsonKey(includeIfNull: false) String? companyWebsite,@JsonKey(includeIfNull: false) int? salaryMin,@JsonKey(includeIfNull: false) int? salaryMax,@JsonKey(includeIfNull: false) String? salaryCurrency,@JsonKey(includeIfNull: false) String? notes
+ String companyName, String positionTitle, ApplicationStatus status,@JsonKey(includeIfNull: false) EmploymentType? employmentType,@JsonKey(includeIfNull: false) WorkplaceType? workplaceType,@JsonKey(includeIfNull: false) String? jobLocation,@JsonKey(includeIfNull: false) String? companyWebsite,@JsonKey(includeIfNull: false) double? salaryMin,@JsonKey(includeIfNull: false) double? salaryMax,@JsonKey(includeIfNull: false) String? salaryCurrency,@JsonKey(includeIfNull: false) SalaryPeriod? salaryPeriod,@JsonKey(includeIfNull: false) String? notes
 });
 
 
@@ -971,7 +974,7 @@ class _$CreateApplicationRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateApplicationRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? companyName = null,Object? positionTitle = null,Object? status = null,Object? employmentType = freezed,Object? workplaceType = freezed,Object? jobLocation = freezed,Object? companyWebsite = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? notes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? companyName = null,Object? positionTitle = null,Object? status = null,Object? employmentType = freezed,Object? workplaceType = freezed,Object? jobLocation = freezed,Object? companyWebsite = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? salaryPeriod = freezed,Object? notes = freezed,}) {
   return _then(CreateApplicationRequest(
 companyName: null == companyName ? _self.companyName : companyName // ignore: cast_nullable_to_non_nullable
 as String,positionTitle: null == positionTitle ? _self.positionTitle : positionTitle // ignore: cast_nullable_to_non_nullable
@@ -981,9 +984,10 @@ as EmploymentType?,workplaceType: freezed == workplaceType ? _self.workplaceType
 as WorkplaceType?,jobLocation: freezed == jobLocation ? _self.jobLocation : jobLocation // ignore: cast_nullable_to_non_nullable
 as String?,companyWebsite: freezed == companyWebsite ? _self.companyWebsite : companyWebsite // ignore: cast_nullable_to_non_nullable
 as String?,salaryMin: freezed == salaryMin ? _self.salaryMin : salaryMin // ignore: cast_nullable_to_non_nullable
-as int?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
-as int?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
-as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as double?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
+as double?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
+as String?,salaryPeriod: freezed == salaryPeriod ? _self.salaryPeriod : salaryPeriod // ignore: cast_nullable_to_non_nullable
+as SalaryPeriod?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -1069,10 +1073,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String companyName,  String positionTitle,  ApplicationStatus status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  int? salaryMin, @JsonKey(includeIfNull: false)  int? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  String? notes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String companyName,  String positionTitle,  ApplicationStatus status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  double? salaryMin, @JsonKey(includeIfNull: false)  double? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  SalaryPeriod? salaryPeriod, @JsonKey(includeIfNull: false)  String? notes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateApplicationRequest() when $default != null:
-return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.notes);case _:
+return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.notes);case _:
   return orElse();
 
 }
@@ -1090,10 +1094,10 @@ return $default(_that.companyName,_that.positionTitle,_that.status,_that.employm
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String companyName,  String positionTitle,  ApplicationStatus status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  int? salaryMin, @JsonKey(includeIfNull: false)  int? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  String? notes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String companyName,  String positionTitle,  ApplicationStatus status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  double? salaryMin, @JsonKey(includeIfNull: false)  double? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  SalaryPeriod? salaryPeriod, @JsonKey(includeIfNull: false)  String? notes)  $default,) {final _that = this;
 switch (_that) {
 case _CreateApplicationRequest():
-return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.notes);case _:
+return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.notes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1110,10 +1114,10 @@ return $default(_that.companyName,_that.positionTitle,_that.status,_that.employm
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String companyName,  String positionTitle,  ApplicationStatus status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  int? salaryMin, @JsonKey(includeIfNull: false)  int? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  String? notes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String companyName,  String positionTitle,  ApplicationStatus status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  double? salaryMin, @JsonKey(includeIfNull: false)  double? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  SalaryPeriod? salaryPeriod, @JsonKey(includeIfNull: false)  String? notes)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateApplicationRequest() when $default != null:
-return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.notes);case _:
+return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.notes);case _:
   return null;
 
 }
@@ -1125,7 +1129,7 @@ return $default(_that.companyName,_that.positionTitle,_that.status,_that.employm
 @JsonSerializable()
 
 class _CreateApplicationRequest implements CreateApplicationRequest {
-  const _CreateApplicationRequest({required this.companyName, required this.positionTitle, this.status = ApplicationStatus.draft, @JsonKey(includeIfNull: false) this.employmentType, @JsonKey(includeIfNull: false) this.workplaceType, @JsonKey(includeIfNull: false) this.jobLocation, @JsonKey(includeIfNull: false) this.companyWebsite, @JsonKey(includeIfNull: false) this.salaryMin, @JsonKey(includeIfNull: false) this.salaryMax, @JsonKey(includeIfNull: false) this.salaryCurrency, @JsonKey(includeIfNull: false) this.notes});
+  const _CreateApplicationRequest({required this.companyName, required this.positionTitle, this.status = ApplicationStatus.draft, @JsonKey(includeIfNull: false) this.employmentType, @JsonKey(includeIfNull: false) this.workplaceType, @JsonKey(includeIfNull: false) this.jobLocation, @JsonKey(includeIfNull: false) this.companyWebsite, @JsonKey(includeIfNull: false) this.salaryMin, @JsonKey(includeIfNull: false) this.salaryMax, @JsonKey(includeIfNull: false) this.salaryCurrency, @JsonKey(includeIfNull: false) this.salaryPeriod, @JsonKey(includeIfNull: false) this.notes});
   factory _CreateApplicationRequest.fromJson(Map<String, dynamic> json) => _$CreateApplicationRequestFromJson(json);
 
 @override final  String companyName;
@@ -1135,9 +1139,10 @@ class _CreateApplicationRequest implements CreateApplicationRequest {
 @override@JsonKey(includeIfNull: false) final  WorkplaceType? workplaceType;
 @override@JsonKey(includeIfNull: false) final  String? jobLocation;
 @override@JsonKey(includeIfNull: false) final  String? companyWebsite;
-@override@JsonKey(includeIfNull: false) final  int? salaryMin;
-@override@JsonKey(includeIfNull: false) final  int? salaryMax;
+@override@JsonKey(includeIfNull: false) final  double? salaryMin;
+@override@JsonKey(includeIfNull: false) final  double? salaryMax;
 @override@JsonKey(includeIfNull: false) final  String? salaryCurrency;
+@override@JsonKey(includeIfNull: false) final  SalaryPeriod? salaryPeriod;
 @override@JsonKey(includeIfNull: false) final  String? notes;
 
 /// Create a copy of CreateApplicationRequest
@@ -1153,18 +1158,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateApplicationRequest&&(identical(other.companyName, companyName) || other.companyName == companyName)&&(identical(other.positionTitle, positionTitle) || other.positionTitle == positionTitle)&&(identical(other.status, status) || other.status == status)&&(identical(other.employmentType, employmentType) || other.employmentType == employmentType)&&(identical(other.workplaceType, workplaceType) || other.workplaceType == workplaceType)&&(identical(other.jobLocation, jobLocation) || other.jobLocation == jobLocation)&&(identical(other.companyWebsite, companyWebsite) || other.companyWebsite == companyWebsite)&&(identical(other.salaryMin, salaryMin) || other.salaryMin == salaryMin)&&(identical(other.salaryMax, salaryMax) || other.salaryMax == salaryMax)&&(identical(other.salaryCurrency, salaryCurrency) || other.salaryCurrency == salaryCurrency)&&(identical(other.notes, notes) || other.notes == notes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateApplicationRequest&&(identical(other.companyName, companyName) || other.companyName == companyName)&&(identical(other.positionTitle, positionTitle) || other.positionTitle == positionTitle)&&(identical(other.status, status) || other.status == status)&&(identical(other.employmentType, employmentType) || other.employmentType == employmentType)&&(identical(other.workplaceType, workplaceType) || other.workplaceType == workplaceType)&&(identical(other.jobLocation, jobLocation) || other.jobLocation == jobLocation)&&(identical(other.companyWebsite, companyWebsite) || other.companyWebsite == companyWebsite)&&(identical(other.salaryMin, salaryMin) || other.salaryMin == salaryMin)&&(identical(other.salaryMax, salaryMax) || other.salaryMax == salaryMax)&&(identical(other.salaryCurrency, salaryCurrency) || other.salaryCurrency == salaryCurrency)&&(identical(other.salaryPeriod, salaryPeriod) || other.salaryPeriod == salaryPeriod)&&(identical(other.notes, notes) || other.notes == notes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,companyName,positionTitle,status,employmentType,workplaceType,jobLocation,companyWebsite,salaryMin,salaryMax,salaryCurrency,notes);
+    return Object.hash(runtimeType,companyName,positionTitle,status,employmentType,workplaceType,jobLocation,companyWebsite,salaryMin,salaryMax,salaryCurrency,salaryPeriod,notes);
 }
 
 @override
 String toString() {
-    return 'CreateApplicationRequest(companyName: $companyName, positionTitle: $positionTitle, status: $status, employmentType: $employmentType, workplaceType: $workplaceType, jobLocation: $jobLocation, companyWebsite: $companyWebsite, salaryMin: $salaryMin, salaryMax: $salaryMax, salaryCurrency: $salaryCurrency, notes: $notes)';
+    return 'CreateApplicationRequest(companyName: $companyName, positionTitle: $positionTitle, status: $status, employmentType: $employmentType, workplaceType: $workplaceType, jobLocation: $jobLocation, companyWebsite: $companyWebsite, salaryMin: $salaryMin, salaryMax: $salaryMax, salaryCurrency: $salaryCurrency, salaryPeriod: $salaryPeriod, notes: $notes)';
 }
 
 
@@ -1175,7 +1180,7 @@ abstract mixin class _$CreateApplicationRequestCopyWith<$Res> implements $Create
   factory _$CreateApplicationRequestCopyWith(_CreateApplicationRequest value, $Res Function(_CreateApplicationRequest) _then) = __$CreateApplicationRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String companyName, String positionTitle, ApplicationStatus status,@JsonKey(includeIfNull: false) EmploymentType? employmentType,@JsonKey(includeIfNull: false) WorkplaceType? workplaceType,@JsonKey(includeIfNull: false) String? jobLocation,@JsonKey(includeIfNull: false) String? companyWebsite,@JsonKey(includeIfNull: false) int? salaryMin,@JsonKey(includeIfNull: false) int? salaryMax,@JsonKey(includeIfNull: false) String? salaryCurrency,@JsonKey(includeIfNull: false) String? notes
+ String companyName, String positionTitle, ApplicationStatus status,@JsonKey(includeIfNull: false) EmploymentType? employmentType,@JsonKey(includeIfNull: false) WorkplaceType? workplaceType,@JsonKey(includeIfNull: false) String? jobLocation,@JsonKey(includeIfNull: false) String? companyWebsite,@JsonKey(includeIfNull: false) double? salaryMin,@JsonKey(includeIfNull: false) double? salaryMax,@JsonKey(includeIfNull: false) String? salaryCurrency,@JsonKey(includeIfNull: false) SalaryPeriod? salaryPeriod,@JsonKey(includeIfNull: false) String? notes
 });
 
 
@@ -1192,7 +1197,7 @@ class __$CreateApplicationRequestCopyWithImpl<$Res>
 
 /// Create a copy of CreateApplicationRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? companyName = null,Object? positionTitle = null,Object? status = null,Object? employmentType = freezed,Object? workplaceType = freezed,Object? jobLocation = freezed,Object? companyWebsite = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? notes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? companyName = null,Object? positionTitle = null,Object? status = null,Object? employmentType = freezed,Object? workplaceType = freezed,Object? jobLocation = freezed,Object? companyWebsite = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? salaryPeriod = freezed,Object? notes = freezed,}) {
   return _then(_CreateApplicationRequest(
 companyName: null == companyName ? _self.companyName : companyName // ignore: cast_nullable_to_non_nullable
 as String,positionTitle: null == positionTitle ? _self.positionTitle : positionTitle // ignore: cast_nullable_to_non_nullable
@@ -1202,9 +1207,10 @@ as EmploymentType?,workplaceType: freezed == workplaceType ? _self.workplaceType
 as WorkplaceType?,jobLocation: freezed == jobLocation ? _self.jobLocation : jobLocation // ignore: cast_nullable_to_non_nullable
 as String?,companyWebsite: freezed == companyWebsite ? _self.companyWebsite : companyWebsite // ignore: cast_nullable_to_non_nullable
 as String?,salaryMin: freezed == salaryMin ? _self.salaryMin : salaryMin // ignore: cast_nullable_to_non_nullable
-as int?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
-as int?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
-as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as double?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
+as double?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
+as String?,salaryPeriod: freezed == salaryPeriod ? _self.salaryPeriod : salaryPeriod // ignore: cast_nullable_to_non_nullable
+as SalaryPeriod?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -1216,7 +1222,7 @@ as String?,
 /// @nodoc
 mixin _$UpdateApplicationRequest {
 
-@JsonKey(includeIfNull: false) String? get companyName;@JsonKey(includeIfNull: false) String? get positionTitle;@JsonKey(includeIfNull: false) ApplicationStatus? get status;@JsonKey(includeIfNull: false) EmploymentType? get employmentType;@JsonKey(includeIfNull: false) WorkplaceType? get workplaceType;@JsonKey(includeIfNull: false) String? get jobLocation;@JsonKey(includeIfNull: false) String? get companyWebsite;@JsonKey(includeIfNull: false) int? get salaryMin;@JsonKey(includeIfNull: false) int? get salaryMax;@JsonKey(includeIfNull: false) String? get salaryCurrency;@JsonKey(includeIfNull: false) String? get notes;
+@JsonKey(includeIfNull: false) String? get companyName;@JsonKey(includeIfNull: false) String? get positionTitle;@JsonKey(includeIfNull: false) ApplicationStatus? get status;@JsonKey(includeIfNull: false) EmploymentType? get employmentType;@JsonKey(includeIfNull: false) WorkplaceType? get workplaceType;@JsonKey(includeIfNull: false) String? get jobLocation;@JsonKey(includeIfNull: false) String? get companyWebsite;@JsonKey(includeIfNull: false) double? get salaryMin;@JsonKey(includeIfNull: false) double? get salaryMax;@JsonKey(includeIfNull: false) String? get salaryCurrency;@JsonKey(includeIfNull: false) SalaryPeriod? get salaryPeriod;@JsonKey(includeIfNull: false) String? get notes;
 /// Create a copy of UpdateApplicationRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1230,20 +1236,20 @@ $UpdateApplicationRequestCopyWith<UpdateApplicationRequest> get copyWith => _$Up
 @override
 bool operator ==(Object other) {
   final _this = this as UpdateApplicationRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateApplicationRequest&&(identical(other.companyName, _this.companyName) || other.companyName == _this.companyName)&&(identical(other.positionTitle, _this.positionTitle) || other.positionTitle == _this.positionTitle)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.employmentType, _this.employmentType) || other.employmentType == _this.employmentType)&&(identical(other.workplaceType, _this.workplaceType) || other.workplaceType == _this.workplaceType)&&(identical(other.jobLocation, _this.jobLocation) || other.jobLocation == _this.jobLocation)&&(identical(other.companyWebsite, _this.companyWebsite) || other.companyWebsite == _this.companyWebsite)&&(identical(other.salaryMin, _this.salaryMin) || other.salaryMin == _this.salaryMin)&&(identical(other.salaryMax, _this.salaryMax) || other.salaryMax == _this.salaryMax)&&(identical(other.salaryCurrency, _this.salaryCurrency) || other.salaryCurrency == _this.salaryCurrency)&&(identical(other.notes, _this.notes) || other.notes == _this.notes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UpdateApplicationRequest&&(identical(other.companyName, _this.companyName) || other.companyName == _this.companyName)&&(identical(other.positionTitle, _this.positionTitle) || other.positionTitle == _this.positionTitle)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.employmentType, _this.employmentType) || other.employmentType == _this.employmentType)&&(identical(other.workplaceType, _this.workplaceType) || other.workplaceType == _this.workplaceType)&&(identical(other.jobLocation, _this.jobLocation) || other.jobLocation == _this.jobLocation)&&(identical(other.companyWebsite, _this.companyWebsite) || other.companyWebsite == _this.companyWebsite)&&(identical(other.salaryMin, _this.salaryMin) || other.salaryMin == _this.salaryMin)&&(identical(other.salaryMax, _this.salaryMax) || other.salaryMax == _this.salaryMax)&&(identical(other.salaryCurrency, _this.salaryCurrency) || other.salaryCurrency == _this.salaryCurrency)&&(identical(other.salaryPeriod, _this.salaryPeriod) || other.salaryPeriod == _this.salaryPeriod)&&(identical(other.notes, _this.notes) || other.notes == _this.notes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UpdateApplicationRequest;
-  return Object.hash(runtimeType,_this.companyName,_this.positionTitle,_this.status,_this.employmentType,_this.workplaceType,_this.jobLocation,_this.companyWebsite,_this.salaryMin,_this.salaryMax,_this.salaryCurrency,_this.notes);
+  return Object.hash(runtimeType,_this.companyName,_this.positionTitle,_this.status,_this.employmentType,_this.workplaceType,_this.jobLocation,_this.companyWebsite,_this.salaryMin,_this.salaryMax,_this.salaryCurrency,_this.salaryPeriod,_this.notes);
 }
 
 @override
 String toString() {
   final _this = this as UpdateApplicationRequest;
-  return 'UpdateApplicationRequest(companyName: ${_this.companyName}, positionTitle: ${_this.positionTitle}, status: ${_this.status}, employmentType: ${_this.employmentType}, workplaceType: ${_this.workplaceType}, jobLocation: ${_this.jobLocation}, companyWebsite: ${_this.companyWebsite}, salaryMin: ${_this.salaryMin}, salaryMax: ${_this.salaryMax}, salaryCurrency: ${_this.salaryCurrency}, notes: ${_this.notes})';
+  return 'UpdateApplicationRequest(companyName: ${_this.companyName}, positionTitle: ${_this.positionTitle}, status: ${_this.status}, employmentType: ${_this.employmentType}, workplaceType: ${_this.workplaceType}, jobLocation: ${_this.jobLocation}, companyWebsite: ${_this.companyWebsite}, salaryMin: ${_this.salaryMin}, salaryMax: ${_this.salaryMax}, salaryCurrency: ${_this.salaryCurrency}, salaryPeriod: ${_this.salaryPeriod}, notes: ${_this.notes})';
 }
 
 
@@ -1254,7 +1260,7 @@ abstract mixin class $UpdateApplicationRequestCopyWith<$Res>  {
   factory $UpdateApplicationRequestCopyWith(UpdateApplicationRequest value, $Res Function(UpdateApplicationRequest) _then) = _$UpdateApplicationRequestCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(includeIfNull: false) String? companyName,@JsonKey(includeIfNull: false) String? positionTitle,@JsonKey(includeIfNull: false) ApplicationStatus? status,@JsonKey(includeIfNull: false) EmploymentType? employmentType,@JsonKey(includeIfNull: false) WorkplaceType? workplaceType,@JsonKey(includeIfNull: false) String? jobLocation,@JsonKey(includeIfNull: false) String? companyWebsite,@JsonKey(includeIfNull: false) int? salaryMin,@JsonKey(includeIfNull: false) int? salaryMax,@JsonKey(includeIfNull: false) String? salaryCurrency,@JsonKey(includeIfNull: false) String? notes
+@JsonKey(includeIfNull: false) String? companyName,@JsonKey(includeIfNull: false) String? positionTitle,@JsonKey(includeIfNull: false) ApplicationStatus? status,@JsonKey(includeIfNull: false) EmploymentType? employmentType,@JsonKey(includeIfNull: false) WorkplaceType? workplaceType,@JsonKey(includeIfNull: false) String? jobLocation,@JsonKey(includeIfNull: false) String? companyWebsite,@JsonKey(includeIfNull: false) double? salaryMin,@JsonKey(includeIfNull: false) double? salaryMax,@JsonKey(includeIfNull: false) String? salaryCurrency,@JsonKey(includeIfNull: false) SalaryPeriod? salaryPeriod,@JsonKey(includeIfNull: false) String? notes
 });
 
 
@@ -1271,7 +1277,7 @@ class _$UpdateApplicationRequestCopyWithImpl<$Res>
 
 /// Create a copy of UpdateApplicationRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? companyName = freezed,Object? positionTitle = freezed,Object? status = freezed,Object? employmentType = freezed,Object? workplaceType = freezed,Object? jobLocation = freezed,Object? companyWebsite = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? notes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? companyName = freezed,Object? positionTitle = freezed,Object? status = freezed,Object? employmentType = freezed,Object? workplaceType = freezed,Object? jobLocation = freezed,Object? companyWebsite = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? salaryPeriod = freezed,Object? notes = freezed,}) {
   return _then(UpdateApplicationRequest(
 companyName: freezed == companyName ? _self.companyName : companyName // ignore: cast_nullable_to_non_nullable
 as String?,positionTitle: freezed == positionTitle ? _self.positionTitle : positionTitle // ignore: cast_nullable_to_non_nullable
@@ -1281,9 +1287,10 @@ as EmploymentType?,workplaceType: freezed == workplaceType ? _self.workplaceType
 as WorkplaceType?,jobLocation: freezed == jobLocation ? _self.jobLocation : jobLocation // ignore: cast_nullable_to_non_nullable
 as String?,companyWebsite: freezed == companyWebsite ? _self.companyWebsite : companyWebsite // ignore: cast_nullable_to_non_nullable
 as String?,salaryMin: freezed == salaryMin ? _self.salaryMin : salaryMin // ignore: cast_nullable_to_non_nullable
-as int?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
-as int?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
-as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as double?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
+as double?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
+as String?,salaryPeriod: freezed == salaryPeriod ? _self.salaryPeriod : salaryPeriod // ignore: cast_nullable_to_non_nullable
+as SalaryPeriod?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -1369,10 +1376,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? companyName, @JsonKey(includeIfNull: false)  String? positionTitle, @JsonKey(includeIfNull: false)  ApplicationStatus? status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  int? salaryMin, @JsonKey(includeIfNull: false)  int? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  String? notes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? companyName, @JsonKey(includeIfNull: false)  String? positionTitle, @JsonKey(includeIfNull: false)  ApplicationStatus? status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  double? salaryMin, @JsonKey(includeIfNull: false)  double? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  SalaryPeriod? salaryPeriod, @JsonKey(includeIfNull: false)  String? notes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UpdateApplicationRequest() when $default != null:
-return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.notes);case _:
+return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.notes);case _:
   return orElse();
 
 }
@@ -1390,10 +1397,10 @@ return $default(_that.companyName,_that.positionTitle,_that.status,_that.employm
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? companyName, @JsonKey(includeIfNull: false)  String? positionTitle, @JsonKey(includeIfNull: false)  ApplicationStatus? status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  int? salaryMin, @JsonKey(includeIfNull: false)  int? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  String? notes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(includeIfNull: false)  String? companyName, @JsonKey(includeIfNull: false)  String? positionTitle, @JsonKey(includeIfNull: false)  ApplicationStatus? status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  double? salaryMin, @JsonKey(includeIfNull: false)  double? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  SalaryPeriod? salaryPeriod, @JsonKey(includeIfNull: false)  String? notes)  $default,) {final _that = this;
 switch (_that) {
 case _UpdateApplicationRequest():
-return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.notes);case _:
+return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.notes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1410,10 +1417,10 @@ return $default(_that.companyName,_that.positionTitle,_that.status,_that.employm
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeIfNull: false)  String? companyName, @JsonKey(includeIfNull: false)  String? positionTitle, @JsonKey(includeIfNull: false)  ApplicationStatus? status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  int? salaryMin, @JsonKey(includeIfNull: false)  int? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  String? notes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(includeIfNull: false)  String? companyName, @JsonKey(includeIfNull: false)  String? positionTitle, @JsonKey(includeIfNull: false)  ApplicationStatus? status, @JsonKey(includeIfNull: false)  EmploymentType? employmentType, @JsonKey(includeIfNull: false)  WorkplaceType? workplaceType, @JsonKey(includeIfNull: false)  String? jobLocation, @JsonKey(includeIfNull: false)  String? companyWebsite, @JsonKey(includeIfNull: false)  double? salaryMin, @JsonKey(includeIfNull: false)  double? salaryMax, @JsonKey(includeIfNull: false)  String? salaryCurrency, @JsonKey(includeIfNull: false)  SalaryPeriod? salaryPeriod, @JsonKey(includeIfNull: false)  String? notes)?  $default,) {final _that = this;
 switch (_that) {
 case _UpdateApplicationRequest() when $default != null:
-return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.notes);case _:
+return $default(_that.companyName,_that.positionTitle,_that.status,_that.employmentType,_that.workplaceType,_that.jobLocation,_that.companyWebsite,_that.salaryMin,_that.salaryMax,_that.salaryCurrency,_that.salaryPeriod,_that.notes);case _:
   return null;
 
 }
@@ -1425,7 +1432,7 @@ return $default(_that.companyName,_that.positionTitle,_that.status,_that.employm
 @JsonSerializable()
 
 class _UpdateApplicationRequest implements UpdateApplicationRequest {
-  const _UpdateApplicationRequest({@JsonKey(includeIfNull: false) this.companyName, @JsonKey(includeIfNull: false) this.positionTitle, @JsonKey(includeIfNull: false) this.status, @JsonKey(includeIfNull: false) this.employmentType, @JsonKey(includeIfNull: false) this.workplaceType, @JsonKey(includeIfNull: false) this.jobLocation, @JsonKey(includeIfNull: false) this.companyWebsite, @JsonKey(includeIfNull: false) this.salaryMin, @JsonKey(includeIfNull: false) this.salaryMax, @JsonKey(includeIfNull: false) this.salaryCurrency, @JsonKey(includeIfNull: false) this.notes});
+  const _UpdateApplicationRequest({@JsonKey(includeIfNull: false) this.companyName, @JsonKey(includeIfNull: false) this.positionTitle, @JsonKey(includeIfNull: false) this.status, @JsonKey(includeIfNull: false) this.employmentType, @JsonKey(includeIfNull: false) this.workplaceType, @JsonKey(includeIfNull: false) this.jobLocation, @JsonKey(includeIfNull: false) this.companyWebsite, @JsonKey(includeIfNull: false) this.salaryMin, @JsonKey(includeIfNull: false) this.salaryMax, @JsonKey(includeIfNull: false) this.salaryCurrency, @JsonKey(includeIfNull: false) this.salaryPeriod, @JsonKey(includeIfNull: false) this.notes});
   factory _UpdateApplicationRequest.fromJson(Map<String, dynamic> json) => _$UpdateApplicationRequestFromJson(json);
 
 @override@JsonKey(includeIfNull: false) final  String? companyName;
@@ -1435,9 +1442,10 @@ class _UpdateApplicationRequest implements UpdateApplicationRequest {
 @override@JsonKey(includeIfNull: false) final  WorkplaceType? workplaceType;
 @override@JsonKey(includeIfNull: false) final  String? jobLocation;
 @override@JsonKey(includeIfNull: false) final  String? companyWebsite;
-@override@JsonKey(includeIfNull: false) final  int? salaryMin;
-@override@JsonKey(includeIfNull: false) final  int? salaryMax;
+@override@JsonKey(includeIfNull: false) final  double? salaryMin;
+@override@JsonKey(includeIfNull: false) final  double? salaryMax;
 @override@JsonKey(includeIfNull: false) final  String? salaryCurrency;
+@override@JsonKey(includeIfNull: false) final  SalaryPeriod? salaryPeriod;
 @override@JsonKey(includeIfNull: false) final  String? notes;
 
 /// Create a copy of UpdateApplicationRequest
@@ -1453,18 +1461,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateApplicationRequest&&(identical(other.companyName, companyName) || other.companyName == companyName)&&(identical(other.positionTitle, positionTitle) || other.positionTitle == positionTitle)&&(identical(other.status, status) || other.status == status)&&(identical(other.employmentType, employmentType) || other.employmentType == employmentType)&&(identical(other.workplaceType, workplaceType) || other.workplaceType == workplaceType)&&(identical(other.jobLocation, jobLocation) || other.jobLocation == jobLocation)&&(identical(other.companyWebsite, companyWebsite) || other.companyWebsite == companyWebsite)&&(identical(other.salaryMin, salaryMin) || other.salaryMin == salaryMin)&&(identical(other.salaryMax, salaryMax) || other.salaryMax == salaryMax)&&(identical(other.salaryCurrency, salaryCurrency) || other.salaryCurrency == salaryCurrency)&&(identical(other.notes, notes) || other.notes == notes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UpdateApplicationRequest&&(identical(other.companyName, companyName) || other.companyName == companyName)&&(identical(other.positionTitle, positionTitle) || other.positionTitle == positionTitle)&&(identical(other.status, status) || other.status == status)&&(identical(other.employmentType, employmentType) || other.employmentType == employmentType)&&(identical(other.workplaceType, workplaceType) || other.workplaceType == workplaceType)&&(identical(other.jobLocation, jobLocation) || other.jobLocation == jobLocation)&&(identical(other.companyWebsite, companyWebsite) || other.companyWebsite == companyWebsite)&&(identical(other.salaryMin, salaryMin) || other.salaryMin == salaryMin)&&(identical(other.salaryMax, salaryMax) || other.salaryMax == salaryMax)&&(identical(other.salaryCurrency, salaryCurrency) || other.salaryCurrency == salaryCurrency)&&(identical(other.salaryPeriod, salaryPeriod) || other.salaryPeriod == salaryPeriod)&&(identical(other.notes, notes) || other.notes == notes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,companyName,positionTitle,status,employmentType,workplaceType,jobLocation,companyWebsite,salaryMin,salaryMax,salaryCurrency,notes);
+    return Object.hash(runtimeType,companyName,positionTitle,status,employmentType,workplaceType,jobLocation,companyWebsite,salaryMin,salaryMax,salaryCurrency,salaryPeriod,notes);
 }
 
 @override
 String toString() {
-    return 'UpdateApplicationRequest(companyName: $companyName, positionTitle: $positionTitle, status: $status, employmentType: $employmentType, workplaceType: $workplaceType, jobLocation: $jobLocation, companyWebsite: $companyWebsite, salaryMin: $salaryMin, salaryMax: $salaryMax, salaryCurrency: $salaryCurrency, notes: $notes)';
+    return 'UpdateApplicationRequest(companyName: $companyName, positionTitle: $positionTitle, status: $status, employmentType: $employmentType, workplaceType: $workplaceType, jobLocation: $jobLocation, companyWebsite: $companyWebsite, salaryMin: $salaryMin, salaryMax: $salaryMax, salaryCurrency: $salaryCurrency, salaryPeriod: $salaryPeriod, notes: $notes)';
 }
 
 
@@ -1475,7 +1483,7 @@ abstract mixin class _$UpdateApplicationRequestCopyWith<$Res> implements $Update
   factory _$UpdateApplicationRequestCopyWith(_UpdateApplicationRequest value, $Res Function(_UpdateApplicationRequest) _then) = __$UpdateApplicationRequestCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(includeIfNull: false) String? companyName,@JsonKey(includeIfNull: false) String? positionTitle,@JsonKey(includeIfNull: false) ApplicationStatus? status,@JsonKey(includeIfNull: false) EmploymentType? employmentType,@JsonKey(includeIfNull: false) WorkplaceType? workplaceType,@JsonKey(includeIfNull: false) String? jobLocation,@JsonKey(includeIfNull: false) String? companyWebsite,@JsonKey(includeIfNull: false) int? salaryMin,@JsonKey(includeIfNull: false) int? salaryMax,@JsonKey(includeIfNull: false) String? salaryCurrency,@JsonKey(includeIfNull: false) String? notes
+@JsonKey(includeIfNull: false) String? companyName,@JsonKey(includeIfNull: false) String? positionTitle,@JsonKey(includeIfNull: false) ApplicationStatus? status,@JsonKey(includeIfNull: false) EmploymentType? employmentType,@JsonKey(includeIfNull: false) WorkplaceType? workplaceType,@JsonKey(includeIfNull: false) String? jobLocation,@JsonKey(includeIfNull: false) String? companyWebsite,@JsonKey(includeIfNull: false) double? salaryMin,@JsonKey(includeIfNull: false) double? salaryMax,@JsonKey(includeIfNull: false) String? salaryCurrency,@JsonKey(includeIfNull: false) SalaryPeriod? salaryPeriod,@JsonKey(includeIfNull: false) String? notes
 });
 
 
@@ -1492,7 +1500,7 @@ class __$UpdateApplicationRequestCopyWithImpl<$Res>
 
 /// Create a copy of UpdateApplicationRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? companyName = freezed,Object? positionTitle = freezed,Object? status = freezed,Object? employmentType = freezed,Object? workplaceType = freezed,Object? jobLocation = freezed,Object? companyWebsite = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? notes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? companyName = freezed,Object? positionTitle = freezed,Object? status = freezed,Object? employmentType = freezed,Object? workplaceType = freezed,Object? jobLocation = freezed,Object? companyWebsite = freezed,Object? salaryMin = freezed,Object? salaryMax = freezed,Object? salaryCurrency = freezed,Object? salaryPeriod = freezed,Object? notes = freezed,}) {
   return _then(_UpdateApplicationRequest(
 companyName: freezed == companyName ? _self.companyName : companyName // ignore: cast_nullable_to_non_nullable
 as String?,positionTitle: freezed == positionTitle ? _self.positionTitle : positionTitle // ignore: cast_nullable_to_non_nullable
@@ -1502,9 +1510,10 @@ as EmploymentType?,workplaceType: freezed == workplaceType ? _self.workplaceType
 as WorkplaceType?,jobLocation: freezed == jobLocation ? _self.jobLocation : jobLocation // ignore: cast_nullable_to_non_nullable
 as String?,companyWebsite: freezed == companyWebsite ? _self.companyWebsite : companyWebsite // ignore: cast_nullable_to_non_nullable
 as String?,salaryMin: freezed == salaryMin ? _self.salaryMin : salaryMin // ignore: cast_nullable_to_non_nullable
-as int?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
-as int?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
-as String?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as double?,salaryMax: freezed == salaryMax ? _self.salaryMax : salaryMax // ignore: cast_nullable_to_non_nullable
+as double?,salaryCurrency: freezed == salaryCurrency ? _self.salaryCurrency : salaryCurrency // ignore: cast_nullable_to_non_nullable
+as String?,salaryPeriod: freezed == salaryPeriod ? _self.salaryPeriod : salaryPeriod // ignore: cast_nullable_to_non_nullable
+as SalaryPeriod?,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

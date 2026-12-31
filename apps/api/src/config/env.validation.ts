@@ -48,6 +48,13 @@ export interface EnvConfig {
   MAIL_USER: string;
   MAIL_PASSWORD: string;
   MAIL_FROM: string;
+
+  /** AI services (OpenAI-compatible providers such as llama.cpp or OpenAI/ChatGPT) */
+  AI_SERVICES_ENABLED: boolean;
+  AI_PROVIDER?: string;
+  AI_BASE_URL?: string;
+  AI_MODEL_NAME: string;
+  AI_API_KEY: string;
 }
 
 /**
@@ -89,6 +96,14 @@ export function validateEnv(env: Record<string, unknown>): EnvConfig {
     MAIL_USER: stringVar(env, 'MAIL_USER', { fallback: '' }),
     MAIL_PASSWORD: stringVar(env, 'MAIL_PASSWORD', { fallback: '' }),
     MAIL_FROM: stringVar(env, 'MAIL_FROM', { fallback: 'noreply@example.com' }),
+
+    AI_SERVICES_ENABLED: boolVar(env, 'AI_SERVICES_ENABLED', { fallback: false }),
+    AI_PROVIDER: optionalStringVar(env, 'AI_PROVIDER'),
+    AI_BASE_URL: optionalUrlVar(env, 'AI_BASE_URL'),
+    AI_MODEL_NAME: stringVar(env, 'AI_MODEL_NAME', {
+      fallback: 'Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M',
+    }),
+    AI_API_KEY: stringVar(env, 'AI_API_KEY', { fallback: 'not-needed' }),
   };
 
   return config;
@@ -251,6 +266,31 @@ function nodeEnvVar(env: Record<string, unknown>): NodeEnv {
   }
 
   return raw as NodeEnv;
+}
+
+/**
+ * Extract an optional non-empty string variable.
+ */
+function optionalStringVar(env: Record<string, unknown>, name: string): string | undefined {
+  const raw = env[name];
+  if (typeof raw !== 'string') {
+    return undefined;
+  }
+  const trimmed = raw.trim();
+  return trimmed.length > 0 ? trimmed : undefined;
+}
+
+/**
+ * Extract and validate an optional http(s) URL environment variable.
+ * Returns `undefined` when unset or empty (e.g. to use an SDK's default endpoint).
+ */
+function optionalUrlVar(env: Record<string, unknown>, name: string): string | undefined {
+  const raw = env[name];
+  if (raw === undefined || raw === null || raw === '') {
+    return undefined;
+  }
+
+  return urlVar(env, name, { isProduction: false });
 }
 
 /**

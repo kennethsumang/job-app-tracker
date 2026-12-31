@@ -78,7 +78,10 @@ export function SettingsPage() {
       </Typography>
 
       <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
-        <SettingsAccountSection email={user?.email ?? ''} />
+        <SettingsAccountSection
+          name={user?.name ?? ''}
+          email={user?.email ?? ''}
+        />
         <SettingsPreferencesSection onSnackbar={showSnackbar} />
         <SettingsServerSection />
         <SettingsSessionSection />

@@ -1088,4 +1088,58 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsDangerZoneReauthFailed =>
       'No se pudo iniciar la verificación con Google. Inténtalo de nuevo.';
+
+  @override
+  String get salaryPeriodHourly => 'Por hora';
+
+  @override
+  String get salaryPeriodDaily => 'Diario';
+
+  @override
+  String get salaryPeriodMonthly => 'Mensual';
+
+  @override
+  String get salaryPeriodAnnual => 'Anual';
+
+  @override
+  String get salaryPeriodShortHourly => '/ h';
+
+  @override
+  String get salaryPeriodShortDaily => '/ día';
+
+  @override
+  String get salaryPeriodShortMonthly => '/ mes';
+
+  @override
+  String get salaryPeriodShortAnnual => '/ año';
+
+  @override
+  String get applicationFormSalaryPeriod => 'Período salarial';
+
+  @override
+  String get applicationFormErrorSalaryDecimals => 'Usa hasta 2 decimales.';
+
+  @override
+  String applicationDetailSalaryNormalized(String range) {
+    return '≈ $range';
+  }
+
+  @override
+  String get settingsSalaryPeriod => 'Período salarial predeterminado';
+
+  @override
+  String get settingsSelectSalaryPeriod =>
+      'Seleccionar período salarial predeterminado';
+
+  @override
+  String get settingsSalaryPeriodUpdated =>
+      'Período salarial predeterminado actualizado.';
+
+  @override
+  String get settingsSalaryPeriodUpdateFailed =>
+      'No se pudo actualizar el período salarial predeterminado.';
+
+  @override
+  String get settingsSalaryPeriodLoadFailed =>
+      'No se pudo cargar el período salarial. Toca para reintentar.';
 }

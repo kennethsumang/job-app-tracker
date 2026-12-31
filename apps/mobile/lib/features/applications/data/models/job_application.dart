@@ -18,9 +18,10 @@ abstract class JobApplication with _$JobApplication {
     String? jobLocation,
     EmploymentType? employmentType,
     WorkplaceType? workplaceType,
-    int? salaryMin,
-    int? salaryMax,
+    double? salaryMin,
+    double? salaryMax,
     String? salaryCurrency,
+    SalaryPeriod? salaryPeriod,
     required ApplicationStatus status,
     DateTime? appliedAt,
     DateTime? lastContactedAt,
@@ -105,9 +106,10 @@ abstract class CreateApplicationRequest with _$CreateApplicationRequest {
     @JsonKey(includeIfNull: false) WorkplaceType? workplaceType,
     @JsonKey(includeIfNull: false) String? jobLocation,
     @JsonKey(includeIfNull: false) String? companyWebsite,
-    @JsonKey(includeIfNull: false) int? salaryMin,
-    @JsonKey(includeIfNull: false) int? salaryMax,
+    @JsonKey(includeIfNull: false) double? salaryMin,
+    @JsonKey(includeIfNull: false) double? salaryMax,
     @JsonKey(includeIfNull: false) String? salaryCurrency,
+    @JsonKey(includeIfNull: false) SalaryPeriod? salaryPeriod,
     @JsonKey(includeIfNull: false) String? notes,
   }) = _CreateApplicationRequest;
 
@@ -126,9 +128,10 @@ abstract class UpdateApplicationRequest with _$UpdateApplicationRequest {
     @JsonKey(includeIfNull: false) WorkplaceType? workplaceType,
     @JsonKey(includeIfNull: false) String? jobLocation,
     @JsonKey(includeIfNull: false) String? companyWebsite,
-    @JsonKey(includeIfNull: false) int? salaryMin,
-    @JsonKey(includeIfNull: false) int? salaryMax,
+    @JsonKey(includeIfNull: false) double? salaryMin,
+    @JsonKey(includeIfNull: false) double? salaryMax,
     @JsonKey(includeIfNull: false) String? salaryCurrency,
+    @JsonKey(includeIfNull: false) SalaryPeriod? salaryPeriod,
     @JsonKey(includeIfNull: false) String? notes,
   }) = _UpdateApplicationRequest;
 

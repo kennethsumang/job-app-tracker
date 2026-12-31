@@ -1,5 +1,8 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsBoolean, IsOptional, IsString } from 'class-validator';
+import { IsBoolean, IsEnum, IsOptional, IsString } from 'class-validator';
+import type { SalaryPeriod } from '../../job-applications/types';
+
+const SALARY_PERIODS: SalaryPeriod[] = ['HOURLY', 'DAILY', 'MONTHLY', 'ANNUAL'];
 
 export class UpdateSettingsDto {
   @ApiPropertyOptional({ example: 'en', description: 'Language preference (e.g. en, fr, de)' })
@@ -11,6 +14,15 @@ export class UpdateSettingsDto {
   @IsOptional()
   @IsString()
   defaultCurrency?: string;
+
+  @ApiPropertyOptional({
+    enum: SALARY_PERIODS,
+    example: 'MONTHLY',
+    description: 'Default salary period for job applications',
+  })
+  @IsOptional()
+  @IsEnum(SALARY_PERIODS)
+  defaultSalaryPeriod?: SalaryPeriod;
 
   @ApiPropertyOptional({ example: true, description: 'Enable email notifications' })
   @IsOptional()

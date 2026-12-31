@@ -1,0 +1,62 @@
+{
+  "title": "設定",
+  "loading": "設定を読み込み中",
+  "error": "設定の読み込みに失敗しました。ページを再読み込みしてください。",
+  "account": {
+    "heading": "アカウント",
+    "name": "名前",
+    "email": "メールアドレス"
+  },
+  "preferences": {
+    "heading": "環境設定",
+    "currency": "通貨",
+    "selectCurrency": "通貨を選択",
+    "currencyUpdated": "通貨を更新しました。",
+    "currencyUpdateFailed": "通貨の更新に失敗しました。",
+    "salaryPeriod": "デフォルトの給与形態",
+    "selectSalaryPeriod": "デフォルトの給与形態を選択",
+    "salaryPeriodUpdated": "デフォルトの給与形態を更新しました。",
+    "salaryPeriodUpdateFailed": "デフォルトの給与形態の更新に失敗しました。",
+    "salaryPeriods": {
+      "HOURLY": "時給",
+      "DAILY": "日給",
+      "MONTHLY": "月給",
+      "ANNUAL": "年俸"
+    }
+  },
+  "server": {
+    "heading": "サーバー",
+    "apiUrl": "API サーバー URL"
+  },
+  "session": {
+    "heading": "セッション",
+    "signOut": "サインアウト",
+    "signOutConfirmTitle": "サインアウトしますか？",
+    "signOutConfirmBody": "サインイン画面に戻ります。",
+    "cancel": "キャンセル",
+    "signingOut": "サインアウト中…"
+  },
+  "dangerZone": {
+    "heading": "危険ゾーン",
+    "deleteAllData": "すべてのデータを削除",
+    "deleteAllDataDescription": "アカウント、応募履歴、および関連するすべてのデータを完全に削除します。",
+    "deleteConfirmTitle": "すべてのデータを削除しますか？",
+    "deleteConfirmBody": "ご登録のメールアドレスに確認リンクを送信します。リンクをクリックすると、応募履歴、面接、設定を含むアカウントとすべての関連データが完全に削除されます。",
+    "deleteConfirmWarning": "この操作は元に戻せません。",
+    "tooManyAttempts": "試行回数が多すぎます。しばらく待ってからもう一度お試しください。",
+    "cancel": "キャンセル",
+    "sendingConfirmation": "送信中…",
+    "sendConfirmationEmail": "確認メールを送信",
+    "verificationEmailSent": "アカウント削除を確定するため、メールをご確認ください。",
+    "deleteFailed": "アカウント削除の確認メールを送信できませんでした。",
+    "reauthRequired": "セキュリティ保護のため、Google で再度サインインして本人確認を行ってください。確認後、この画面に戻って手続きを完了できます。",
+    "reauthenticate": "Google で本人確認",
+    "reauthFailed": "Google による本人確認を開始できませんでした。もう一度お試しください。"
+  },
+  "picker": {
+    "searchPlaceholder": "検索…",
+    "searchAriaLabel": "オプションを検索",
+    "noResults": "該当なし",
+    "cancel": "キャンセル"
+  }
+}

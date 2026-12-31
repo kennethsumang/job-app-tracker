@@ -1,0 +1,368 @@
+{
+  "title": "Applicant Profile",
+  "subtitle": "Keep your core resume and contact details up to date.",
+  "loading": "Loading applicant profile…",
+  "tabs": {
+    "ariaLabel": "Applicant profile sections",
+    "profile": "Profile",
+    "workExperiences": "Work Experience",
+    "educations": "Education",
+    "credentials": "Credentials",
+    "skills": "Skills"
+  },
+  "skills": {
+    "heading": "Skills",
+    "subtitle": "Add skills from suggestions or enter your own custom skills, group them by category, and order them. Changes are saved together.",
+    "loading": "Loading skills…",
+    "count": "{{count}} / {{max}}",
+    "add": "Add skill",
+    "addCustomOption": "Add \"{{name}}\"",
+    "quickAddHint": "Pick a suggestion or type any custom skill. Separate multiple skills with commas to add them at once.",
+    "empty": "No skills added yet. Start typing above to pick from suggestions or add your own custom skills.",
+    "untitledEntry": "Untitled skill",
+    "uncategorized": "Uncategorized",
+    "limitReached": "Maximum of {{max}} skills reached.",
+    "fields": {
+      "name": "Skill",
+      "namePlaceholder": "TypeScript, React, Project Management…",
+      "category": "Category (optional)",
+      "categoryPlaceholder": "Languages, Tools, Soft Skills…",
+      "proficiency": "Proficiency (optional)"
+    },
+    "proficiencies": {
+      "NONE": "None",
+      "BEGINNER": "Beginner",
+      "INTERMEDIATE": "Intermediate",
+      "ADVANCED": "Advanced",
+      "EXPERT": "Expert"
+    },
+    "draftNotices": {
+      "alreadyAdded": "That skill is already in your list.",
+      "duplicatesSkipped": "Skipped {{count}} duplicate skill(s).",
+      "tooLong": "Skipped skill(s) exceeding {{max}} characters.",
+      "limitReached": "Reached the maximum of {{max}} skills."
+    },
+    "actions": {
+      "moveUpAria": "Move {{entry}} up",
+      "moveDownAria": "Move {{entry}} down",
+      "editAria": "Edit {{entry}}",
+      "doneEditing": "Done editing",
+      "doneEditingAria": "Finish editing {{entry}}",
+      "removeAria": "Remove {{entry}}"
+    },
+    "feedback": {
+      "saved": "Skills saved."
+    },
+    "errors": {
+      "loadGeneric": "Could not load your skills. Please try again.",
+      "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+      "loadUnauthorized": "Your session has expired. Please sign in again.",
+      "validationSummary": "Please fix the highlighted validation errors before saving.",
+      "saveGeneric": "Could not save your skills. Please try again.",
+      "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+      "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    }
+  },
+  "credentials": {
+    "heading": "Certifications & Licenses",
+    "subtitle": "Add, edit, and order your certifications and professional licenses. Changes are saved together.",
+    "loading": "Loading credentials…",
+    "count": "{{count}} / {{max}}",
+    "add": "Add credential",
+    "empty": "No certifications or licenses added yet. Add your professional credentials and verification links.",
+    "emptyCta": "Add your first credential",
+    "untitledEntry": "Untitled credential",
+    "noExpiration": "No expiration",
+    "issuedPrefix": "Issued {{date}}",
+    "expiresPrefix": "Expires {{date}}",
+    "limitReached": "Maximum of {{max}} credentials reached.",
+    "types": {
+      "CERTIFICATION": "Certification",
+      "LICENSE": "License"
+    },
+    "fields": {
+      "type": "Type",
+      "name": "Credential name",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "Issuing organization",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "Credential / license ID",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "Verification URL",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "Issue date",
+      "expiresAt": "Expiration date",
+      "doesNotExpire": "This credential does not expire"
+    },
+    "metadata": {
+      "heading": "Additional Details",
+      "count": "{{count}} / {{max}}",
+      "add": "Add detail",
+      "empty": "No additional details. Optionally add metadata such as jurisdiction or renewal cycle.",
+      "key": "Detail label",
+      "keyPlaceholder": "Jurisdiction",
+      "value": "Value",
+      "valuePlaceholder": "Philippines",
+      "removeAria": "Remove detail {{index}} from {{entry}}",
+      "limitReached": "Maximum of {{max}} additional details reached."
+    },
+    "actions": {
+      "moveUpAria": "Move {{entry}} up",
+      "moveDownAria": "Move {{entry}} down",
+      "expandAria": "Expand {{entry}} details",
+      "collapseAria": "Collapse {{entry}} details",
+      "removeAria": "Remove {{entry}}",
+      "openUrlAria": "Open verification link for {{entry}} in a new tab"
+    },
+    "feedback": {
+      "saved": "Credentials saved."
+    },
+    "errors": {
+      "loadGeneric": "Could not load your credentials. Please try again.",
+      "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+      "loadUnauthorized": "Your session has expired. Please sign in again.",
+      "validationSummary": "Please fix the highlighted validation errors before saving.",
+      "saveGeneric": "Could not save your credentials. Please try again.",
+      "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+      "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    }
+  },
+  "educations": {
+    "heading": "Education",
+    "subtitle": "Add, edit, and order your academic background. Changes are saved together.",
+    "loading": "Loading education…",
+    "count": "{{count}} / {{max}}",
+    "add": "Add education",
+    "empty": "No education added yet. Add your schools, programs, and academic achievements.",
+    "emptyCta": "Add your first education",
+    "untitledEntry": "Untitled education",
+    "present": "Present",
+    "limitReached": "Maximum of {{max}} education entries reached.",
+    "fields": {
+      "institution": "Institution",
+      "institutionPlaceholder": "University of the Philippines",
+      "program": "Degree & field of study",
+      "programPlaceholder": "B.S. in Computer Science",
+      "location": "Location",
+      "locationPlaceholder": "Quezon City, Philippines",
+      "startDate": "Start date",
+      "endDate": "End / graduation date",
+      "isCurrent": "I currently study here",
+      "achievements": "Achievements & honors",
+      "achievementsPlaceholder": "Magna Cum Laude, Dean’s Lister, First Class Honours",
+      "achievementsCounter": "{{count}} / {{max}} characters"
+    },
+    "highlights": {
+      "heading": "Highlights & Coursework",
+      "count": "{{count}} / {{max}}",
+      "add": "Add highlight",
+      "empty": "No highlights yet. Add thesis topics, relevant coursework, or organizations.",
+      "label": "Highlight {{index}}",
+      "placeholder": "Thesis on distributed consensus algorithms",
+      "removeAria": "Remove highlight {{index}} from {{entry}}",
+      "limitReached": "Maximum of {{max}} highlights reached."
+    },
+    "metadata": {
+      "heading": "Additional Details",
+      "count": "{{count}} / {{max}}",
+      "add": "Add detail",
+      "empty": "No additional details. Optionally add metadata such as thesis advisor or scholarship.",
+      "key": "Detail label",
+      "keyPlaceholder": "Thesis advisor",
+      "value": "Value",
+      "valuePlaceholder": "Dr. Maria Santos",
+      "removeAria": "Remove detail {{index}} from {{entry}}",
+      "limitReached": "Maximum of {{max}} additional details reached."
+    },
+    "actions": {
+      "moveUpAria": "Move {{entry}} up",
+      "moveDownAria": "Move {{entry}} down",
+      "expandAria": "Expand {{entry}} details",
+      "collapseAria": "Collapse {{entry}} details",
+      "removeAria": "Remove {{entry}}"
+    },
+    "feedback": {
+      "saved": "Education saved."
+    },
+    "errors": {
+      "loadGeneric": "Could not load your education entries. Please try again.",
+      "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+      "loadUnauthorized": "Your session has expired. Please sign in again.",
+      "validationSummary": "Please fix the highlighted validation errors before saving.",
+      "saveGeneric": "Could not save your education entries. Please try again.",
+      "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+      "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    }
+  },
+  "unsavedChanges": {
+    "title": "Discard unsaved changes?",
+    "body": "You have unsaved changes on this tab. If you switch tabs now, your changes will be lost.",
+    "stay": "Stay on this tab",
+    "discard": "Discard changes"
+  },
+  "workExperiences": {
+    "heading": "Work Experience",
+    "subtitle": "Add, edit, and order your roles. Changes are saved together.",
+    "loading": "Loading work experiences…",
+    "count": "{{count}} / {{max}}",
+    "add": "Add experience",
+    "empty": "No work experience added yet. Add your roles, achievements, and career timeline.",
+    "emptyCta": "Add your first role",
+    "untitledRole": "Untitled role",
+    "present": "Present",
+    "limitReached": "Maximum of {{max}} work experiences reached.",
+    "fields": {
+      "jobTitle": "Job title",
+      "jobTitlePlaceholder": "Senior Software Engineer",
+      "companyName": "Company",
+      "companyNamePlaceholder": "Acme Corp",
+      "employmentType": "Employment type",
+      "workplaceType": "Workplace type",
+      "noneOption": "Not specified",
+      "location": "Location",
+      "locationPlaceholder": "Manila, Philippines",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "isCurrent": "I currently work here",
+      "summary": "Role summary",
+      "summaryPlaceholder": "Brief overview of your responsibilities, scope, and impact.",
+      "summaryCounter": "{{count}} / {{max}} characters"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Full-time",
+      "PART_TIME": "Part-time",
+      "CONTRACT": "Contract",
+      "INTERNSHIP": "Internship",
+      "TEMPORARY": "Temporary",
+      "FREELANCE": "Freelance"
+    },
+    "workplaceTypes": {
+      "REMOTE": "Remote",
+      "HYBRID": "Hybrid",
+      "ONSITE": "On-site"
+    },
+    "highlights": {
+      "heading": "Highlights & Achievements",
+      "count": "{{count}} / {{max}}",
+      "add": "Add highlight",
+      "empty": "No highlights yet. Add measurable outcomes or key responsibilities.",
+      "label": "Highlight {{index}}",
+      "placeholder": "Reduced API p95 latency by 40% across core endpoints",
+      "removeAria": "Remove highlight {{index}} from {{role}}",
+      "limitReached": "Maximum of {{max}} highlights reached."
+    },
+    "metadata": {
+      "heading": "Additional Details",
+      "count": "{{count}} / {{max}}",
+      "add": "Add detail",
+      "empty": "No additional details. Optionally add metadata such as tech stack or team size.",
+      "key": "Detail label",
+      "keyPlaceholder": "Tech stack",
+      "value": "Value",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "Remove detail {{index}} from {{role}}",
+      "limitReached": "Maximum of {{max}} additional details reached."
+    },
+    "actions": {
+      "moveUpAria": "Move {{role}} up",
+      "moveDownAria": "Move {{role}} down",
+      "expandAria": "Expand {{role}} details",
+      "collapseAria": "Collapse {{role}} details",
+      "removeAria": "Remove {{role}}"
+    },
+    "feedback": {
+      "saved": "Work experiences saved."
+    },
+    "errors": {
+      "loadGeneric": "Could not load your work experiences. Please try again.",
+      "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+      "loadUnauthorized": "Your session has expired. Please sign in again.",
+      "validationSummary": "Please fix the highlighted validation errors before saving.",
+      "saveGeneric": "Could not save your work experiences. Please try again.",
+      "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+      "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+      "tooManyRequests": "Too many requests. Please wait a moment and try again."
+    }
+  },
+  "actions": {
+    "save": "Save changes",
+    "saving": "Saving…",
+    "discard": "Discard changes",
+    "retry": "Retry",
+    "edit": "Edit",
+    "done": "Done"
+  },
+  "basic": {
+    "heading": "Personal & Contact Information",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "Jane Doe",
+    "headline": "Headline",
+    "headlinePlaceholder": "Senior Full-Stack Engineer",
+    "email": "Contact email",
+    "emailPlaceholder": "jane.doe@example.com",
+    "phone": "Phone number",
+    "phonePlaceholder": "+63 917 123 4567",
+    "location": "Location",
+    "locationPlaceholder": "Manila, Philippines",
+    "summary": "Professional summary",
+    "summaryPlaceholder": "Brief overview of your experience, strengths, and career goals.",
+    "summaryCounter": "{{count}} / {{max}} characters"
+  },
+  "links": {
+    "heading": "Links",
+    "count": "{{count}} / {{max}}",
+    "add": "Add link",
+    "empty": "No links added yet. Add your LinkedIn, GitHub, portfolio, or personal website.",
+    "label": "Label",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/janedoe",
+    "type": "Type (optional)",
+    "typePlaceholder": "linkedin",
+    "removeAria": "Remove link {{index}}",
+    "openExternalAria": "Open {{label}} in a new tab",
+    "limitReached": "Maximum of {{max}} links reached."
+  },
+  "customFields": {
+    "heading": "Additional Details",
+    "count": "{{count}} / {{max}}",
+    "add": "Add field",
+    "empty": "No additional fields yet. Add items like work authorization, notice period, or expected availability.",
+    "label": "Field label",
+    "labelPlaceholder": "Work Authorization",
+    "value": "Value",
+    "valuePlaceholder": "Authorized to work in the Philippines",
+    "removeAria": "Remove field {{index}}",
+    "limitReached": "Maximum of {{max}} additional fields reached."
+  },
+  "dangerZone": {
+    "heading": "Reset Profile",
+    "description": "Clear all saved applicant profile fields, links, and additional details back to empty defaults.",
+    "resetButton": "Reset profile",
+    "confirmTitle": "Reset applicant profile?",
+    "confirmBody": "This will permanently clear all fields, links, and additional details in your applicant profile.",
+    "confirmWarning": "This action cannot be undone.",
+    "cancel": "Cancel",
+    "confirm": "Yes, reset profile",
+    "resetting": "Resetting…"
+  },
+  "feedback": {
+    "saved": "Applicant profile saved.",
+    "resetSuccess": "Applicant profile reset to empty defaults."
+  },
+  "errors": {
+    "loadGeneric": "Could not load your applicant profile. Please try again.",
+    "loadNetwork": "Unable to reach the server. Check your internet connection and try again.",
+    "loadUnauthorized": "Your session has expired. Please sign in again.",
+    "validationSummary": "Please fix the highlighted validation errors before saving.",
+    "saveGeneric": "Could not save your applicant profile. Please try again.",
+    "saveNetwork": "Network error while saving. Your changes are still on this page—please try again.",
+    "saveUnauthorized": "Your session has expired. Please sign in again before saving.",
+    "tooManyRequests": "Too many requests. Please wait a moment and try again.",
+    "resetGeneric": "Could not reset your applicant profile. Please try again.",
+    "resetNetwork": "Network error while resetting your profile. Please check your connection and try again."
+  }
+}

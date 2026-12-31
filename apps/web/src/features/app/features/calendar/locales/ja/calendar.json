@@ -1,0 +1,21 @@
+{
+  "title": "カレンダー",
+  "loading": "読み込み中…",
+  "unknown": "不明",
+  "eventTypes": {
+    "applied": "応募済み",
+    "interview": "面接"
+  },
+  "types": {
+    "SCREENING": "書類・一次選考",
+    "PHONE": "電話",
+    "TECHNICAL": "技術",
+    "FINAL": "最終",
+    "HR": "人事",
+    "OTHER": "その他"
+  },
+  "dialog": {
+    "empty": "この日の予定はありません。",
+    "interviewPrimary": "{{type}}面接"
+  }
+}

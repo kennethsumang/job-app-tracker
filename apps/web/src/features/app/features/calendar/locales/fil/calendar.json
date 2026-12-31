@@ -1,0 +1,21 @@
+{
+  "title": "Kalendaryo",
+  "loading": "Naglo-load…",
+  "unknown": "Hindi alam",
+  "eventTypes": {
+    "applied": "Nag-apply",
+    "interview": "Panayam"
+  },
+  "types": {
+    "SCREENING": "Screening",
+    "PHONE": "Telepono",
+    "TECHNICAL": "Teknikal",
+    "FINAL": "Final round",
+    "HR": "HR",
+    "OTHER": "Iba pa"
+  },
+  "dialog": {
+    "empty": "Walang mga kaganapan sa araw na ito.",
+    "interviewPrimary": "Panayam sa {{type}}"
+  }
+}

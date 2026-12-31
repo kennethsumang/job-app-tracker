@@ -1072,4 +1072,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsDangerZoneReauthFailed =>
       'Could not start Google verification. Please try again.';
+
+  @override
+  String get salaryPeriodHourly => 'Hourly';
+
+  @override
+  String get salaryPeriodDaily => 'Daily';
+
+  @override
+  String get salaryPeriodMonthly => 'Monthly';
+
+  @override
+  String get salaryPeriodAnnual => 'Annual';
+
+  @override
+  String get salaryPeriodShortHourly => '/ hr';
+
+  @override
+  String get salaryPeriodShortDaily => '/ day';
+
+  @override
+  String get salaryPeriodShortMonthly => '/ mo';
+
+  @override
+  String get salaryPeriodShortAnnual => '/ yr';
+
+  @override
+  String get applicationFormSalaryPeriod => 'Salary period';
+
+  @override
+  String get applicationFormErrorSalaryDecimals =>
+      'Use up to 2 decimal places.';
+
+  @override
+  String applicationDetailSalaryNormalized(String range) {
+    return '≈ $range';
+  }
+
+  @override
+  String get settingsSalaryPeriod => 'Default salary period';
+
+  @override
+  String get settingsSelectSalaryPeriod => 'Select Default Salary Period';
+
+  @override
+  String get settingsSalaryPeriodUpdated => 'Default salary period updated.';
+
+  @override
+  String get settingsSalaryPeriodUpdateFailed =>
+      'Failed to update default salary period.';
+
+  @override
+  String get settingsSalaryPeriodLoadFailed =>
+      'Failed to load default salary period. Tap to retry.';
 }

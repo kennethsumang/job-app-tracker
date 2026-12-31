@@ -1,0 +1,266 @@
+{
+  "title": "応募一覧",
+  "search": {
+    "placeholder": "企業名または職種を検索…",
+    "ariaLabel": "応募を検索",
+    "clear": "検索をクリア"
+  },
+  "filters": {
+    "title": "フィルター",
+    "open": "フィルターを開く",
+    "status": "ステータス",
+    "includeDeleted": "削除済みの応募を含める",
+    "apply": "フィルターを適用",
+    "clearAll": "すべてのフィルターをクリア"
+  },
+  "statuses": {
+    "DRAFT": "下書き",
+    "APPLIED": "応募済み",
+    "SCREENING": "書類選考",
+    "INTERVIEW": "面接",
+    "TECHNICAL_INTERVIEW": "技術面接",
+    "FINAL_INTERVIEW": "最終面接",
+    "OFFER": "内定",
+    "ACCEPTED": "承諾",
+    "REJECTED": "不採用",
+    "WITHDRAWN": "辞退"
+  },
+  "employmentTypes": {
+    "FULL_TIME": "正社員",
+    "PART_TIME": "パートタイム",
+    "CONTRACT": "契約社員",
+    "INTERNSHIP": "インターンシップ",
+    "TEMPORARY": "派遣・一時雇用",
+    "FREELANCE": "フリーランス"
+  },
+  "workplaceTypes": {
+    "REMOTE": "リモート",
+    "HYBRID": "ハイブリッド",
+    "ONSITE": "出社"
+  },
+  "salaryPeriods": {
+    "HOURLY": "時給",
+    "DAILY": "日給",
+    "MONTHLY": "月給",
+    "ANNUAL": "年俸"
+  },
+  "salaryPeriodsShort": {
+    "HOURLY": "/ 時間",
+    "DAILY": "/ 日",
+    "MONTHLY": "/ 月",
+    "ANNUAL": "/ 年"
+  },
+  "card": {
+    "view": "{{company}} の詳細を表示",
+    "appliedOn": "応募日: {{date}}",
+    "createdOn": "作成日: {{date}}",
+    "deletedOn": "削除日: {{date}}",
+    "edit": "応募を編集",
+    "delete": "応募を削除",
+    "restore": "応募を復元",
+    "permanentDelete": "応募を完全に削除"
+  },
+  "list": {
+    "loading": "応募を読み込み中",
+    "error": "応募の読み込みに失敗しました。",
+    "retry": "再試行",
+    "empty": "応募はまだありません。",
+    "emptyDeleted": "削除済みの応募は見つかりませんでした。",
+    "emptyHint": "+ ボタンをクリックして最初の応募を追加しましょう。",
+    "pagination": "応募ページ"
+  },
+  "form": {
+    "createTitle": "新規応募",
+    "editTitle": "応募を編集",
+    "steps": {
+      "basics": "基本情報",
+      "details": "詳細"
+    },
+    "stepHints": {
+      "basics": "ステップ 1 — 基本情報",
+      "details": "ステップ 2 — 詳細"
+    },
+    "fields": {
+      "companyName": "企業名",
+      "companyNamePlaceholder": "例: Google",
+      "positionTitle": "職種名",
+      "positionTitlePlaceholder": "例: ソフトウェアエンジニア",
+      "employmentType": "雇用形態",
+      "workplaceType": "勤務形態",
+      "none": "なし",
+      "location": "勤務地",
+      "locationPlaceholder": "都市、国",
+      "website": "企業ウェブサイト",
+      "websitePlaceholder": "https://example.com",
+      "salaryMin": "最低給与",
+      "salaryMax": "最高給与",
+      "currency": "通貨",
+      "salaryPeriod": "給与形態"
+    },
+    "actions": {
+      "back": "戻る",
+      "cancel": "キャンセル",
+      "next": "次へ",
+      "save": "保存",
+      "create": "作成"
+    },
+    "errors": {
+      "companyName": "企業名は必須です。",
+      "positionTitle": "職種名は必須です。"
+    }
+  },
+  "deleteDialog": {
+    "title": "応募を削除しますか？",
+    "permanentTitle": "応募を完全に削除しますか？",
+    "body": "「{{company}}」への応募を削除してもよろしいですか？後から復元できます。",
+    "permanentBody": "「{{company}}」への応募が完全に削除されます。この操作は元に戻せません。",
+    "cancel": "キャンセル",
+    "confirm": "削除",
+    "permanentConfirm": "完全に削除"
+  },
+  "messages": {
+    "created": "応募を作成しました。",
+    "createFailed": "応募の作成に失敗しました。",
+    "updated": "応募を更新しました。",
+    "updateFailed": "応募の更新に失敗しました。",
+    "deleted": "応募を削除しました。",
+    "deleteFailed": "応募の削除に失敗しました。",
+    "restored": "応募を復元しました。",
+    "restoreFailed": "応募の復元に失敗しました。",
+    "permanentlyDeleted": "応募を完全に削除しました。",
+    "permanentDeleteFailed": "応募の完全削除に失敗しました。",
+    "statusUpdated": "ステータスを更新しました。",
+    "statusUpdateFailed": "ステータスの更新に失敗しました。",
+    "interviewCreated": "面接を追加しました。",
+    "interviewCreateFailed": "面接の追加に失敗しました。",
+    "interviewUpdated": "面接を更新しました。",
+    "interviewUpdateFailed": "面接の更新に失敗しました。",
+    "interviewDeleted": "面接を削除しました。",
+    "interviewDeleteFailed": "面接の削除に失敗しました。",
+    "jobDescriptionUpdated": "求人内容を保存しました。",
+    "jobDescriptionUpdateFailed": "求人内容の保存に失敗しました。",
+    "noteCreated": "メモを追加しました。",
+    "noteCreateFailed": "メモの追加に失敗しました。",
+    "noteUpdated": "メモを更新しました。",
+    "noteUpdateFailed": "メモの更新に失敗しました。",
+    "noteDeleted": "メモを削除しました。",
+    "noteDeleteFailed": "メモの削除に失敗しました。"
+  },
+  "fab": {
+    "label": "応募を追加",
+    "tooltip": "応募を追加"
+  },
+  "detail": {
+    "title": "応募の詳細",
+    "back": "応募一覧に戻る",
+    "loading": "応募を読み込み中",
+    "loadError": "応募の読み込みに失敗しました。",
+    "loadErrorHint": "接続を確認してもう一度お試しください。",
+    "retry": "再試行",
+    "deletedBanner": "この応募は削除されています。管理を続けるには復元してください。",
+    "applied": "応募日",
+    "created": "作成日",
+    "location": "勤務地",
+    "website": "ウェブサイト",
+    "salary": "給与",
+    "salaryRange": "{{currency}} {{min}} – {{max}}",
+    "salaryFrom": "{{currency}} {{min}}+",
+    "salaryUpTo": "{{currency}} 最大 {{max}}",
+    "salaryNormalized": "≈ {{range}}",
+    "notes": "メモ",
+    "edit": "応募を編集",
+    "delete": "応募を削除",
+    "restore": "応募を復元",
+    "permanentDelete": "完全に削除",
+    "changeStatus": "ステータスを変更"
+  },
+  "interviews": {
+    "title": "面接",
+    "add": "追加",
+    "addInterview": "面接を追加",
+    "cardCaption": "面接",
+    "loading": "面接を読み込み中",
+    "loadError": "面接を読み込めませんでした。",
+    "empty": "面接はまだありません",
+    "edit": "面接を編集",
+    "editLabel": "{{type}}面接を編集",
+    "delete": "面接を削除",
+    "deleteLabel": "{{type}}面接を削除",
+    "scheduledAt": "{{date}} ({{timezone}})",
+    "types": {
+      "SCREENING": "書類・一次選考",
+      "PHONE": "電話",
+      "TECHNICAL": "技術",
+      "FINAL": "最終",
+      "HR": "人事",
+      "OTHER": "その他"
+    },
+    "form": {
+      "createTitle": "面接を追加",
+      "editTitle": "面接を編集",
+      "type": "面接の種類",
+      "scheduledAt": "予定日時",
+      "timezone": "タイムゾーン",
+      "location": "場所",
+      "locationPlaceholder": "例: Google Meet、Teams、オフィス",
+      "notes": "メモ",
+      "notesPlaceholder": "準備メモ…",
+      "scheduledAtRequired": "予定日時は必須です。",
+      "cancel": "キャンセル",
+      "create": "面接を追加",
+      "save": "変更を保存"
+    }
+  },
+  "jobDescription": {
+    "title": "求人内容",
+    "add": "追加",
+    "edit": "編集",
+    "addJobDescription": "求人内容を追加",
+    "empty": "求人内容はまだ登録されていません",
+    "fieldLabel": "求人内容",
+    "placeholder": "求人票、業務内容、応募要件などの詳細を貼り付けてください…",
+    "charCount": "{{count}} / {{max}} 文字",
+    "tooLong": "求人内容は{{max}}文字以内で入力してください。",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "showMore": "もっと見る",
+    "showLess": "折りたたむ"
+  },
+  "notes": {
+    "title": "メモ",
+    "add": "追加",
+    "addNote": "メモを追加",
+    "loading": "メモを読み込み中",
+    "loadError": "メモを読み込めませんでした。",
+    "empty": "メモはまだありません",
+    "fieldLabel": "新しいメモ",
+    "editFieldLabel": "メモを編集",
+    "placeholder": "個人的なメモ、紹介者情報、リマインダーなどを入力…",
+    "charCount": "{{count}} / {{max}} 文字",
+    "edit": "メモを編集",
+    "editLabel": "メモを編集",
+    "delete": "メモを削除",
+    "deleteLabel": "メモを削除",
+    "confirmDelete": "削除",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "errors": {
+      "required": "メモを入力してください。",
+      "tooLong": "メモは{{max}}文字以内で入力してください。"
+    }
+  },
+  "statusDialog": {
+    "title": "ステータスを変更",
+    "newStatus": "新しいステータス",
+    "changedOn": "変更日",
+    "changedOnRequired": "変更日は必須です。",
+    "cancel": "キャンセル",
+    "save": "保存"
+  },
+  "statusHistory": {
+    "title": "ステータス履歴",
+    "loading": "ステータス履歴を読み込み中",
+    "loadError": "ステータス履歴を読み込めませんでした。",
+    "empty": "ステータスの変更履歴はまだありません。"
+  }
+}

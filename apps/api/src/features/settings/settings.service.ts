@@ -2,11 +2,13 @@ import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 import { DrizzleService } from '../../db/drizzle.service';
 import { settings } from '../../db/schema';
+import type { SalaryPeriod } from '../job-applications/types';
 import type { UpdateSettingsDto } from './dto/update-settings.dto';
 
 export interface UserSettings {
   language: string;
   defaultCurrency: string;
+  defaultSalaryPeriod: SalaryPeriod;
   emailNotifications: boolean;
 }
 
@@ -19,6 +21,7 @@ export class SettingsService {
       .select({
         language: settings.language,
         defaultCurrency: settings.defaultCurrency,
+        defaultSalaryPeriod: settings.defaultSalaryPeriod,
         emailNotifications: settings.emailNotifications,
       })
       .from(settings)
@@ -38,6 +41,7 @@ export class SettingsService {
     const [row] = await this.drizzle.db.update(settings).set(dto).where(eq(settings.userId, userId)).returning({
       language: settings.language,
       defaultCurrency: settings.defaultCurrency,
+      defaultSalaryPeriod: settings.defaultSalaryPeriod,
       emailNotifications: settings.emailNotifications,
     });
 

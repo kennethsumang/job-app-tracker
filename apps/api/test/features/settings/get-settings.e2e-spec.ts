@@ -27,6 +27,7 @@ describe('GET /settings', () => {
       .set({
         language: 'ja',
         defaultCurrency: 'JPY',
+        defaultSalaryPeriod: 'ANNUAL',
         emailNotifications: false,
       })
       .where(eq(settings.userId, userId));
@@ -44,6 +45,7 @@ describe('GET /settings', () => {
       .expect((res) => {
         expect(res.body.data.language).toBe('ja');
         expect(res.body.data.defaultCurrency).toBe('JPY');
+        expect(res.body.data.defaultSalaryPeriod).toBe('ANNUAL');
         expect(res.body.data.emailNotifications).toBe(false);
         expect(res.body.meta).toHaveProperty('timestamp');
       });

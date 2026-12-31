@@ -1949,6 +1949,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not start Google verification. Please try again.'**
   String get settingsDangerZoneReauthFailed;
+
+  /// No description provided for @salaryPeriodHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly'**
+  String get salaryPeriodHourly;
+
+  /// No description provided for @salaryPeriodDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get salaryPeriodDaily;
+
+  /// No description provided for @salaryPeriodMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get salaryPeriodMonthly;
+
+  /// No description provided for @salaryPeriodAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual'**
+  String get salaryPeriodAnnual;
+
+  /// No description provided for @salaryPeriodShortHourly.
+  ///
+  /// In en, this message translates to:
+  /// **'/ hr'**
+  String get salaryPeriodShortHourly;
+
+  /// No description provided for @salaryPeriodShortDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'/ day'**
+  String get salaryPeriodShortDaily;
+
+  /// No description provided for @salaryPeriodShortMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'/ mo'**
+  String get salaryPeriodShortMonthly;
+
+  /// No description provided for @salaryPeriodShortAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'/ yr'**
+  String get salaryPeriodShortAnnual;
+
+  /// No description provided for @applicationFormSalaryPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary period'**
+  String get applicationFormSalaryPeriod;
+
+  /// No description provided for @applicationFormErrorSalaryDecimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Use up to 2 decimal places.'**
+  String get applicationFormErrorSalaryDecimals;
+
+  /// No description provided for @applicationDetailSalaryNormalized.
+  ///
+  /// In en, this message translates to:
+  /// **'≈ {range}'**
+  String applicationDetailSalaryNormalized(String range);
+
+  /// No description provided for @settingsSalaryPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Default salary period'**
+  String get settingsSalaryPeriod;
+
+  /// No description provided for @settingsSelectSalaryPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Default Salary Period'**
+  String get settingsSelectSalaryPeriod;
+
+  /// No description provided for @settingsSalaryPeriodUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Default salary period updated.'**
+  String get settingsSalaryPeriodUpdated;
+
+  /// No description provided for @settingsSalaryPeriodUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update default salary period.'**
+  String get settingsSalaryPeriodUpdateFailed;
+
+  /// No description provided for @settingsSalaryPeriodLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load default salary period. Tap to retry.'**
+  String get settingsSalaryPeriodLoadFailed;
 }
 
 class _AppLocalizationsDelegate

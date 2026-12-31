@@ -1,0 +1,368 @@
+{
+  "title": "Profile ng Aplikante",
+  "subtitle": "Panatilihing napapanahon ang iyong pangunahing resume at mga detalye sa pakikipag-ugnayan.",
+  "loading": "Naglo-load ng profile ng aplikante…",
+  "tabs": {
+    "ariaLabel": "Mga seksyon ng profile ng aplikante",
+    "profile": "Profile",
+    "workExperiences": "Karanasan sa Trabaho",
+    "educations": "Edukasyon",
+    "credentials": "Mga Kredensyal",
+    "skills": "Mga Kasanayan"
+  },
+  "skills": {
+    "heading": "Mga Kasanayan",
+    "subtitle": "Magdagdag ng mga kasanayan mula sa mga mungkahi o mag-type ng sarili mong kasanayan, igrupo ayon sa kategorya, at ayusin ang pagkakasunod-sunod. Sabay-sabay na ise-save ang mga pagbabago.",
+    "loading": "Naglo-load ng mga kasanayan…",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng kasanayan",
+    "addCustomOption": "Idagdag ang \"{{name}}\"",
+    "quickAddHint": "Pumili mula sa mungkahi o mag-type ng anumang custom na kasanayan. Gumamit ng kuwit upang magdagdag ng marami nang sabay-sabay.",
+    "empty": "Wala pang nakalagay na kasanayan. Mag-type sa itaas upang pumili ng mungkahi o magdagdag ng sarili mong kasanayan.",
+    "untitledEntry": "Walang pangalang kasanayan",
+    "uncategorized": "Walang kategorya",
+    "limitReached": "Naabot na ang maximum na {{max}} kasanayan.",
+    "fields": {
+      "name": "Kasanayan",
+      "namePlaceholder": "TypeScript, React, Project Management…",
+      "category": "Kategorya (opsyonal)",
+      "categoryPlaceholder": "Languages, Tools, Soft Skills…",
+      "proficiency": "Antas ng kahusayan (opsyonal)"
+    },
+    "proficiencies": {
+      "NONE": "Wala",
+      "BEGINNER": "Baguhan",
+      "INTERMEDIATE": "Katamtaman",
+      "ADVANCED": "Mahusay",
+      "EXPERT": "Eksperto"
+    },
+    "draftNotices": {
+      "alreadyAdded": "Nasa listahan mo na ang kasanayang iyon.",
+      "duplicatesSkipped": "Nilaktawan ang {{count}} dobleng kasanayan.",
+      "tooLong": "Nilaktawan ang kasanayang lumampas sa {{max}} karakter.",
+      "limitReached": "Naabot na ang maximum na {{max}} kasanayan."
+    },
+    "actions": {
+      "moveUpAria": "Ilipat pataas ang {{entry}}",
+      "moveDownAria": "Ilipat pababa ang {{entry}}",
+      "editAria": "I-edit ang {{entry}}",
+      "doneEditing": "Tapos nang mag-edit",
+      "doneEditingAria": "Tapusin ang pag-edit sa {{entry}}",
+      "removeAria": "Alisin ang {{entry}}"
+    },
+    "feedback": {
+      "saved": "Nai-save ang mga kasanayan."
+    },
+    "errors": {
+      "loadGeneric": "Hindi ma-load ang iyong mga kasanayan. Pakisubukan muli.",
+      "loadNetwork": "Hindi makakonekta sa server. Suriin ang iyong internet at subukan muli.",
+      "loadUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli.",
+      "validationSummary": "Pakitama ang mga nakitang error bago mag-save.",
+      "saveGeneric": "Hindi mai-save ang iyong mga kasanayan. Pakisubukan muli.",
+      "saveNetwork": "May error sa network habang nagse-save. Narito pa rin ang iyong mga pagbabago—pakisubukan muli.",
+      "saveUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli bago mag-save.",
+      "tooManyRequests": "Masyadong maraming kahilingan. Maghintay ng sandali at subukan muli."
+    }
+  },
+  "credentials": {
+    "heading": "Mga Sertipikasyon at Lisensya",
+    "subtitle": "Magdagdag, mag-edit, at mag-ayos ng iyong mga sertipikasyon at lisensya. Sabay-sabay na ise-save ang mga pagbabago.",
+    "loading": "Naglo-load ng mga kredensyal…",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng kredensyal",
+    "empty": "Wala pang nakalagay na sertipikasyon o lisensya. Idagdag ang iyong mga propesyonal na kredensyal at link ng beripikasyon.",
+    "emptyCta": "Idagdag ang iyong unang kredensyal",
+    "untitledEntry": "Walang pamagat na kredensyal",
+    "noExpiration": "Walang expiration",
+    "issuedPrefix": "Inisyu {{date}}",
+    "expiresPrefix": "Mag-e-expire {{date}}",
+    "limitReached": "Naabot na ang maximum na {{max}} na kredensyal.",
+    "types": {
+      "CERTIFICATION": "Sertipikasyon",
+      "LICENSE": "Lisensya"
+    },
+    "fields": {
+      "type": "Uri",
+      "name": "Pangalan ng kredensyal",
+      "namePlaceholder": "AWS Certified Solutions Architect",
+      "issuingOrganization": "Organisasyong nag-isyu",
+      "issuingOrganizationPlaceholder": "Amazon Web Services",
+      "credentialId": "ID ng kredensyal / lisensya",
+      "credentialIdPlaceholder": "AWS-SAA-123456",
+      "credentialUrl": "URL ng beripikasyon",
+      "credentialUrlPlaceholder": "https://www.credly.com/badges/example",
+      "issuedAt": "Petsa ng pag-isyu",
+      "expiresAt": "Petsa ng pag-expire",
+      "doesNotExpire": "Hindi nag-e-expire ang kredensyal na ito"
+    },
+    "metadata": {
+      "heading": "Karagdagang Detalye",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng detalye",
+      "empty": "Walang karagdagang detalye. Opsyonal na magdagdag ng metadata tulad ng hurisdiksyon.",
+      "key": "Label ng detalye",
+      "keyPlaceholder": "Hurisdiksyon",
+      "value": "Halaga",
+      "valuePlaceholder": "Pilipinas",
+      "removeAria": "Alisin ang detalye {{index}} mula sa {{entry}}",
+      "limitReached": "Naabot na ang maximum na {{max}} na karagdagang detalye."
+    },
+    "actions": {
+      "moveUpAria": "Ilipat pataas ang {{entry}}",
+      "moveDownAria": "Ilipat pababa ang {{entry}}",
+      "expandAria": "Ipakita ang mga detalye ng {{entry}}",
+      "collapseAria": "Itago ang mga detalye ng {{entry}}",
+      "removeAria": "Alisin ang {{entry}}",
+      "openUrlAria": "Buksan ang verification link para sa {{entry}} sa bagong tab"
+    },
+    "feedback": {
+      "saved": "Na-save na ang mga kredensyal."
+    },
+    "errors": {
+      "loadGeneric": "Hindi ma-load ang iyong mga kredensyal. Pakisubukan muli.",
+      "loadNetwork": "Hindi maabot ang server. Suriin ang iyong koneksyon sa internet at subukan muli.",
+      "loadUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli.",
+      "validationSummary": "Pakitama ang mga naka-highlight na error bago mag-save.",
+      "saveGeneric": "Hindi ma-save ang iyong mga kredensyal. Pakisubukan muli.",
+      "saveNetwork": "May error sa network habang nagse-save. Nasa pahinang ito pa rin ang iyong mga pagbabago—pakisubukan muli.",
+      "saveUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli bago mag-save.",
+      "tooManyRequests": "Masyadong maraming request. Maghintay sandali at subukan muli."
+    }
+  },
+  "educations": {
+    "heading": "Edukasyon",
+    "subtitle": "Magdagdag, mag-edit, at mag-ayos ng iyong edukasyon. Sabay-sabay na ise-save ang mga pagbabago.",
+    "loading": "Naglo-load ng edukasyon…",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng edukasyon",
+    "empty": "Wala pang nakalagay na edukasyon. Idagdag ang iyong mga paaralan, kurso, at parangal.",
+    "emptyCta": "Idagdag ang iyong unang edukasyon",
+    "untitledEntry": "Walang pamagat na edukasyon",
+    "present": "Kasalukuyan",
+    "limitReached": "Naabot na ang maximum na {{max}} na edukasyon.",
+    "fields": {
+      "institution": "Institusyon",
+      "institutionPlaceholder": "Unibersidad ng Pilipinas",
+      "program": "Kurso at larangan ng pag-aaral",
+      "programPlaceholder": "B.S. in Computer Science",
+      "location": "Lokasyon",
+      "locationPlaceholder": "Quezon City, Pilipinas",
+      "startDate": "Petsa ng simula",
+      "endDate": "Petsa ng pagtatapos",
+      "isCurrent": "Kasalukuyan akong nag-aaral dito",
+      "achievements": "Mga parangal at nakamit",
+      "achievementsPlaceholder": "Magna Cum Laude, Dean’s Lister",
+      "achievementsCounter": "{{count}} / {{max}} karakter"
+    },
+    "highlights": {
+      "heading": "Mga Highlight at Kurso",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng highlight",
+      "empty": "Wala pang highlight. Magdagdag ng thesis, mga kaugnay na asignatura, o organisasyon.",
+      "label": "Highlight {{index}}",
+      "placeholder": "Thesis tungkol sa distributed systems",
+      "removeAria": "Alisin ang highlight {{index}} mula sa {{entry}}",
+      "limitReached": "Naabot na ang maximum na {{max}} na highlight."
+    },
+    "metadata": {
+      "heading": "Karagdagang Detalye",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng detalye",
+      "empty": "Walang karagdagang detalye. Opsyonal na magdagdag ng metadata tulad ng thesis advisor o scholarship.",
+      "key": "Label ng detalye",
+      "keyPlaceholder": "Thesis advisor",
+      "value": "Halaga",
+      "valuePlaceholder": "Dr. Maria Santos",
+      "removeAria": "Alisin ang detalye {{index}} mula sa {{entry}}",
+      "limitReached": "Naabot na ang maximum na {{max}} na karagdagang detalye."
+    },
+    "actions": {
+      "moveUpAria": "Ilipat pataas ang {{entry}}",
+      "moveDownAria": "Ilipat pababa ang {{entry}}",
+      "expandAria": "Ipakita ang mga detalye ng {{entry}}",
+      "collapseAria": "Itago ang mga detalye ng {{entry}}",
+      "removeAria": "Alisin ang {{entry}}"
+    },
+    "feedback": {
+      "saved": "Na-save na ang edukasyon."
+    },
+    "errors": {
+      "loadGeneric": "Hindi ma-load ang iyong edukasyon. Pakisubukan muli.",
+      "loadNetwork": "Hindi maabot ang server. Suriin ang iyong koneksyon sa internet at subukan muli.",
+      "loadUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli.",
+      "validationSummary": "Pakitama ang mga naka-highlight na error bago mag-save.",
+      "saveGeneric": "Hindi ma-save ang iyong edukasyon. Pakisubukan muli.",
+      "saveNetwork": "May error sa network habang nagse-save. Nasa pahinang ito pa rin ang iyong mga pagbabago—pakisubukan muli.",
+      "saveUnauthorized": "Nag-expire na ang iyong session. Mag-sign in muli bago mag-save.",
+      "tooManyRequests": "Masyadong maraming request. Maghintay sandali at subukan muli."
+    }
+  },
+  "unsavedChanges": {
+    "title": "Itapon ang mga hindi naka-save na pagbabago?",
+    "body": "Mayroon kang mga hindi naka-save na pagbabago sa tab na ito. Kung lilipat ka ng tab ngayon, mawawala ang iyong mga pagbabago.",
+    "stay": "Manatili sa tab na ito",
+    "discard": "Itapon ang mga pagbabago"
+  },
+  "workExperiences": {
+    "heading": "Karanasan sa Trabaho",
+    "subtitle": "Magdagdag, mag-edit, at ayusin ang pagkakasunod-sunod ng iyong mga posisyon. Sabay-sabay na ise-save ang mga pagbabago.",
+    "loading": "Naglo-load ng karanasan sa trabaho…",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng karanasan",
+    "empty": "Wala pang naidagdag na karanasan sa trabaho. Idagdag ang iyong mga posisyon, nakamit, at timeline ng karera.",
+    "emptyCta": "Idagdag ang iyong unang posisyon",
+    "untitledRole": "Walang pamagat na posisyon",
+    "present": "Kasalukuyan",
+    "limitReached": "Naabot na ang maximum na {{max}} karanasan sa trabaho.",
+    "fields": {
+      "jobTitle": "Titulo ng trabaho",
+      "jobTitlePlaceholder": "Senior Software Engineer",
+      "companyName": "Kumpanya",
+      "companyNamePlaceholder": "Acme Corp",
+      "employmentType": "Uri ng trabaho",
+      "workplaceType": "Setup ng trabaho",
+      "noneOption": "Hindi tinukoy",
+      "location": "Lokasyon",
+      "locationPlaceholder": "Maynila, Pilipinas",
+      "startDate": "Petsa ng pagsisimula",
+      "endDate": "Petsa ng pagtatapos",
+      "isCurrent": "Dito ako nagtatrabaho sa kasalukuyan",
+      "summary": "Buod ng posisyon",
+      "summaryPlaceholder": "Maikling pangkalahatang-ideya ng iyong mga responsibilidad, saklaw, at naging epekto.",
+      "summaryCounter": "{{count}} / {{max}} character"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Full-time",
+      "PART_TIME": "Part-time",
+      "CONTRACT": "Kontrata",
+      "INTERNSHIP": "Internship",
+      "TEMPORARY": "Pansamantala",
+      "FREELANCE": "Freelance"
+    },
+    "workplaceTypes": {
+      "REMOTE": "Remote",
+      "HYBRID": "Hybrid",
+      "ONSITE": "On-site"
+    },
+    "highlights": {
+      "heading": "Mga Highlight at Nakamit",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng highlight",
+      "empty": "Wala pang highlight. Magdagdag ng nasusukat na resulta o pangunahing responsibilidad.",
+      "label": "Highlight {{index}}",
+      "placeholder": "Binawasan ang p95 API latency ng 40%",
+      "removeAria": "Alisin ang highlight {{index}} mula sa {{role}}",
+      "limitReached": "Naabot na ang maximum na {{max}} highlight."
+    },
+    "metadata": {
+      "heading": "Karagdagang Detalye",
+      "count": "{{count}} / {{max}}",
+      "add": "Magdagdag ng detalye",
+      "empty": "Walang karagdagang detalye. Opsyonal na magdagdag ng metadata tulad ng tech stack o laki ng team.",
+      "key": "Label ng detalye",
+      "keyPlaceholder": "Tech stack",
+      "value": "Halaga",
+      "valuePlaceholder": "TypeScript, React, PostgreSQL",
+      "removeAria": "Alisin ang detalye {{index}} mula sa {{role}}",
+      "limitReached": "Naabot na ang maximum na {{max}} karagdagang detalye."
+    },
+    "actions": {
+      "moveUpAria": "Ilipat pataas ang {{role}}",
+      "moveDownAria": "Ilipat pababa ang {{role}}",
+      "expandAria": "Palawakin ang mga detalye ng {{role}}",
+      "collapseAria": "Itiklop ang mga detalye ng {{role}}",
+      "removeAria": "Alisin ang {{role}}"
+    },
+    "feedback": {
+      "saved": "Na-save na ang mga karanasan sa trabaho."
+    },
+    "errors": {
+      "loadGeneric": "Hindi ma-load ang iyong mga karanasan sa trabaho. Pakisubukang muli.",
+      "loadNetwork": "Hindi maabot ang server. Suriin ang iyong koneksyon sa internet at subukang muli.",
+      "loadUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli.",
+      "validationSummary": "Pakitama ang mga naka-highlight na error sa pagpapatunay bago mag-save.",
+      "saveGeneric": "Hindi ma-save ang iyong mga karanasan sa trabaho. Pakisubukang muli.",
+      "saveNetwork": "Error sa network habang nagsa-save. Narito pa rin ang iyong mga pagbabago sa pahinang ito—pakisubukang muli.",
+      "saveUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli bago mag-save.",
+      "tooManyRequests": "Masyadong maraming kahilingan. Maghintay nang sandali at subukang muli."
+    }
+  },
+  "actions": {
+    "save": "I-save ang mga pagbabago",
+    "saving": "Nagsa-save…",
+    "discard": "Itapon ang mga pagbabago",
+    "retry": "Subukang muli",
+    "edit": "I-edit",
+    "done": "Tapos na"
+  },
+  "basic": {
+    "heading": "Personal at Impormasyon sa Pakikipag-ugnayan",
+    "fullName": "Buong pangalan",
+    "fullNamePlaceholder": "Juan Dela Cruz",
+    "headline": "Headline",
+    "headlinePlaceholder": "Senior Full-Stack Engineer",
+    "email": "Email sa pakikipag-ugnayan",
+    "emailPlaceholder": "juan.delacruz@example.com",
+    "phone": "Numero ng telepono",
+    "phonePlaceholder": "+63 917 123 4567",
+    "location": "Lokasyon",
+    "locationPlaceholder": "Maynila, Pilipinas",
+    "summary": "Propesyonal na buod",
+    "summaryPlaceholder": "Maikling pangkalahatang-ideya ng iyong karanasan, mga kalakasan, at mga layunin sa karera.",
+    "summaryCounter": "{{count}} / {{max}} character"
+  },
+  "links": {
+    "heading": "Mga Link",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng link",
+    "empty": "Wala pang naidagdag na link. Idagdag ang iyong LinkedIn, GitHub, portfolio, o personal na website.",
+    "label": "Label",
+    "labelPlaceholder": "LinkedIn",
+    "url": "URL",
+    "urlPlaceholder": "https://linkedin.com/in/juandelacruz",
+    "type": "Uri (opsyonal)",
+    "typePlaceholder": "linkedin",
+    "removeAria": "Alisin ang link {{index}}",
+    "openExternalAria": "Buksan ang {{label}} sa bagong tab",
+    "limitReached": "Naabot na ang maximum na {{max}} link."
+  },
+  "customFields": {
+    "heading": "Karagdagang Detalye",
+    "count": "{{count}} / {{max}}",
+    "add": "Magdagdag ng field",
+    "empty": "Wala pang karagdagang field. Magdagdag ng mga detalye tulad ng pahintulot sa pagtatrabaho, notice period, o inaasahang availability.",
+    "label": "Label ng field",
+    "labelPlaceholder": "Pahintulot sa Pagtatrabaho",
+    "value": "Halaga",
+    "valuePlaceholder": "Awtorisadong magtrabaho sa Pilipinas",
+    "removeAria": "Alisin ang field {{index}}",
+    "limitReached": "Naabot na ang maximum na {{max}} karagdagang field."
+  },
+  "dangerZone": {
+    "heading": "I-reset ang Profile",
+    "description": "I-clear ang lahat ng naka-save na field, link, at karagdagang detalye ng profile ng aplikante pabalik sa blangkong default.",
+    "resetButton": "I-reset ang profile",
+    "confirmTitle": "I-reset ang profile ng aplikante?",
+    "confirmBody": "Permanenteng buburahin nito ang lahat ng field, link, at karagdagang detalye sa iyong profile ng aplikante.",
+    "confirmWarning": "Hindi na maibabalik ang aksyong ito.",
+    "cancel": "Kanselahin",
+    "confirm": "Oo, i-reset ang profile",
+    "resetting": "Nire-reset…"
+  },
+  "feedback": {
+    "saved": "Na-save na ang profile ng aplikante.",
+    "resetSuccess": "Na-reset na ang profile ng aplikante sa mga blangkong default."
+  },
+  "errors": {
+    "loadGeneric": "Hindi ma-load ang iyong profile ng aplikante. Pakisubukang muli.",
+    "loadNetwork": "Hindi maabot ang server. Suriin ang iyong koneksyon sa internet at subukang muli.",
+    "loadUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli.",
+    "validationSummary": "Pakitama ang mga naka-highlight na error sa pagpapatunay bago mag-save.",
+    "saveGeneric": "Hindi ma-save ang iyong profile ng aplikante. Pakisubukang muli.",
+    "saveNetwork": "Error sa network habang nagsa-save. Narito pa rin ang iyong mga pagbabago sa pahinang ito—pakisubukang muli.",
+    "saveUnauthorized": "Nag-expire na ang iyong session. Mangyaring mag-sign in muli bago mag-save.",
+    "tooManyRequests": "Masyadong maraming kahilingan. Maghintay nang sandali at subukang muli.",
+    "resetGeneric": "Hindi ma-reset ang iyong profile ng aplikante. Pakisubukang muli.",
+    "resetNetwork": "Error sa network habang nire-reset ang iyong profile. Pakisuri ang iyong koneksyon at subukang muli."
+  }
+}

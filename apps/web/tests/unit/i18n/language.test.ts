@@ -18,9 +18,14 @@ describe('normalizeLanguage', () => {
     expect(normalizeLanguage('  ES ')).toBe('es')
   })
 
-  it('extracts the base language from a region tag', () => {
+  it.each([
+    ['es-MX', 'es'],
+    ['fil-PH', 'fil'],
+    ['ja-JP', 'ja'],
+    ['ko-KR', 'ko'],
+  ])('extracts the base language from region tag %s', (tag, expected) => {
     // Act & Assert
-    expect(normalizeLanguage('es-MX')).toBe('es')
+    expect(normalizeLanguage(tag)).toBe(expected)
   })
 
   it('returns null for unsupported languages', () => {

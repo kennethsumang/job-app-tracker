@@ -8,7 +8,18 @@ import { AppModule } from '../../src/app.module';
 import { HttpExceptionFilter } from '../../src/common/filters/http-exception.filter';
 import { ResponseInterceptor } from '../../src/common/interceptors/response.interceptor';
 import { DrizzleService } from '../../src/db/drizzle.service';
-import { account, jobApplications, session, settings, users, verification } from '../../src/db/schema';
+import {
+  account,
+  applicantCredentials,
+  applicantEducations,
+  applicantProfiles,
+  applicantWorkExperiences,
+  jobApplications,
+  session,
+  settings,
+  users,
+  verification,
+} from '../../src/db/schema';
 
 export async function createTestingApp(): Promise<INestApplication> {
   const moduleFixture: TestingModule = await Test.createTestingModule({
@@ -36,6 +47,10 @@ export async function createTestingApp(): Promise<INestApplication> {
 
 export async function cleanDatabase(drizzle: DrizzleService): Promise<void> {
   await drizzle.db.delete(jobApplications);
+  await drizzle.db.delete(applicantCredentials);
+  await drizzle.db.delete(applicantEducations);
+  await drizzle.db.delete(applicantWorkExperiences);
+  await drizzle.db.delete(applicantProfiles);
   await drizzle.db.delete(settings);
   await drizzle.db.delete(verification);
   await drizzle.db.delete(session);

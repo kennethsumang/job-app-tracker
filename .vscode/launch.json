@@ -7,9 +7,7 @@
       "request": "launch",
       "cwd": "apps/mobile",
       "program": "lib/main.dart",
-      "toolArgs": [
-        "--dart-define-from-file=.env.dev"
-      ]
+      "toolArgs": ["--dart-define-from-file=.env.dev"]
     },
     {
       "name": "Flutter (dev - profile)",
@@ -18,9 +16,7 @@
       "cwd": "apps/mobile",
       "program": "lib/main.dart",
       "flutterMode": "profile",
-      "toolArgs": [
-        "--dart-define-from-file=.env.dev"
-      ]
+      "toolArgs": ["--dart-define-from-file=.env.dev"]
     },
     {
       "name": "Flutter (dev - release)",
@@ -29,9 +25,7 @@
       "cwd": "apps/mobile",
       "program": "lib/main.dart",
       "flutterMode": "release",
-      "toolArgs": [
-        "--dart-define-from-file=.env.dev"
-      ]
+      "toolArgs": ["--dart-define-from-file=.env.dev"]
     }
   ]
 }

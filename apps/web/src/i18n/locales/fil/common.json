@@ -1,0 +1,38 @@
+{
+  "app": {
+    "name": "Job App Tracker",
+    "description": "Subaybayan ang bawat aplikasyon, panayam, at follow-up sa iisang lugar."
+  },
+  "navigation": {
+    "primary": "Pangunahing nabigasyon",
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "applications": "Mga Aplikasyon",
+    "calendar": "Kalendaryo",
+    "profile": "Profile",
+    "resume": "Resume",
+    "settings": "Mga Setting",
+    "skipToContent": "Lumaktaw sa nilalaman"
+  },
+  "language": {
+    "label": "Wika"
+  },
+  "session": {
+    "signOut": "Mag-sign Out",
+    "signingOut": "Nagsa-sign out…"
+  },
+  "status": {
+    "loading": "Naglo-load…"
+  },
+  "errors": {
+    "notFound": {
+      "title": "Hindi nakita ang pahina",
+      "description": "Ang pahinang hinahanap mo ay hindi umiiral o nailipat na.",
+      "backToApplications": "Bumalik sa mga aplikasyon"
+    },
+    "unexpected": {
+      "title": "May nagkamali",
+      "description": "May hindi inaasahang error na naganap. Pakisubukang muli."
+    }
+  }
+}

@@ -196,7 +196,7 @@ describe('validateEnv (JAT-26 production hardening)', () => {
     it('explicitly sets NODE_ENV=production', () => {
       const pkgPath = resolve(__dirname, '../../package.json');
       const pkg = JSON.parse(readFileSync(pkgPath, 'utf-8')) as { scripts?: Record<string, string> };
-      expect(pkg.scripts?.['start:prod']).toMatch(/^NODE_ENV=production\s+node\s+dist\/src\/main$/);
+      expect(pkg.scripts?.['start:prod']).toMatch(/^(?:cross-env\s+)?NODE_ENV=production\s+node\s+dist\/src\/main$/);
     });
   });
 });

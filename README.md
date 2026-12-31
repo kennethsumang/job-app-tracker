@@ -1,35 +1,30 @@
 # Job App Tracker
 
-Track job applications through a Kanban-style pipeline, schedule interviews and keep notes on each application.
+Track job applications through a Kanban-style pipeline, schedule interviews on a calendar, keep notes on each application, manage your applicant profile, build resumes with PDF export, and optionally run AI-powered resume ratings.
 
-This is a pnpm + [Turborepo](https://turborepo.dev) monorepo with a NestJS API and a React (Vite) web app, backed by PostgreSQL.
+This is a pnpm + [Turborepo](https://turborepo.dev) monorepo with a NestJS API, a React (Vite) web app, and a Flutter mobile app, backed by PostgreSQL.
 
 ## What's inside
 
-| Path                                                       | Package name              | What it is                                                                                                      |
-| ---------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [`apps/api`](apps/api)                                     | `job-app-tracker-api`     | NestJS 11 REST API: Drizzle ORM, Better Auth, Nodemailer. See [its README](apps/api/README.md).                 |
-| [`apps/web`](apps/web)                                     | `job-app-tracker-react`   | React + Vite front end: MUI, i18next, Playwright. See [its README](apps/web/README.md).                         |
-| [`apps/mobile`](apps/mobile)                               | `job_app_tracker_mobile`  | Online-first Flutter mobile app: Riverpod, Dio, GoRouter, Better Auth. See [its README](apps/mobile/README.md). |
-| [`packages/ui`](packages/ui)                               | `@repo/ui`                | Shared React components                                                                                         |
-| [`packages/biome-config`](packages/biome-config)           | `@repo/biome-config`      | Shared Biome lint and format config                                                                             |
-| [`packages/eslint-config`](packages/eslint-config)         | `@repo/eslint-config`     | Shared ESLint config                                                                                            |
-| [`packages/typescript-config`](packages/typescript-config) | `@repo/typescript-config` | Shared `tsconfig` bases                                                                                         |
-| [`docker-compose.yaml`](docker-compose.yaml)               |                           | PostgreSQL 17 and Mailpit for local development                                                                 |
-| [`scripts/deps.mjs`](scripts/deps.mjs)                     |                           | Interactive dependency manager (`pnpm deps`)                                                                    |
+| Path                                                       | Package name              | What it is                                                                                                                                    |
+| ---------------------------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`apps/api`](apps/api)                                     | `job-app-tracker-api`     | NestJS 11 REST API: Drizzle ORM, Better Auth (Google OAuth), Nodemailer, Swagger/Scalar, OpenAI-compatible AI client. See [its README](apps/api/README.md). |
+| [`apps/web`](apps/web)                                     | `job-app-tracker-react`   | React 19 + Vite 8 front end: MUI 9, TanStack Query, React Router 8, Zustand, Lexical, `@react-pdf/renderer`, FullCalendar, i18next, Playwright. See [its README](apps/web/README.md). |
+| [`apps/mobile`](apps/mobile)                               | `mobile`                  | Online-first Flutter mobile app (Flutter 3.47+ / Dart 3.14+): Riverpod, Dio, GoRouter, Freezed, Better Auth Google Sign-In. See [its README](apps/mobile/README.md). |
+| [`packages/ui`](packages/ui)                               | `@repo/ui`                | Shared React components                                                                                                                       |
+| [`packages/biome-config`](packages/biome-config)           | `@repo/biome-config`      | Shared Biome lint and format config                                                                                                           |
+| [`packages/eslint-config`](packages/eslint-config)         | `@repo/eslint-config`     | Shared ESLint config                                                                                                                          |
+| [`packages/typescript-config`](packages/typescript-config) | `@repo/typescript-config` | Shared `tsconfig` bases                                                                                                                       |
+| [`docker-compose.yaml`](docker-compose.yaml)               |                           | PostgreSQL 17, plus optional profiles for Mailpit, `llama.cpp` server, API, and web                                                           |
+| [`scripts/init-env.mjs`](scripts/init-env.mjs)             |                           | Interactive development environment initializer (`pnpm env:init`)                                                                             |
+| [`scripts/deps.mjs`](scripts/deps.mjs)                     |                           | Interactive dependency manager (`pnpm deps`)                                                                                                  |
 
 ## Prerequisites
 
 - **Node.js 24+**
 - **pnpm 11**: run `corepack enable` and the version pinned in `package.json` is used automatically
-- **Docker with the Compose plugin**: `docker compose version` must work. With Homebrew and Colima:
-
-  ```sh
-  brew install docker docker-compose colima
-  mkdir -p ~/.docker/cli-plugins
-  ln -sfn "$(brew --prefix)/opt/docker-compose/bin/docker-compose" ~/.docker/cli-plugins/docker-compose
-  colima start
-  ```
+- **Docker with the Compose plugin**: `docker compose version` must work
+- **Flutter 3.47+ / Dart 3.14+** *(only required for `apps/mobile`)*
 
 ## Getting started
 
@@ -39,45 +34,41 @@ This is a pnpm + [Turborepo](https://turborepo.dev) monorepo with a NestJS API a
 pnpm install
 ```
 
-### 2. Create the environment files
+### 2. Initialize the environment files
 
-There are three `.env` files. Each has a `.env.example` next to it. All `.env` files are gitignored.
+Run the interactive environment initializer from the repository root:
 
 ```sh
-cp .env.example .env                    # Docker Compose: database credentials, Mailpit ports
-cp apps/api/.env.example apps/api/.env  # API
-cp apps/web/.env.example apps/web/.env  # Web app
+pnpm env:init
 ```
 
-Then edit them:
+The script automatically sets up local development `.env` files (all gitignored):
 
-**`.env` (root):** choose a `DATABASE_PASSWORD`. Docker Compose uses these values to create the database.
+- Copies missing files from their `.env.example` templates: `.env`, `apps/api/.env`, `apps/api/.env.test`, `apps/web/.env`, and `apps/mobile/.env.dev`.
+- Generates random values for `DATABASE_PASSWORD` and `BETTER_AUTH_SECRET`, and keeps `DATABASE_URL` in sync across `.env`, `apps/api/.env`, and `apps/api/.env.test` (pointing the test file at `job_app_tracker_test`).
+- Configures `MAIL_*` variables in `apps/api/.env` and `apps/api/.env.test` for local Mailpit (`localhost:1025`).
+- Prompts for `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (printing Google Cloud Console setup instructions when empty) and syncs the client ID to `apps/mobile/.env.dev`.
+- Never overwrites fields that already have real values, so it is safe to re-run at any time.
 
-**`apps/api/.env`:**
+> AI features (`AI_SERVICES_ENABLED`) default to `"false"`. To enable AI-powered resume rating, set `AI_SERVICES_ENABLED="true"` in `apps/api/.env` and configure `AI_BASE_URL`, `AI_MODEL_NAME`, and `AI_API_KEY` (pointing at either the local `llama.cpp` Docker profile or an OpenAI-compatible provider).
 
-- Build `DATABASE_URL` from the **same** user, password, port and database name as the root `.env`:
+### 3. Start local services
 
-  ```
-  DATABASE_URL="postgres://job_app_tracker:<DATABASE_PASSWORD>@localhost:5432/job_app_tracker"
-  ```
-
-  The user is `job_app_tracker`, not `postgres`.
-- Set `BETTER_AUTH_SECRET` to a random value, for example the output of `openssl rand -base64 32`.
-- Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` from a Google Cloud Console OAuth 2.0 Web Application client (Authorized Redirect URI: `<BETTER_AUTH_URL>/api/auth/callback/google`, e.g. `http://localhost:3000/api/auth/callback/google`).
-- Set `CORS_ORIGIN` and `FRONTEND_URL` to the web app's address, `http://localhost:5173`.
-- To capture outgoing email in Mailpit (used for account-deletion confirmation links), set `MAIL_HOST="localhost"`, `MAIL_PORT=1025` and `MAIL_SECURE="false"`.
-
-**`apps/api/.env.test`:** used by the API's end-to-end tests. Create it with the same contents as `apps/api/.env`, but point `DATABASE_URL` at the test database, `job_app_tracker_test`.
-
-**`apps/web/.env`:** the defaults work locally (`VITE_API_URL=http://localhost:3000`).
-
-### 3. Start the database and mail server
+Start PostgreSQL:
 
 ```sh
 docker compose up -d
 ```
 
 On first start this creates both `job_app_tracker` and `job_app_tracker_test`.
+
+Optional services are gated behind Docker Compose profiles and can be combined as needed:
+
+```sh
+docker compose --profile mailpit up -d                 # PostgreSQL + Mailpit (local email inbox)
+docker compose --profile llama up -d                   # PostgreSQL + llama.cpp (local AI server)
+docker compose --profile mailpit --profile llama up -d # PostgreSQL + Mailpit + llama.cpp
+```
 
 ### 4. Apply database migrations
 
@@ -98,7 +89,8 @@ This starts the API and the web app together in Turborepo's terminal UI.
 | Web app                           | http://localhost:5173      |
 | API                               | http://localhost:3000/api  |
 | API reference (not in production) | http://localhost:3000/docs |
-| Mailpit inbox                     | http://localhost:8025      |
+| Mailpit inbox (`--profile mailpit`) | http://localhost:8025    |
+| llama.cpp server (`--profile llama`) | http://localhost:8080   |
 | PostgreSQL                        | `localhost:5432`           |
 
 The web app's dev server forwards `/api/*` to the API (`VITE_API_URL`), so the browser sees one origin.
@@ -116,7 +108,9 @@ Run these from the repository root.
 | `pnpm lint` / `pnpm lint:check` | Lint only, with or without applying fixes                                                      |
 | `pnpm format`                   | Format only                                                                                    |
 | `pnpm check-types`              | Type-check the packages that define `check-types` (currently `@repo/ui`)                       |
+| `pnpm env:init`                 | Interactively initialize local `.env` files from `.env.example` templates                      |
 | `pnpm deps`                     | Add, update or check dependencies interactively. `pnpm deps check` runs only the health check. |
+| `pnpm stop`                     | Stop running `job-app-tracker-*` Docker containers                                             |
 
 To run one app's script, filter by package name:
 
@@ -128,7 +122,7 @@ pnpm exec turbo dev --filter=job-app-tracker-api   # through Turborepo
 
 ## Linting and formatting
 
-[Biome](https://biomejs.dev) lints and formats every package. The shared rules live in [`packages/biome-config`](packages/biome-config): `base` for all code and `react` for the React packages. Each package's `biome.json` extends one of them and adds its own settings:
+[Biome](https://biomejs.dev) lints and formats every TypeScript/JavaScript package (the root `biome.json` excludes `apps/mobile`, which uses `dart format` and `flutter analyze`). The shared rules live in [`packages/biome-config`](packages/biome-config): `base` for all code and `react` for the React packages. Each package's `biome.json` extends one of them and adds its own settings:
 
 | Package       | Extends | Its own settings                                               |
 | ------------- | ------- | -------------------------------------------------------------- |
@@ -159,7 +153,7 @@ pnpm --filter job-app-tracker-api exec drizzle-kit migrate
 
 ```sh
 # API
-pnpm --filter job-app-tracker-api test        # unit tests
+pnpm --filter job-app-tracker-api test        # unit tests (Jest)
 pnpm --filter job-app-tracker-api test:e2e    # end-to-end, against job_app_tracker_test
 
 # Web
@@ -175,8 +169,6 @@ The API's end-to-end tests drop and recreate every table in the database named i
 
 ## Troubleshooting
 
-**`unknown shorthand flag: 'd' in -d` from `docker compose up -d`:** the Compose plugin isn't installed. See [Prerequisites](#prerequisites).
-
 **`password authentication failed for user …`:** `DATABASE_URL` in `apps/api/.env` doesn't match the database. Check that:
 
 - the user, password and database name match the root `.env`;
@@ -184,4 +176,4 @@ The API's end-to-end tests drop and recreate every table in the database named i
 
 **`relation "users" does not exist`:** migrations haven't been applied. Run `pnpm --filter job-app-tracker-api exec drizzle-kit migrate`.
 
-**Port 5432 already in use:** another Postgres is listening there. With Colima, an `ssh` process on the port is normal: that's how Colima forwards container ports. Set `DATABASE_PORT` in the root `.env` to a free port, and use the same port in `DATABASE_URL`.
+**Port 5432 already in use:** another Postgres instance is listening there. Set `DATABASE_PORT` in the root `.env` to a free port, and use the same port in `DATABASE_URL` in `apps/api/.env` and `apps/api/.env.test`.

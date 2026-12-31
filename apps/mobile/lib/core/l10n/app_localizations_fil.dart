@@ -1091,4 +1091,59 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get settingsDangerZoneReauthFailed =>
       'Hindi masimulan ang pag-verify gamit ang Google. Pakisubukan muli.';
+
+  @override
+  String get salaryPeriodHourly => 'Orasan';
+
+  @override
+  String get salaryPeriodDaily => 'Arawan';
+
+  @override
+  String get salaryPeriodMonthly => 'Buwanan';
+
+  @override
+  String get salaryPeriodAnnual => 'Taunan';
+
+  @override
+  String get salaryPeriodShortHourly => '/ oras';
+
+  @override
+  String get salaryPeriodShortDaily => '/ araw';
+
+  @override
+  String get salaryPeriodShortMonthly => '/ buwan';
+
+  @override
+  String get salaryPeriodShortAnnual => '/ taon';
+
+  @override
+  String get applicationFormSalaryPeriod => 'Dalas ng sahod';
+
+  @override
+  String get applicationFormErrorSalaryDecimals =>
+      'Gumamit ng hanggang 2 decimal place.';
+
+  @override
+  String applicationDetailSalaryNormalized(String range) {
+    return '≈ $range';
+  }
+
+  @override
+  String get settingsSalaryPeriod => 'Default na dalas ng sahod';
+
+  @override
+  String get settingsSelectSalaryPeriod =>
+      'Pumili ng Default na Dalas ng Sahod';
+
+  @override
+  String get settingsSalaryPeriodUpdated =>
+      'Na-update ang default na dalas ng sahod.';
+
+  @override
+  String get settingsSalaryPeriodUpdateFailed =>
+      'Hindi na-update ang default na dalas ng sahod.';
+
+  @override
+  String get settingsSalaryPeriodLoadFailed =>
+      'Hindi na-load ang dalas ng sahod. I-tap upang subukan muli.';
 }
