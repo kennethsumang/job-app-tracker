@@ -19,7 +19,6 @@ export class ApplicationFormDialogPage {
   readonly salaryMinInput: Locator
   readonly salaryMaxInput: Locator
   readonly currencySelect: Locator
-  readonly notesInput: Locator
   readonly nextButton: Locator
   readonly saveButton: Locator
   readonly cancelButton: Locator
@@ -57,7 +56,6 @@ export class ApplicationFormDialogPage {
     this.currencySelect = this.dialog.getByRole('combobox', {
       name: /^Currency/,
     })
-    this.notesInput = this.dialog.getByRole('textbox', { name: /^Notes/ })
     this.nextButton = this.dialog.getByRole('button', {
       name: 'Next',
       exact: true,
@@ -136,7 +134,6 @@ export class ApplicationFormDialogPage {
     salaryMin?: string
     salaryMax?: string
     currency?: string
-    notes?: string
   }): Promise<void> {
     if (details.location !== undefined) {
       await this.locationInput.fill(details.location)
@@ -155,9 +152,6 @@ export class ApplicationFormDialogPage {
       await this.page
         .getByRole('option', { name: details.currency, exact: true })
         .click()
-    }
-    if (details.notes !== undefined) {
-      await this.notesInput.fill(details.notes)
     }
   }
 

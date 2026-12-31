@@ -30,10 +30,10 @@ export class ApplicationDetailPage {
       name: 'Delete application',
       exact: true,
     })
-    this.addInterviewButton = page.getByRole('button', {
-      name: 'Add',
-      exact: true,
-    })
+    this.addInterviewButton = page
+      .getByRole('heading', { name: 'Interviews', exact: true })
+      .locator('..')
+      .getByRole('button', { name: 'Add', exact: true })
     this.addInterviewEmptyButton = page.getByRole('button', {
       name: 'Add interview',
       exact: true,

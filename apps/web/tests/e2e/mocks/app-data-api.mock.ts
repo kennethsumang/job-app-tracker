@@ -27,6 +27,7 @@ import {
  * - `DELETE /api/applications/:id/interviews/:interviewId` → delete interview (204)
  * - `GET    /api/applications/:id`          → single application
  * - `GET    /api/applications/:id/interviews` → interviews of an application
+ * - `GET    /api/applications/:id/notes`    → empty personal notes list
  * - `GET    /api/applications/:id/status-changelogs` → empty status history
  * - `GET    /api/interviews/upcoming`       → next interviews (`from`, `top`)
  * - `GET    /api/interviews`                → calendar range (`from`, `to`, `timezone`)
@@ -563,6 +564,16 @@ export class AppDataApiMock {
         (interview) => interview.applicationId === segments[2],
       )
       await fulfillEnvelope(route, interviews)
+      return
+    }
+
+    // `/api/applications/:id/notes`
+    //
+    // No personal notes are seeded; the detail page renders an empty notes
+    // section. This must be an array (not the `{ data, count }` list envelope)
+    // or `ApplicationDetailNotes`'s `notes.map` crashes.
+    if (segments.length === 4 && segments[3] === 'notes') {
+      await fulfillEnvelope(route, [])
       return
     }
 

@@ -14,10 +14,13 @@ const setup = async (): Promise<void> => {
 
   // Drop tables in reverse dependency order
   await pool.query(`
+    DROP TABLE IF EXISTS ai_usage_logs CASCADE;
+    DROP TABLE IF EXISTS resume_templates CASCADE;
     DROP TABLE IF EXISTS application_notes CASCADE;
     DROP TABLE IF EXISTS job_application_interviews CASCADE;
     DROP TABLE IF EXISTS status_changelogs CASCADE;
     DROP TABLE IF EXISTS job_applications CASCADE;
+    DROP TABLE IF EXISTS applicant_skills CASCADE;
     DROP TABLE IF EXISTS applicant_credentials CASCADE;
     DROP TABLE IF EXISTS applicant_educations CASCADE;
     DROP TABLE IF EXISTS applicant_work_experiences CASCADE;
@@ -28,6 +31,9 @@ const setup = async (): Promise<void> => {
     DROP TABLE IF EXISTS account CASCADE;
     DROP TABLE IF EXISTS users CASCADE;
 
+    DROP TYPE IF EXISTS ai_usage_status CASCADE;
+    DROP TYPE IF EXISTS resume_page_size CASCADE;
+    DROP TYPE IF EXISTS skill_proficiency CASCADE;
     DROP TYPE IF EXISTS application_status CASCADE;
     DROP TYPE IF EXISTS employment_type CASCADE;
     DROP TYPE IF EXISTS workplace_type CASCADE;
@@ -58,6 +64,18 @@ const setup = async (): Promise<void> => {
 
     CREATE TYPE salary_period AS ENUM (
       'HOURLY', 'DAILY', 'MONTHLY', 'ANNUAL'
+    );
+
+    CREATE TYPE skill_proficiency AS ENUM (
+      'BEGINNER', 'INTERMEDIATE', 'ADVANCED', 'EXPERT'
+    );
+
+    CREATE TYPE resume_page_size AS ENUM (
+      'A4', 'LETTER', 'LEGAL'
+    );
+
+    CREATE TYPE ai_usage_status AS ENUM (
+      'SUCCESS', 'ERROR'
     );
 
     CREATE TABLE IF NOT EXISTS users (
@@ -198,6 +216,64 @@ const setup = async (): Promise<void> => {
       ON applicant_credentials (expires_at)
       WHERE expires_at IS NOT NULL;
 
+    CREATE TABLE IF NOT EXISTS applicant_skills (
+      id TEXT PRIMARY KEY,
+      profile_id TEXT NOT NULL REFERENCES applicant_profiles(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      category TEXT,
+      proficiency skill_proficiency,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS applicant_skills_profile_sort_idx
+      ON applicant_skills (profile_id, sort_order);
+
+    CREATE INDEX IF NOT EXISTS applicant_skills_profile_category_sort_idx
+      ON applicant_skills (profile_id, category, sort_order);
+
+    CREATE UNIQUE INDEX IF NOT EXISTS applicant_skills_profile_lower_name_uidx
+      ON applicant_skills (profile_id, lower(name));
+
+    CREATE TABLE IF NOT EXISTS resume_templates (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      page_size resume_page_size NOT NULL DEFAULT 'A4',
+      content JSONB NOT NULL,
+      created_at TIMESTAMP NOT NULL,
+      updated_at TIMESTAMP NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS resume_templates_user_updated_idx
+      ON resume_templates (user_id, updated_at);
+
+    CREATE TABLE IF NOT EXISTS ai_usage_logs (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      feature TEXT NOT NULL,
+      provider TEXT NOT NULL,
+      model TEXT NOT NULL,
+      response_id TEXT,
+      status ai_usage_status NOT NULL DEFAULT 'SUCCESS',
+      finish_reason TEXT,
+      input_tokens INTEGER NOT NULL DEFAULT 0,
+      output_tokens INTEGER NOT NULL DEFAULT 0,
+      total_tokens INTEGER NOT NULL DEFAULT 0,
+      cache_hit_tokens INTEGER,
+      cache_miss_tokens INTEGER,
+      reasoning_tokens INTEGER,
+      duration_ms INTEGER NOT NULL DEFAULT 0,
+      created_at TIMESTAMP NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS ai_usage_logs_user_created_idx
+      ON ai_usage_logs (user_id, created_at);
+
+    CREATE INDEX IF NOT EXISTS ai_usage_logs_provider_model_idx
+      ON ai_usage_logs (provider, model);
+
     CREATE TABLE IF NOT EXISTS job_applications (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -219,6 +295,7 @@ const setup = async (): Promise<void> => {
       recruiter_email TEXT,
       recruiter_phone TEXT,
       job_posting_url TEXT,
+      job_description TEXT,
       cover_letter TEXT,
       source TEXT,
       notes TEXT,
