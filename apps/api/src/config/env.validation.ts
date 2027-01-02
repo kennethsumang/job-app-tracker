@@ -49,9 +49,10 @@ export interface EnvConfig {
   MAIL_PASSWORD: string;
   MAIL_FROM: string;
 
-  /** AI services (OpenAI-compatible providers such as llama.cpp or OpenAI/ChatGPT) */
+  /** AI services (OpenAI-compatible providers such as llama.cpp, OpenAI/ChatGPT, OpenCode, etc.) */
   AI_SERVICES_ENABLED: boolean;
   AI_PROVIDER?: string;
+  /** Required when AI_SERVICES_ENABLED is true. Accepts a base URL or full .../chat/completions URL. */
   AI_BASE_URL?: string;
   AI_MODEL_NAME: string;
   AI_API_KEY: string;
@@ -69,6 +70,7 @@ export function validateEnv(env: Record<string, unknown>): EnvConfig {
     isProduction,
     fallback: 'http://localhost:5173',
   });
+  const aiServicesEnabled = boolVar(env, 'AI_SERVICES_ENABLED', { fallback: false });
 
   const config: EnvConfig = {
     NODE_ENV: nodeEnv,
@@ -97,9 +99,9 @@ export function validateEnv(env: Record<string, unknown>): EnvConfig {
     MAIL_PASSWORD: stringVar(env, 'MAIL_PASSWORD', { fallback: '' }),
     MAIL_FROM: stringVar(env, 'MAIL_FROM', { fallback: 'noreply@example.com' }),
 
-    AI_SERVICES_ENABLED: boolVar(env, 'AI_SERVICES_ENABLED', { fallback: false }),
+    AI_SERVICES_ENABLED: aiServicesEnabled,
     AI_PROVIDER: optionalStringVar(env, 'AI_PROVIDER'),
-    AI_BASE_URL: optionalUrlVar(env, 'AI_BASE_URL'),
+    AI_BASE_URL: aiBaseUrlVar(env, { required: aiServicesEnabled }),
     AI_MODEL_NAME: stringVar(env, 'AI_MODEL_NAME', {
       fallback: 'Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M',
     }),
@@ -281,16 +283,42 @@ function optionalStringVar(env: Record<string, unknown>, name: string): string |
 }
 
 /**
- * Extract and validate an optional http(s) URL environment variable.
- * Returns `undefined` when unset or empty (e.g. to use an SDK's default endpoint).
+ * Normalizes an OpenAI-compatible base URL, stripping trailing slashes and any
+ * trailing `/chat/completions` segment so both base URLs and direct chat
+ * completion URLs work with the OpenAI SDK.
  */
-function optionalUrlVar(env: Record<string, unknown>, name: string): string | undefined {
-  const raw = env[name];
-  if (raw === undefined || raw === null || raw === '') {
+export function normalizeAiBaseUrl(rawUrl: string): string {
+  const parsed = new URL(rawUrl.trim());
+  const pathname = parsed.pathname
+    .replace(/\/+$/, '')
+    .replace(/\/chat\/completions$/i, '')
+    .replace(/\/+$/, '');
+  parsed.pathname = pathname || '/';
+  parsed.hash = '';
+  const serialized = parsed.toString();
+  return pathname ? serialized : serialized.replace(/\/(?=\?|$)/, '');
+}
+
+/**
+ * Extract, validate, and normalize `AI_BASE_URL`.
+ *
+ * Required when `AI_SERVICES_ENABLED` is `"true"` (never falls back to a
+ * provider's default endpoint). When AI services are disabled, returns
+ * `undefined` if unset or empty, and still validates/normalizes if set.
+ */
+function aiBaseUrlVar(env: Record<string, unknown>, opts: { required: boolean }): string | undefined {
+  const raw = env.AI_BASE_URL;
+
+  if (raw === undefined || raw === null || (typeof raw === 'string' && raw.trim() === '')) {
+    if (opts.required) {
+      throw new MissingVarError('AI_BASE_URL', 'URL (required when AI_SERVICES_ENABLED is "true")');
+    }
     return undefined;
   }
 
-  return urlVar(env, name, { isProduction: false });
+  const candidate = typeof raw === 'string' ? raw.trim() : raw;
+  const validated = urlVar({ AI_BASE_URL: candidate }, 'AI_BASE_URL', { isProduction: false });
+  return normalizeAiBaseUrl(validated);
 }
 
 /**

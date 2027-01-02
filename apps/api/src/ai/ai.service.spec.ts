@@ -82,7 +82,7 @@ describe('AiService', () => {
 
   it('omits temperature and raises max_completion_tokens for OpenAI reasoning models', async () => {
     const service = await buildService({
-      AI_BASE_URL: undefined,
+      AI_BASE_URL: 'https://api.openai.com/v1',
       AI_MODEL_NAME: 'gpt-5-mini',
     });
     createCompletion.mockResolvedValueOnce({ id: 'chatcmpl-2', choices: [] });
@@ -140,5 +140,38 @@ describe('AiService', () => {
 
     expect(createCompletion).not.toHaveBeenCalled();
     expect(emit).not.toHaveBeenCalled();
+  });
+
+  it('throws ServiceUnavailableException when enabled without an initialized OpenAI client', async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        AiService,
+        { provide: AI_OPENAI_CLIENT, useValue: null },
+        {
+          provide: ConfigService,
+          useValue: {
+            get: jest.fn(
+              (key: string) =>
+                ({
+                  AI_SERVICES_ENABLED: true,
+                  AI_BASE_URL: 'https://api.openai.com/v1',
+                  AI_MODEL_NAME: 'gpt-5-mini',
+                  AI_PROVIDER: undefined,
+                })[key],
+            ),
+          },
+        },
+        { provide: EventEmitter2, useValue: { emit: jest.fn() } },
+      ],
+    }).compile();
+
+    const service = module.get(AiService);
+    await expect(
+      service.createChatCompletion({
+        userId: 'user-1',
+        feature: 'resume_rating',
+        messages: [{ role: 'user', content: 'hi' }],
+      }),
+    ).rejects.toThrow(new ServiceUnavailableException('AI service is not configured.'));
   });
 });

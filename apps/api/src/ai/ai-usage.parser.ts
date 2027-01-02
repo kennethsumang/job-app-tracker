@@ -20,6 +20,7 @@ export interface ParsedAiUsageRecord {
 const KNOWN_PROVIDERS: readonly [RegExp, string][] = [
   [/openai\.com$/i, 'openai'],
   [/openrouter\.ai$/i, 'openrouter'],
+  [/opencode\.ai$/i, 'opencode'],
   [/googleapis\.com$/i, 'google'],
   [/anthropic\.com$/i, 'anthropic'],
   [/groq\.com$/i, 'groq'],
@@ -29,7 +30,7 @@ const KNOWN_PROVIDERS: readonly [RegExp, string][] = [
 
 /**
  * Resolves a normalized provider label from an explicit `AI_PROVIDER` override
- * or the configured `AI_BASE_URL` (defaulting to `'openai'` when unset).
+ * or the configured `AI_BASE_URL` (returning `'unknown'` when unset).
  */
 export function resolveAiProvider(baseUrl?: string, explicitProvider?: string): string {
   const trimmedProvider = explicitProvider?.trim();
@@ -38,7 +39,7 @@ export function resolveAiProvider(baseUrl?: string, explicitProvider?: string): 
   }
 
   if (!baseUrl) {
-    return 'openai';
+    return 'unknown';
   }
 
   try {

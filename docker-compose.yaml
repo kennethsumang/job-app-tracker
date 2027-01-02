@@ -50,6 +50,7 @@ services:
       MAIL_HOST: ${MAIL_HOST:-mailpit}
       MAIL_PORT: ${MAIL_PORT:-1025}
       AI_SERVICES_ENABLED: ${AI_SERVICES_ENABLED:-false}
+      AI_PROVIDER: ${AI_PROVIDER:-}
       AI_BASE_URL: ${AI_BASE_URL:-http://llama:8080/v1}
       AI_MODEL_NAME: ${AI_MODEL_NAME:-${LLAMA_MODEL_NAME:-Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M}}
       AI_API_KEY: ${AI_API_KEY:-not-needed}

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { validateEnv } from './env.validation';
+import { normalizeAiBaseUrl, validateEnv } from './env.validation';
 
 const VALID_SECRET = 'a-very-strong-secret-that-is-at-least-32-chars-long';
 const VALID_GOOGLE_CLIENT_ID = 'test-google-client-id.apps.googleusercontent.com';
@@ -190,6 +190,61 @@ describe('validateEnv (JAT-26 production hardening)', () => {
         expect(() => validateEnv(baseEnv({ TRUST_PROXY: invalid }))).toThrow(/TRUST_PROXY/);
       },
     );
+  });
+
+  describe('AI_BASE_URL', () => {
+    it('allows AI_BASE_URL to be omitted or empty when AI_SERVICES_ENABLED is false', () => {
+      expect(validateEnv(baseEnv()).AI_BASE_URL).toBeUndefined();
+      expect(validateEnv(baseEnv({ AI_SERVICES_ENABLED: 'false', AI_BASE_URL: '' })).AI_BASE_URL).toBeUndefined();
+      expect(validateEnv(baseEnv({ AI_SERVICES_ENABLED: 'false', AI_BASE_URL: '   ' })).AI_BASE_URL).toBeUndefined();
+    });
+
+    it.each([undefined, '', '   '])('requires AI_BASE_URL when AI_SERVICES_ENABLED is true (got %j)', (value) => {
+      expect(() => validateEnv(baseEnv({ AI_SERVICES_ENABLED: 'true', AI_BASE_URL: value }))).toThrow(/AI_BASE_URL/);
+    });
+
+    it('still requires AI_BASE_URL even when AI_PROVIDER is explicitly set', () => {
+      expect(() =>
+        validateEnv(baseEnv({ AI_SERVICES_ENABLED: 'true', AI_PROVIDER: 'openai', AI_BASE_URL: undefined })),
+      ).toThrow(/AI_BASE_URL/);
+    });
+
+    it.each(['not-a-url', 'ftp://localhost:8080/v1', 123])(
+      'rejects invalid AI_BASE_URL=%j even when AI_SERVICES_ENABLED is false',
+      (invalid) => {
+        expect(() => validateEnv(baseEnv({ AI_SERVICES_ENABLED: 'false', AI_BASE_URL: invalid }))).toThrow(
+          /AI_BASE_URL/,
+        );
+      },
+    );
+
+    it.each([
+      ['http://localhost:8080/v1', 'http://localhost:8080/v1'],
+      ['http://localhost:8080/v1/', 'http://localhost:8080/v1'],
+      ['http://localhost:8080/v1/chat/completions', 'http://localhost:8080/v1'],
+      ['http://localhost:8080/v1/chat/completions/', 'http://localhost:8080/v1'],
+      ['https://api.openai.com/v1/chat/completions', 'https://api.openai.com/v1'],
+      ['https://opencode.ai/zen/v1/chat/completions', 'https://opencode.ai/zen/v1'],
+      ['https://opencode.ai/zen/go/v1/CHAT/COMPLETIONS', 'https://opencode.ai/zen/go/v1'],
+      ['http://localhost:8080/chat/completions', 'http://localhost:8080'],
+      ['http://localhost:8080/', 'http://localhost:8080'],
+      ['  https://api.openai.com/v1/chat/completions  ', 'https://api.openai.com/v1'],
+      [
+        'https://example.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-06-01',
+        'https://example.openai.azure.com/openai/deployments/gpt-4?api-version=2024-06-01',
+      ],
+    ])('normalizes AI_BASE_URL %j to %j', (input, expected) => {
+      expect(normalizeAiBaseUrl(input)).toBe(expected);
+      const config = validateEnv(baseEnv({ AI_SERVICES_ENABLED: 'true', AI_BASE_URL: input }));
+      expect(config.AI_BASE_URL).toBe(expected);
+    });
+
+    it('accepts http:// AI_BASE_URL in production for internal/local LLM servers', () => {
+      const config = validateEnv(
+        validProdEnv({ AI_SERVICES_ENABLED: 'true', AI_BASE_URL: 'http://llama:8080/v1/chat/completions' }),
+      );
+      expect(config.AI_BASE_URL).toBe('http://llama:8080/v1');
+    });
   });
 
   describe('package.json start:prod script', () => {

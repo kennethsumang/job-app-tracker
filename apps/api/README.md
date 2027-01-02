@@ -454,6 +454,11 @@ pnpm check             # Run both lint and format with auto-fix
 | `MAIL_USER`            | No       | `""`                      | SMTP username                                                                                                                                                               |
 | `MAIL_PASSWORD`        | No       | `""`                      | SMTP password                                                                                                                                                               |
 | `MAIL_FROM`            | No       | `noreply@example.com`     | From address for outgoing emails                                                                                                                                            |
+| `AI_SERVICES_ENABLED`  | No       | `false`                   | Set to `true` to enable AI-powered features (e.g. resume rating)                                                                                                            |
+| `AI_PROVIDER`          | No       | Auto-inferred             | Optional explicit provider label for AI usage logs (auto-inferred from `AI_BASE_URL` when unset)                                                                            |
+| `AI_BASE_URL`          | When AI enabled | —                  | OpenAI-compatible API base URL (never defaulted); accepts either a base URL (e.g. `https://api.openai.com/v1`, `https://opencode.ai/zen/v1`) or full `.../chat/completions` URL |
+| `AI_MODEL_NAME`        | No       | `Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M` | Model name sent in chat completion requests                                                                                                                     |
+| `AI_API_KEY`           | No       | `not-needed`              | API key for the configured AI provider (`not-needed` for unauthenticated local servers)                                                                                     |
 
 All environment variables are validated at application startup via `src/config/env.validation.ts`. The app refuses to start if required variables are missing or invalid.
 

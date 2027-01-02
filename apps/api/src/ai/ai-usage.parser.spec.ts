@@ -7,8 +7,8 @@ describe('ai-usage.parser', () => {
       expect(resolveAiProvider('http://localhost:8080/v1', 'Custom-Proxy')).toBe('custom-proxy');
     });
 
-    it('defaults to openai when baseUrl is omitted', () => {
-      expect(resolveAiProvider(undefined)).toBe('openai');
+    it('returns unknown when baseUrl is omitted', () => {
+      expect(resolveAiProvider(undefined)).toBe('unknown');
     });
 
     it.each([
@@ -16,6 +16,7 @@ describe('ai-usage.parser', () => {
       ['http://localhost:8080/v1', 'llama.cpp'],
       ['http://llama:8080/v1', 'llama.cpp'],
       ['https://openrouter.ai/api/v1', 'openrouter'],
+      ['https://opencode.ai/zen/v1', 'opencode'],
       ['https://generativelanguage.googleapis.com/v1beta/openai', 'google'],
       ['https://api.deepseek.com/v1', 'deepseek'],
     ])('resolves %s to %s', (url, expected) => {

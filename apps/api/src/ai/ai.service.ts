@@ -43,7 +43,7 @@ export class AiService {
   private readonly provider: string;
 
   constructor(
-    @Inject(AI_OPENAI_CLIENT) private readonly openai: OpenAI,
+    @Inject(AI_OPENAI_CLIENT) private readonly openai: OpenAI | null,
     config: ConfigService<EnvConfig, true>,
     private readonly eventEmitter: EventEmitter2,
   ) {
@@ -63,6 +63,10 @@ export class AiService {
 
   async createChatCompletion(params: CreateAiChatCompletionParams): Promise<ChatCompletion> {
     this.assertEnabled();
+
+    if (!this.openai) {
+      throw new ServiceUnavailableException('AI service is not configured.');
+    }
 
     const model = params.model ?? this.defaultModel;
     const reasoningModel = isReasoningModel(model);
